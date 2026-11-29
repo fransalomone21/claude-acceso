@@ -19,6 +19,13 @@
   `SteamCloud=0` en las dos máquinas, respaldo con MD5; en la PC el file 1 es la copia de las 13:40. Falta ver
   que después de jugar aparezca el `.dat` con fecha nueva (`docs/isaac-guardado.md`).
 - La sesión no puede ejecutar Flashpoint ni CLIFp (clasificador de permisos); Fran abrió un juego y anduvo.
+- **FlashPrivateServer: Fran dijo que sí y después «dejalo para otro día»** (2026-11-29). No se tocó nada en la PC.
+  Ya revisado: release v5.2.1 (15/11/2026), `app.zip` de 84 687 143 bytes con sha256
+  `70af899a4065b2a15c533d40087e47a9ff4456a1db057c5d786634906d2b357a` (lo publica GitHub en el release). Su
+  `FlashClient.ps1` hace sólo esto: baja `app.zip`, renombra `resources\app.asar` a `appv.asar` y extrae el
+  `app.asar` nuevo. En la PC la carpeta es `%LOCALAPPDATA%\Programs\Ninja Kiwi Archive\resources`. Para hacerlo a
+  mano: Ninja Kiwi Archive cerrado, respaldo del `app.asar` con MD5 en `C:\Games\_deshacer\`, bajar y comparar el
+  sha256, extraer; se deshace volviendo a poner el original.
 
 ## Antes (2026-11-29, tarde: «Friv 2010», la era Flash y Facebook)
 
