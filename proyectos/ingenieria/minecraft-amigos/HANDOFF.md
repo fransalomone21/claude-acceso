@@ -174,3 +174,6 @@ primer comando: `rcon.py list`. Sonnet, esfuerzo bajo: es operación, no diseño
 
 En el Escritorio de la note y de la PC (llaman a `tienda/jugar.ps1`; en la PC, copia en `C:\Games\_scripts`). En la note prenden el server si esta apagado y abren el juego directo al mundo; en la PC esperan el server de la note. A Apretundo se le apagaron las texturas sumadas hoy (queda Fresh Animations): primer sospechoso del cuelgue. Lo prueba Fran; si sigue colgado, lo siguiente es por mitades de mods.
 
+
+Los lanzadores son `Jugar Vegeta.vbs` y `Jugar Apretundo.vbs` (sin consola), en `Escritorio\Juegos\Minecraft` de las dos maquinas. No los arma el indice de juegos-casa: si `indice.py generar` los mueve o los marca, sumarlos al catalogo (entrada minecraft) y no rehacerlos a mano.
+
