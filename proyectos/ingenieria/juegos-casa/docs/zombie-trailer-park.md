@@ -63,6 +63,7 @@ vida infinita»; sí «versiones hackeadas o modeadas, o reinventadas que le den
 | Port a Android (sep. 2026) | ese prototipo 0.33 metido en un APK con Ruffle | no | [chaofan147-cmyk](https://github.com/chaofan147-cmyk/ZombieTrailerPark-Android) |
 | Remake de fan en Unity (2024) | abandonado (último cambio 8/11/2024), con una página de presentación genérica | no se puede jugar | [VladimirDan](https://github.com/VladimirDan/Zombie-Trailer-Park), [página](https://vladimirdan.github.io/ZombieTrailerParkLandingPage/) |
 | Remake de fan en Godot (2025) | un esqueleto de 7 KB, abandonado | no | [Parker-Vetter](https://github.com/Parker-Vetter/ZombieTrailerPark) |
+| **Ninja Kiwi Archive** (en la PC) | la copia de Ninja Kiwi (`ninjakiwifiles.com/Games/gameswfs/ztp.swf`), ya jugada (récords guardados en el archivo); sin comparar todavía con la 1.041 | a medir | listado de la PC, 29/11/2026 |
 | Versiones «hacked» (plata infinita) | portales de juegos hackeados | **descartadas por Fran** | [Hacked Free Games](https://www.hackedfreegames.com/game/1305/zombie-trailer-park), [Hacked Online Games](http://www.hackedonlinegames.com/game/248/zombie-trailer-park) |
 | *Trailer Park Zombies* (Steam, Piston Media) | otro juego: un roguelite de disparos estilo *Survivors*, «próximamente», con demo | no es este juego | [Steam](https://store.steampowered.com/app/3104850/Trailer_Park_Zombies/) |
 
@@ -146,6 +147,9 @@ juego guarda toda su planilla de números en un solo lugar y la envoltura se pud
 reescribir el juego.
 
 ## 8. Lo que decide Fran
+
+**Actualización (29/11/2026, ~18 h):** Fran lo terminó entero en 20 minutos: la dirección es **más difícil**. Antes de
+armar, comparar la copia del Ninja Kiwi Archive con la 1.041 (puede ser otra versión).
 
 Fran, 29/11/2026, al ver la investigación: **«dale registra todo que otro dia, haremos avances en construir sobre ese
 juego»**. Queda para esa sesión elegir, con él:

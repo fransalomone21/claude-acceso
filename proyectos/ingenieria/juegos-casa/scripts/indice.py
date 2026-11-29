@@ -249,7 +249,7 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                 if g.get("solo") and g["solo"] != inv.get("maquina"):
                     continue
                 # una version alternativa (premium, trucos, castellano) se abre por el id de su app adicional
-                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
+                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -f -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
                          "nombre": g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][g["grupo"]],
                          "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), g.get("app") or g["id"]))
         elif "carpeta" in r:

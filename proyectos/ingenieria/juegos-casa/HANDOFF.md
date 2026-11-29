@@ -23,6 +23,17 @@
   N-06 en `docs/10-requisitos.md`, que es lo que lo arregla de fondo (con el sí de Fran). P11, tres archivos sin
   commitear que no son de esta sesión (el PDF de IISE y el vigía de BLACK, ya estaban así al abrir).
 
+## Lo último de lo último (2026-11-29, ~18 h; Fran: «configurá en frío y yo testeo», «registrando y cerrando más rápido»)
+
+- **Friv 2010 en pantalla completa**: los 71 accesos de las dos máquinas abren con `CLIFp play -f -i <id>` (el `-f` de
+  CLIFp: «fuerza pantalla completa si el programa lo soporta», `doc/COMMANDS.md` de CLIFp). Configurado, **sin probar**:
+  lo prueba Fran. Si Flash Player no lo respeta, Ctrl+F dentro del juego. **Ruffle no está instalado** en ese
+  Flashpoint (no hay `FPSoftware\Ruffle`): sería el paso siguiente para escalar con GPU y suavizado (`--ruffle`), pero
+  no todos los juegos andan con Ruffle; queda para cuando Fran diga.
+- **Zombie Trailer Park**: Fran lo terminó en 20 minutos (le resultó fácil). El Ninja Kiwi Archive de la PC trae su
+  propia copia (`ninjakiwifiles.com/Games/gameswfs/ztp.swf`, con récords guardados): falta compararla con la 1.041 de
+  Flashpoint. La versión difícil se arma con `docs/zombie-trailer-park.md` §6.
+
 ## AL ABRIR LA PRÓXIMA SESIÓN DE JUEGOS: preguntarle a Fran si seguimos con esto (2026-11-29, 16 h)
 
 1. **Zombie Trailer Park: construir la versión propia** (Fran lo dejó para otro día). Investigación hecha: leer
