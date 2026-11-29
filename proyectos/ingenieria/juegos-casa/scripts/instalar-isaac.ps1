@@ -11,7 +11,7 @@ $setup     = Join-Path $base 'iso\setup.exe'
 $md5Setup  = '287134548CDB703A0D312F923AB21A9A'
 $destino   = 'C:\Games\The Binding of Isaac Rebirth'
 $resultado = Join-Path $base 'resultado.txt'
-$esNote    = ($env:USERNAME -eq 'frans')
+$esNote    = ($env:USERPROFILE -eq 'C:\Users\frans')   # USERNAME en la note es el nombre largo, no 'frans' (2026-11-29)
 $maquina   = if ($esNote) { 'note' } else { 'pc' }
 
 function Anotar($texto) {

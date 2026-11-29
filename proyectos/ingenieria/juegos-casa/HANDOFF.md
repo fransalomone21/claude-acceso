@@ -3,7 +3,22 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
-## Lo último (2026-11-29, sesión «instalá el Isaac en la note y la PC»)
+## Lo último (2026-11-29, madrugada: Isaac instalado y con mods)
+
+- **Isaac Repentance+ v1.9.7.14 instalado y abriendo en las dos** (`resultado.txt` de cada una: «ABRIO», ventana
+  con la versión). El índice lo tiene en las dos (note 46 juegos). El script de la note no se reconocía como note
+  (`USERNAME` es el nombre largo): arreglado por `USERPROFILE`.
+- **Mods** (`docs/isaac-mods.md`, el catálogo en su §4): EID V5.26 y Planetarium Chance 11.1, de los GitHub de sus
+  autores, en `mods\` del juego de las dos (misma huella MD5, 224 archivos) y en la biblioteca `C:\Games\Isaac-mods`.
+  En la PC los mods ya estaban prendidos (`EnableMods=1`); **en la note están apagados** (`EnableMods=0`): Fran los
+  prende en el menú del juego, o con el juego cerrado se pone `EnableMods=1` y `AcceptedModDisclaimer=1` en
+  `Documents\My Games\Binding of Isaac Repentance+\options.ini`.
+- La danza (Specialist Dance), el «OH» (POG for Good Items) y un piso nuevo **sólo están en el Workshop**. La
+  sesión no baja de espejos ni de packs de origen dudoso (regla de seguridad, aunque Fran dijo que no le importa);
+  si Fran los baja, los deja en `C:\Games\Isaac-mods\_para-revisar\` de la note y la sesión los revisa (sólo Lua y
+  recursos, Defender) y los cataloga. Falta medir en pantalla que EID y el planetario se vean en una partida.
+
+## Lo anterior (2026-11-29, sesión «instalá el Isaac en la note y la PC»)
 
 - **Listo para instalar, sin instalar.** Lo de Descargas es un repack ElAmigos de Isaac *Rebirth* v1.9.7.14
   (Repentance+): `setup.exe` Inno Setup sin firma + `elamigos-1.bin` en FreeArc (7-Zip no lo abre, así que no hay

@@ -49,6 +49,9 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | La PC **ya tenía** un Isaac en `Escritorio\Juegos\Juegos instalados\TBOI` (1,8 GB, changelog v1.7.9b) con partidas de Repentance+ del 21-28/06; respaldadas con MD5 (7/7) en `C:\Games\_deshacer\isaac-partidas-2026-11-29` de la PC | listado y `Compare-Object` de MD5 por SSH | 2026-11-29 |
 | El catálogo tiene **una** entrada `isaac` que detecta las dos carpetas (`TBOI` y `The Binding of Isaac...`) | `indice.py verificar --maquina ambas`: Isaac sin rojos; 8 rojos previos ajenos (7 accesos de Roblox en la note: se autoactualizó; 1 del server Minecraft 1.21.4 en la PC) | 2026-11-29 |
 
+| **Isaac instalado y abriendo en las dos** (Repentance+ v1.9.7.14, `C:\Games\The Binding of Isaac Rebirth`); en el índice de las dos | `resultado.txt` de cada máquina: «ABRIO: ventana 'Binding of Isaac: Repentance+ v1.9.7.14'», `indice.py verificar` sin rojos de Isaac | 2026-11-29 |
+| Mods EID V5.26 y Planetarium Chance 11.1 en `mods\` de las dos, iguales (catálogo en `docs/isaac-mods.md` §4); en la note el juego tiene los mods apagados (`EnableMods=0`) | huella MD5 de las dos carpetas `mods\` igual (224 archivos); `options.ini` leído | 2026-11-29 |
+
 ## Lo que es hipótesis
 
 | Hipótesis | Qué la confirmaría | Por qué todavía no se probó |
@@ -68,8 +71,8 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 
 ## Lo próximo
 
-**Isaac**: Fran corre `setup.exe` en las dos (carpeta `C:\Games\The Binding of Isaac Rebirth`); después una sesión
-corre `indice.py generar --maquina ambas` y `verificar`, y Fran confirma que abre. Ver `HANDOFF.md`.
+**Isaac**: prender los mods en la note y ver EID y el planetario en una partida; sumar los del Workshop si Fran los
+trae a `C:\Games\Isaac-mods\_para-revisar\`. Ver `HANDOFF.md`.
 
 De la fase 0 falta (b): jugar Double Dragon II en red y leer la demora (L1-05). El TLOU de PS3 de a dos lo lleva la
 sesión `tlou-factions` (`docs/tlou-factions.md`). Después

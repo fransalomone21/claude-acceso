@@ -6,7 +6,7 @@
     "version": {"original": "Originales", "con mods": "Con mods", "innovacion": "Innovaciones (remakes y versiones de fans)"}
   },
   "no_son_juegos": {
-    "carpeta": ["^RetroArch$", "^PCSX2", "^RPCS3", "^rpcs3", "^PS2-", "^PS3-ISOs$", "^Mods$", "^Minecraft-mods$", "^_", "^DS4Windows", "^Accesos$", "^BlueStacks$", "^tlou-factions$"],
+    "carpeta": ["^RetroArch$", "^PCSX2", "^RPCS3", "^rpcs3", "^PS2-", "^PS3-ISOs$", "^Mods$", "^Minecraft-mods$", "^Isaac-mods$","^_", "^DS4Windows", "^Accesos$", "^BlueStacks$", "^tlou-factions$"],
     "steam": ["^228980$"],
     "ps3": ["^TEST12345$", "locks$", "^NPUO30130$"]
   },
