@@ -177,3 +177,6 @@ En el Escritorio de la note y de la PC (llaman a `tienda/jugar.ps1`; en la PC, c
 
 Los lanzadores son `Jugar Vegeta.vbs` y `Jugar Apretundo.vbs` (sin consola), en `Escritorio\Juegos\Minecraft` de las dos maquinas. No los arma el indice de juegos-casa: si `indice.py generar` los mueve o los marca, sumarlos al catalogo (entrada minecraft) y no rehacerlos a mano.
 
+
+Apretundo sin las texturas nuevas SIGUE colgado en Mojang con la musica sonando (o sea, llego al menu y la pantalla de carga no se va). Se apagaron los shaders (enableShaders=false en iris.properties de las dos). Si sigue: por mitades de mods, en una copia de la instancia.
+
