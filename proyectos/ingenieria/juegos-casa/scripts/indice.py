@@ -235,8 +235,19 @@ def lanzadores_de(j, dets, accesos, usados, inv):
         elif "programa" in r:
             if r.get("si_no_hay_nombre") and any(l["nombre"] == r["si_no_hay_nombre"] for l in out):
                 continue
-            agregar({"tipo": "lnk", "destino": r["programa"], "args": "", "dir": "", "nombre": r["nombre"], "ext": ".lnk",
-                     "opcional": True, "sub": r.get("sub"), "icono": r.get("icono")}, (r["programa"].lower(), ""))
+            agregar({"tipo": "lnk", "destino": r["programa"], "args": r.get("args", ""), "dir": r.get("dir", ""),
+                     "nombre": r["nombre"], "ext": ".lnk", "opcional": True, "sub": r.get("sub"), "icono": r.get("icono")},
+                    (r["programa"].lower(), r.get("args", "")))
+        elif "flashpoint_lista" in r:
+            # Friv 2010: un acceso por juego de la lista (scripts/era-flash.json), que lo abre por CLIFp (lo baja si
+            # falta); el icono es el logo del juego en Flashpoint (era-flash.py iconos), si esta en la maquina
+            lista = json.load(open(os.path.join(AQUI, r["flashpoint_lista"]), encoding="utf-8"))
+            for g in lista["juegos"]:
+                if g.get("solo") and g["solo"] != inv.get("maquina"):
+                    continue
+                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -i {g["id"]}', "dir": os.path.dirname(r["clifp"]),
+                         "nombre": g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][g["grupo"]],
+                         "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), g["id"]))
         elif "carpeta" in r:
             agregar({"tipo": "carpeta", "destino": r["carpeta"], "nombre": r["nombre"], "ext": ".lnk", "opcional": True},
                     (r["carpeta"].lower(), "carpeta"))
@@ -322,13 +333,17 @@ def plan(maquina, cat, inv):
             dest_carpeta = j.get("carpeta_propia") or n
             ref = {"tipo": "carpeta", "destino": os.path.join(inv["escritorio"], J, dest_carpeta), "ext": ".lnk",
                    "icono": lanz[0].get("icono") if j.get("carpeta_propia") else
-                   "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe", "nombre": n}
+                   j.get("icono_carpeta", "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"), "nombre": n}
         if j.get("destacado"):
             # Minecraft: su carpeta con todo, ordenado en subcarpetas (Servidores, Otros launchers)
             for l in ls:
                 item(os.path.join(n, l.get("sub") or "", nombre_ok(l["nombre"]) + l["ext"]), l, j["id"])
             if j.get("de_a_dos"):
                 item(os.path.join(n, "Como jugar.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
+            if j.get("leeme"):
+                # un texto del repo copiado a la carpeta (Friv 2010: el inventario de lo que hay y lo que falta)
+                t = open(os.path.join(PROY, j["leeme"]["fuente"]), encoding="utf-8").read().replace("\n", "\r\n")
+                item(os.path.join(n, j["leeme"]["nombre"]), {"tipo": "texto", "texto": t}, j["id"])
         elif j.get("carpeta_propia"):
             if carpeta:
                 item(os.path.join(carpeta, n + ".lnk"), ref, j["id"])

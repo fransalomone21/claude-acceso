@@ -1,0 +1,187 @@
+"""Baja a un Flashpoint Infinity los juegos de scripts/era-flash.json, como los bajaria el launcher, y los deja
+jugables sin internet. Corre en la maquina que tiene el Flashpoint (python -I era-flash.py <modo> ...).
+
+  medir    <lista.json>            que juegos de la lista estan en disco y cuales no (no escribe nada)
+  bajar    <lista.json> [--sin X]  baja lo que falta: los paquetes (Data/Games, sha256 verificado, y la base marca
+                                   presentOnDisk como hace el launcher) y, para los juegos 'legacy' sin paquete, el
+                                   .swf principal al htdocs local. Respalda la base antes de escribirla.
+  sabotaje <lista.json>            toma un paquete que da OK, le cambia el tamano esperado y exige el rojo
+  playlist <lista.json> [--sin X]  escribe la lista «Friv 2010» del launcher (Data/Playlists/Friv2010.json)
+  iconos   <lista.json>            el logo de cada juego como .ico en C:\\Games\\_indice\\iconos\\fp-<id>.ico
+--sin: ids separados por coma que no se bajan en esa maquina (Happy Wheels pesa 9 GB).
+No ejecuta ningun programa bajado: solo baja datos y escribe la base y archivos de texto.
+
+Convencion medida el 2026-11-29: el archivo es <gameId>-<ms de dateAdded>.zip bajo gameDataSources (200 con el
+tamano exacto; +1 ms da 404). Fuente de la lista: era-flash.json (sin rutas: el repo es publico).
+"""
+import hashlib, json, os, shutil, sqlite3, sys, time, urllib.request
+from datetime import datetime
+from urllib.parse import urlsplit, unquote
+
+FP = os.environ.get("FLASHPOINT", r"C:\Flashpoint")
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def prefs():
+    return json.load(open(os.path.join(FP, "preferences.json"), encoding="utf-8"))
+
+
+def base():
+    return sqlite3.connect(os.path.join(FP, "Data", "flashpoint.sqlite"))
+
+
+def nombre_zip(d):
+    ms = int(datetime.fromisoformat(d["dateAdded"].replace("Z", "+00:00")).timestamp() * 1000)
+    return f"{d['gameId']}-{ms}.zip"
+
+
+def sha(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def ruta_legacy(url):
+    p = urlsplit(url)
+    return os.path.join(FP, "Legacy", "htdocs", p.netloc, *unquote(p.path).lstrip("/").split("/"))
+
+
+def estado(db, gid):
+    """('paquete', dato) si tiene paquete activo; ('legacy', url) si no."""
+    g = db.execute("select activeDataId, launchCommand from game where id=?", (gid,)).fetchone()
+    if g is None:
+        return ("no-existe", None)
+    if g[0]:
+        cols = [r[1] for r in db.execute("PRAGMA table_info(game_data)")]
+        d = dict(zip(cols, db.execute("select * from game_data where id=?", (g[0],)).fetchone()))
+        return ("paquete", d)
+    return ("legacy", g[1])
+
+
+def presente(tipo, x):
+    if tipo == "paquete":
+        r = os.path.join(FP, "Data", "Games", nombre_zip(x))
+        if not os.path.exists(r):
+            return False, "falta"
+        if os.path.getsize(r) != x["size"]:
+            return False, "tamano distinto"
+        return (True, "ok") if (x["presentOnDisk"] == 1) else (False, "en disco, la base no lo marca")
+    if tipo == "legacy":
+        r = ruta_legacy(x)
+        return (os.path.exists(r) and os.path.getsize(r) > 0), r
+    return False, "no existe en la base"
+
+
+def bajar_url(url, destino):
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    tmp = destino + ".parcial"
+    req = urllib.request.Request(url, headers={"User-Agent": "Flashpoint Launcher"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
+    os.replace(tmp, destino)
+
+
+def main():
+    modo, lista = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))["juegos"]
+    sin = set(sys.argv[sys.argv.index("--sin") + 1].split(",")) if "--sin" in sys.argv else set()
+    db = base()
+    if modo == "medir" or modo == "sabotaje":
+        if modo == "sabotaje":
+            # copia de trabajo del Flashpoint no: se corrompe el tamano esperado en memoria y se exige el rojo
+            # un paquete que HOY da OK (si no, el rojo saldria por 'falta' y no probaria el control de tamano)
+            j = next(j for j in lista if estado(db, j["id"])[0] == "paquete" and presente(*estado(db, j["id"]))[0])
+            tipo, d = estado(db, j["id"])
+            d = dict(d, size=d["size"] + 1)
+            ok, por = presente(tipo, d)
+            print(("ROJO como debe" if not ok else "VERDE: el control esta ciego") + f": {j['nombre']} ({por})")
+            sys.exit(0 if not ok else 1)
+        faltan = 0
+        for j in lista:
+            if j["id"] in sin:
+                continue
+            tipo, x = estado(db, j["id"])
+            ok, por = presente(tipo, x)
+            faltan += not ok
+            print(f"{'OK ' if ok else 'NO '} {tipo:8} {j['nombre']}" + ("" if ok else f"  <- {por}"))
+        print(f"{len(lista) - len(sin) - faltan} de {len(lista) - len(sin)} en disco")
+        sys.exit(0 if faltan == 0 else 1)
+    if modo == "playlist":
+        # la lista «Friv 2010» dentro del launcher de Flashpoint (Data/Playlists), con la forma de las que trae
+        pid = "f1a5d010-2010-4f1a-a5d0-f1a5d0102010"
+        pl = {"id": pid, "title": "Friv 2010", "description": "Los juegos Flash y de Facebook de la carpeta Friv 2010 "
+              "(juegos-casa, era-flash.json).", "author": "Fran", "library": "arcade", "extreme": False, "icon": None,
+              "games": [{"id": 900000 + i, "playlistId": pid, "order": i, "notes": j["nombre"], "gameId": j["id"]}
+                        for i, j in enumerate(x for x in lista if x["id"] not in sin)]}
+        dest = os.path.join(FP, "Data", "Playlists", "Friv2010.json")
+        json.dump(pl, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent="\t")
+        print("lista escrita:", dest, len(pl["games"]), "juegos"); return
+    if modo == "iconos":
+        # el logo de cada juego (el que muestra el launcher) como .ico para su acceso: C:\Games\_indice\iconos\fp-<id>.ico
+        from PIL import Image
+        import io
+        base_img = prefs().get("onDemandBaseUrl", "").rstrip("/") + "/"
+        dest = r"C:\Games\_indice\iconos"
+        os.makedirs(dest, exist_ok=True)
+        for j in lista:
+            ico = os.path.join(dest, f"fp-{j['id']}.ico")
+            if os.path.exists(ico):
+                continue
+            gid = j["id"]
+            try:
+                req = urllib.request.Request(f"{base_img}Logos/{gid[:2]}/{gid[2:4]}/{gid}.png", headers={"User-Agent": "Flashpoint Launcher"})
+                im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert("RGBA")
+                lado = max(im.size)
+                cuadro = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
+                cuadro.paste(im, ((lado - im.width) // 2, (lado - im.height) // 2))
+                cuadro.save(ico, sizes=[(256, 256), (64, 64), (48, 48), (32, 32), (16, 16)])
+                print("icono:", j["nombre"])
+            except Exception as e:
+                print("SIN ICONO:", j["nombre"], "->", e)
+        return
+    if modo != "bajar":
+        print(__doc__); sys.exit(2)
+    p = prefs()
+    fuente = p["gameDataSources"][0]["arguments"][0]
+    # los juegos 'legacy' (sin paquete) los sirve el game server desde estos htdocs en linea (Server/proxySettings.json)
+    texto = open(os.path.join(FP, "Server", "proxySettings.json"), encoding="utf-8").read()
+    import re
+    legacy_base = next(u for u in re.findall(r'https?://[^"\s]+', texto) if "Legacy/htdocs" in u and u.startswith("https"))
+    resp = os.path.join(FP, "Data", f"flashpoint.sqlite.antes-era-flash-{time.strftime('%Y%m%d-%H%M')}")
+    if not os.path.exists(resp):
+        db.close(); shutil.copy2(os.path.join(FP, "Data", "flashpoint.sqlite"), resp); db = base()
+        print("respaldo de la base:", resp)
+    for j in lista:
+        if j["id"] in sin:
+            print("salteado:", j["nombre"]); continue
+        tipo, x = estado(db, j["id"])
+        ok, por = presente(tipo, x)
+        if ok:
+            print("ya estaba:", j["nombre"]); continue
+        try:
+            if tipo == "paquete":
+                nz = nombre_zip(x)
+                dest = os.path.join(FP, "Data", "Games", nz)
+                if not (os.path.exists(dest) and os.path.getsize(dest) == x["size"]):
+                    bajar_url(fuente + nz, dest)
+                h = sha(dest)
+                if h.lower() != x["sha256"].lower():
+                    os.remove(dest)
+                    print("SHA DISTINTO, borrado:", j["nombre"]); continue
+                db.execute("update game_data set presentOnDisk=1, path=? where id=?", (nz, x["id"]))
+                db.execute("update game set activeDataOnDisk=1 where id=?", (j["id"],))
+                db.commit()
+                print(f"bajado: {j['nombre']} ({x['size'] / 1e6:.1f} MB, sha256 ok)")
+            elif tipo == "legacy":
+                u = urlsplit(x)
+                bajar_url(legacy_base.rstrip("/") + "/" + u.netloc + u.path, ruta_legacy(x))
+                print("bajado (legacy, swf principal):", j["nombre"])
+            else:
+                print("NO EXISTE en la base:", j["nombre"])
+        except Exception as e:
+            print("FALLO:", j["nombre"], "->", e)
+
+
+if __name__ == "__main__":
+    main()

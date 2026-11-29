@@ -52,6 +52,10 @@ foreach ($r in $raices) {
         Add-Item 'carpeta' $d.Name $d.FullName @{ raiz = $r; exes = $exes }
     }
 }
+# --- Flashpoint (los juegos Flash y de Facebook, carpeta «Friv 2010»): la misma ruta en las dos (docs/era-flash.md)
+if (Test-Path 'C:\Flashpoint\Launcher\Flashpoint.exe') {
+    Add-Item 'carpeta' 'Flashpoint' 'C:\Flashpoint' @{ raiz = 'C:\'; exes = @('Launcher\Flashpoint.exe', 'CLIFp.exe') }
+}
 # --- MD5 cacheado (las ISO pesan GB)
 $cacheDir = 'C:\Games\_indice'; New-Item -ItemType Directory -Force $cacheDir | Out-Null
 $cacheF = Join-Path $cacheDir 'md5-cache.json'
