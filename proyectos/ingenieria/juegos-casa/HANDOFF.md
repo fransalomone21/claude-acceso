@@ -18,6 +18,10 @@
   perillas con valores, cómo se arma la versión). JPEXS no se pudo usar: **instalar Java lo frenó el clasificador**;
   se leyó el archivo como datos con lectores propios (`scripts/ztp/`). Fran: «registra todo, otro día haremos avances
   en construir sobre ese juego».
+- **Auditoría (2 rojos, dichos y no tapados):** P7, el commit `781c003` del Zombie Trailer Park no citó requisito (traza
+  a L0-03 y L1-11: versiones con mods; no se reescribe un commit pusheado); el trabajo de la era Flash sigue sin su
+  N-06 en `docs/10-requisitos.md`, que es lo que lo arregla de fondo (con el sí de Fran). P11, tres archivos sin
+  commitear que no son de esta sesión (el PDF de IISE y el vigía de BLACK, ya estaban así al abrir).
 
 ## AL ABRIR LA PRÓXIMA SESIÓN DE JUEGOS: preguntarle a Fran si seguimos con esto (2026-11-29, 16 h)
 
