@@ -3,6 +3,19 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## AL ABRIR LA PRÓXIMA SESIÓN DE JUEGOS: preguntarle a Fran si seguimos con esto (2026-11-29, 16 h)
+
+1. **Zombie Trailer Park: ajustar la dificultad y hacerle mejoras** (pedido de Fran mientras lo jugaba). Es un .swf
+   legacy (`C:\Flashpoint\Legacy\htdocs\localflash\zombie trailer park.swf`); se modifica con JPEXS (decompilador
+   Flash) sobre una copia, como versión nueva en «Versiones modificadas». Preguntar qué quiere: más o menos difícil,
+   qué mejoras.
+2. **El PvZ de Facebook (Adventures)**: Fran lo encontró en Google Imágenes en 5 segundos; la sesión lo había dado
+   por perdido sin buscarlo por imágenes ni mostrarlo (DA-156, urgencia crítica). Rehacer esa búsqueda a fondo:
+   imágenes, videos, versiones, cualquier copia del cliente.
+3. FlashPrivateServer (online de SAS y Bloons): Fran dijo sí y lo pospuso; pasos abajo.
+4. Spike de Dragon City online (DC-Highs) y «Panic Attack» (preguntarle de qué era).
+5. Isaac: medir que el `rep+persistentgamedata1.dat` de la PC tenga fecha nueva después de que Joaqui juegue.
+
 ## Lo último (2026-11-29, tarde, segunda parte: Friv 2010 v2 e Isaac)
 
 - **Friv 2010 v2, igual en las dos máquinas**: 7 carpetas por tipo de juego (Fran: «no se entiende eso en tres
