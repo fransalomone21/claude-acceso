@@ -79,3 +79,51 @@ structure-layout-optimizer    # que tantas estructuras no traben el server
 # para el resource pack Fresh Animations (solo cliente)
 entity-model-features
 entitytexturefeatures
+
+# --- 2026-11-29, Fran: «agregale lo mejor que tengamos y muchos mods», cielos estrellados con galaxias ---
+# Los extras de la tienda 1.21.4 ya medidos (arrancaron en sus combinaciones del 27/11). Quedan afuera:
+# biomes-o-plenty y traverse (demasiados biomas con Terralith + Tectonic), amplified-nether y cinderscapes
+# (el Nether ya lo rehace Incendium), veinminer (pide Fabric Language Kotlin, que no arranca con el cargador
+# 0.19.3 del mundo) y rechiseled (pide Fusion en el server y Modrinth lo marca de cliente).
+# Espacio con cohetes y planetas: en Fabric 1.21.4 sigue sin haber (medido de nuevo el 29/11).
+nuit                          # cielos de resource pack (Dramatic Skys, Lad's Skybox): sin esto no se ven
+nuit-interop                  # lee el formato de cielos de OptiFine que usan esos packs
+oh-the-biomes-weve-gone
+wilder-wild
+galosphere
+variants-and-ventures
+illager-invasion
+mob-captains
+battle-towers
+structory
+structory-towers
+medieval-buildings
+tidal-towns
+totw-modded
+true-ending
+trek
+mermod
+fish-of-thieves
+tide
+advanced-netherite
+enderite-mod
+more-totems-of-undying
+easy-anvils
+storagedrawers
+toms-storage
+carry-on
+hang-glider
+niftycarts
+pandas-falling-trees
+camerapture
+chimes
+additional-lanterns
+macaws-bridges
+macaws-doors
+macaws-fences-and-walls
+macaws-furniture
+macaws-lights-and-lamps
+macaws-paths-and-pavings
+macaws-roofs
+macaws-trapdoors
+macaws-windows

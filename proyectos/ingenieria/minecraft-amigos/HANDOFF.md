@@ -3,7 +3,21 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-29, ~02:30 h): el combo «Todo (Apretundo)» publicado — HECHO
+## Lo último (2026-11-29, ~18 h): Vegeta jugándose; Apretundo cuelga al cargar
+
+Fran y su hermano entraron a **Vegeta** (server `agus-1.21.4` prendido en la note, 148 mods). Detalle en
+`ESTADO_ACTUAL.md`, bloque «a la tarde». El server de la tienda (Apretundo) quedó apagado.
+
+**Primero, al volver: Apretundo se cuelga en la pantalla de Mojang** (barra llena, sin error) en las dos máquinas.
+1. En la note, con Prism cerrado: sacar de `options.txt` de `Tienda 1.21.1\.minecraft` las texturas sumadas hoy
+   (copia en `options.txt` sin `.antes`: no había antes) y abrir sin `--server`. Si llega al menú, es una textura.
+2. Si no: por mitades de mods (en una copia de la instancia, NO en el pack publicado), 3 min por vuelta.
+3. Después de arreglar: `armar.py --combo todo` para que lo publicado salga de `curado.json` (hoy `publicado/lista.json`
+   está editado a mano: copia en `lista.json.antes-20261129-arreglo-cliente`) y **una prueba de cliente** antes de
+   decir «probado» (el server arrancando no prueba al cliente).
+4. Tareas de la PC creadas: `mc-abrir-apretundo` y `mc-abrir-vegeta` (abren el juego directo al server).
+
+## Antes (2026-11-29, ~02:30 h): el combo «Todo (Apretundo)» publicado — HECHO
 
 Publicado y probado el Todo (242 mods, shaders incluidos); las instancias de la note y la PC iguales al pack (203/203).
 Detalle en `ESTADO_ACTUAL.md`, bloque del 2026-11-29. La note quedó apagada (server de la tienda con `stop`).

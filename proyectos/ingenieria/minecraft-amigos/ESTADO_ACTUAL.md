@@ -13,6 +13,18 @@
 notebook y de la PC quedan iguales al pack (SHA-1) al abrir el juego; (b) los sabotajes de la tienda dan
 rojo; (c) Fran y Kevin juegan en el server de la notebook (`PDP.md` §4).
 
+**Lo nuevo del 2026-11-29 a la tarde (error de Apretundo en la PC, y «cielos, texturas y muchos mods» en Vegeta y Apretundo):**
+
+| Qué | Evidencia |
+|---|---|
+| **Causa del error de la PC** («sincronizar no tiene extensión .ps1»): Prism lee `instance.cfg` con el INI de Qt, que se come las comillas crudas del comando previo y el espacio que sigue (`sincronizar.ps1-Pack`). Rota igual en la note. Arreglado en la herramienta (`crear-instancia.ps1` escribe `\"`), `comando-previo.ps1` repara, `verificar-instancia.ps1` lo mide | Prism 9.4 con dos instancias de prueba: cruda no corre y Prism la reescribe rota; escapada corre con `-Pack` y `-Mods` enteros. Verificador: rojo antes (203/203 mods, comando roto), verde después, en note y PC. `docs/comando-previo-prism.md` |
+| Instancias de la PC: **Apretundo 1.21.1** (203/203, comando bien, Java 21.0.7, cuenta APRETIN1) y **Vegeta 1.21.4** (renombrada); Better MC 5, Tienda 1.21.4 y Vegeta 26.2 apartadas en `C:\Users\Fran\MinecraftServer\instancias-fuera` | `mc-medir-pc.ps1` (scratchpad) |
+| Acceso roto del índice: el server 1.21.4 de la PC se había mudado a la note; la entrada del catálogo apunta al de la note y el acceso viejo quedó en `C:\Games\_indice\accesos-fuera` | `indice.py verificar`: rojo «sin lugar» → verde en las dos |
+| **Vegeta: de 100 a 148 jars** (41 mods medidos de la tienda 1.21.4 + dependencias; Nuit para que se vean los cielos de resource pack; Lad's Skybox con nebulosas y New Glowing Ores prendidos). Afuera: BOP, Traverse, Amplified Nether, Cinderscapes (chocan), Veinminer (pide cargador nuevo), Rechiseled (Fusion). Espacio con cohetes en Fabric 1.21.4: sigue sin haber | `armar_pack.py`: «[ok] 148 jars»; server: 126 mods, `Done (1.552s)` y después `Done (3.072s)`; **APRETIN1 (PC) y fran (note) joined the game** 17:57-17:58. Respaldo: `MinecraftServer\respaldos\agus-world-2026-11-29-antes-mods.zip` |
+| **Apretundo: la carga del juego se cuelga** en la pantalla de Mojang (barra llena, CPU quieta) en note y PC. El combo Todo nunca se había abierto del lado del cliente. Arreglado en el camino: 3 librerías que Modrinth marca de server y el cliente pide (lithostitched, biolith, Oh The Trees) y Reese's Sodium Options + Sodium Options API (chocan) — en `publicado/lista.json` en caliente y en `datos/curado.json` (`lado_forzado`, núcleo). Texturas sumadas: Better Leaves, Fancy Crops, New Glowing Ores, Low On Fire, Fresh Animations + extensiones | log del cliente: «Game took 183 s to start» y nada más; volcado de hilos: carga terminada, ventana esperando |
+
+**Pendiente Apretundo:** encontrar qué cuelga la carga (primero sin las texturas nuevas; después por mitades de mods). Ya tiene espacio (Ad Astra) y cielo con galaxias (Stellar View).
+
 **Lo nuevo del 2026-11-29 (pedido de Fran: «todo, sin conflictos», enemigos más difíciles pero justos, ambiente
 minecraftero, shaders; instancias Apretundo / Vegeta / Bro):**
 

@@ -2,12 +2,28 @@
  "mc": "1.21.4",
  "mods": [
   {
+   "slug": "additional-lanterns",
+   "titulo": "Additional Lanterns",
+   "archivo": "additionallanterns-1.1.2-fabric-mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "additional-structures",
    "titulo": "Additional Structures",
    "archivo": "AdditionalStructures-1.21-(v.5.2.0-FABRIC)-dev.jar",
    "cliente": "unsupported",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "advanced-netherite",
+   "titulo": "Advanced Netherite",
+   "archivo": "advancednetherite-fabric-2.3.1-1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "alloy-forgery",
@@ -58,12 +74,28 @@
    "origen": "base"
   },
   {
+   "slug": "battle-towers",
+   "titulo": "Battle Towers",
+   "archivo": "battle-towers-1.3.0.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "better-archeology",
    "titulo": "Better Archeology",
    "archivo": "betterarcheology-fabric-1.21.4-1.3.9.jar",
    "cliente": "required",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "camerapture",
+   "titulo": "Camerapture",
+   "archivo": "Camerapture-1.10.1+mc1.21.4-fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "cardinal-components-api",
@@ -80,6 +112,22 @@
    "cliente": "optional",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "carry-on",
+   "titulo": "Carry On",
+   "archivo": "carryon-fabric-1.21.4-2.3.0.29.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "chimes",
+   "titulo": "Chimes",
+   "archivo": "Chimes-v2.1.1-1.21.4-Fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "chunky",
@@ -128,6 +176,14 @@
    "cliente": "required",
    "servidor": "unsupported",
    "origen": "base"
+  },
+  {
+   "slug": "corgilib",
+   "titulo": "CorgiLib",
+   "archivo": "Corgilib-Fabric-1.21.4-6.0.0.5-SNAPSHOT.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "dependencia de oh-the-biomes-weve-gone"
   },
   {
    "slug": "creativecore",
@@ -186,6 +242,22 @@
    "origen": "base"
   },
   {
+   "slug": "easy-anvils",
+   "titulo": "Easy Anvils",
+   "archivo": "EasyAnvils-v21.4.1-1.21.4-Fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "enderite-mod",
+   "titulo": "Enderite Mod",
+   "archivo": "enderitemod-fabric-1.7.1-1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "enderscape",
    "titulo": "Enderscape",
    "archivo": "enderscape-fabric-1.0.9+mc1.21.4.jar",
@@ -207,7 +279,7 @@
    "archivo": "entity_texture_features-7.2.7-1.21.4-fabric.jar",
    "cliente": "required",
    "servidor": "unsupported",
-   "origen": "nuevo"
+   "origen": "base"
   },
   {
    "slug": "entityculling",
@@ -250,12 +322,28 @@
    "origen": "base"
   },
   {
+   "slug": "pandas-falling-trees",
+   "titulo": "Panda's Falling Trees",
+   "archivo": "fallingtrees-fabric-1.21.4-0.14.0.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "ferrite-core",
    "titulo": "FerriteCore",
    "archivo": "ferritecore-7.1.3-fabric.jar",
    "cliente": "optional",
    "servidor": "optional",
    "origen": "base"
+  },
+  {
+   "slug": "fish-of-thieves",
+   "titulo": "Fish of Thieves",
+   "archivo": "fish_of_thieves-mc1.21.4-v4.1.5-fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "forge-config-api-port",
@@ -298,12 +386,52 @@
    "origen": "base"
   },
   {
+   "slug": "frozenlib",
+   "titulo": "FrozenLib",
+   "archivo": "FrozenLib-2.2.4-mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "dependencia de wilder-wild"
+  },
+  {
+   "slug": "galosphere",
+   "titulo": "Galosphere",
+   "archivo": "Galosphere-1.21.4-1.5.0-Fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "geckolib",
+   "titulo": "Geckolib",
+   "archivo": "geckolib-fabric-1.21.4-4.8.5.jar",
+   "cliente": "required",
+   "servidor": "optional",
+   "origen": "dependencia de oh-the-biomes-weve-gone"
+  },
+  {
    "slug": "universal-graves",
    "titulo": "Universal Graves",
    "archivo": "graves-3.6.0+1.21.4.jar",
    "cliente": "unsupported",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "hang-glider",
+   "titulo": "Hang Glider",
+   "archivo": "HangGlider-v21.4.0-1.21.4-Fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "illager-invasion",
+   "titulo": "Illager Invasion",
+   "archivo": "IllagerInvasion-v21.4.1-1.21.4-Fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "immediatelyfast",
@@ -370,12 +498,108 @@
    "origen": "base"
   },
   {
+   "slug": "macaws-bridges",
+   "titulo": "Macaw's Bridges",
+   "archivo": "mcw-bridges-3.1.2-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-doors",
+   "titulo": "Macaw's Doors",
+   "archivo": "mcw-doors-1.1.5-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-furniture",
+   "titulo": "Macaw's Furniture",
+   "archivo": "mcw-furniture-3.4.1-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-lights-and-lamps",
+   "titulo": "Macaw's Lights and Lamps",
+   "archivo": "mcw-lights-1.1.5-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-fences-and-walls",
+   "titulo": "Macaw's Fences and Walls",
+   "archivo": "mcw-mcwfences-1.2.1-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-paths-and-pavings",
+   "titulo": "Macaw's Paths and Pavings",
+   "archivo": "mcw-mcwpaths-1.1.1-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-windows",
+   "titulo": "Macaw's Windows",
+   "archivo": "mcw-mcwwindows-2.4.2-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-roofs",
+   "titulo": "Macaw's Roofs",
+   "archivo": "mcw-roofs-2.3.2-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "macaws-trapdoors",
+   "titulo": "Macaw's Trapdoors",
+   "archivo": "mcw-trapdoors-1.1.5-mc1.21.4fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "medieval-buildings",
+   "titulo": "Medieval Buildings",
+   "archivo": "medieval_buildings-1.21.X-1.1.2-fabric.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "mermod",
+   "titulo": "Mermod",
+   "archivo": "mermod-fabric-3.4.0+1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "midnightlib",
    "titulo": "MidnightLib",
    "archivo": "midnightlib-fabric-1.10.0+1.21.5.jar",
    "cliente": "optional",
    "servidor": "optional",
    "origen": "base"
+  },
+  {
+   "slug": "mob-captains",
+   "titulo": "Mob Captains",
+   "archivo": "mob-captains-v3.4.0.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "modernfix",
@@ -442,6 +666,14 @@
    "origen": "base"
   },
   {
+   "slug": "more-totems-of-undying",
+   "titulo": "More Totems of Undying",
+   "archivo": "moretotems-fabric-1.21.4-2.23.0.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "mouse-tweaks",
    "titulo": "Mouse Tweaks",
    "archivo": "MouseTweaks-fabric-mc1.21.3-2.27.jar",
@@ -474,12 +706,36 @@
    "origen": "base"
   },
   {
+   "slug": "niftycarts",
+   "titulo": "NiftyCarts",
+   "archivo": "niftycarts-21.4.0-hotfix.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "noisium",
    "titulo": "Noisium",
    "archivo": "noisium-fabric-2.5.0+mc1.21.4.jar",
    "cliente": "unsupported",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "nuit",
+   "titulo": "Nuit",
+   "archivo": "nuit-fabric-1.0.0-beta.1+mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "unsupported",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "nuit-interop",
+   "titulo": "Nuit Interop",
+   "archivo": "nuit-interop-fabric-1.0.0-beta.1+mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "unsupported",
+   "origen": "nuevo"
   },
   {
    "slug": "nullscape",
@@ -490,12 +746,36 @@
    "origen": "base"
   },
   {
+   "slug": "oh-the-biomes-weve-gone",
+   "titulo": "Oh The Biomes We've Gone",
+   "archivo": "Oh-The-Biomes-Weve-Gone-Fabric-3.2.5.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "oh-the-trees-youll-grow",
+   "titulo": "Oh The Trees You'll Grow",
+   "archivo": "Oh-The-Trees-Youll-Grow-fabric-1.21.4-6.1.3.jar",
+   "cliente": "unsupported",
+   "servidor": "required",
+   "origen": "dependencia de oh-the-biomes-weve-gone"
+  },
+  {
    "slug": "owo-lib",
    "titulo": "oωo (owo-lib)",
    "archivo": "owo-lib-0.12.20+1.21.4.jar",
    "cliente": "required",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "pandalib",
+   "titulo": "PandaLib",
+   "archivo": "pandalib-fabric-1.21.4-0.6.0.jar",
+   "cliente": "optional",
+   "servidor": "optional",
+   "origen": "dependencia de pandas-falling-trees"
   },
   {
    "slug": "polymer",
@@ -618,12 +898,44 @@
    "origen": "base"
   },
   {
+   "slug": "storagedrawers",
+   "titulo": "Storage Drawers",
+   "archivo": "Storage Drawers-fabric-1.21.4-15.0.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "structory",
+   "titulo": "Structory",
+   "archivo": "Structory_26.2_v1.3.7.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "structory-towers",
+   "titulo": "Structory: Towers",
+   "archivo": "Structory_Towers_26.2_v1.0.17.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "structure-layout-optimizer",
    "titulo": "Structure Layout Optimizer",
    "archivo": "structure_layout_optimizer-fabric-1.1.4.jar",
    "cliente": "unsupported",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "supermartijn642s-core-lib",
+   "titulo": "SuperMartijn642's Core Lib",
+   "archivo": "supermartijn642corelib-1.1.26b-fabric-mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "dependencia de additional-lanterns"
   },
   {
    "slug": "towns-and-towers",
@@ -642,12 +954,52 @@
    "origen": "base"
   },
   {
+   "slug": "terrablender",
+   "titulo": "TerraBlender",
+   "archivo": "TerraBlender-fabric-1.21.4-4.3.0.2.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "dependencia de oh-the-biomes-weve-gone"
+  },
+  {
    "slug": "terralith",
    "titulo": "Terralith",
    "archivo": "Terralith_1.21.x_v2.5.8.jar",
    "cliente": "optional",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "tidal-towns",
+   "titulo": "Tidal Towns",
+   "archivo": "tidal-towns-2.0.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "tide",
+   "titulo": "Tide 2",
+   "archivo": "tide-fabric-1.21.4-1.6.1.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "toms-storage",
+   "titulo": "Tom's Simple Storage Mod",
+   "archivo": "toms_storage_fabric-1.21.4-2.3.3.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "totw-modded",
+   "titulo": "Towers of the Wild Modded",
+   "archivo": "totw_modded-fabric-1.21-1.0.9.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "travelersbackpack",
@@ -658,12 +1010,36 @@
    "origen": "base"
   },
   {
+   "slug": "trek",
+   "titulo": "Trek",
+   "archivo": "trek-B0.6.2.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
+   "slug": "true-ending",
+   "titulo": "True Ending - Ender Dragon Overhaul",
+   "archivo": "tru.e-ending-1.1.4d.jar",
+   "cliente": "optional",
+   "servidor": "required",
+   "origen": "nuevo"
+  },
+  {
    "slug": "underground-worlds",
    "titulo": "Underground Worlds",
    "archivo": "undergroundworlds-fabric-3.0.3-1.21.4.jar",
    "cliente": "required",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "variants-and-ventures",
+   "titulo": "Variants&Ventures",
+   "archivo": "variantsandventures-fabric-1.0.30+mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "visuality",
@@ -680,6 +1056,14 @@
    "cliente": "required",
    "servidor": "required",
    "origen": "base"
+  },
+  {
+   "slug": "wilder-wild",
+   "titulo": "Wilder Wild",
+   "archivo": "WilderWild-4.2.1-mc1.21.4.jar",
+   "cliente": "required",
+   "servidor": "required",
+   "origen": "nuevo"
   },
   {
    "slug": "xaeros-minimap",

@@ -1,4 +1,5 @@
 {
+ "lado_forzado": {"lithostitched": "both", "biolith": "both", "oh-the-trees-youll-grow": "both"},
  "base_excluir": [
   "sereneseasons",
   "serene-seasons",
@@ -38,8 +39,6 @@
   "mouse-tweaks",
   "controlling",
   "searchables",
-  "reeses-sodium-options",
-  "sodium-options-api",
   "clumps",
   "spark",
   "no-chat-reports",
