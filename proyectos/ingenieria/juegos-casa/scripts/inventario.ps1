@@ -121,7 +121,13 @@ foreach ($rt in $roots) {
         $partes = $rel -split '\\'
         if (-not $rt.alm -and $partes.Count -gt 2 -and $partes[0] -eq 'Juegos' -and ($gen -contains $partes[1])) { $e.generado = $true }
         if (-not $rt.alm -and $partes.Count -eq 2 -and $partes[0] -eq 'Juegos' -and ($genRaiz -contains $partes[1])) { $e.generado = $true }
-        if ($f.Extension -eq '.lnk') { $l = $sh.CreateShortcut($f.FullName); $e.destino = $l.TargetPath; $e.args = $l.Arguments; $e.dir = $l.WorkingDirectory }
+        if ($f.Extension -eq '.lnk') {
+            $l = $sh.CreateShortcut($f.FullName); $e.destino = $l.TargetPath; $e.args = $l.Arguments; $e.dir = $l.WorkingDirectory
+            # el destino se mide en ESTA maquina: un juego desinstalado deja su acceso apuntando a la nada (Roblox de la
+            # note, desinstalado el 2026-11-28) y el indice no lo tiene que mostrar como instalado. Sin destino (accesos
+            # de apps de la tienda) no se sabe: no se marca.
+            if ($l.TargetPath) { $e.destino_ok = [bool](Test-Path -LiteralPath $l.TargetPath) }
+        }
         elseif ($f.Extension -eq '.url') { $e.destino = ([regex]::Match((Get-Content $f.FullName -Raw), 'URL=(.+)')).Groups[1].Value.Trim() }
         else { $e.destino = $f.FullName }
         $e.ext = $f.Extension

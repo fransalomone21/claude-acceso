@@ -138,8 +138,6 @@
      "detectar": [{"clase": "carpeta", "nombre": "^Enter the Gungeon"}], "lanzadores": [{"acceso": "^EtG\\.exe"}, {"exe": "^EtG\\.exe$", "si_no_hay": true}], "de_a_dos": {"plantilla": "misma-pantalla", "estado": "sin probar"}},
     {"id": "gang-beasts", "nombre": "Gang Beasts", "sistema": "PC", "modo": ["dos jugadores", "cada uno en su pantalla"], "tipo": ["accion"], "version": "original",
      "detectar": [{"clase": "carpeta", "nombre": "^Gang Beasts"}], "lanzadores": [{"acceso": "^Gang Beasts"}, {"exe": "Gang Beasts\\.exe$", "si_no_hay": true}], "de_a_dos": {"plantilla": "misma-pantalla", "estado": "sin probar"}},
-    {"id": "roblox", "nombre": "Roblox", "sistema": "PC", "modo": ["un jugador", "cada uno en su pantalla"], "tipo": ["construccion", "mundo libre"], "version": "original",
-     "detectar": [{"clase": "acceso", "nombre": "^Roblox"}], "lanzadores": [{"acceso": "^Roblox"}], "de_a_dos": {"plantilla": "en-linea", "estado": "sin probar"}},
     {"id": "hades", "nombre": "Hades", "sistema": "PC", "modo": ["un jugador"], "tipo": ["accion", "historia"], "version": "original", "detectar": [{"clase": "steam", "appid": "^1145360$"}]},
     {"id": "nfs-heat", "nombre": "Need for Speed Heat", "sistema": "PC", "modo": ["un jugador"], "tipo": ["deportes y carreras", "mundo libre"], "version": "original", "detectar": [{"clase": "steam", "appid": "^1222680$"}]},
     {"id": "pvz-gw2", "nombre": "Plants vs. Zombies Garden Warfare 2", "sistema": "PC", "modo": ["un jugador", "cooperativo", "pantalla dividida"], "tipo": ["accion"], "version": "original",

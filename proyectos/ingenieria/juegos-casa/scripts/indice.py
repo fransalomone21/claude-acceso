@@ -198,7 +198,10 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                 ms = ms[:1]
             for a in ms:
                 usados.add(id(a))
-                nombre = r.get("nombre") if (r.get("nombre") and len(ms) == 1) else a["nombre"]
+                if a.get("destino_ok") is False:
+                    # el juego se desinstalo: su acceso queda en el almacen, pero no se copia al indice
+                    continue
+                nombre =r.get("nombre") if (r.get("nombre") and len(ms) == 1) else a["nombre"]
                 agregar({"tipo": "copiar" if clase == "acceso" else "texto-copiar", "src": a["src"], "ext": a["ext"],
                          "nombre": nombre, "destino_orig": a.get("destino") or "", "sub": r.get("sub"),
                          "icono": r.get("icono")}, clave(a))
@@ -300,6 +303,14 @@ def plan(maquina, cat, inv):
         for r in j.get("detectar", []):
             if r["clase"] == "acceso" and any(re.search(r["nombre"], a["nombre"], re.I) for a in accesos if a["clase"] == "acceso"):
                 juegos_det.setdefault(j["id"], [])
+    # los que se detectan solo por accesos muertos (el destino no existe en la maquina): desinstalados, se informan
+    desinstalados = []
+    for j in cat["juegos"]:
+        if j["id"] in juegos_det and not juegos_det[j["id"]]:
+            vivos = [a for a in accesos if a["clase"] == "acceso" and a.get("destino_ok") is not False
+                     and any(r["clase"] == "acceso" and re.search(r["nombre"], a["nombre"], re.I) for r in j.get("detectar", []))]
+            if not vivos:
+                desinstalados.append(j["nombre"])
     usados, items, presentes, sin_lanzador = set(), [], [], []
     ejes = cat["ejes"]
     J = "Juegos"
@@ -309,6 +320,9 @@ def plan(maquina, cat, inv):
 
     for j in cat["juegos"]:
         if j["id"] not in juegos_det:
+            continue
+        if j["nombre"] in desinstalados:
+            lanzadores_de(j, [], accesos, usados, inv)   # marca sus accesos muertos como usados (no son "sin lugar")
             continue
         ls = lanzadores_de(j, juegos_det[j["id"]], accesos, usados, inv)
         lanz = [l for l in ls if l["tipo"] != "texto-copiar"]
@@ -392,6 +406,7 @@ def plan(maquina, cat, inv):
             "presentes": [j["id"] for j in presentes],
             "sin_catalogar": [f"{d['clase']}: {d.get('nombre')} ({d.get('id') or d.get('appid') or os.path.basename(d['ruta'])})" for d in sin_catalogar],
             "sin_lanzador": sin_lanzador,
+            "desinstalados": desinstalados,
             "sin_lugar": [a.get("rel") or a["ruta"] for a in sin_lugar]}
 
 
@@ -622,6 +637,8 @@ def verificar(maquina, cat, p, hay=None):
     todos = [d for d in esperados if d.startswith("juegos\\" + RAICES[0].lower() + "\\")]
     print(f"[{maquina}] juegos en el indice: {len(p['presentes'])}; accesos esperados {len(esperados)}, en el disco "
           f"{len(hay & set(esperados))}; sin catalogar {len(p['sin_catalogar'])}; sin lugar {len(p['sin_lugar'])}")
+    for s in p.get("desinstalados", []):
+        print(f"  aviso: {s} tiene accesos guardados que apuntan a la nada (desinstalado en esta maquina): no va al indice")
     for r in rojo:
         print("  ROJO", r)
     print(f"[{maquina}] " + ("VERDE: el indice esta completo" if not rojo else f"ROJO: {len(rojo)} problema(s)"))
