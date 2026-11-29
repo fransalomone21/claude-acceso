@@ -54,6 +54,15 @@ entre (de GitHub hoy, o de una cuenta de Steam con Isaac después) se suma ahí 
 |---|---|---|---|---|
 | External Item Descriptions | V5.26 (`eid-V5.26.zip`, MD5 `3A77F1FB...`) | GitHub releases del autor | `mods\external item descriptions` | ídem |
 | Planetarium Chance [REP+] | 11.1 (repo `main`, 2026-08-07) | GitHub del autor | `mods\planetarium chance` | ídem |
+| Specialist Dance for Good Items (la danza, calidad 4) | 1.2 (`2575911103_...zip`, MD5 `59F050A4...`) | Workshop, bajado por Fran | `mods\specialistforgooditems` | ídem |
+| POG for Good Items (la reacción, calidad 3) | 2.13 (`2490515687_...zip`, MD5 `9FF5D7A6...`) | Workshop, bajado por Fran | `mods\pogforgooditems` | ídem |
+| Mod Config Menu Pure (la config de los dos de arriba) | 113 (`2681875787_...zip`, MD5 `CE1B741E...`) | Workshop, bajado por Fran | `mods\!!mod config menu` | ídem |
+
+Revisión de los tres del Workshop (2026-11-29): sólo Lua, imágenes, animaciones y sonido; ningún ejecutable (MCM trae
+`release.py`/`release.sh`, herramientas de publicación del autor que el juego no corre); ninguna llamada a
+`os.execute`, `io.popen`, `io.open`, `loadstring` ni `package.loadlib`; Defender sin amenazas. Las dos carpetas
+`mods\` dan la misma huella MD5 (366 archivos). Relanzar en la PC: `en-pantalla-pc.ps1 -Script relanzar-isaac.ps1
+-Copiar relanzar-isaac.ps1` (cierra como la X, nunca mata el juego).
 
 Biblioteca: `C:\Games\Isaac-mods\` de las dos (fuera del índice de juegos: `no_son_juegos`). Las dos carpetas
 `mods\` dan la misma huella MD5 (224 archivos). Lo que Fran baje de otro lado va a
