@@ -3,12 +3,29 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## Lo último (2026-11-29, ~17:30: entorno verde, Roblox afuera, Zombie Trailer Park investigado)
+
+- **Entorno verde en las dos**: `indice.py verificar --maquina ambas` y `era-flash.py medir` (71/71) sin rojos. El
+  rojo de Roblox de la note no era una autoactualización: Roblox estaba **desinstalado** desde el 28/11. Arreglo a
+  nivel herramienta: el inventario mide si el destino de cada acceso existe (`destino_ok`) y el índice deja afuera,
+  con aviso, un juego con sólo accesos muertos (control inverso probado).
+- **Fran: «no quiero roblox en ninguna pc»** (memoria `sin-roblox`): fuera del catálogo; restos a la papelera de las
+  dos (~3,4 GB c/u). Queda la clave de registro `HKCU\Software\Classes\roblox-studio` de la PC (borrarla la frenó el
+  clasificador de permisos; es un enlace muerto, inofensivo).
+- **Fran: «no me interesan las versiones hackeadas de ningún juego para plata o vida infinita»; «solo versiones
+  hackeadas o modeadas, o reinventadas que le den vida al juego»** (memoria `sin-versiones-hackeadas`).
+- **Zombie Trailer Park**: investigación completa en `docs/zombie-trailer-park.md` (versiones, cómo está hecho,
+  perillas con valores, cómo se arma la versión). JPEXS no se pudo usar: **instalar Java lo frenó el clasificador**;
+  se leyó el archivo como datos con lectores propios (`scripts/ztp/`). Fran: «registra todo, otro día haremos avances
+  en construir sobre ese juego».
+
 ## AL ABRIR LA PRÓXIMA SESIÓN DE JUEGOS: preguntarle a Fran si seguimos con esto (2026-11-29, 16 h)
 
-1. **Zombie Trailer Park: ajustar la dificultad y hacerle mejoras** (pedido de Fran mientras lo jugaba). Es un .swf
-   legacy (`C:\Flashpoint\Legacy\htdocs\localflash\zombie trailer park.swf`); se modifica con JPEXS (decompilador
-   Flash) sobre una copia, como versión nueva en «Versiones modificadas». Preguntar qué quiere: más o menos difícil,
-   qué mejoras.
+1. **Zombie Trailer Park: construir la versión propia** (Fran lo dejó para otro día). Investigación hecha: leer
+   `docs/zombie-trailer-park.md` entero. Preguntarle las opciones de §8 (dificultad y mejoras); leer las oleadas con
+   `scripts/ztp/desensamblar.py`; armar el parcheador de §6 con su prueba (lector en la versión = valores nuevos; en
+   el original = los de §5); MD5 del original `07E210D0B30ADCF5E64C9E0276351EBF` igual al final. Sin JPEXS.
+1b. **Friv 2010**: preguntarle si saca las versiones con trucos (vida o plata infinita) de «versiones».
 2. **El PvZ de Facebook (Adventures)**: Fran lo encontró en Google Imágenes en 5 segundos; la sesión lo había dado
    por perdido sin buscarlo por imágenes ni mostrarlo (DA-156, urgencia crítica). Rehacer esa búsqueda a fondo:
    imágenes, videos, versiones, cualquier copia del cliente.

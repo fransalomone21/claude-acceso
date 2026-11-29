@@ -47,7 +47,7 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 
 | **Isaac (2026-11-29)**: lo que bajó Fran es un repack ElAmigos de *Rebirth* v1.9.7.14 (Repentance+), instalador Inno Setup **sin firma** con los datos en FreeArc (7-Zip no los abre). Defender: sin amenazas. El instalador está en `C:\Games\_instaladores\isaac-elamigos\iso\` de las dos (MD5 igual 4/4, `setup.exe` `287134548CDB...`). **No está instalado**: la sesión no corre ejecutables de fuentes no confiables; lo corre Fran | `7z l`, `Get-AuthenticodeSignature`, `MpCmdRun`, `Get-FileHash` en las dos | 2026-11-29 |
 | La PC **ya tenía** un Isaac en `Escritorio\Juegos\Juegos instalados\TBOI` (1,8 GB, changelog v1.7.9b) con partidas de Repentance+ del 21-28/06; respaldadas con MD5 (7/7) en `C:\Games\_deshacer\isaac-partidas-2026-11-29` de la PC | listado y `Compare-Object` de MD5 por SSH | 2026-11-29 |
-| El catálogo tiene **una** entrada `isaac` que detecta las dos carpetas (`TBOI` y `The Binding of Isaac...`) | `indice.py verificar --maquina ambas`: Isaac sin rojos; 8 rojos previos ajenos (7 accesos de Roblox en la note: se autoactualizó; 1 del server Minecraft 1.21.4 en la PC) | 2026-11-29 |
+| El catálogo tiene **una** entrada `isaac` que detecta las dos carpetas (`TBOI` y `The Binding of Isaac...`) | `indice.py verificar --maquina ambas`: Isaac sin rojos; 8 rojos previos (7 accesos de Roblox en la note: **corregido el 29/11 a la tarde**, no se había autoactualizado sino desinstalado; 1 del server Minecraft 1.21.4 en la PC) | 2026-11-29 |
 
 | **Isaac instalado y abriendo en las dos** (Repentance+ v1.9.7.14, `C:\Games\The Binding of Isaac Rebirth`); en el índice de las dos | `resultado.txt` de cada máquina: «ABRIO: ventana 'Binding of Isaac: Repentance+ v1.9.7.14'», `indice.py verificar` sin rojos de Isaac | 2026-11-29 |
 | Mods EID V5.26 y Planetarium Chance 11.1 en `mods\` de las dos, iguales (catálogo en `docs/isaac-mods.md` §4); en la note el juego tiene los mods apagados (`EnableMods=0`) | huella MD5 de las dos carpetas `mods\` igual (224 archivos); `options.ini` leído | 2026-11-29 |
@@ -58,6 +58,11 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 
 | **Isaac no guardaba en la PC** (Joaqui mató dos veces a Mamá y el file 1 aparecía vacío): `SteamCloud=1` con el emulador del repack, que guarda la «nube» en memoria (log: «Saving ... to Steam Cloud», al reabrir «could not find ... clean save state»; ningún `rep+persistentgamedata*.dat` en todo el disco). `SteamCloud=0` en las dos (respaldo con MD5 en `C:\Games\_deshacer\isaac-guardado-2026-11-29`); en la PC el file 1 es la copia diaria de las 13:40 (MD5 `CE0AB06B...`). `docs/isaac-guardado.md` | log, búsqueda en el disco, `options.ini` releído | 2026-11-29 |
 | **Friv 2010 v2** (pedido de Fran: «ordená bien, títulos buenos», «investigá a fondo», versiones modificadas): 7 carpetas por tipo de juego, 55 juegos + 16 versiones (premium de Kingdom Rush 1 y 2, PvZ en castellano, editor de niveles de Super Mario 63, Stick War Insane, trucos), igual en las dos (71 de 71 en disco en cada una); el minijuego de Galaxy Life sacado; investigación v2 con el alcance en el orden de la cátedra, la tabla juego por juego (Flashpoint, Steam, GitHub) y el PvZ de Facebook (Adventures, perdido) en `docs/era-flash.md` | `era-flash.py medir` 71/71 en las dos; `indice.py verificar --maquina ambas`: Friv sin rojos | 2026-11-29 |
+
+| **Roblox fuera de las dos máquinas** (Fran: «no quiero roblox en ninguna pc»). En la note estaba **desinstalado desde el 28/11** (log del instalador: «Remove installation target»); en la PC tampoco estaba instalado (sin entrada de desinstalación, acceso del Inicio a una versión inexistente). Los restos (~3,4 GB cada una: datos, instaladores, accesos del Inicio y el del almacén) a la papelera; Roblox sacado del catálogo. Queda en la PC la clave `HKCU\Software\Classes\roblox-studio` (enlace muerto): borrarla la frenó el clasificador de permisos | listados antes y después en las dos; `catalogo.json` 60 juegos sin `roblox` | 2026-11-29 |
+| **El índice ya no muestra juegos desinstalados** (L1-01, L1-03): el inventario mide si el destino de cada acceso existe en su máquina (`destino_ok`) y un juego con sólo accesos muertos sale del índice con aviso | `verificar`: «aviso: Roblox ... desinstalado»; control inverso: con un acceso vivo de prueba Roblox vuelve a estar presente | 2026-11-29 |
+| **Entorno de juegos verde en las dos**: `indice.py verificar --maquina ambas` VERDE (note 46, PC 54 juegos); `era-flash.py medir` 71 de 71 en las dos, con los mismos scripts (MD5 igual) | salidas de los dos comandos | 2026-11-29 |
+| **Zombie Trailer Park investigado** (`docs/zombie-trailer-park.md`): no existe versión que le dé vida (sólo trampas, ports viejos y remakes abandonados); es Monkey X adentro de una envoltura MochiCrypt que se descifró como datos (RC4 sobre los primeros 128 KB + zlib; el largo coincide con la cabecera); perillas con valores (unidades, zombis, edificios, súper armas, multiplicadores por nivel 1-1,75). JPEXS no: instalar Java lo frenó el clasificador. Fran: «otro día construimos sobre ese juego» | lectores en `scripts/ztp/`; MD5 del original igual antes y después | 2026-11-29 |
 
 ## Lo que es hipótesis
 
@@ -79,6 +84,10 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | Leer la wiki de emulación (gametechwiki) desde el navegador del panel | Cloudflare la bloquea | usar otras fuentes o pedirle a Fran que la abra |
 
 ## Lo próximo
+
+**Zombie Trailer Park** (cuando Fran diga): elegir con él dificultad y mejoras (`docs/zombie-trailer-park.md` §8),
+leer las oleadas y armar la versión (§6). **Friv 2010**: preguntarle si saca las versiones con trucos (vida o plata
+infinita) que hay en «versiones»: dijo que no le interesan.
 
 **Friv 2010**: (1) Fran prueba una versión modificada (Kingdom Rush 1 premium); (2) Fran dice de qué era «Panic
 Attack» y si el PvZ que recuerda es Adventures; (3) decisiones de Fran: compras, instalar FlashPrivateServer (online
