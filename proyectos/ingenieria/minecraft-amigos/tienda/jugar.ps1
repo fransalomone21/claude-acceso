@@ -8,23 +8,25 @@ $cuenta = if ($enNote) { 'fran' } else { 'APRETIN1' }
 $ip = if ($enNote) { '127.0.0.1' } else { $NOTE }
 if ($Mundo -eq 'vegeta') { $inst = 'Nuevo 1.21.4'; $puerto = 25566; $bat = 'C:\Users\frans\MinecraftServer\agus-1.21.4\start.bat' }
 else { $inst = 'Tienda 1.21.1'; $puerto = 25568; $bat = 'C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos\tienda\iniciar-server-tienda.bat' }
-function Escucha { $c = New-Object Net.Sockets.TcpClient; try { $c.Connect($ip, $puerto); $true } catch { $false } finally { $c.Close() } }
+function Escucha($p = $puerto) { $c = New-Object Net.Sockets.TcpClient; try { $c.Connect($ip, $p); $true } catch { $false } finally { $c.Close() } }
+function Aviso($t) { Add-Type -AssemblyName PresentationFramework; [Windows.MessageBox]::Show($t, "Jugar $Mundo") | Out-Null }
+# Todo oculto (Fran, 2026-11-29): la tienda (pack, puerto 8765) y los servers corren sin ventana. Un server oculto se
+# apaga con herramientas/escribir-en-consola.ps1 -Proceso <pid del java> (le escribe 'stop'), o cerrando su java.
+if ($enNote -and $Mundo -eq 'apretundo' -and -not (Escucha 8765)) {
+    Start-Process -FilePath python -ArgumentList "`"$(Join-Path (Split-Path $bat) 'tienda.py')`"" -WorkingDirectory (Split-Path $bat) -WindowStyle Hidden
+    $h = (Get-Date).AddSeconds(40); while (-not (Escucha 8765) -and (Get-Date) -lt $h) { Start-Sleep 2 }   # si no, el .bat del server prende otra
+}
 if (-not (Escucha)) {
-    if ($enNote) {
-        Write-Host "Prendiendo el server de $Mundo (queda una ventana minimizada: no cerrarla)..." -ForegroundColor Cyan
-        Start-Process -FilePath $bat -WorkingDirectory (Split-Path $bat) -WindowStyle Minimized
-    } else {
-        Write-Host "El server de $Mundo esta en la notebook y esta apagado: en la notebook, doble clic en 'Jugar $Mundo'." -ForegroundColor Yellow
-        Write-Host "Espero a que se prenda..."
-    }
+    if ($enNote) { Start-Process -FilePath $bat -WorkingDirectory (Split-Path $bat) -WindowStyle Hidden }
     $hasta = (Get-Date).AddMinutes(8)
-    while (-not (Escucha) -and (Get-Date) -lt $hasta) { Start-Sleep 5; Write-Host -NoNewline '.' }
-    Write-Host ''
-    if (-not (Escucha)) { Write-Host "El server no prendio en 8 minutos." -ForegroundColor Red; Read-Host 'Enter para cerrar'; exit 1 }
+    while (-not (Escucha) -and (Get-Date) -lt $hasta) { Start-Sleep 5 }
+    if (-not (Escucha)) {
+        if ($enNote) { Aviso "El server de $Mundo no prendio en 8 minutos." }
+        else { Aviso "El server de $Mundo esta en la notebook y esta apagado: en la notebook, doble clic en 'Jugar $Mundo', y despues aca de nuevo." }
+        exit 1
+    }
 }
 $prism = @("$env:LOCALAPPDATA\Programs\PrismLauncher\prismlauncher.exe", "$env:ProgramFiles\PrismLauncher\prismlauncher.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 Get-Process prismlauncher -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep 1
 Start-Process -FilePath $prism -ArgumentList "--launch `"$inst`" --server ${ip}:$puerto --profile `"$cuenta`""
-Write-Host "Abriendo $Mundo con $cuenta, directo al mundo (tarda un par de minutos en cargar)." -ForegroundColor Green
-Start-Sleep 4
