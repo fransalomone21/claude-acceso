@@ -24,6 +24,11 @@ if ($MemoriaMB -le 0) {
 $inst = Join-Path $Prism "instances\$Nombre"
 New-Item -ItemType Directory -Force (Join-Path $inst ".minecraft\mods") | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "sincronizar.ps1") -Destination (Join-Path $inst "sincronizar.ps1") -Force
+# Prism lee instance.cfg con el INI de Qt: unas comillas crudas en el valor son comillas de INI, se las come y borra el
+# espacio que sigue ("...sincronizar.ps1-Pack": PowerShell contesta que el archivo no tiene extension .ps1). Medido el
+# 2026-11-29 con Prism 9.4. Por eso las comillas del comando van escapadas (\"), que es como Prism mismo las guarda.
+$previo = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INST_DIR/sincronizar.ps1" -Pack ' + $Pack + ' -Mods "$INST_MC_DIR/mods"'
+$previoIni = $previo.Replace('\', '\\').Replace('"', '\"')
 $cfg = @"
 [General]
 ConfigVersion=1.2
@@ -34,7 +39,7 @@ OverrideMemory=true
 MinMemAlloc=2048
 MaxMemAlloc=$MemoriaMB
 OverrideCommands=true
-PreLaunchCommand=powershell -NoProfile -ExecutionPolicy Bypass -File "`$INST_DIR/sincronizar.ps1" -Pack $Pack -Mods "`$INST_MC_DIR/mods"
+PreLaunchCommand=$previoIni
 JoinServerOnLaunch=true
 JoinServerOnLaunchAddress=${Notebook}:${PuertoServer}
 "@

@@ -16,4 +16,16 @@ $faltan = @($quiero.Keys | Where-Object { -not $hay.ContainsKey($_) })
 $distintos = @($quiero.Keys | Where-Object { $hay.ContainsKey($_) -and $hay[$_] -ne $quiero[$_] })
 "pack '{0}': {1} esperados, {2} en la instancia | de mas: {3} | faltan: {4} | distintos: {5}" -f $lista.nombre, $quiero.Count, $hay.Count, $demas.Count, $faltan.Count, $distintos.Count
 foreach ($x in $demas) { "  DE MAS: $x" }; foreach ($x in $faltan) { "  FALTA: $x" }; foreach ($x in $distintos) { "  DISTINTO: $x" }
-if ($demas.Count + $faltan.Count + $distintos.Count) { exit 1 } else { exit 0 }
+# El comando previo es lo que mantiene la instancia igual al pack al abrir el juego: si Prism no lo puede correr, el
+# juego no abre (2026-11-29: comillas crudas que el INI de Qt se comia). Tiene que ser la linea escapada exacta, y si
+# el cfg falta o no la trae, es rojo (nunca verde sin haberla leido).
+$cfg = Join-Path (Split-Path (Split-Path $Mods -Parent) -Parent) "instance.cfg"
+$previo = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INST_DIR/sincronizar.ps1" -Pack ' + $Pack + ' -Mods "$INST_MC_DIR/mods"'
+$linea = 'PreLaunchCommand=' + $previo.Replace('\', '\\').Replace('"', '\"')
+$previoMal = 1
+if (-not (Test-Path -LiteralPath $cfg)) { "  COMANDO PREVIO: no encuentro $cfg" }
+elseif ((Get-Content -LiteralPath $cfg) -notcontains $linea) {
+    "  COMANDO PREVIO ROTO en $cfg (arreglo, con Prism cerrado: comando-previo.ps1 -Instancia <carpeta> -Pack $Pack)"
+    "    hay   : " + ((Get-Content -LiteralPath $cfg) -match '^PreLaunchCommand=')
+} else { "comando previo: bien"; $previoMal = 0 }
+if ($demas.Count + $faltan.Count + $distintos.Count + $previoMal) { exit 1 } else { exit 0 }

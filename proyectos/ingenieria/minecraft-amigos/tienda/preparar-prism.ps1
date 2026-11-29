@@ -49,6 +49,12 @@ if (Test-Path -LiteralPath $sincNuevo) {
 } else {
     Write-Host "  (el sincronizador sigue el que tenia la instancia: este script no esta al lado de sincronizar.ps1)"
 }
+Get-Process prismlauncher -ErrorAction SilentlyContinue | Stop-Process -Force
+Start-Sleep 1
+$arreglo = Join-Path $PSScriptRoot "comando-previo.ps1"
+if (Test-Path -LiteralPath $arreglo) {
+    & $arreglo -Instancia $inst -Pack "http://${NOTEBOOK}:8765/pack/lista.json" | ForEach-Object { Ok $_ }
+}
 
 Paso "3. La cuenta"
 $accPath = Join-Path $env:APPDATA "PrismLauncher\accounts.json"
