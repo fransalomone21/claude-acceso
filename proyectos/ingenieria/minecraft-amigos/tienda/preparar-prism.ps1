@@ -52,6 +52,12 @@ if (Test-Path -LiteralPath $sincNuevo) {
 
 Paso "3. La cuenta"
 $accPath = Join-Path $env:APPDATA "PrismLauncher\accounts.json"
+# Medido el 2026-11-29: accounts.json estaba en SOLO LECTURA desde junio. Prism agrega la cuenta en memoria, dice
+# "Saved account list" en su log y no escribe nada: al cerrar Prism la cuenta sin conexion desaparece.
+if ((Test-Path -LiteralPath $accPath) -and (Get-Item -LiteralPath $accPath).IsReadOnly) {
+    Set-ItemProperty -LiteralPath $accPath -Name IsReadOnly -Value $false
+    Write-Host "  accounts.json estaba en solo lectura (por eso se borraban las cuentas al cerrar Prism): arreglado" -ForegroundColor Yellow
+}
 function Leer-Cuentas {
     if (-not (Test-Path -LiteralPath $accPath)) { return @() }
     $acc = Get-Content -LiteralPath $accPath -Raw | ConvertFrom-Json
