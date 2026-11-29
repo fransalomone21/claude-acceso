@@ -154,7 +154,7 @@
     {"id": "tasty-planet", "nombre": "Tasty Planet", "sistema": "PC", "modo": ["un jugador"], "tipo": ["accion"], "version": "original",
      "detectar": [{"clase": "carpeta", "nombre": "^Tasty planet"}], "lanzadores": [{"exe": "^Tasty Planet\\\\tastyplanet\\.exe$", "nombre": "Tasty Planet"}, {"exe": "Back for Seconds\\.exe$", "nombre": "Tasty Planet 2"}]},
     {"id": "isaac", "nombre": "The Binding of Isaac", "sistema": "PC", "modo": ["un jugador", "dos jugadores", "cooperativo"], "tipo": ["accion"], "version": "original",
-     "detectar": [{"clase": "carpeta", "nombre": "^TBOI$"}], "lanzadores": [{"acceso": "^isaac-ng"}, {"exe": "isaac-ng\\.exe$", "si_no_hay": true}], "de_a_dos": {"plantilla": "misma-pantalla", "estado": "sin probar"}},
+     "detectar": [{"clase": "carpeta", "nombre": "^TBOI$"}, {"clase": "carpeta", "nombre": "^The Binding of Isaac"}], "lanzadores": [{"acceso": "^(isaac-ng|The Binding of Isaac)"}, {"exe": "isaac-ng\\.exe$", "si_no_hay": true}], "de_a_dos": {"plantilla": "misma-pantalla", "estado": "sin probar"}},
     {"id": "ultimate-chicken-horse", "nombre": "Ultimate Chicken Horse", "sistema": "PC", "modo": ["dos jugadores", "cada uno en su pantalla"], "tipo": ["accion", "construccion"], "version": "original",
      "detectar": [{"clase": "carpeta", "nombre": "^Ultimate\\.Chicken\\.Horse"}], "lanzadores": [{"exe": "UltimateChickenHorse\\.exe$"}], "de_a_dos": {"plantilla": "misma-pantalla", "estado": "sin probar"}},
     {"id": "drive-ahead", "nombre": "Drive Ahead (Android)", "sistema": "Android", "modo": ["dos jugadores"], "tipo": ["accion"], "version": "original",

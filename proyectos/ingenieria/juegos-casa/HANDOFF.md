@@ -1,7 +1,26 @@
 # Handoff — juegos-casa
 
-**Escrito el:** 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
+**Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
+
+## Lo último (2026-11-29, sesión «instalá el Isaac en la note y la PC»)
+
+- **Listo para instalar, sin instalar.** Lo de Descargas es un repack ElAmigos de Isaac *Rebirth* v1.9.7.14
+  (Repentance+): `setup.exe` Inno Setup sin firma + `elamigos-1.bin` en FreeArc (7-Zip no lo abre, así que no hay
+  instalación sin correr el instalador). Defender lo escaneó limpio. La sesión **no corre ejecutables de fuentes no
+  confiables**: el instalador y el primer arranque los hace Fran.
+- Instalador en `C:\Games\_instaladores\isaac-elamigos\iso\setup.exe` de las **dos** máquinas (MD5 igual 4/4).
+  Carpeta destino a elegir en el instalador: `C:\Games\The Binding of Isaac Rebirth` (el catálogo la detecta por
+  `^The Binding of Isaac`).
+- La PC **ya tenía** Isaac (`Escritorio\Juegos\Juegos instalados\TBOI`, v1.7.9b según su changelog) con partidas de
+  Repentance+ de junio; respaldo con MD5 en `C:\Games\_deshacer\isaac-partidas-2026-11-29`. El viejo **no se
+  borró** (R-02): sale sólo con el sí de Fran, cuando el nuevo abra con sus partidas.
+- Catálogo: la entrada `isaac` ahora detecta las dos carpetas (una sola entrada, no dos).
+- **Falta**, en orden: (1) Fran instala en las dos; (2) `python scripts\indice.py generar --maquina ambas` y
+  `verificar`; (3) Fran abre Isaac en las dos y confirma (o la sesión mira el proceso `isaac-ng`); (4) con su sí,
+  borrar `C:\Games\_instaladores\isaac-elamigos` de las dos (1,9 GB c/u) y decidir el TBOI viejo.
+- Rojos previos y ajenos del verificador: 7 accesos de Roblox en la note (Roblox se actualizó y cambió de carpeta) y
+  el acceso del server de Minecraft 1.21.4 de la PC (eso es de `minecraft-amigos`).
 
 ## Lo último (2026-11-25, 16:30, sesión «seguí con lo que falte»)
 

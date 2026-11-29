@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-11-25
+**Última actualización:** 2026-11-29
 
 ## Dónde estamos
 
@@ -45,6 +45,10 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | **TLOU PS3 Facciones, armado en las dos** (sesión `tlou-factions`): servidor casero + RPCN propio corriendo en la PC (tarea a pedido `TLOU-servidor`, firewall sólo LAN y ZeroTier), cuentas Fran (note) y Male (PC), ISO de EE. UU. con MD5 `4E2B4C0E...` igual en las dos, la 1.00 en uso (la 1.11 apartada en `C:\Games\_deshacer\`), parches aplicados, acceso «The Last of Us - Facciones de a dos» en el índice | log de RPCN (`logged in RPCN(Fran)`), `ticket_server`/`session_manager` con `Fran` desde 10.147.20.2, `PAT: Applied` ×6, `indice.py generar` verde en las dos; detalle en `docs/tlou-factions.md` | 2026-11-25 |
 | RetroArch de las dos con la config de red nueva (2 cuadros de demora, chequeo cada 30) | `retroarch.cfg` leído: `netplay_input_latency_frames_min = "2"`, `netplay_check_frames = "30"`, nick Fran / Kheven | 2026-11-25 |
 
+| **Isaac (2026-11-29)**: lo que bajó Fran es un repack ElAmigos de *Rebirth* v1.9.7.14 (Repentance+), instalador Inno Setup **sin firma** con los datos en FreeArc (7-Zip no los abre). Defender: sin amenazas. El instalador está en `C:\Games\_instaladores\isaac-elamigos\iso\` de las dos (MD5 igual 4/4, `setup.exe` `287134548CDB...`). **No está instalado**: la sesión no corre ejecutables de fuentes no confiables; lo corre Fran | `7z l`, `Get-AuthenticodeSignature`, `MpCmdRun`, `Get-FileHash` en las dos | 2026-11-29 |
+| La PC **ya tenía** un Isaac en `Escritorio\Juegos\Juegos instalados\TBOI` (1,8 GB, changelog v1.7.9b) con partidas de Repentance+ del 21-28/06; respaldadas con MD5 (7/7) en `C:\Games\_deshacer\isaac-partidas-2026-11-29` de la PC | listado y `Compare-Object` de MD5 por SSH | 2026-11-29 |
+| El catálogo tiene **una** entrada `isaac` que detecta las dos carpetas (`TBOI` y `The Binding of Isaac...`) | `indice.py verificar --maquina ambas`: Isaac sin rojos; 8 rojos previos ajenos (7 accesos de Roblox en la note: se autoactualizó; 1 del server Minecraft 1.21.4 en la PC) | 2026-11-29 |
+
 ## Lo que es hipótesis
 
 | Hipótesis | Qué la confirmaría | Por qué todavía no se probó |
@@ -63,6 +67,9 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | Leer la wiki de emulación (gametechwiki) desde el navegador del panel | Cloudflare la bloquea | usar otras fuentes o pedirle a Fran que la abra |
 
 ## Lo próximo
+
+**Isaac**: Fran corre `setup.exe` en las dos (carpeta `C:\Games\The Binding of Isaac Rebirth`); después una sesión
+corre `indice.py generar --maquina ambas` y `verificar`, y Fran confirma que abre. Ver `HANDOFF.md`.
 
 De la fase 0 falta (b): jugar Double Dragon II en red y leer la demora (L1-05). El TLOU de PS3 de a dos lo lleva la
 sesión `tlou-factions` (`docs/tlou-factions.md`). Después
