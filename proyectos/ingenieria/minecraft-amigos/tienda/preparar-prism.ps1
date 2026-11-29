@@ -13,7 +13,7 @@ param([string]$Cuenta = "")
 
 $ErrorActionPreference = 'Continue'
 $NOTEBOOK = "10.147.20.2"
-$enNotebook = ($env:USERNAME -eq 'frans')
+$enNotebook = Test-Path 'C:\Users\frans\MinecraftServer'   # en la note USERNAME es "Franco Salomone", no "frans"
 $ipServer = if ($enNotebook) { "127.0.0.1" } else { $NOTEBOOK }
 $ipPack = if ($enNotebook) { "127.0.0.1" } else { $NOTEBOOK }
 $inst = Join-Path $env:APPDATA "PrismLauncher\instances\Tienda 1.21.1"
