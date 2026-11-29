@@ -1,6 +1,6 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-27
+**Última actualización:** 2026-11-29
 
 ## Dónde estamos
 
@@ -12,6 +12,25 @@
 **Qué cierra la fase en curso:** (a) Fran arma una combinación desde la tienda y las instancias de la
 notebook y de la PC quedan iguales al pack (SHA-1) al abrir el juego; (b) los sabotajes de la tienda dan
 rojo; (c) Fran y Kevin juegan en el server de la notebook (`PDP.md` §4).
+
+**Lo nuevo del 2026-11-29 (pedido de Fran: «todo, sin conflictos», enemigos más difíciles pero justos, ambiente
+minecraftero, shaders; instancias Apretundo / Vegeta / Bro):**
+
+| Qué | Evidencia |
+|---|---|
+| Combinación **«Todo (Apretundo)»** publicada: 85 de 96 cartas, **242 mods** (1,2 GB), shader por defecto Complementary Reimagined. 11 cartas afuera por choques o por no ser minecrafteras, con el motivo en `fuera` del combo (`datos/curado.json`) | `probar_sin_publicar.py combo:todo`: «arranco en 146 s»; `armar.py --combo todo`: «listo en 128 s» (L1-02, L1-05, L1-06) |
+| 10 cartas nuevas: BOMD, Wither/Dragón más bravos, Ender Zoology, Luminous, Undead Unleashed, barcos e islas, sonido (Sound Physics, AmbientSounds, Sounds), partículas, 5 shaders, Fresh Animations | `catalogar.py`: «376 proyectos; no resueltos: ninguno»; `verificar_cartas.py`: «cartas 96: VERDE» |
+| La tienda instala shaders y packs de texturas (`tipo` en el pack; `sincronizar.ps1` los baja sin borrar los del jugador y los prende una vez) | instancia de la note y de la PC: «203 esperados, 203 en la instancia» y 5 shaders + Fresh Animations en las dos |
+| Sabotajes 7/7 en verde con el código nuevo; lo publicado volvió al Todo | `probar_tienda.py` (log en `MinecraftServer\tienda\probar-tienda-2026-11-29.log`) |
+| **La cuenta sin conexión «fran» se borraba al cerrar Prism**: `accounts.json` de la note estaba en solo lectura desde el 2026-06-26 (Prism dice «Saved» y no escribe). Arreglado; `preparar-prism.ps1` lo detecta y lo arregla | el archivo cambió a las 02:11 y tiene `Offline: fran` después de cerrar Prism |
+| `preparar-prism.ps1` (lo corre Fran): mide tienda y server, pone al día la instancia, espera la cuenta y abre el juego | corrido por Fran: pasos 1-2 en verde, se frenó en la cuenta (por el solo lectura) |
+| Instancias de la note: **Apretundo 1.21.1** (carpeta `Tienda 1.21.1`) y **Vegeta 1.21.4** (carpeta `Nuevo 1.21.4`, el mundo con Agus: es 1.21.4, no 1.21.1). Better MC 5, Hermano 1.21.4, Tienda 1.21.4 y Vegeta 26.2 apartadas en `C:\Users\frans\MinecraftServer\instancias-fuera\` (no borradas) | listado de `instances\` |
+| `catalogar.py` ya no vuelve a pedir lo resuelto (tardaba minutos) | segunda corrida en segundos |
+
+Falta: **Bro 1.21.1** (para Kevin y amigos) pide un segundo canal publicado y su server: no está hecho. En la PC sólo
+se renombró Apretundo y se cargó el pack (Joaqui estaba jugando): falta renombrar «Nuevo 1.21.4» a Vegeta y apartar
+las otras. `biblioteca.py` da 390/396: los 6 que faltan son los shaders y texturas (zip), que el copiado no lleva.
+Hipótesis: el server de la tienda se paró solo a las 02:22 (durante los sabotajes), con el mundo guardado.
 
 **Lo nuevo del 2026-11-24 (medido):** 1.21.1 es la versión más nueva con casi tantos mods como 1.20.1
 (33 826 contra 35 652 en Modrinth); Better MC 5 (NeoForge 1.21.1) trae 271 jars sin temperatura ni sed;

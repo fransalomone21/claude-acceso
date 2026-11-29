@@ -1,9 +1,22 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-11-26 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
+**Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-27, ~03 h): la tienda para las dos versiones — HECHO
+## Lo último (2026-11-29, ~02:30 h): el combo «Todo (Apretundo)» publicado — HECHO
+
+Publicado y probado el Todo (242 mods, shaders incluidos); las instancias de la note y la PC iguales al pack (203/203).
+Detalle en `ESTADO_ACTUAL.md`, bloque del 2026-11-29. La note quedó apagada (server de la tienda con `stop`).
+Para jugar: en la note `tienda\iniciar-server-tienda.bat` y después `tienda\preparar-prism.ps1` (abre Apretundo con
+«fran»); en la PC Prism > Apretundo 1.21.1 > Jugar (cuenta APRETIN1). Pendiente, en orden:
+1. Bro 1.21.1 (Kevin y amigos): un segundo canal publicado (`publicado/bro/lista.json`) y su server; el paquete de
+   Kevin hoy apunta al canal principal.
+2. En la PC: renombrar «Nuevo 1.21.4» a «Vegeta 1.21.4» y apartar Better MC 5, Tienda 1.21.4 y Vegeta 26.2 (con
+   Prism cerrado y sin Joaqui jugando).
+3. `biblioteca.py`: copiar también los zip de shaders y texturas (390/396).
+4. Ver por qué se paró el server de la tienda a las 02:22 durante `probar_tienda.py` (hipótesis).
+
+## Antes (2026-11-27, ~03 h): la tienda para las dos versiones — HECHO
 
 La tienda arma 1.21.1 NeoForge (`:8765`) y 1.21.4 Fabric (`:8766`, `TIENDA_VERSION=1.21.4`) con el mismo código;
 requisitos v0.3 (N-09, L0-09, L1-20). Lo medido está en `ESTADO_ACTUAL.md`, bloque «la tienda en dos versiones»; el
