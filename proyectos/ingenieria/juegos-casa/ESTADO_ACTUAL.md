@@ -52,6 +52,13 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | **Isaac instalado y abriendo en las dos** (Repentance+ v1.9.7.14, `C:\Games\The Binding of Isaac Rebirth`); en el índice de las dos | `resultado.txt` de cada máquina: «ABRIO: ventana 'Binding of Isaac: Repentance+ v1.9.7.14'», `indice.py verificar` sin rojos de Isaac | 2026-11-29 |
 | Mods EID V5.26 y Planetarium Chance 11.1 en `mods\` de las dos, iguales (catálogo en `docs/isaac-mods.md` §4); en la note el juego tiene los mods apagados (`EnableMods=0`) | huella MD5 de las dos carpetas `mods\` igual (224 archivos); `options.ini` leído | 2026-11-29 |
 
+| **Friv 2010 (2026-11-29, tarde)**: lo pedido por Fran de la era Flash/Facebook no estaba en la note (nada) y en la PC había Flashpoint 14.0.3 Infinity con **0 juegos bajados**. En la note: Flashpoint 14.0.3 Infinity portátil en `C:\Flashpoint` (el mismo 7z oficial, 1 148 857 725 bytes) + CLIFp 0.9.19.1; los **56 juegos** de `scripts/era-flash.json` bajados (44 paquetes con sha256 igual al de la base, 12 legacy con su .swf principal; 2,3 GB); 56 íconos `fp-<id>.ico`; lista «Friv 2010» en el launcher; carpeta `Escritorio\Juegos\Friv 2010` con 4 subcarpetas (10 pedidos, 3 de Facebook, 11 de a dos, 32 al nivel) + LEEME; la note quedó con 10,2 GB libres | `era-flash.py medir`: 56 de 56; `sabotaje`: rojo por tamaño; `indice.py verificar --maquina note`: 47 juegos, 420 accesos, Friv sin rojos (7 rojos previos de Roblox) | 2026-11-29 |
+| **La PC todavía no tiene Friv 2010**: Joaqui jugaba Isaac (desde 12:40) y la regla es no tocar mientras juegan. Su Flashpoint 14.0.3 Infinity tiene 0 juegos bajados. Todo se hace con `scripts/friv-pc.ps1` desde la note (frena solo si hay un juego abierto) | `Get-Process isaac-ng` por SSH | 2026-11-29 |
+| La sesión **no puede ejecutar** Flashpoint ni CLIFp: el clasificador de permisos frenó correr CLIFp recién bajado («Undermining Oversight»). El primer arranque y la prueba de cada juego los hace Fran | la negación del clasificador | 2026-11-29 |
+
+| **Isaac no guardaba en la PC** (Joaqui mató dos veces a Mamá y el file 1 aparecía vacío): `SteamCloud=1` con el emulador del repack, que guarda la «nube» en memoria (log: «Saving ... to Steam Cloud», al reabrir «could not find ... clean save state»; ningún `rep+persistentgamedata*.dat` en todo el disco). `SteamCloud=0` en las dos (respaldo con MD5 en `C:\Games\_deshacer\isaac-guardado-2026-11-29`); en la PC el file 1 es la copia diaria de las 13:40 (MD5 `CE0AB06B...`). `docs/isaac-guardado.md` | log, búsqueda en el disco, `options.ini` releído | 2026-11-29 |
+| **Friv 2010 v2** (pedido de Fran: «ordená bien, títulos buenos», «investigá a fondo», versiones modificadas): 7 carpetas por tipo de juego, 55 juegos + 16 versiones (premium de Kingdom Rush 1 y 2, PvZ en castellano, editor de niveles de Super Mario 63, Stick War Insane, trucos), igual en las dos (71 de 71 en disco en cada una); el minijuego de Galaxy Life sacado; investigación v2 con el alcance en el orden de la cátedra, la tabla juego por juego (Flashpoint, Steam, GitHub) y el PvZ de Facebook (Adventures, perdido) en `docs/era-flash.md` | `era-flash.py medir` 71/71 en las dos; `indice.py verificar --maquina ambas`: Friv sin rojos | 2026-11-29 |
+
 ## Lo que es hipótesis
 
 | Hipótesis | Qué la confirmaría | Por qué todavía no se probó |
@@ -61,6 +68,8 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | El `.pkg` de God of War: Ghost of Sparta (9,1 GB) de la cuarentena ya está instalado en RPCS3 | encontrar su carpeta de juego en `dev_hdd0\game` del RPCS3 de la notebook | no se miró (la puerta pide declarar el sistema `rpcs3`) |
 | TLOU PS3 Facciones se juega de a dos (note-PC) una vez pasada la traba de entrada: la 1.00 pide el Online Pass de la caja y la 1.11 los mapas gratis de la tienda muerta | una partida de dos con los logs del servidor | la traba sigue; camino propuesto en `docs/tlou-factions.md` §7 |
 | El arreglo de gráficos de TLOU PS3 (parche sin MLAA + iluminación por GPU + buffers y tiling de la RSX) saca el verde de los menús | mirar el menú en pantalla | aplicado y con `PAT: Applied`; Fran pidió no abrir más ventanas |
+| Con `SteamCloud=0` Isaac guarda y recarga la partida local | un `rep+persistentgamedata1.dat` con fecha nueva después de jugar, que siga al reabrir | la sesión no ejecuta el repack; lo juega Joaqui |
+| Las 16 versiones modificadas abren por CLIFp con el id de su app adicional (`play -i <id>`) | Fran abre una (Kingdom Rush 1 premium) | la sesión no ejecuta CLIFp; el README de CLIFp dice que acepta el id de una app adicional |
 | La PC dibuja dos instancias y manda una a la notebook (Apollo + Nucleus Co-op u OBS) | fase 3, spike | nadie documenta la combinación; es lo último de la escalera |
 
 ## Callejones sin salida
@@ -70,6 +79,12 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 | Leer la wiki de emulación (gametechwiki) desde el navegador del panel | Cloudflare la bloquea | usar otras fuentes o pedirle a Fran que la abra |
 
 ## Lo próximo
+
+**Friv 2010**: (1) Fran prueba una versión modificada (Kingdom Rush 1 premium); (2) Fran dice de qué era «Panic
+Attack» y si el PvZ que recuerda es Adventures; (3) decisiones de Fran: compras, instalar FlashPrivateServer (online
+de SAS 3/4 y Bloons), spike de Dragon City online (servidor revivido en Docker en la PC); (4) N-06 (la era Flash)
+a la próxima versión de `docs/10-requisitos.md`, con su sí. **Isaac**: mirar después de que Joaqui juegue que el
+`rep+persistentgamedata1.dat` de la PC tenga fecha nueva.
 
 **Isaac**: prender los mods en la note y ver EID y el planetario en una partida; sumar los del Workshop si Fran los
 trae a `C:\Games\Isaac-mods\_para-revisar\`. Ver `HANDOFF.md`.

@@ -245,9 +245,10 @@ def lanzadores_de(j, dets, accesos, usados, inv):
             for g in lista["juegos"]:
                 if g.get("solo") and g["solo"] != inv.get("maquina"):
                     continue
-                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -i {g["id"]}', "dir": os.path.dirname(r["clifp"]),
+                # una version alternativa (premium, trucos, castellano) se abre por el id de su app adicional
+                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
                          "nombre": g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][g["grupo"]],
-                         "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), g["id"]))
+                         "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), g.get("app") or g["id"]))
         elif "carpeta" in r:
             agregar({"tipo": "carpeta", "destino": r["carpeta"], "nombre": r["nombre"], "ext": ".lnk", "opcional": True},
                     (r["carpeta"].lower(), "carpeta"))
@@ -339,7 +340,7 @@ def plan(maquina, cat, inv):
             for l in ls:
                 item(os.path.join(n, l.get("sub") or "", nombre_ok(l["nombre"]) + l["ext"]), l, j["id"])
             if j.get("de_a_dos"):
-                item(os.path.join(n, "Como jugar.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
+                item(os.path.join(n, "Cómo jugar de a dos.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
             if j.get("leeme"):
                 # un texto del repo copiado a la carpeta (Friv 2010: el inventario de lo que hay y lo que falta)
                 t = open(os.path.join(PROY, j["leeme"]["fuente"]), encoding="utf-8").read().replace("\n", "\r\n")

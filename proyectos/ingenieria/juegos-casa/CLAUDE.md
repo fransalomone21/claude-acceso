@@ -23,6 +23,7 @@ BlueStacks (2026-11-24).
 | lo que lee Fran en `Escritorio\Juegos\LEEME.txt` | [`docs/LEEME-lo-hecho-y-lo-que-se-puede.md`](docs/LEEME-lo-hecho-y-lo-que-se-puede.md) (se copia igual a las dos, MD5) |
 | Double Dragon II en red: predicción, medición, el arreglo de la demora | [`docs/spike-double-dragon.md`](docs/spike-double-dragon.md) |
 | los clásicos de Sega en RetroArch (accesos, config de red, prueba en caliente) | `scripts/instalar-retroarch.ps1` (`-Carpeta C:\Games\_indice\accesos\Juegos\Juegos de a dos`: los accesos van al almacén del índice), `scripts/caliente-sega.ps1`, `scripts/ra-teclas.ps1` |
+| **Friv 2010** (los juegos Flash y de Facebook: Flashpoint, la lista, qué no se pudo) | [`docs/era-flash.md`](docs/era-flash.md) (investigación y cómo se bajan), `scripts/era-flash.json` (la lista), `scripts/era-flash.py` (`medir`, `bajar`, `playlist`, `iconos`, `sabotaje`), `scripts/friv-pc.ps1` (llevarlo a la PC), y lo que lee Fran: [`docs/friv-2010-LEEME.md`](docs/friv-2010-LEEME.md) |
 | problemas técnicos registrados | [`PROBLEMAS.md`](PROBLEMAS.md) |
 | el BlueStacks de la PC (Android para el hermano) | [`EMULADOR-ANDROID.md`](EMULADOR-ANDROID.md) |
 | el Minecraft | **no es de acá**: `proyectos/ingenieria/minecraft-amigos/` |

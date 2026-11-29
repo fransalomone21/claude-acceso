@@ -74,6 +74,39 @@ def presente(tipo, x):
     return False, "no existe en la base"
 
 
+def app_url(db, app_id):
+    """El .swf de una version alternativa (additional_app de Flashpoint: la premium, la de trucos, otro idioma)."""
+    r = db.execute("select launchCommand from additional_app where id=?", (app_id,)).fetchone()
+    return r[0].split("?")[0] if r else None
+
+
+def en_zip(d, url):
+    """La version alternativa viene adentro del paquete del juego (content/<host>/<ruta>)?"""
+    import zipfile
+    z = os.path.join(FP, "Data", "Games", nombre_zip(d))
+    if not os.path.exists(z):
+        return False
+    p = urlsplit(url)
+    buscado = ("content/" + p.netloc + unquote(p.path)).lower()
+    with zipfile.ZipFile(z) as f:
+        return any(n.lower() == buscado for n in f.namelist())
+
+
+def presente_app(db, j):
+    """Una version alternativa esta lista si el juego esta y su .swf esta en el paquete o en el htdocs local."""
+    tipo, x = estado(db, j["id"])
+    ok, por = presente(tipo, x)
+    if not ok:
+        return False, "falta el juego: " + por
+    url = app_url(db, j["app"])
+    if url is None:
+        return False, "la version no existe en la base"
+    if tipo == "paquete" and en_zip(x, url):
+        return True, "en el paquete"
+    r = ruta_legacy(url)
+    return (os.path.exists(r) and os.path.getsize(r) > 0), r
+
+
 def bajar_url(url, destino):
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     tmp = destino + ".parcial"
@@ -102,7 +135,8 @@ def main():
             if j["id"] in sin:
                 continue
             tipo, x = estado(db, j["id"])
-            ok, por = presente(tipo, x)
+            ok, por = presente_app(db, j) if j.get("app") else presente(tipo, x)
+            tipo = "version" if j.get("app") else tipo
             faltan += not ok
             print(f"{'OK ' if ok else 'NO '} {tipo:8} {j['nombre']}" + ("" if ok else f"  <- {por}"))
         print(f"{len(lista) - len(sin) - faltan} de {len(lista) - len(sin)} en disco")
@@ -113,7 +147,7 @@ def main():
         pl = {"id": pid, "title": "Friv 2010", "description": "Los juegos Flash y de Facebook de la carpeta Friv 2010 "
               "(juegos-casa, era-flash.json).", "author": "Fran", "library": "arcade", "extreme": False, "icon": None,
               "games": [{"id": 900000 + i, "playlistId": pid, "order": i, "notes": j["nombre"], "gameId": j["id"]}
-                        for i, j in enumerate(x for x in lista if x["id"] not in sin)]}
+                        for i, j in enumerate(x for x in lista if x["id"] not in sin and not x.get("app"))]}
         dest = os.path.join(FP, "Data", "Playlists", "Friv2010.json")
         json.dump(pl, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent="\t")
         print("lista escrita:", dest, len(pl["games"]), "juegos"); return
@@ -149,12 +183,29 @@ def main():
     import re
     legacy_base = next(u for u in re.findall(r'https?://[^"\s]+', texto) if "Legacy/htdocs" in u and u.startswith("https"))
     resp = os.path.join(FP, "Data", f"flashpoint.sqlite.antes-era-flash-{time.strftime('%Y%m%d-%H%M')}")
-    if not os.path.exists(resp):
+    # un solo respaldo: el de antes de la primera escritura (453 MB cada uno)
+    if not any(n.startswith("flashpoint.sqlite.antes-era-flash") for n in os.listdir(os.path.join(FP, "Data"))):
         db.close(); shutil.copy2(os.path.join(FP, "Data", "flashpoint.sqlite"), resp); db = base()
         print("respaldo de la base:", resp)
+    from urllib.parse import quote
     for j in lista:
         if j["id"] in sin:
             print("salteado:", j["nombre"]); continue
+        if j.get("app"):
+            # version alternativa: el juego base lo baja su propia entrada; aca solo su .swf si no viene en el paquete
+            ok, por = presente_app(db, j)
+            if ok:
+                print("ya estaba:", j["nombre"]); continue
+            if por.startswith("falta el juego"):
+                print("FALTA EL JUEGO BASE de:", j["nombre"]); continue
+            try:
+                url = app_url(db, j["app"])
+                u = urlsplit(url)
+                bajar_url(legacy_base.rstrip("/") + "/" + u.netloc + quote(unquote(u.path)), ruta_legacy(url))
+                print("bajado (version):", j["nombre"])
+            except Exception as e:
+                print("FALLO:", j["nombre"], "->", e)
+            continue
         tipo, x = estado(db, j["id"])
         ok, por = presente(tipo, x)
         if ok:
@@ -175,7 +226,8 @@ def main():
                 print(f"bajado: {j['nombre']} ({x['size'] / 1e6:.1f} MB, sha256 ok)")
             elif tipo == "legacy":
                 u = urlsplit(x)
-                bajar_url(legacy_base.rstrip("/") + "/" + u.netloc + u.path, ruta_legacy(x))
+                # la ruta va citada: hay .swf con espacios («zombie trailer park.swf»)
+                bajar_url(legacy_base.rstrip("/") + "/" + u.netloc + quote(unquote(u.path)), ruta_legacy(x))
                 print("bajado (legacy, swf principal):", j["nombre"])
             else:
                 print("NO EXISTE en la base:", j["nombre"])

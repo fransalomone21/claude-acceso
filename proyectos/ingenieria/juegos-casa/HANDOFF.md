@@ -3,7 +3,40 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
-## Lo último (2026-11-29, madrugada: Isaac instalado y con mods)
+## Lo último (2026-11-29, tarde, segunda parte: Friv 2010 v2 e Isaac)
+
+- **Friv 2010 v2, igual en las dos máquinas**: 7 carpetas por tipo de juego (Fran: «no se entiende eso en tres
+  días, títulos buenos»), 55 juegos + 16 versiones modificadas; `era-flash.py medir` 71/71 en cada una. El minijuego
+  de Galaxy Life salió (no es el juego). El LEEME de la carpeta (`docs/friv-2010-LEEME.md`) tiene qué hay, el PvZ de
+  Facebook, el online, lo que se compra, los mods y lo que falta.
+- **Investigación v2** (`docs/era-flash.md`): alcance en el orden de la cátedra; tabla juego por juego con las
+  versiones de Flashpoint, las de Steam (precios en USD por la API de la tienda) y los revivals. Fran marcó que las
+  investigaciones se quedan cortas: la v2 cruzó cuatro fuentes por juego (Flashpoint, Steam, GitHub, web extendida).
+- **Para decidir Fran**: qué comprar; instalar FlashPrivateServer (online de SAS 3/4 y Bloons en el Ninja Kiwi
+  Archive de la PC, reemplaza `resources\app.asar`); spike de Dragon City online (DC-Highs, Docker, con los archivos
+  del paquete de Flashpoint); de qué era «Panic Attack».
+- **Isaac de la PC no guardaba**: `SteamCloud=1` con el emulador del repack (guarda la nube en memoria). Pasado a
+  `SteamCloud=0` en las dos máquinas, respaldo con MD5; en la PC el file 1 es la copia de las 13:40. Falta ver
+  que después de jugar aparezca el `.dat` con fecha nueva (`docs/isaac-guardado.md`).
+- La sesión no puede ejecutar Flashpoint ni CLIFp (clasificador de permisos); Fran abrió un juego y anduvo.
+
+## Antes (2026-11-29, tarde: «Friv 2010», la era Flash y Facebook)
+
+- Pedido de Fran: Panic Attack, Zombudoy, todos los Zombotron, los Kingdom Rush, «el trailer park», el PvZ de
+  Facebook, Dragon City, «army no sé qué», Galaxy Life; conseguir lo que se pueda, carpeta con nombre de época,
+  otros al mismo nivel, inventario de lo que hay y de lo que busca él, mods y versiones nuevas; después a la PC.
+- **Hecho en la note** (`ESTADO_ACTUAL.md`): Flashpoint 14.0.3 Infinity en `C:\Flashpoint` + CLIFp; 56 juegos
+  bajados y medidos (`era-flash.py medir`: 56/56); carpeta `Escritorio\Juegos\Friv 2010` con subcarpetas e
+  inventario (`docs/friv-2010-LEEME.md`, que se copia como «LEEME - inventario.txt»). Lo no conseguible y lo pago,
+  en ese LEEME; las fuentes, en `docs/era-flash.md`.
+- **Falta**: (1) `scripts/friv-pc.ps1` cuando la PC esté libre (estaba Joaqui con Isaac); (2) Fran abre Flashpoint
+  una vez y prueba un juego por carpeta: **la sesión no puede ejecutar Flashpoint ni CLIFp** (el clasificador de
+  permisos lo frenó; no se esquiva); (3) «Panic Attack» sin identificar (ni web ni Flashpoint): preguntarle de qué
+  era; (4) N-06 a los requisitos con su sí.
+- Dos respaldos de la base de Flashpoint de la note: queda `Data\flashpoint.sqlite.antes-era-flash-20261129-1328`.
+- Rojos previos y ajenos: 7 accesos de Roblox en la note (se autoactualizó).
+
+## Lo anterior (2026-11-29, madrugada: Isaac instalado y con mods)
 
 - **Isaac Repentance+ v1.9.7.14 instalado y abriendo en las dos** (`resultado.txt` de cada una: «ABRIO», ventana
   con la versión). El índice lo tiene en las dos (note 46 juegos). El script de la note no se reconocía como note

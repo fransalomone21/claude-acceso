@@ -1,82 +1,150 @@
-# La era Flash y Facebook — investigación (2026-11-29)
+# Friv 2010: los juegos Flash y de Facebook — investigación
 
-Pedido de Fran (2026-11-29): revisar si tiene Panic Attack, Zombudoy, todos los Zombotron, los Kingdom Rush, «el
-trailer park», el Plants vs. Zombies de Facebook, Dragon City, «army no sé qué», Galaxy Life «etc.»; conseguir todo
-lo que se pueda, armar una carpeta con un nombre memorable de esa época, sumar otros juegos del mismo nivel, dejar
-inventario de lo que hay y de lo que tendría que buscar él, y buscar mods, remakes y versiones nuevas que los
-renueven. Después, todo pasa a la PC para jugar ahí y de a varios.
+Versión 2, 29/11/2026. La versión 1, de la misma mañana, se quedó corta (Fran: «siempre que te pido investigación te
+quedás corto y es la parte más importante»). Lo que lee Fran está en `friv-2010-LEEME.md`; la lista, en
+`../scripts/era-flash.json`.
 
-## 1. Lo medido en las máquinas antes de tocar nada (2026-11-29)
+## 0. Antecedentes
 
-| Máquina | Qué había | Cómo se midió |
+Entre 2008 y 2015 Fran y su hermano jugaban los juegos Flash de los portales (Friv, Armor Games, Kongregate,
+Miniclip) y los juegos de Facebook. Adobe dejó de dar soporte a Flash el 31/12/2020 y Facebook cerró sus juegos
+Flash; los navegadores ya no los abren. El 29/11/2026 Fran pidió: Panic Attack, Zombudoy, todos los Zombotron, los
+Kingdom Rush, «el trailer park», el Plants vs. Zombies de Facebook, Dragon City, «army no sé qué», Galaxy Life y
+otros al mismo nivel; una carpeta con nombre de época; el inventario de lo que hay y de lo que tiene que buscar él;
+mods, versiones modificadas, niveles, gráficos y dificultades nuevas; todo en la notebook y en la PC, para jugar
+también de a varios.
+
+## 1. Alcance
+
+(En el orden de la cátedra de IISE, M18: cada elemento acota al siguiente. La forma, de `alcance-como-se-escribe.md`.)
+
+- **Necesidad:** los juegos Flash y de Facebook con los que crecieron Fran y su hermano dejaron de poder jugarse.
+- **Meta:** que Fran y su hermano vuelvan a jugar esos juegos y conozcan sus versiones renovadas.
+- **Objetivo 1:** que cada juego nombrado por Fran que exista preservado arranque sin internet en las dos máquinas.
+- **Objetivo 2:** que cada juego tenga identificadas, con su fuente, sus versiones modificadas, sus versiones
+  oficiales posteriores y su forma de jugarse online hoy.
+- **Objetivo 3:** que cada juego que no se consiga quede registrado con su motivo y con lo que Fran puede hacer.
+- **Criterios de éxito.** Mínimo: los juegos nombrados que existen, jugables en una máquina. Completo: además en la
+  otra máquina, con sus versiones modificadas y el inventario de lo que falta.
+- **Misión:** una biblioteca de juegos de esa época, igual en las dos máquinas, que arranca cada juego y cuenta qué
+  más existe de él.
+- **Hipótesis:** lo que preserva Flashpoint corre como el original; los juegos de un jugador no necesitan servidor;
+  los recuerdos de nombres de Fran pueden no coincidir con el título real («Panic Attack», «army no sé qué»).
+- **Restricciones:** la sesión no baja copias de juegos que hoy se venden (R-01: el derecho de autor y las reglas
+  de la sesión); cada compra lleva el sí de Fran (R-05: Fran); la sesión no ejecuta programas recién bajados (el
+  sistema de permisos de la sesión); Flash Player no tiene soporte desde el 31/12/2020 (Adobe); los servidores de
+  los juegos de Facebook están cerrados (sus editores).
+- **Autoridad y responsabilidad:** Fran decide qué se juega, qué se compra y qué código de terceros se instala; la
+  sesión investiga, baja lo preservado, ordena y verifica.
+- **ConOps.** (1) Se abre `Escritorio\Juegos\Friv 2010` en cualquiera de las dos máquinas. (2) Se elige la carpeta
+  por tipo de juego. (3) Doble clic: Flashpoint abre el juego sin internet. No nominal: un juego que no está
+  bajado se baja solo la primera vez (con internet); uno que no existe preservado está en el LEEME con su
+  alternativa. (4) Online: los oficiales de Steam (Galaxy Life, SAS 4, Bloons Battles 2) o los servidores
+  revividos (§5).
+
+## 2. Cómo se buscó
+
+| Fuente | Qué se le preguntó | Qué cubre |
 |---|---|---|
-| notebook | **nada** de la lista: ni Flashpoint, ni Ruffle, ni Kingdom Rush, ni Zombotron; 14 GB libres en C: | `medir-flash.ps1` (nombres en C:\, C:\Games, Escritorio, Descargas, Documentos, Programas, Steam) |
-| PC | **Flashpoint 14.0.3 Infinity** en `C:\Flashpoint` (3,8 GB, base de 453 MB) **con 0 juegos bajados** (`Data\Games` vacío); Ninja Kiwi Archive instalado; Bloons TD Battles y PvZ Garden Warfare 2 en Steam; 39 GB libres | el mismo script por SSH (`en-pc.ps1`) |
+| Base de Flashpoint 14.0.3 (219 394 juegos) | título, título alternativo, serie y notas de cada saga; las versiones alternativas (`additional_app`) de los 55 juegos | lo preservado de la web |
+| Tienda de Steam (API `storesearch` y `appdetails`, precios en USD) | cada saga por nombre | las versiones oficiales nuevas |
+| GitHub (API y README) | servidores revividos | los proyectos de fans con código |
+| Búsqueda web extendida | revivals, mods, versiones de Facebook, lost media | foros, wikis, prensa |
+| Wayback Machine (CDX) | archivos `.swf` del PvZ de Facebook | pvzadventures.com y subdominios de popcap.com: 0 |
 
-## 2. Fuentes (búsqueda externa)
+## 3. Juego por juego
 
-- Zombotron: serie de Anton «Ant.Karlov» Karlov; Zombotron 1 (2011), 2 (2012) y 3: Time Machine (2013) en Flash,
-  Zombotron (2019, Unity, Steam) y **Zombotron Re-Boot** (2023, remaster de la serie Flash con física y efectos
-  nuevos; itch.io, iOS, Android). [Wikipedia](https://www.wikipedia.com/wiki/Zombotron),
-  [itch.io de AntKarlov](https://antkarlov.itch.io), [Re-Boot en itch.io](https://antkarlov.itch.io/zombotron-reboot/comments).
-- Zombudoy: juego Flash de **eanjo7**, Kongregate, 21/08/2012.
-  [Kongregate](https://www.kongregate.com/games/eanjo7/zombudoy).
-- «El trailer park»: **Zombie Trailer Park**, de Ninja Kiwi (los de Bloons), tower defense; está **dentro del Ninja
-  Kiwi Archive** junto con la serie SAS: Zombie Assault. [Giant Bomb](https://www.giantbomb.com/ninja-kiwi-archive/3030-79880/),
-  [Steam](https://store.steampowered.com/app/1275350/Ninja_Kiwi_Archive), [AppSpy](https://www.appspy.com/review/4836/zombie-trailer-park).
-- Kingdom Rush: el original y Frontiers salieron gratis en Flash por Armor Games; el navegador ya no los corre y
-  quedaron preservados en Flashpoint (comentario de comunidad, sin confirmar en el catálogo).
-  [Wikipedia](https://www.Wikipedia.org/wiki/Kingdom_Rush), [nota de prensa de Frontiers](https://pressreleases.triplepointpr.com/md/browser-based-kingdom-rush-frontiers-free-today-via-armor-games.md),
-  [Flashpoint Archive](https://flashgaming.fandom.com/wiki/Flashpoint_Archive).
-- Plants vs. Zombies Adventures (Facebook): cerrado por EA en 2014; **no hay revival ni servidor privado conocido**;
-  hay un fangame inspirado (PvZ Road Trip, Gamejolt). EA relanzó el clásico como **Plants vs. Zombies: Replanted**.
-  [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-3-discussion-en/feedback-can-we-bring-pvz-adventures-back/10271665),
-  [Epic: Replanted](https://store.epicgames.com/news/plants-vs-zombies-replanted-roguelike-multiplayer-classic-tower-defense).
-- Galaxy Life: **sigue vivo**, gratis en Steam (app 1927780), de Phoenix Network; 220-450 jugadores promedio en 2026,
-  reseñas muy positivas. [Steam](https://store.steampowered.com/app/1927780/Galaxy_Life),
-  [steambase](https://steambase.io/apps/1927780).
-- «Panic Attack»: **sin identificar** en la web con ese nombre (ni Armor Games ni Kongregate) ni en la base de
-  Flashpoint (219 394 juegos, búsqueda por título, título alternativo y serie: ~60 «Panic», ninguno «Panic Attack»).
-- Army Attack (Facebook, Digital Chocolate, 2011): cerrado el 4/11/2016, sin revival conocido.
-  [Wikipedia](https://en.wikipedia.org/wiki/Army_Attack).
-- Dragon City: la versión de Facebook cerró el 2/2/2020; sigue en celular. Sin revival offline creíble (sólo spam
-  de «servidores de prueba»). Flashpoint preserva el cliente Flash de 2012. [Wikipedia](https://en.wikipedia.com/wiki/Dragon_City).
-  El revival offline de AcidCaos es de *Empires & Allies*, no de Social Empires.
-  [GitHub AcidCaos](https://www.github.com/AcidCaos/raisetheempires).
-- PvZ: Replanted (Steam app 3654560) USD 19,99, con cooperativo local en PC.
-  [steambase](https://steambase.io/games/plants-vs-zombies-replanted/info). Mods de fans PvZ Fusion / PvZ Hybrid:
-  sin fuente oficial verificable, por sitios de descarga, con el juego adentro.
-  [traducción de Fusion en GitHub](https://github.com/Teyliu/PVZF-Translation/releases).
-- Kingdom Rush en Steam (Ironhide): 1-5 y el 6 anunciado; ofertas a USD 4,99 (marzo 2026) y 0,99 (sept. 2026).
-  [nota de prensa](https://www.gamespress.com/Kingdom-Rush-Series-Headlines-Steam-Tower-Defense-Fest).
-- Zombotron Re-Boot en Steam: «próximamente», con demo gratis; Zombotron (2019) USD 14,99.
-  [Steam](https://store.steampowered.com/app/1892580), [SteamDB](https://steamdb.info/app/664830).
-- **Flashpoint desde la consola**: CLIFp (oblivioncth, v0.9.19.1, 2026-11-06) abre un juego por su id y baja su
-  paquete si falta: `CLIFp play -i <id>`. [CLIFp](https://github.com/oblivioncth/CLIFp).
-- Flashpoint Infinity 14.0.3 portátil (1 148 857 725 bytes, el mismo que tiene la PC):
-  [descargas oficiales](https://flashpointarchive.org/downloads).
+«Flash: sí» = bajado y medido (sha256) en las dos máquinas.
 
-### Medido en la base de Flashpoint de la PC (2026-11-29)
+| Juego | Flash | Versiones modificadas (Flashpoint) | Versión oficial nueva (Steam, USD, 29/11/2026) | Online hoy |
+|---|---|---|---|---|
+| Zombotron 1-3 | sí | 1: vida, armadura y balas infinitas; 2: vida y plata infinitas; versión Miniclip | Zombotron (2019) 14,99; **Re-Boot** (la trilogía rehecha) «próximamente» con demo gratis, completo en itch.io | — |
+| Zombudoy 1-3 | sí | — | — | — |
+| Kingdom Rush 1 y Frontiers | sí | **1: v1.14b con lo premium desbloqueado** (y v1.072, 1.081, 1.12, 1.13, china); **Frontiers: premium con héroes** | Origins 5,24, Vengeance 9,99, **5 Alliance 10,99**, **6 Genesis 15,99** | — |
+| Kingdom Rush: mods de fans | — | **ReBBBorn** (niveles, héroes y torres nuevos), **KRInfinityLevels** (mapas generados), Conquest (conversión total), mod de Origins en Nexus | piden el KR de Steam | — |
+| Zombie Trailer Park («el trailer park») | sí (Newgrounds 2010); el de Ninja Kiwi, en el Ninja Kiwi Archive de la PC | — | — | — |
+| Plants vs Zombies | sí (la versión web de PopCap) | **en castellano**, con trucos, GameHouse, otros idiomas, versiones de 2009 | **Replanted** 10,99 (cooperativo local en PC); GOTY 4,99 | — |
+| PvZ: mods de fans | — | **texturas HD** del GOTY, PvZ Ano Alpha (fusión de plantas), Fun Adventure, HD Ultimate, Malice 9.0, Prophecy (Nexus, ModDB); Fusion e Hybrid sin fuente oficial | piden el GOTY | — |
+| PvZ de Facebook (Adventures) | **no existe** | §4 | — | no |
+| Dragon City (Facebook) | sí, hackeado para jugar sin internet | — | sigue en el celular | **servidor revivido en desarrollo** (§5) |
+| Social Empires | sí, hackeado sin internet (4399) | — | — | — |
+| Social Wars | en Flashpoint, pero no guarda progreso: no se sumó | — | — | — |
+| Galaxy Life | sólo un minijuego promocional (se sacó: no es el juego) | — | **Galaxy Life, gratis en Steam** | **sí** |
+| Army Attack | no existe | — | — | cerrado el 4/11/2016 |
+| Strike Force Heroes 1-3 | sí | trucos en los tres; v19 y v20.8s del 3 | **Strike Force Heroes (2023)** 19,99: rehecho, con voces, **cooperativo y PvP online** | **sí** |
+| SAS Zombie Assault 3 | sí (y 1-2 en Flashpoint) | — | **SAS 4 gratis** con cooperativo online | **sí: SAS 4; SAS 3 con FlashPrivateServer** |
+| Earn to Die 1-4 | sí | — | Earn to Die 2: 4,99 | — |
+| Learn to Fly 1-3 | sí | trucos en los tres; v3.51 del 1 | **Learn to Fly 3 gratis** | — |
+| Fireboy and Watergirl 1-6 | sí | versiones Miniclip | remakes oficiales **a 0,99 cada uno** (1, 2, 3, Elements, Fairy Tales, and Friends) | — |
+| Gun Mayhem 1-3 | sí | 1 y 2: todos los niveles, vidas y balas infinitas | — | — |
+| Raze 1-3 | sí | 1 y 2 con trucos; el 2 ya es premium; **el premium del 3 no está en los servidores** (404) | — | — |
+| The Last Stand 1-3 | sí | trucos en 1 y 2; Union City ya trae lo premium | **Legacy Collection** 9,99; Aftermath 24,99 | — |
+| Cursed Treasure 1-2 | sí | — | Cursed Treasure 2 4,99; Ultimate Edition 8,99 | — |
+| Age of War 1-2 | sí | oro y XP infinitos; construir al instante | — | — |
+| Stick War | sí | **modo Insane** con recursos infinitos | Stick War: Castle Defence 7,99 | — |
+| Boxhead | sí (2Play Rooms, Zombie Wars) | — | BOXHEAD: Immortal 4,99 | — |
+| Papa's Pizzeria | sí | versión vieja; «clientes siempre felices» | **Papa's Pizzeria Deluxe** 5,99 (y la saga Deluxe) | — |
+| Crush the Castle | sí | todo desbloqueado | Legacy Collection 9,99 | — |
+| Sonny 2 | sí | **mod de objetos raros garantizados** | Sonny Legacy Collection 9,99 | — |
+| Super Mario 63 | sí | **editor de niveles**; betas 1 y 2 | — | — |
+| Doodle God | sí | versión Mochi | 1,19 | — |
+| Rebuild | sí | v1.19 | Rebuild 3 14,99 | — |
+| Bloons (PC: Ninja Kiwi Archive) | — | — | BTD 6 2,79; **BTD Battles 2 gratis** | **sí: BTD 5 cooperativo y Battles con FlashPrivateServer** |
+| «Panic Attack» | **sin identificar** | ninguno de los ~60 «Panic» de Flashpoint se llama así | — | — |
 
-Están: Zombudoy 1-3, Zombotron 1-3 (el 3 se llama «Zombotron II: Time Machine»), Kingdom Rush y Frontiers,
-Zombie Trailer Park (Warnockworld, Newgrounds 2010), Plants vs Zombies (PopCap, la demo web), Dragon City
-(SocialPoint 2012, corre en el navegador de Flashpoint), Social Empires, el minijuego secreto de Galaxy Life,
-Fireboy and Watergirl 1-4 (Flash) y 5-6 (HTML5), Gun Mayhem 1-2 y Redux. No están: Bad Ice-Cream (Nitrome),
-Ninja Saga, Pandemic 2, Infectonator, Fancy Pants. Happy Wheels sí, pero su paquete pesa 9,2 GB.
-La lista elegida (54 juegos, ids y grupos) es `scripts/era-flash.json`.
+## 4. El Plants vs. Zombies de Facebook
 
-### Cómo se bajan sin el launcher
+- Fue **Plants vs. Zombies Adventures**: beta cerrada en marzo de 2013, lanzamiento mundial el 20/05/2013, cerrado
+  el **12/10/2014**, con borrado de todos los datos. EA lo presentó como la primera adaptación social de PvZ: un
+  mapa con caminos, ciudades que defender y vecinos.
+  [EA](https://news.ea.com/press-releases/press-releases-details/2013/Plants-vs.-Zombies-Adventures-Launches-Worldwide-on-Facebook/default.aspx),
+  [GeekWire](https://www.geekwire.com/2013/plants-zombies-facebook/),
+  [CNCNZ](https://forums.cncnz.com/topic/18835-plants-vs-zombies-adventures-is-shutting-down-oct-2014/).
+- **No está preservado:** no está en Flashpoint (por título, título alternativo, notas y PopCap: 0), un hilo de
+  2016 de vg-resource no encontró copias, un foro de EA lo da por perdido y el soporte de EA se negó a darlo.
+  [vg-resource](https://archive.vg-resource.com/thread-29235.html),
+  [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-franchise-en/pvz-adventures/10385446).
+- Lo más cercano: **PvZ Road Trip** (fangame que lo recrea, Game Jolt) y **Plot & Rot** (fangame en desarrollo,
+  itch.io). [Road Trip](https://gamejolt.com/games/PvZ-Road-Trip/533116),
+  [Plot & Rot](https://cryptbuild.itch.io/plants-vs-zombies-plot-rot).
+- Otras versiones «distintas» que pueden ser la que recuerda Fran, todas en Flashpoint: **PvZ Online** de Tencent
+  (china, sólo el tutorial sin hackear), **Plants vs. Zombies 2** de xpadian (Flash) y decenas de versiones chinas
+  de 4399 (tanque, voladora, «Dave loco acelerado difícil»).
+- **Falta saber cuál es**: si Fran recuerda un mapa con caminos y vecinos, es Adventures (perdido); si era el PvZ
+  de siempre adentro de una página, es el que ya está (la versión web de PopCap, ahora también en castellano).
+
+## 5. Online y de a varios, hoy
+
+- **FlashPrivateServer** (GlennnM, v5.2.1 del 15/11/2026, activo): rehízo desde cero los servidores que Ninja Kiwi
+  apagó el 29/04/2022: **SAS 3 y SAS 4 cooperativo, BTD 5 cooperativo y desafíos, BTD Battles, Bloons Monkey City y
+  Countersnipe**, con guardado. Se instala reemplazando `resources\app.asar` del Ninja Kiwi Archive (la PC lo tiene).
+  Código de un tercero: la sesión no lo instala, decide Fran. [GitHub](https://github.com/GlennnM/FlashPrivateServer).
+- **Dragon City Legacy Server** (DC-Highs, Rust, activo en octubre de 2026, sin estrellas): servidor del Dragon City
+  Flash original con cuentas, amigos y vecinos y cría andando (60 de 104 comandos); corre en Docker y se juega en el
+  navegador con Ruffle. No trae los archivos del juego: los del paquete de Flashpoint (361 MB, ya bajados) podrían
+  servir. Es un spike: levantarlo en la PC y entrar desde la note.
+  [GitHub](https://github.com/DC-Highs/dc-legacy-private-server-rs).
+- **Empires & Allies** (Facebook, Zynga) tiene revival sin internet de AcidCaos. **Social Empires, Pet Society,
+  Restaurant City, Ninja Saga**: sin revival confiable encontrado.
+  [Raise the Empires](https://www.github.com/AcidCaos/raisetheempires).
+- **Oficiales, online y gratis en Steam**: Galaxy Life, SAS: Zombie Assault 4 (cooperativo), Bloons TD Battles 2
+  (PvP), Learn to Fly 3.
+
+## 6. Conclusion
+
+Todo lo nombrado por Fran que existe preservado está bajado en las dos máquinas, con 15 versiones modificadas
+(premium, trucos, castellano, editor de niveles, modo Insane): 71 entradas en 7 carpetas. Lo que renueva de verdad
+son las versiones oficiales nuevas (Kingdom Rush 5 y 6, Strike Force Heroes 2023, PvZ Replanted, las Legacy
+Collection, los Fireboy a USD 0,99) y los mods de PC de Kingdom Rush y PvZ, que piden el juego de Steam. Lo online
+de Facebook murió salvo Galaxy Life; lo online de Ninja Kiwi vive con FlashPrivateServer, y Dragon City tiene un
+servidor revivido en desarrollo. Decisiones de Fran: qué comprar, si se instala FlashPrivateServer, si se hace el
+spike de Dragon City online y de qué se trataba «Panic Attack».
+
+## 7. Cómo se bajan sin el launcher (lo técnico)
 
 El paquete de cada juego es `<gameId>-<ms de dateAdded>.zip` en `gameDataSources` (medido: 200 con el tamaño
 exacto; con 1 ms más, 404). `scripts/era-flash.py bajar` lo baja, compara el sha256 de la base y marca
-`presentOnDisk` como el launcher; los 12 juegos «legacy» (sin paquete) bajan su .swf principal del htdocs en línea
-de `Server/proxySettings.json`. La sesión no ejecuta Flashpoint ni CLIFp (el clasificador de permisos frena
-correr programas recién bajados): el primer arranque lo hace Fran.
-
-## Conclusion
-
-Lo que la comunidad ya resolvió: los juegos Flash viven en **Flashpoint** (preservación, gratis, offline) y en
-lanzadores oficiales de sus estudios (Ninja Kiwi Archive); los de Facebook murieron salvo **Galaxy Life**, que
-renació en Steam. Kingdom Rush, Zombotron y PvZ tienen versiones nuevas oficiales (Steam, itch.io) que son la
-«nueva vida» que pide Fran. La PC ya tiene Flashpoint Infinity y el Ninja Kiwi Archive: el trabajo es bajar los
-juegos dentro de Flashpoint (la base de la PC dice cuáles están), instalar lo mismo en la notebook y armar la carpeta.
+`presentOnDisk` como el launcher; los juegos «legacy» y las versiones alternativas que no vienen en el paquete bajan
+su `.swf` del htdocs en línea de `Server/proxySettings.json`. Los accesos abren por CLIFp (`play -i <id del juego o
+de su versión>`). La sesión no ejecuta Flashpoint ni CLIFp (el clasificador de permisos frena correr programas
+recién bajados): los abre Fran; el 29/11 abrió uno y anduvo.
