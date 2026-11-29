@@ -17,6 +17,11 @@
   sesión no baja de espejos ni de packs de origen dudoso (regla de seguridad, aunque Fran dijo que no le importa);
   si Fran los baja, los deja en `C:\Games\Isaac-mods\_para-revisar\` de la note y la sesión los revisa (sólo Lua y
   recursos, Defender) y los cataloga. Falta medir en pantalla que EID y el planetario se vean en una partida.
+- **Steam (01:53)**: Fran inició sesión en la note con la cuenta `fransalomone8`; su biblioteca tiene 10 juegos y
+  **no tiene Isaac**, así que el Workshop no le baja nada. Para la danza y el POG hace falta una cuenta con *The
+  Binding of Isaac: Rebirth* (USD 14,99 en Steam AR al 2026-11-29, sin descuento; con el juego base alcanza para
+  bajar mods del Workshop): o la compra Fran (con su sí), o la otra cuenta de la casa (la de la PC) si lo tiene.
+  Joaqui está jugando Isaac en la PC: allá no se toca nada hasta que termine.
 
 ## Lo anterior (2026-11-29, sesión «instalá el Isaac en la note y la PC»)
 
