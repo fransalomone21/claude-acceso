@@ -119,8 +119,9 @@ def entradas(cat, slugs, con_locales):
     es = []
     for s in slugs:
         v, p = cat["versiones"][s], cat["proyectos"][s]
+        # tipo: mod, shader o resourcepack -- la instancia lo guarda en mods/, shaderpacks/ o resourcepacks/ (2026-11-29)
         es.append({"slug": s, "nombre": p["titulo"], "archivo": v["archivo"], "sha1": v["sha1"], "url": v["url"],
-                   "lado": p["lado"], "bytes": v["bytes"]})
+                   "lado": p["lado"], "bytes": v["bytes"], "tipo": p.get("tipo", "mod")})
     if con_locales:
         for archivo, l in sorted(locales().items()):
             es.append({"slug": "local:" + archivo, "nombre": archivo, "archivo": archivo, "sha1": l["sha1"],
@@ -241,7 +242,7 @@ def probar(es, log, tope=TOPE_PRUEBA_S):
     return False, motivo
 
 
-def publicar(nombre, combo, es, log):
+def publicar(nombre, combo, es, log, shader_defecto=None):
     """Escribe lista.json de forma atomica. El server de la tienda se pone al dia al prenderlo (sincronizar_server),
     asi publicar con el server andando no le saca los mods de abajo."""
     os.makedirs(os.path.join(PUBLICADO, "archivos"), exist_ok=True)
@@ -252,6 +253,8 @@ def publicar(nombre, combo, es, log):
            "cargador": CARGADOR, "cargador_version": P["cargador_version"], "mods": es}
     if NEOFORGE:
         doc["neoforge"] = NEOFORGE   # lo que leia la version de antes
+    if shader_defecto:   # el shader que la instancia prende la primera vez (sincronizar.ps1)
+        doc["shader_defecto"] = shader_defecto
     tmp = os.path.join(PUBLICADO, "lista.json.tmp")
     json.dump(doc, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     os.replace(tmp, os.path.join(PUBLICADO, "lista.json"))
@@ -316,7 +319,8 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
     if not ok:
         log("NO SE PUBLICA: el server de prueba no arranco")
         return {"ok": False, "motivo": motivo, "segundos": time.time() - t0}
-    publicar(nombre or n, combo, es, log)
+    sh = next((x.get("shader") for x in cur["combos"] if x["id"] == combo), None) if combo else None
+    publicar(nombre or n, combo, es, log, cat["versiones"][sh]["archivo"] if sh in cat["versiones"] else None)
     s = time.time() - t0
     log(f"listo en {s:.0f} s")
     return {"ok": True, "motivo": "", "segundos": s}

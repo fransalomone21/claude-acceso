@@ -1,7 +1,10 @@
-# Pone la carpeta mods de una instancia de Prism IGUAL al pack publicado por la tienda (L1-03, L1-04).
+# Pone la instancia de Prism IGUAL al pack publicado por la tienda (L1-03, L1-04).
 # Prism lo corre antes de abrir el juego (comando previo de la instancia). Compara por SHA-1:
-#   - baja lo que falta o lo que cambio (verifica el SHA-1 de lo bajado);
-#   - lo que sobra va a mods_fuera_de_pack (no se borra).
+#   - mods/: baja lo que falta o lo que cambio (verifica el SHA-1 de lo bajado); lo que sobra va a
+#     mods_fuera_de_pack (no se borra);
+#   - shaderpacks/ y resourcepacks/ (tipo 'shader' y 'resourcepack' del pack, 2026-11-29): baja lo que falta y
+#     NO saca nada (ahi el jugador puede tener lo suyo). La primera vez deja prendido el shader por defecto del pack
+#     (config/iris.properties) y los packs de texturas (options.txt); si el jugador despues los cambia, no se pisan.
 # Si la tienda de la notebook no contesta, avisa y deja jugar con lo que hay.
 param(
     [string]$Pack = "http://10.147.20.2:8765/pack/lista.json",
@@ -18,10 +21,16 @@ try {
     exit 0
 }
 $base = $Pack.Substring(0, $Pack.LastIndexOf('/') + 1)
-New-Item -ItemType Directory -Force $Mods | Out-Null
-$fuera = Join-Path (Split-Path $Mods) "mods_fuera_de_pack"
-$quiero = @{}
-foreach ($m in $lista.mods) { if ($m.lado -ne 'server') { $quiero[$m.archivo] = $m } }
+$mc = Split-Path $Mods
+$carpeta = @{ 'mod' = $Mods; 'shader' = (Join-Path $mc 'shaderpacks'); 'resourcepack' = (Join-Path $mc 'resourcepacks') }
+foreach ($c in $carpeta.Values) { New-Item -ItemType Directory -Force $c | Out-Null }
+$fuera = Join-Path $mc "mods_fuera_de_pack"
+$quiero = @{}; $extras = @()
+foreach ($m in $lista.mods) {
+    if ($m.lado -eq 'server') { continue }
+    $t = if ($m.tipo) { $m.tipo } else { 'mod' }
+    if ($t -eq 'mod') { $quiero[$m.archivo] = $m } else { $extras += $m }
+}
 
 $movidos = 0
 foreach ($f in Get-ChildItem -LiteralPath $Mods -File) {
@@ -32,13 +41,40 @@ foreach ($f in Get-ChildItem -LiteralPath $Mods -File) {
     }
 }
 $bajados = 0; $mal = @()
-foreach ($a in $quiero.Keys) {
-    $m = $quiero[$a]; $dst = Join-Path $Mods $a
+$todos = @($quiero.Values) + $extras
+foreach ($m in $todos) {
+    $t = if ($m.tipo) { $m.tipo } else { 'mod' }
+    $dst = Join-Path $carpeta[$t] $m.archivo
     if ((Test-Path -LiteralPath $dst) -and ((Get-FileHash -LiteralPath $dst -Algorithm SHA1).Hash -eq $m.sha1.ToUpper())) { continue }
     $url = if ($m.url -match '^https?://') { $m.url } else { $base + $m.url }
-    try { $wc.DownloadFile($url, "$dst.part"); Move-Item -LiteralPath "$dst.part" -Destination $dst -Force } catch { $mal += "$a (no bajo: $($_.Exception.Message))"; continue }
-    if ((Get-FileHash -LiteralPath $dst -Algorithm SHA1).Hash -ne $m.sha1.ToUpper()) { Remove-Item -LiteralPath $dst; $mal += "$a (SHA-1 distinto)" } else { $bajados++ }
+    try { $wc.DownloadFile($url, "$dst.part"); Move-Item -LiteralPath "$dst.part" -Destination $dst -Force } catch { $mal += "$($m.archivo) (no bajo: $($_.Exception.Message))"; continue }
+    if ((Get-FileHash -LiteralPath $dst -Algorithm SHA1).Hash -ne $m.sha1.ToUpper()) { Remove-Item -LiteralPath $dst; $mal += "$($m.archivo) (SHA-1 distinto)" } else { $bajados++ }
 }
-Write-Output ("pack '{0}' ({1}): {2} mods de cliente, {3} bajados, {4} apartados a mods_fuera_de_pack" -f $lista.nombre, $lista.publicado, $quiero.Count, $bajados, $movidos)
+
+# El shader por defecto: solo si la instancia nunca eligio uno (no existe iris.properties)
+$iris = Join-Path $mc "config\iris.properties"
+if ($lista.shader_defecto -and -not (Test-Path -LiteralPath $iris)) {
+    New-Item -ItemType Directory -Force (Split-Path $iris) | Out-Null
+    [IO.File]::WriteAllText($iris, "enableShaders=true`r`nshaderPack=$($lista.shader_defecto)`r`n")
+}
+# Los packs de texturas del pack, prendidos una sola vez (se anota cuales ya se prendieron)
+$hechos = Join-Path $mc "tienda-texturas-prendidas.txt"
+$prendidos = if (Test-Path -LiteralPath $hechos) { @(Get-Content -LiteralPath $hechos) } else { @() }
+$nuevos = @($extras | Where-Object { $_.tipo -eq 'resourcepack' -and $prendidos -notcontains $_.archivo })
+$opciones = Join-Path $mc "options.txt"
+if ($nuevos.Count -and (Test-Path -LiteralPath $opciones)) {
+    $lineas = [IO.File]::ReadAllLines($opciones)
+    for ($i = 0; $i -lt $lineas.Count; $i++) {
+        if ($lineas[$i] -like 'resourcePacks:*') {
+            $lst = @($lineas[$i].Substring(14) | ConvertFrom-Json)
+            foreach ($n in $nuevos) { if ($lst -notcontains "file/$($n.archivo)") { $lst += "file/$($n.archivo)" } }
+            $lineas[$i] = 'resourcePacks:' + (ConvertTo-Json -InputObject @($lst) -Compress)
+        }
+    }
+    [IO.File]::WriteAllLines($opciones, $lineas)
+    Add-Content -LiteralPath $hechos -Value ($nuevos | ForEach-Object { $_.archivo })
+}
+
+Write-Output ("pack '{0}' ({1}): {2} mods de cliente, {3} shaders/texturas, {4} bajados, {5} apartados a mods_fuera_de_pack" -f $lista.nombre, $lista.publicado, $quiero.Count, $extras.Count, $bajados, $movidos)
 if ($mal) { Write-Output ("FALTAN: " + ($mal -join ' | ')); exit 1 }
 exit 0

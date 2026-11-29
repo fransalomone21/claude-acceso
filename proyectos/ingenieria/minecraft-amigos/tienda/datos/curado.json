@@ -55,8 +55,13 @@
   "yigd"
  ],
  "deps_faltan": {
-  "irons-spells-n-spellbooks": ["irons-lib"],
-  "adorable-hamster-pets": ["patchouli", "fzzy-config"]
+  "irons-spells-n-spellbooks": [
+   "irons-lib"
+  ],
+  "adorable-hamster-pets": [
+   "patchouli",
+   "fzzy-config"
+  ]
  },
  "extras": [
   {
@@ -319,6 +324,72 @@
   },
   {
    "slug": "lets-do-beachparty"
+  },
+  {
+   "slug": "bosses-of-mass-destruction-forge"
+  },
+  {
+   "slug": "wither-reincarnated"
+  },
+  {
+   "slug": "edf-remastered"
+  },
+  {
+   "slug": "ender-zoology"
+  },
+  {
+   "slug": "luminous-monsters"
+  },
+  {
+   "slug": "undead-unleashed"
+  },
+  {
+   "slug": "when-dungeons-arise-seven-seas"
+  },
+  {
+   "slug": "mss-moogs-soaring-structures"
+  },
+  {
+   "slug": "sound-physics-remastered"
+  },
+  {
+   "slug": "ambientsounds"
+  },
+  {
+   "slug": "sound"
+  },
+  {
+   "slug": "subtle-effects"
+  },
+  {
+   "slug": "particle-interactions"
+  },
+  {
+   "slug": "make_bubbles_pop"
+  },
+  {
+   "slug": "complementary-reimagined",
+   "tipo": "shader"
+  },
+  {
+   "slug": "complementary-unbound",
+   "tipo": "shader"
+  },
+  {
+   "slug": "bsl-shaders",
+   "tipo": "shader"
+  },
+  {
+   "slug": "makeup-ultra-fast-shaders",
+   "tipo": "shader"
+  },
+  {
+   "slug": "photon-shader",
+   "tipo": "shader"
+  },
+  {
+   "slug": "fresh-animations",
+   "tipo": "resourcepack"
   }
  ],
  "familias": {
@@ -1260,6 +1331,116 @@
     "lets-do-beachparty"
    ],
    "desc": "Reposeras, sombrillas, tablas de surf y tragos de playa para la base de verano."
+  },
+  {
+   "id": "bomd",
+   "nombre": "Bosses of Mass Destruction",
+   "familia": "jefes",
+   "sub": "jefes",
+   "mods": [
+    "bosses-of-mass-destruction-forge"
+   ],
+   "desc": "Cuatro jefes con su propia guarida (el Lich en la nieve, el Obsidilith, el Gauntlet en el Nether y la Void Blossom en las cuevas). Pelean con patrones que se aprenden: difíciles, pero se esquivan; no te matan de un golpe."
+  },
+  {
+   "id": "jefes-de-siempre",
+   "nombre": "El Wither y el Dragón, más bravos",
+   "familia": "jefes",
+   "sub": "jefes",
+   "mods": [
+    "wither-reincarnated",
+    "edf-remastered"
+   ],
+   "desc": "Los dos jefes del juego con ataques y fases nuevas, para que el final no sea un trámite cuando ya tienen armadura de mods."
+  },
+  {
+   "id": "ender-zoology",
+   "nombre": "Ender Zoology",
+   "familia": "jefes",
+   "sub": "enemigos",
+   "mods": [
+    "ender-zoology"
+   ],
+   "desc": "Enemigos con cara de Minecraft de siempre: el creeper que te teletransporta, el zombi sin cabeza, el lobo del Wither, el enderminy. Suben la dificultad de noche sin romper el juego."
+  },
+  {
+   "id": "luminous",
+   "nombre": "Luminous: Monsters",
+   "familia": "jefes",
+   "sub": "enemigos",
+   "mods": [
+    "luminous-monsters"
+   ],
+   "desc": "Dieciséis variantes de zombis y esqueletos según el bioma (del desierto, de la nieve, de la jungla), cada una con su truco. Más variedad de noche, misma estética."
+  },
+  {
+   "id": "no-muertos",
+   "nombre": "Undead Unleashed",
+   "familia": "jefes",
+   "sub": "enemigos",
+   "mods": [
+    "undead-unleashed"
+   ],
+   "desc": "No muertos de fantasía con habilidades propias y un par de jefes en ruinas: un escalón más duro que los de siempre, para cuando ya tienen hierro."
+  },
+  {
+   "id": "barcos-islas",
+   "nombre": "Barcos y islas en el cielo",
+   "familia": "estructuras",
+   "sub": "sueltas",
+   "mods": [
+    "when-dungeons-arise-seven-seas",
+    "mss-moogs-soaring-structures"
+   ],
+   "desc": "Barcos enormes navegando el mar (con piratas y botín) e islas flotantes estilo Minecraft llenas de cofres. Para salir a explorar con el bote o con la élitra."
+  },
+  {
+   "id": "sonido",
+   "nombre": "Sonido de verdad",
+   "familia": "mundo",
+   "sub": "ambiente",
+   "mods": [
+    "sound-physics-remastered",
+    "ambientsounds",
+    "sound"
+   ],
+   "desc": "Las cuevas hacen eco, el sonido se apaga detrás de una pared, el bosque tiene pájaros y el viento sopla en la montaña. Todo con sonidos que parecen del juego original."
+  },
+  {
+   "id": "particulas",
+   "nombre": "Detalles que se mueven",
+   "familia": "mundo",
+   "sub": "ambiente",
+   "mods": [
+    "subtle-effects",
+    "particle-interactions",
+    "make_bubbles_pop"
+   ],
+   "desc": "Polvo en las cuevas, chispas en las fogatas, luciérnagas, burbujas que suben y revientan, partículas al poner bloques. Chiquito, pero el mundo se siente vivo."
+  },
+  {
+   "id": "shaders",
+   "nombre": "Shaders",
+   "familia": "mundo",
+   "sub": "shaders",
+   "mods": [
+    "complementary-reimagined",
+    "complementary-unbound",
+    "bsl-shaders",
+    "makeup-ultra-fast-shaders",
+    "photon-shader"
+   ],
+   "desc": "Cinco shaders para elegir en Opciones > Shaders (tecla K): Complementary Reimagined viene prendido (lindo y liviano), Unbound y Photon para la PC, MakeUp si una compu va lenta."
+  },
+  {
+   "id": "animaciones",
+   "nombre": "Fresh Animations",
+   "familia": "mundo",
+   "sub": "shaders",
+   "mods": [
+    "fresh-animations"
+   ],
+   "desc": "Los bichos de siempre se mueven con animaciones nuevas (parpadean, giran la cabeza, caminan mejor) sin cambiar cómo se ven. Es un pack de texturas: viene prendido."
   }
  ],
  "combos": [
@@ -1384,6 +1565,112 @@
     "macaw",
     "ayudas"
    ]
+  },
+  {
+   "id": "todo",
+   "nombre": "Todo (Apretuno)",
+   "desc": "Todo lo de la tienda que se lleva bien entre sí: las dimensiones (cielo, subsuelo, colmena, la oscura, Eternal Starlight y el espacio con cohetes), estructuras por todos lados, jefes y enemigos más bravos pero justos, bichos, comida, Create, sonido de cuevas y shaders. Lo que se pisa quedó afuera. Pide una compu fuerte.",
+   "cartas": [
+    "aether",
+    "deep-aether",
+    "undergarden",
+    "deeper-and-darker",
+    "bumblezone",
+    "eternal-starlight",
+    "nullscape",
+    "ad-astra",
+    "espacio-extra",
+    "yung",
+    "dungeons-taverns",
+    "yung-mas",
+    "aldeas",
+    "ribbits",
+    "guardias",
+    "moogs",
+    "structory",
+    "mas-estructuras",
+    "trek",
+    "arqueologia",
+    "dungeons-arise",
+    "lootr",
+    "aventura-extra",
+    "nether-renovado",
+    "cementerio",
+    "cataclysm",
+    "mowzies",
+    "legendarios",
+    "mutantes",
+    "aquamirae",
+    "illagers",
+    "friends-foes",
+    "naturalist",
+    "critters",
+    "spawn",
+    "acuaticos",
+    "species",
+    "variantes",
+    "creepers",
+    "endermen",
+    "dragones",
+    "hamsters",
+    "conejos-mascota",
+    "conejos-estaciones",
+    "conejos-pascua",
+    "conejos-elegantes",
+    "netherite-avanzada",
+    "espadas",
+    "armaduras",
+    "artefactos",
+    "mochilas",
+    "brujula",
+    "ranuras",
+    "create",
+    "create-mas",
+    "jetpack",
+    "aviones",
+    "ayudas",
+    "almacenamiento",
+    "hornos",
+    "biomas",
+    "terralith",
+    "tectonic",
+    "cuevas-yung",
+    "galosphere",
+    "comida",
+    "mas-delight",
+    "granja",
+    "decoracion",
+    "macaw",
+    "twigs",
+    "supplementaries",
+    "camara",
+    "instrumentos",
+    "playa",
+    "bomd",
+    "jefes-de-siempre",
+    "ender-zoology",
+    "luminous",
+    "no-muertos",
+    "barcos-islas",
+    "sonido",
+    "particulas",
+    "shaders",
+    "animaciones"
+   ],
+   "fuera": {
+    "tabernas": "Dungeons and Taverns entero rehace fortalezas, templos de jungla y monumentos, que ya rehace YUNG: dos fortalezas compiten y el ojo de ender puede llevar a la que no es",
+    "repurposed": "Repurposed Structures suma variantes de lo mismo que YUNG; con todo lo demas, el mapa queda saturado de estructuras",
+    "towns-and-towers": "Towns and Towers y CTOV rehacen las aldeas los dos: queda CTOV, que es la mas completa",
+    "bop": "demasiados mods de biomas juntos diluyen cada uno: quedan Terralith + Tectonic (el terreno, con bloques de siempre) y Oh The Biomes We've Gone (el contenido)",
+    "regiones": "idem biomas",
+    "natures-spirit": "idem biomas",
+    "promenade": "idem biomas",
+    "ecologics": "idem biomas",
+    "incendium": "Incendium rehace los biomas del Nether entero y choca con los del Nether de Oh The Biomes We've Gone y Eternal Nether",
+    "combate": "Better Combat cambia como se pelea: deja de sentirse Minecraft",
+    "hechizos": "Iron's Spells es un sistema de magia entero: complejo para jugar de a dos sin leer"
+   },
+   "shader": "complementary-reimagined"
   }
  ],
  "subfamilias": {
@@ -1423,7 +1710,9 @@
   },
   "mundo": {
    "biomas": "Biomas nuevos",
-   "terreno": "Terreno y cuevas"
+   "terreno": "Terreno y cuevas",
+   "ambiente": "Sonido y ambiente",
+   "shaders": "Shaders y texturas"
   },
   "vida": {
    "cocina": "Cocina y granja",

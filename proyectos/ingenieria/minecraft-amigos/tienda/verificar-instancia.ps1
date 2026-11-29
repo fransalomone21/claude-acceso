@@ -9,7 +9,7 @@ try {
     $lista = [Text.Encoding]::UTF8.GetString($wc.DownloadData($Pack)) | ConvertFrom-Json
 } catch { "NO SE PUDO LEER EL PACK ($Pack): $($_.Exception.Message)"; exit 2 }
 if (-not $lista.mods) { "EL PACK NO TRAE MODS: no se puede verificar"; exit 2 }
-$quiero = @{}; foreach ($m in $lista.mods) { if ($m.lado -ne 'server') { $quiero[$m.archivo] = $m.sha1.ToUpper() } }
+$quiero = @{}; foreach ($m in $lista.mods) { if ($m.lado -ne 'server' -and (-not $m.tipo -or $m.tipo -eq 'mod')) { $quiero[$m.archivo] = $m.sha1.ToUpper() } }
 $hay = @{}; foreach ($f in Get-ChildItem -LiteralPath $Mods -File) { $hay[$f.Name] = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA1).Hash }
 $demas = @($hay.Keys | Where-Object { -not $quiero.ContainsKey($_) })
 $faltan = @($quiero.Keys | Where-Object { -not $hay.ContainsKey($_) })

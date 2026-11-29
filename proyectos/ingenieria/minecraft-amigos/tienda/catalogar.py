@@ -130,6 +130,10 @@ def main():
         visto.add(slug)
         if slug in cat["proyectos"] and cat["proyectos"][slug].get("origen") == ORIGEN_BASE:
             continue
+        # lo que ya esta resuelto no se vuelve a pedir (2026-11-29: re-pedir los ~100 extras uno por uno tardaba
+        # minutos y ademas movia versiones ya probadas); para traer versiones nuevas esta --ultimas
+        if slug in cat["proyectos"] and slug in cat["versiones"] and not o.ultimas:
+            continue
         p = (M.proyectos([slug]) or [None])[0]
         if not p:
             faltan.append(slug + " (no existe)")

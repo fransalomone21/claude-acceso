@@ -7316,6 +7316,515 @@
    "tipo": "mod",
    "descargas": 1410460,
    "origen": "dependencia"
+  },
+  "bosses-of-mass-destruction-forge": {
+   "id": "hFUzfDsn",
+   "titulo": "Bosses of Mass Destruction Forge",
+   "desc_en": "WIP mod that adds boss fights to Minecraft",
+   "icono": "https://cdn.modrinth.com/data/hFUzfDsn/00d81e9ffe285f0f0a28b08e2ab276d45f6807a9.png",
+   "galeria": [
+    "https://cdn.modrinth.com/data/hFUzfDsn/images/f72d9dc5350d73dbc6e2ad2d3e8f4b518e076314_350.webp",
+    "https://cdn.modrinth.com/data/hFUzfDsn/images/5fc5ed48d64a195160f10aa7b64f85f428cd9b64_350.webp",
+    "https://cdn.modrinth.com/data/hFUzfDsn/images/73cda23cc5e5f56f128d58980f08e1f6ca01eef2_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs",
+    "adventure",
+    "worldgen"
+   ],
+   "tipo": "mod",
+   "descargas": 4768347,
+   "origen": "extra"
+  },
+  "wither-reincarnated": {
+   "id": "YDc8cRWF",
+   "titulo": "Wither: Reincarnated",
+   "desc_en": "A mod that improves Minecraft's lacklustre Wither boss",
+   "icono": "https://cdn.modrinth.com/data/YDc8cRWF/94d29756d58fac4c14313145559f3a82a696ea4d_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/YDc8cRWF/images/2624efe5b00e12d10e35c00bdf525fc1ae1c9c25_350.webp",
+    "https://cdn.modrinth.com/data/YDc8cRWF/images/d24e0f2f3a7a2249822a2200f52a2e1af0d6dee4_350.webp",
+    "https://cdn.modrinth.com/data/YDc8cRWF/images/d6383d680da49ec14fb4f0d0312d2cc5d6d6976f_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 762496,
+   "origen": "extra"
+  },
+  "edf-remastered": {
+   "id": "HQsBdHGd",
+   "titulo": "Ender Dragon Fight Remastered",
+   "desc_en": "A difficulty increase of Minecraft's final boss, with a focus on a somewhat Vanilla feel.",
+   "icono": "https://cdn.modrinth.com/data/HQsBdHGd/285b59efcf0b9cba252b31b6a800afe5cb5113cc_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/HQsBdHGd/images/1c3949002d588509661d3a36803530fcc2f0fb32_350.webp",
+    "https://cdn.modrinth.com/data/HQsBdHGd/images/a4d31f71fe066e513299ad428e7729585de625b4_350.webp"
+   ],
+   "cliente": "optional",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "game-mechanics",
+    "mobs",
+    "magic"
+   ],
+   "tipo": "mod",
+   "descargas": 3124961,
+   "origen": "extra"
+  },
+  "ender-zoology": {
+   "id": "CUQhzQjg",
+   "titulo": "Ender Zoology",
+   "desc_en": "Vanilla themed monsters to add some difficulty to the game. A remake of Ender Zoo.",
+   "icono": "https://cdn.modrinth.com/data/CUQhzQjg/bc15cec43e6ed3f055035cf78f3b38417a67ef5f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/CUQhzQjg/images/2ee64fa68ff9b38e2c5709f6c5ff00712bf74a4e_350.webp",
+    "https://raw.githubusercontent.com/Fuzss/modresources/main/pages/data/enderzoology/strip.png",
+    "https://raw.githubusercontent.com/Fuzss/modresources/main/pages/data/enderzoology/strip.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "mobs",
+    "equipment"
+   ],
+   "tipo": "mod",
+   "descargas": 331762,
+   "origen": "extra"
+  },
+  "luminous-monsters": {
+   "id": "TzC3nDsQ",
+   "titulo": "Luminous: Monsters",
+   "desc_en": "LUMINOUS: Monsters brings 16 new Zombie and Skeleton variants to the base game, each in their own respective environment. All of these variants can be found in my other mods  -LUMINOUS: OVERWORLD and LUMINOUS: NETHER",
+   "icono": "https://cdn.modrinth.com/data/TzC3nDsQ/12ae6ba72e9fdb79203da4c0e9041a71881ce215_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/TzC3nDsQ/images/f66bbc8d4495332b40b0fb4bf96b40955447f8e3_350.webp",
+    "https://cdn.modrinth.com/data/TzC3nDsQ/images/0355e9591fbf1e8e80f78fcf38cc678e2fed11a4_350.webp",
+    "https://cdn.modrinth.com/data/TzC3nDsQ/images/aa2825a054fd71a27420f20944ebfbd2d685392c_350.webp"
+   ],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "adventure",
+    "decoration",
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 124506,
+   "origen": "extra"
+  },
+  "undead-unleashed": {
+   "id": "9kMGkRHe",
+   "titulo": "Undead Unleashed - Continued",
+   "desc_en": "Adds new formidable fantasy-like enemies with unique abilities.",
+   "icono": "https://cdn.modrinth.com/data/9kMGkRHe/30ccb06e51e28bedec66b9bc1e81d495828e83c6_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/9kMGkRHe/images/5b05b39744864062a7415df68f5ea09414fdb6c5_350.webp",
+    "https://cdn.modrinth.com/data/9kMGkRHe/images/fa4d69e549698dc84ee538d9bc8fa31689a20bdb_350.webp",
+    "https://cdn.modrinth.com/data/9kMGkRHe/images/cb4c34d168346e8ee2e37b84c03a15f76a03b916_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "equipment",
+    "mobs",
+    "game-mechanics",
+    "worldgen"
+   ],
+   "tipo": "mod",
+   "descargas": 172156,
+   "origen": "extra"
+  },
+  "when-dungeons-arise-seven-seas": {
+   "id": "ZsrrjDbP",
+   "titulo": "When Dungeons Arise: Seven Seas",
+   "desc_en": "Elegant - and likely hostile - vessels lost in the seven seas...",
+   "icono": "https://cdn.modrinth.com/data/ZsrrjDbP/dde6d034253f027dad87ffb06e2f047b0b5c96a0_96.webp",
+   "galeria": [
+    "https://i.postimg.cc/rmm9g90D/2023-12-24-05-10-11.png",
+    "https://i.postimg.cc/k40f4bGD/2023-12-24-05-20-54.png",
+    "https://i.postimg.cc/65W7nPCf/2023-12-24-04-33-15.png"
+   ],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "adventure",
+    "worldgen",
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 4054285,
+   "origen": "extra"
+  },
+  "mss-moogs-soaring-structures": {
+   "id": "RJCLIx7k",
+   "titulo": "MSS - Moog's Soaring Structures",
+   "desc_en": "Lots of awesome vanilla style floating islands full of loot, mobs and dungeons for you to explore!",
+   "icono": "https://cdn.modrinth.com/data/RJCLIx7k/3714d8b2f318d6cb6a134f4fcaf1b12729c8fc35.gif",
+   "galeria": [
+    "https://cdn.modrinth.com/data/RJCLIx7k/images/4c9403c9548d5d34f14b3d8d7201f6744ff8a93e.webp",
+    "https://cdn.modrinth.com/data/RJCLIx7k/images/a8974e0e1bcc1623cbeb93266a7ba98957b53136_350.webp",
+    "https://cdn.modrinth.com/data/RJCLIx7k/images/b3a37e0808dbeefac8fd485e167afca344129092_350.webp"
+   ],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "adventure",
+    "worldgen",
+    "decoration"
+   ],
+   "tipo": "mod",
+   "descargas": 3760107,
+   "origen": "extra"
+  },
+  "ambientsounds": {
+   "id": "fM515JnW",
+   "titulo": "AmbientSounds",
+   "desc_en": "#listentonature",
+   "icono": "https://cdn.modrinth.com/data/fM515JnW/9a8eca9c055ec1dd753a7209210fcb22a2d40ff7_96.webp",
+   "galeria": [
+    "https://i.imgur.com/g2vJewK.png"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "decoration"
+   ],
+   "tipo": "mod",
+   "descargas": 42038390,
+   "origen": "extra"
+  },
+  "sound": {
+   "id": "ZouiUX7t",
+   "titulo": "Sounds",
+   "desc_en": "It's what it says on the tin. A complete upgrade to Minecraft's SFX with over 170 new sound effects for UIs, items, blocks and more.",
+   "icono": "https://cdn.modrinth.com/data/ZouiUX7t/b6ae84ea14654245f58856722473afeddf72360c_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/ZouiUX7t/images/a5b5f083b86a662bda4031e00778933fc1cbc8c1_350.webp",
+    "https://cdn.modrinth.com/data/ZouiUX7t/images/1e6b01c27e463a9ab8c4ec1306a9820eece3cd3b_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "game-mechanics",
+    "utility",
+    "social"
+   ],
+   "tipo": "mod",
+   "descargas": 20322535,
+   "origen": "extra"
+  },
+  "subtle-effects": {
+   "id": "4q8UOK1d",
+   "titulo": "Subtle Effects",
+   "desc_en": "Adding many new subtle details through particles and a few sounds",
+   "icono": "https://cdn.modrinth.com/data/4q8UOK1d/8a5d3febe9a9badba435a3f66a49668d04ada01f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/4q8UOK1d/images/e1c7495140bc8254b2909d75b22c7251c8d49c4f_350.webp",
+    "https://cdn.modrinth.com/data/4q8UOK1d/images/1c367455f07b01c39b21f9da373390a17ffb83a7_350.webp",
+    "https://cdn.modrinth.com/data/4q8UOK1d/images/26afc1fc31f28c4d3ebe83090c5c1f8a04f30548_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "decoration",
+    "game-mechanics"
+   ],
+   "tipo": "mod",
+   "descargas": 13322299,
+   "origen": "extra"
+  },
+  "particle-interactions": {
+   "id": "xFCYuAs8",
+   "titulo": "Particle Interactions",
+   "desc_en": "Adds particles to more interactions in the game, such as placing blocks or stripping logs. Fully configurable and client side!",
+   "icono": "https://cdn.modrinth.com/data/xFCYuAs8/0e7703bd98984c69352147bebbaf11b2e24f8070_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/xFCYuAs8/images/97013617278ffb2639ca5230ccc22d7235258fe0.gif",
+    "https://cdn.modrinth.com/data/xFCYuAs8/images/49acec4008d755fedbc2d1bb0ed7152f63611436.gif",
+    "https://cdn.modrinth.com/data/xFCYuAs8/images/2373b3907330747058b6814734e84d78b8300f3c.gif"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "game-mechanics",
+    "decoration"
+   ],
+   "tipo": "mod",
+   "descargas": 2900840,
+   "origen": "extra"
+  },
+  "make_bubbles_pop": {
+   "id": "gPCdW0Wr",
+   "titulo": "Make Bubbles Pop",
+   "desc_en": "Client-side mod that makes bubble particles pop and lets them rise realistically to the water surface.",
+   "icono": "https://cdn.modrinth.com/data/gPCdW0Wr/4616c50230e3e716f02127a0e74f250470a07e85.png",
+   "galeria": [
+    "https://cdn.modrinth.com/data/gPCdW0Wr/images/79a06ceb27fa2ee3a11574e264cc2c127677f909_350.webp",
+    "https://cdn.modrinth.com/data/gPCdW0Wr/images/1620e55de2f2e5b20232ad1dc43dc1828c312245_350.webp",
+    "https://cdn.modrinth.com/data/gPCdW0Wr/images/1a62b2137d2d074db144fc50e56da6027e521252_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "adventure",
+    "decoration"
+   ],
+   "tipo": "mod",
+   "descargas": 14102694,
+   "origen": "extra"
+  },
+  "complementary-reimagined": {
+   "id": "HVnmMxH1",
+   "titulo": "Complementary Shaders - Reimagined",
+   "desc_en": "Preserving the elements of Minecraft with exceptional quality, detail, and performance.",
+   "icono": "https://cdn.modrinth.com/data/HVnmMxH1/79cb7c8123bbc54945305b2ebad6b8881efdf5f8_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/HVnmMxH1/images/111e76bfa966c68b3581a93f7322588e642ce4db_350.webp",
+    "https://cdn.modrinth.com/data/HVnmMxH1/images/c1fd55beeeec594e47db67251498ba6a9effc625_350.webp",
+    "https://cdn.modrinth.com/data/HVnmMxH1/images/3313649b8546f22a4111f40ab01318773ebcc997_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "colored-lighting",
+    "vanilla-like",
+    "atmosphere",
+    "bloom",
+    "cartoon",
+    "fantasy",
+    "foliage",
+    "high",
+    "low",
+    "medium",
+    "pbr",
+    "potato",
+    "reflections",
+    "shadows"
+   ],
+   "tipo": "shader",
+   "descargas": 74380210,
+   "origen": "extra"
+  },
+  "complementary-unbound": {
+   "id": "R6NEzAwj",
+   "titulo": "Complementary Shaders - Unbound",
+   "desc_en": "Transforming the visuals of Minecraft with exceptional quality, detail, and performance.",
+   "icono": "https://cdn.modrinth.com/data/R6NEzAwj/c85ce4049aac76360d2cd24fd9a7003de01ef312_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/R6NEzAwj/images/a5a420ab1668bcfe47a76a812eede7056c45fe31_350.webp",
+    "https://cdn.modrinth.com/data/R6NEzAwj/images/0d56b4e3411149fe19d3a45c0105072c18674960_350.webp",
+    "https://cdn.modrinth.com/data/R6NEzAwj/images/3313649b8546f22a4111f40ab01318773ebcc997_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "colored-lighting",
+    "fantasy",
+    "atmosphere",
+    "bloom",
+    "cartoon",
+    "foliage",
+    "high",
+    "low",
+    "medium",
+    "pbr",
+    "potato",
+    "reflections",
+    "semi-realistic",
+    "shadows"
+   ],
+   "tipo": "shader",
+   "descargas": 48607812,
+   "origen": "extra"
+  },
+  "bsl-shaders": {
+   "id": "Q1vvjJYV",
+   "titulo": "BSL Shaders",
+   "desc_en": "Shaderpack for Minecraft: Java Edition. It's bright, colorful, and distinct.",
+   "icono": "https://cdn.modrinth.com/data/Q1vvjJYV/2a611a3cb434fb52fb81fa5dace13c5d8b67e55d_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/Q1vvjJYV/images/40b899ae09647c98722d67bb2288f790ae28b4fc_350.webp",
+    "https://cdn.modrinth.com/data/Q1vvjJYV/images/f5b5407d8a034c32fb9ab21fd000320413cf18bc_350.webp",
+    "https://cdn.modrinth.com/data/Q1vvjJYV/images/783089c26adfe2abf523780740859ead70a409e1_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "bloom",
+    "cartoon",
+    "low",
+    "atmosphere",
+    "colored-lighting",
+    "foliage",
+    "pbr",
+    "reflections",
+    "shadows"
+   ],
+   "tipo": "shader",
+   "descargas": 32513804,
+   "origen": "extra"
+  },
+  "makeup-ultra-fast-shaders": {
+   "id": "izsIPI7a",
+   "titulo": "MakeUp - Ultra Fast",
+   "desc_en": "MakeUp aims to provide the best quality / performance ratio, building a shader that can be adapted to anyone's resources.",
+   "icono": "https://cdn.modrinth.com/data/izsIPI7a/a08432baa86b8ffd58c08f4b3a001ef976ff764d_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/izsIPI7a/images/97776ad4f19f734243dbb301feaf81c327bae96b_350.webp",
+    "https://cdn.modrinth.com/data/izsIPI7a/images/732391d62be670e515230820ef596bc0df5549d4_350.webp",
+    "https://cdn.modrinth.com/data/izsIPI7a/images/eb2673d1b6d4976537f9c615c476b3f541de37ad_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "potato",
+    "semi-realistic",
+    "shadows",
+    "atmosphere",
+    "bloom",
+    "fantasy",
+    "foliage",
+    "low",
+    "medium",
+    "reflections"
+   ],
+   "tipo": "shader",
+   "descargas": 14680348,
+   "origen": "extra"
+  },
+  "photon-shader": {
+   "id": "lLqFfGNs",
+   "titulo": "Photon Shaders",
+   "desc_en": "A gameplay-focused shader pack with a semi-realistic style",
+   "icono": "https://cdn.modrinth.com/data/lLqFfGNs/39cb5f12e7dcc68d6cb666f225fcb2b801dd70fb_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/lLqFfGNs/images/a7205115d731077733ab5cdcc639e5531f2dee12_350.webp",
+    "https://cdn.modrinth.com/data/lLqFfGNs/images/8d5657f12c52084d64e2edccc4dfc0b6083b127f_350.webp",
+    "https://cdn.modrinth.com/data/lLqFfGNs/images/8a49aee290d514af8936e3afb456838573d75fea_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "atmosphere",
+    "colored-lighting",
+    "semi-realistic",
+    "bloom",
+    "foliage",
+    "high",
+    "low",
+    "medium",
+    "pbr",
+    "reflections",
+    "shadows"
+   ],
+   "tipo": "shader",
+   "descargas": 29842713,
+   "origen": "extra"
+  },
+  "fresh-animations": {
+   "id": "50dA9Sha",
+   "titulo": "Fresh Animations",
+   "desc_en": "Make your game like the trailers! Dynamic animated entities to freshen your Minecraft experience.",
+   "icono": "https://cdn.modrinth.com/data/50dA9Sha/3132c10e9e3c73fde9799720fd3da5561071708c_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/50dA9Sha/images/26e5c0a8a65d421b1111e2c68880f1d657fdc920_350.webp",
+    "https://cdn.modrinth.com/data/50dA9Sha/images/d0ce060b291238de7a230b89dd1cc6e7c7f40b00_350.webp",
+    "https://cdn.modrinth.com/data/50dA9Sha/images/2b827c8946f2bf098aefe635da69a6ac5ebf4051_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "unsupported",
+   "lado": "client",
+   "categorias": [
+    "entities",
+    "tweaks",
+    "vanilla-like",
+    "16x",
+    "models",
+    "realistic"
+   ],
+   "tipo": "resourcepack",
+   "descargas": 53280227,
+   "origen": "extra"
+  },
+  "cerbons-api": {
+   "id": "GkIc6rRo",
+   "titulo": "CERBON's API",
+   "desc_en": "A library mod for CERBON's Minecraft Mods",
+   "icono": "https://cdn.modrinth.com/data/GkIc6rRo/b385e9c24d6bf4bf5d5f84e8748b33afcf9112ad_96.webp",
+   "galeria": [],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "library"
+   ],
+   "tipo": "mod",
+   "descargas": 4326872,
+   "origen": "dependencia"
+  },
+  "creativecore": {
+   "id": "OsZiaDHq",
+   "titulo": "CreativeCore",
+   "desc_en": "A core mod",
+   "icono": "https://cdn.modrinth.com/data/OsZiaDHq/4953ecd3c0c8b185b2a56d64cdb104b03f3e5038_96.webp",
+   "galeria": [
+    "https://i.imgur.com/g2vJewK.png"
+   ],
+   "cliente": "required",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "library"
+   ],
+   "tipo": "mod",
+   "descargas": 56870635,
+   "origen": "dependencia"
+  },
+  "mru": {
+   "id": "SNVQ2c0g",
+   "titulo": "MRU",
+   "desc_en": "A library mod used by Cassian and IMB11's mods to function.",
+   "icono": "https://cdn.modrinth.com/data/SNVQ2c0g/82339bfc8a0a3a6a3c376f5c29555a378379cfa0_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/SNVQ2c0g/images/4fdb11505132aa9a50cb4ca340aa98848963df0c.gif"
+   ],
+   "cliente": "optional",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "library"
+   ],
+   "tipo": "mod",
+   "descargas": 22304477,
+   "origen": "dependencia"
   }
  },
  "versiones": {
@@ -11260,6 +11769,245 @@
    "sha1": "de1eda4fd210ac622ef8df8e3245366ca0da5491",
    "sha512": "48d6996d935be45c6da1013a493559fcc781d994662e4d51b8bf2086ae77e80f92831b885c5f413fd2640bad15b32abd935af327daabc9e8497dae1ec12027ed",
    "bytes": 490515,
+   "deps": []
+  },
+  "bosses-of-mass-destruction-forge": {
+   "version_id": "snhDYBxP",
+   "version": "1.3.3",
+   "archivo": "BOMD-NeoForge-1.21-1.3.3.jar",
+   "url": "https://cdn.modrinth.com/data/hFUzfDsn/versions/snhDYBxP/BOMD-NeoForge-1.21-1.3.3.jar",
+   "sha1": "446ff63afb858ad49149d24b72541739de83d38d",
+   "sha512": "29a35ed7ce6d0832614b526295f33c3b92a136c1c235ccea3ce0312543e05ee7353d22e4814cbad884824e4381d32a7835e73d72d06c0fed53a9f5fc6b275951",
+   "bytes": 1952017,
+   "deps": [
+    "geckolib",
+    "cloth-config",
+    "cerbons-api"
+   ]
+  },
+  "wither-reincarnated": {
+   "version_id": "6d4I4VPO",
+   "version": "1.0.5",
+   "archivo": "witherreincarnated-1.21.1-1.0.5.jar",
+   "url": "https://cdn.modrinth.com/data/YDc8cRWF/versions/6d4I4VPO/witherreincarnated-1.21.1-1.0.5.jar",
+   "sha1": "7d5b44a8ec9e6c4f4624382e3a804b32160450de",
+   "sha512": "7341fb6914bb9a922993c4481fbae966d9ed0321c8e625fd67fd626795c61ad989204abcdc1acafe983dea49084ae1e0772359fa6d4e7aedbe2e4ecd5539c622",
+   "bytes": 12616597,
+   "deps": []
+  },
+  "edf-remastered": {
+   "version_id": "5OYoqItD",
+   "version": "5.0.2+mod",
+   "archivo": "edf-remastered-5.0.2.jar",
+   "url": "https://cdn.modrinth.com/data/HQsBdHGd/versions/5OYoqItD/edf-remastered-5.0.2.jar",
+   "sha1": "01badac01410bca4624fed803d9c777a43162c3d",
+   "sha512": "4bb2774e373e9a6c744f9226c48a29e10a602a06a48bc739f6e703176833c75b7e35f4c5a59cf16a3c3598fed7800d782c93a19ff1be1cf628336e2fcc0e3bf4",
+   "bytes": 6841557,
+   "deps": []
+  },
+  "ender-zoology": {
+   "version_id": "OR1IjCku",
+   "version": "v21.1.4-1.21.1-NeoForge",
+   "archivo": "EnderZoology-v21.1.4-1.21.1-NeoForge.jar",
+   "url": "https://cdn.modrinth.com/data/CUQhzQjg/versions/OR1IjCku/EnderZoology-v21.1.4-1.21.1-NeoForge.jar",
+   "sha1": "1de45da2fb7672d3b6f9313082c237546cdf7f3b",
+   "sha512": "d89775f61996520bd28df05b845714ac3b038041022995dbb56cdb4c42675056950285f187fb71e504d8dd579c015c3fb06cd541e3183f84c4927173bedc2a32",
+   "bytes": 540579,
+   "deps": [
+    "puzzles-lib"
+   ]
+  },
+  "luminous-monsters": {
+   "version_id": "eRQ6VuD1",
+   "version": "1.3.1",
+   "archivo": "Luminous Monsters V1.3.1 - NeoForge 1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/TzC3nDsQ/versions/eRQ6VuD1/Luminous%20Monsters%20V1.3.1%20-%20NeoForge%201.21.1.jar",
+   "sha1": "9ca7084ccee2ac875da37815fb10cd94359659ff",
+   "sha512": "73dff1ff8ae2e52e5bdad09533373903d779d63ab04a5b169b818a046d5e0ecf628a273900a22a94dab60f2641d980aa82aa1c91c52b2c4e0c34a551454115fe",
+   "bytes": 2843326,
+   "deps": []
+  },
+  "undead-unleashed": {
+   "version_id": "Y7ldRTTu",
+   "version": "2.0.6-hotfix",
+   "archivo": "undead_unleashed-2.0.6-hotfix-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/9kMGkRHe/versions/Y7ldRTTu/undead_unleashed-2.0.6-hotfix-neoforge-1.21.1.jar",
+   "sha1": "7bc796a3e63fe07a7a7a9de254db0595561cebc0",
+   "sha512": "52242f17a8bc77c70b2e60e3e0446ce80d212204024fafaad6475eb67bf3404e9358846079a7f8f7e716be82c2f08127ea1c584a86990b8374cb529956a91dc2",
+   "bytes": 932320,
+   "deps": []
+  },
+  "when-dungeons-arise-seven-seas": {
+   "version_id": "erk04BGa",
+   "version": "1.0.4",
+   "archivo": "DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/ZsrrjDbP/versions/erk04BGa/DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar",
+   "sha1": "ac9edb266a1360e9e4c80ed0b2f931f1505307eb",
+   "sha512": "14c9a833f85e343561547a5efb44a7f275b4e3fa97294ca36628c54b990a3634fb0df1223a127a02b5bdc5b113dfbfca46d76906b0efa3e797f0622cc14d3b50",
+   "bytes": 244981,
+   "deps": []
+  },
+  "mss-moogs-soaring-structures": {
+   "version_id": "O20bIWkj",
+   "version": "2.2.0",
+   "archivo": "MoogsSoaringStructures-universal-1.21-2.2.0.jar",
+   "url": "https://cdn.modrinth.com/data/RJCLIx7k/versions/O20bIWkj/MoogsSoaringStructures-universal-1.21-2.2.0.jar",
+   "sha1": "1284c673b46a50b0557c2c018f677323484665f6",
+   "sha512": "1460cbb932e8f39c00bc7f980322696107c965094e00b9a05aa6b4ce6bc9babff5c3444b2135b8a6e7b88285dabbe3426cc4780fd1e3a8b64cc1b2cd8adb9dca",
+   "bytes": 5022443,
+   "deps": [
+    "moogs-structure-lib"
+   ]
+  },
+  "ambientsounds": {
+   "version_id": "WGalCQAo",
+   "version": "6.3.11",
+   "archivo": "AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/fM515JnW/versions/WGalCQAo/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
+   "sha1": "9762244f9c116c85a6af3469da686650ed455bb1",
+   "sha512": "1e615137f1e4d4e2cd0f366560922304f6d96ce7a73e9e55bae2572a1f03916efccc633b249026826471162d498a2eecba10b712f20ecfd540cb818915d8e227",
+   "bytes": 84815086,
+   "deps": [
+    "creativecore"
+   ]
+  },
+  "sound": {
+   "version_id": "kti7i9SG",
+   "version": "2.4.22+lts+1.21.1-neoforge",
+   "archivo": "sounds-2.4.22+lts+1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/ZouiUX7t/versions/kti7i9SG/sounds-2.4.22%2Blts%2B1.21.1-neoforge.jar",
+   "sha1": "cbfa42a31515e1bac4bafcdd974fbba29b7d106a",
+   "sha512": "0dbfe1cd74be45241c5e95354e6466af10cb50ce780d87672337bd4de03fa708dc56eb013040bb2a02a941cf19b2b282385c6a5305695a4de3534627c645f053",
+   "bytes": 8732437,
+   "deps": [
+    "yacl",
+    "mru"
+   ]
+  },
+  "subtle-effects": {
+   "version_id": "1Cj3QYAu",
+   "version": "1.15.3",
+   "archivo": "SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+   "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1Cj3QYAu/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+   "sha1": "886b352836f2453ed73e6b7b3142fdf34a6cdd72",
+   "sha512": "cdd70d36cd2837cf97b61c276b085d1517e3a4c04e495aa0da7f48af989900853f6e8ac248351d78b062bd08be7cbabc0826299e5d3afa44d94f38dc4cb83b53",
+   "bytes": 3477966,
+   "deps": [
+    "fzzy-config"
+   ]
+  },
+  "particle-interactions": {
+   "version_id": "Js4y2r4d",
+   "version": "0.4.1",
+   "archivo": "eg_particle_interactions-0.4.1-neoforge-mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/xFCYuAs8/versions/Js4y2r4d/eg_particle_interactions-0.4.1-neoforge-mc1.21.1.jar",
+   "sha1": "5d851a305cd25dc98593ebe2612c9855b685de97",
+   "sha512": "4218eb6c842b687a2559bc2bc98437df5f105d77c49458f198942b34cb9f6a6cc748a57554f5be5647b753c73519a174a01c4525f603792dbfb2c7e132671df5",
+   "bytes": 322743,
+   "deps": [
+    "yacl"
+   ]
+  },
+  "make_bubbles_pop": {
+   "version_id": "OkGl4Kh9",
+   "version": "0.4.0-beta.2",
+   "archivo": "make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/gPCdW0Wr/versions/OkGl4Kh9/make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar",
+   "sha1": "905fb3f92c4608b021a2d6bc9c2fdcf552ab9829",
+   "sha512": "05d4db48cb7797c7c2ed32fabcd68a5511ee930ce2bfca0f967327cd47b9b8bfc930ce4d0aacfc1e57a6e76b83c1d669642e7bf799bf960274c634f49e92280e",
+   "bytes": 44208,
+   "deps": []
+  },
+  "complementary-reimagined": {
+   "version_id": "RKfUB9VC",
+   "version": "r5.10",
+   "archivo": "ComplementaryReimagined_r5.10.zip",
+   "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/RKfUB9VC/ComplementaryReimagined_r5.10.zip",
+   "sha1": "ce5f303920c12f858c6b4c27a521fe7a1ba70aea",
+   "sha512": "edced01fb330af215ac73b8d9d31011565089f971f87145b87f413f40ee2128b48970aed26f8e5e879899647ec847b3eefca64bfc013aabbcf25275a207f663d",
+   "bytes": 567387,
+   "deps": []
+  },
+  "complementary-unbound": {
+   "version_id": "QJiYQisE",
+   "version": "r5.10",
+   "archivo": "ComplementaryUnbound_r5.10.zip",
+   "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/QJiYQisE/ComplementaryUnbound_r5.10.zip",
+   "sha1": "7a9a6b667b89d6b442837c5c367cd6cc8356b400",
+   "sha512": "bccfca6b07ea4c75b3d7c8bfb875de54ecb3ce4416c960194974d887b65c2aebc9ebd2f6911356bdcb2b0f8740ce70adbf2fdf2e39698616c194104400f70e62",
+   "bytes": 567391,
+   "deps": []
+  },
+  "bsl-shaders": {
+   "version_id": "Y68yiql9",
+   "version": "10.1.8",
+   "archivo": "BSL_v10.1.8.zip",
+   "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/Y68yiql9/BSL_v10.1.8.zip",
+   "sha1": "e89818c8827d0131c102fb480c3c3446624db0df",
+   "sha512": "94a3c25d6820868db624e11347873e6b572e7cd571967d9ac6f4690ca5d37ca302a7645d85eec800e0654541e3825fba14d37b5a25d3996aaf038178552be26f",
+   "bytes": 1134153,
+   "deps": []
+  },
+  "makeup-ultra-fast-shaders": {
+   "version_id": "lmC9ppNR",
+   "version": "9.6b",
+   "archivo": "MakeUp-UltraFast-9.6b.zip",
+   "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/lmC9ppNR/MakeUp-UltraFast-9.6b.zip",
+   "sha1": "a9c8a6e6282baa102002a59a848430346ea81996",
+   "sha512": "a44b5d1fc74d62aae61b91c76ee84d2213547586b79119ab84926b78e30cafd01ed7ded3451f478fd1634f2e7026e839b828a4eb197ccf4408f599d23dc2dce4",
+   "bytes": 406863,
+   "deps": []
+  },
+  "photon-shader": {
+   "version_id": "BnGklH5y",
+   "version": "v1.4",
+   "archivo": "photon_v1.4.zip",
+   "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+   "sha1": "96c7730f5891a42e39bbf1f0f5a98fa99628a7fe",
+   "sha512": "2dec87084dccf91a72a06235ecbfb3627f066699b5f70583f06077cba61433aedbfa6af28eb68bf1cdc726149cc3d9a587517cfab59e6a24e9d6a40b6874d655",
+   "bytes": 3857333,
+   "deps": []
+  },
+  "fresh-animations": {
+   "version_id": "xN57JJts",
+   "version": "1.10.4",
+   "archivo": "FreshAnimations_v1.10.4.zip",
+   "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xN57JJts/FreshAnimations_v1.10.4.zip",
+   "sha1": "73db740a6868e043c5e615c036fca2c912615b6e",
+   "sha512": "41258f9bea1a773d823f9a014d0c08206e9e7b339bc538e1538211fff28fadd06878a836d292cbb636ed6829cd2801a509368ae3eb3ad4bedf42190a0d5f7a90",
+   "bytes": 850941,
+   "deps": []
+  },
+  "cerbons-api": {
+   "version_id": "5wbxkBQ1",
+   "version": "1.3.0",
+   "archivo": "CerbonsAPI-NeoForge-1.21-1.3.0.jar",
+   "url": "https://cdn.modrinth.com/data/GkIc6rRo/versions/5wbxkBQ1/CerbonsAPI-NeoForge-1.21-1.3.0.jar",
+   "sha1": "3f0d3eed4633d9ef3a713de4b39ee4e683aa9389",
+   "sha512": "6bd24b718d532cdd0c49150eefc223b4d7c3550bbc81d5c65ed84b704bf3c8e20d3cb3524082688383cc4aba38e190921976b056b84d5755670c5399a7c7e627",
+   "bytes": 250545,
+   "deps": [
+    "cerbons-api"
+   ]
+  },
+  "creativecore": {
+   "version_id": "addF5vig",
+   "version": "2.13.56",
+   "archivo": "CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/addF5vig/CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar",
+   "sha1": "820f9d39efac80b25feb72639dc35e21c748fe71",
+   "sha512": "d74fd6ce38cd353ef2f67f8def10483cf2e6a63d4f7a2e2ade56e16d213102a289c78c102a9f842c0772bd2497be5ea029ff1ddff798463ae1692bcef497f263",
+   "bytes": 1240248,
+   "deps": []
+  },
+  "mru": {
+   "version_id": "Kpai1paZ",
+   "version": "1.0.41+1.21.1-neoforge",
+   "archivo": "mru-1.0.41+1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/SNVQ2c0g/versions/Kpai1paZ/mru-1.0.41%2B1.21.1-neoforge.jar",
+   "sha1": "c06ebac32fb438a1efc705a9d367c425cc86fa18",
+   "sha512": "463127834c3c0e6f4a849849640be66e5ba666bd9e00121dbd390dc368b55efc9bfd2155ba58817cc88ce0138687970e3ef2ab84273566890b15b4b4a70c6199",
+   "bytes": 151764,
    "deps": []
   }
  },
