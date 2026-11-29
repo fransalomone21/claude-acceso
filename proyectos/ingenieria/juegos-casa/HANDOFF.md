@@ -16,6 +16,11 @@
   Repentance+ de junio; respaldo con MD5 en `C:\Games\_deshacer\isaac-partidas-2026-11-29`. El viejo **no se
   borró** (R-02): sale sólo con el sí de Fran, cuando el nuevo abra con sus partidas.
 - Catálogo: la entrada `isaac` ahora detecta las dos carpetas (una sola entrada, no dos).
+- **Para Fran, un doble clic por máquina**: `Instalar Isaac.cmd` en el Escritorio de las dos corre
+  `scripts/instalar-isaac.ps1` (copia en `C:\Games\_instaladores\isaac-elamigos\`, MD5 igual en las dos): verifica el
+  MD5 del instalador, instala callado en `C:\Games\The Binding of Isaac Rebirth`, abre el juego, mira que tenga
+  ventana y siga vivo, lo cierra y anota todo en `resultado.txt` de esa carpeta. En la note además arma el índice
+  (de la PC también si su `resultado.txt` ya dice ABRIO): **primero la PC, después la note**.
 - **Falta**, en orden: (1) Fran instala en las dos; (2) `python scripts\indice.py generar --maquina ambas` y
   `verificar`; (3) Fran abre Isaac en las dos y confirma (o la sesión mira el proceso `isaac-ng`); (4) con su sí,
   borrar `C:\Games\_instaladores\isaac-elamigos` de las dos (1,9 GB c/u) y decidir el TBOI viejo.
