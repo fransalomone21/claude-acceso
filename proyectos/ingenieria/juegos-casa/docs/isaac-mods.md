@@ -64,6 +64,12 @@ Revisión de los tres del Workshop (2026-11-29): sólo Lua, imágenes, animacion
 `mods\` dan la misma huella MD5 (366 archivos). Relanzar en la PC: `en-pantalla-pc.ps1 -Script relanzar-isaac.ps1
 -Copiar relanzar-isaac.ps1` (cierra como la X, nunca mata el juego).
 
+**Medido en la PC (2026-11-29 02:07):** Isaac **ignora** el pedido de cierre de ventana (30 s sin cerrarse); se cerró
+forzado con el sí de Fran («forzalo ya») y `relanzar-isaac.ps1 -EsperarCierre` lo abrió solo. El `log.txt` del juego
+muestra `LOADED MOD` de los 5 y sus `main.lua` corriendo (EID v5.26, Mod Config Menu v113). El juego avisa «Cannot
+continue a game that doesn't have the same modding state»: una partida empezada sin mods no se continúa con mods (el
+archivo queda; con los mods apagados se puede seguir).
+
 Biblioteca: `C:\Games\Isaac-mods\` de las dos (fuera del índice de juegos: `no_son_juegos`). Las dos carpetas
 `mods\` dan la misma huella MD5 (224 archivos). Lo que Fran baje de otro lado va a
 `C:\Games\Isaac-mods\_para-revisar\` de la note: la sesión lo abre, mira que sea sólo Lua y recursos (nada de
