@@ -169,3 +169,8 @@ Medir si el server está vivo antes de creerle a este archivo:
 
 Proyecto minecraft-amigos, fase 1. Leer `ESTADO_ACTUAL.md` y este archivo;
 primer comando: `rcon.py list`. Sonnet, esfuerzo bajo: es operación, no diseño.
+
+## 2026-11-29 ~18:30: Jugar Vegeta.bat y Jugar Apretundo.bat
+
+En el Escritorio de la note y de la PC (llaman a `tienda/jugar.ps1`; en la PC, copia en `C:\Games\_scripts`). En la note prenden el server si esta apagado y abren el juego directo al mundo; en la PC esperan el server de la note. A Apretundo se le apagaron las texturas sumadas hoy (queda Fresh Animations): primer sospechoso del cuelgue. Lo prueba Fran; si sigue colgado, lo siguiente es por mitades de mods.
+
