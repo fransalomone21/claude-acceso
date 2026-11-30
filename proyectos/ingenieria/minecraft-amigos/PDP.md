@@ -34,17 +34,19 @@ quedó afuera por instalación ni por FPS.
 | # | Fase | Criterio de salida (resultado verificable) | Cómo se certifica | Estado |
 |---|---|---|---|---|
 | 1 | La juntada — **Fase D** (armar, probar y poner en marcha) | un amigo instaló con el .bat y entró al server sin tocar nada a mano | `rcon.py list` muestra al amigo conectado | **cancelada** (2026-11-24) |
-| 2 | El pack nuevo y la tienda de mods — **Fase C/D** (diseño de detalle, armar y probar) | (a) Fran arma una combinación desde la tienda y la instancia de la notebook y la de la PC quedan iguales al pack al abrir el juego; (b) los dos sabotajes de la tienda dan rojo; (c) Fran y Kevin juegan en el server de la notebook | (a) hash SHA-1 de los jars de cada instancia contra el pack; (b) la salida de los sabotajes; (c) `rcon.py list` con Kevin conectado | abierta |
+| 2 | El pack nuevo y la tienda de mods — **Fase C/D** (diseño de detalle, armar y probar) | (a) Fran arma una combinación desde la tienda y la instancia de la notebook y la de la PC quedan iguales al pack al abrir el juego; (b) los dos sabotajes de la tienda dan rojo; (c) Fran y Kevin juegan en el server de la notebook | (a) hash SHA-1 de los jars de cada instancia contra el pack; (b) la salida de los sabotajes; (c) `rcon.py list` con Kevin conectado | **absorbida por la 3** (2026-11-30): (a) y (b) cumplidas; (c) pasa a la validación de la 3 |
+| 3 | Minecraft Casa: el sistema entero — **Fase C/D** (diseño de detalle, fabricar y probar) contra `docs/10-requisitos.md` v0.4 (línea base) y `docs/13-concepto-sistema.md` | Fran, sin la sesión: crea un mundo desde Minecraft.exe, le suma un mod, lo publica probado, y él y Male entran (note y PC) con un doble clic cada uno; los sabotajes de las cuatro barreras dan rojo; una máquina invitada se instala y entra | cronómetro y capturas de Fran; salida de `probar_tienda.py` con los sabotajes nuevos; la lista de jugadores del server | abierta |
 
 **Por qué se canceló la fase 1:** Fran pidió (2026-11-24) otra versión y otro pack: la juntada 1.21.4 la
 reemplaza la fase 2. Lo aprendido que sigue valiendo: «Abrir en LAN» patea las cuentas offline (se usa
 server con `online-mode=false`), y Tough As Nails (frío, calor y sed) no le gustó a Fran. El server y los
 mundos 1.21.4 quedan como están.
 
-**Fase en curso:** 2 — El pack nuevo y la tienda. Tipo: **Fase C/D**. Requisitos:
-`docs/10-requisitos.md`; diseño: `docs/fase-2-tienda.md`.
+**Fase en curso:** 3 — Minecraft Casa: el sistema entero. Tipo: **Fase C/D**. Requisitos:
+`docs/10-requisitos.md` v0.4 (línea base, sí de Fran del 2026-11-30: «me gusta el concepto, mandale y hacelo»);
+concepto: `docs/13-concepto-sistema.md`; plan de fabricación y dónde está cada cosa: `docs/14-mapa.md`.
 
-**Qué la cierra, exactamente:** las tres mitades de la fila 2.
+**Qué la cierra, exactamente:** la fila 3.
 
 **Cómo se certifica:** (a) un script compara el SHA-1 de cada jar de las dos instancias contra el pack
 (en rojo: un jar de más o de menos, nombrado); (b) los sabotajes de L1-06 y L1-10 corren y salen en rojo

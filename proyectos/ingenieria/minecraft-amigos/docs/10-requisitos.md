@@ -5,8 +5,9 @@
 repienso como sistema del 30: una sola versión para lo nuevo, Vegeta congelado, independencia sin internet,
 compatibilidad automática, combinaciones con concepto, un solo programa, máquinas invitadas, tiempos máximos, indicadores por
 aspecto y mundos sin límite —N-10 a N-18, R-04 a R-06, L0-10 a L0-20, L1-21 a L1-52—; cambian N-09, L0-09, L1-02, L1-04 y L1-20). Concepto y arquitectura:
-[`13-concepto-sistema.md`](13-concepto-sistema.md). Estado: **borrador**; la 0.4 entra en línea base con el sí de Fran
-(en la sesión del 2026-11-24 aprobó la forma: «sí, así, quiero que sea sencillo y que esté probado»).
+[`13-concepto-sistema.md`](13-concepto-sistema.md). Estado: **línea base** desde el 2026-11-30, con el sí de Fran al
+concepto: «me gusta el concepto, mandale y hacelo» (antes, el 2026-11-24, había aprobado la forma: «sí, así, quiero
+que sea sencillo y que esté probado»). Un cambio desde acá es una v0.5 con su motivo.
 
 Escrito con los libros abiertos: `perfil-global/pilares/nucleo-ise.md` §4, el INCOSE GtWR, la cátedra de
 IISE (M17 y M21) y NASA (`nasa-seh/requisitos.md` §4-14, App. C). Se mide con

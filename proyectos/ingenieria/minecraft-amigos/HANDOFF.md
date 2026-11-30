@@ -3,7 +3,14 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-30, tarde): el sistema repensado — esperando el sí de Fran
+## Lo último (2026-11-30, noche): concepto aprobado, fase 3 abierta, fabricación en sesiones
+
+Fran: «me gusta el concepto, mandale y hacelo, organizate todo para saber dónde buscar cada cosa […] me importa lo
+funcional del .exe, después ajustamos la estética»; «dedicaremos más sesiones, que salga bien». Requisitos v0.4 en
+línea base; `PDP.md` fase 3 abierta; el índice y el orden de las seis sesiones (S1 a S6) están en `docs/14-mapa.md`.
+**Sigue S1 — el motor** (ver la fila S1 del mapa).
+
+## Antes (2026-11-30, tarde): el sistema repensado — esperando el sí de Fran
 
 - Concepto y arquitectura en `docs/13-concepto-sistema.md`; investigación con fuente en `docs/12-investigacion-sistema.md`;
   requisitos v0.4 (borrador) en `docs/10-requisitos.md`. Nada se fabricó: el concepto pide el sí de Fran (y su

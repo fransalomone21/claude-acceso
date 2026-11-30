@@ -1,0 +1,85 @@
+# Mapa de Minecraft Casa — dónde está cada cosa y en qué orden se fabrica
+
+**Regla del mapa:** toda sesión que crea, mueve o retira un archivo, una carpeta, un puerto o un endpoint lo anota
+acá **en el mismo commit**. Si el mapa y el disco no coinciden, manda el disco y el mapa se corrige en ese turno.
+Buscar empieza acá; recién después, `Grep`.
+
+Requisitos (línea base v0.4): [`10-requisitos.md`](10-requisitos.md). Concepto: [`13-concepto-sistema.md`](13-concepto-sistema.md).
+Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-sistema.md).
+
+## 1. Dónde buscar, por pregunta
+
+| Pregunta | Dónde (repo = `proyectos/ingenieria/minecraft-amigos/`) |
+|---|---|
+| ¿Qué tiene que cumplir el sistema? | `docs/10-requisitos.md` (IDs N-, R-, L0-, L1-) |
+| ¿Cómo es una noche de juego, qué piezas hay y por qué? | `docs/13-concepto-sistema.md` §1-§2 (ConOps y arquitectura), §3 (decisiones) |
+| ¿Qué mods hay en el catálogo, con qué versión y SHA-1? | `tienda/datos/catalogo.json` (generado por `tienda/catalogar.py`; no se edita a mano) |
+| ¿Qué cartas, combos, castigos y arreglos de dependencias hay? | `tienda/datos/curado.json` (lo único del catálogo que se edita a mano) |
+| ¿Qué choca con qué y por qué? | hoy: `curado.json` (`deps_faltan`, `sin_dep`, `lado_forzado`, `fuera` de cada combo) y `pack/agregar.txt` (`slug==versión`); **destino:** `tienda/datos/choques.json` (sesión S1) |
+| ¿Qué está publicado ahora y para qué mundo? | `C:\Users\frans\MinecraftServer\tienda\publicado\` (`lista.json` y `combo-<id>.json`) |
+| ¿Dónde están los jars bajados? | `C:\Users\frans\MinecraftServer\tienda\cache\` (note); copia por familia en `C:\Games\Minecraft-mods\` (PC) |
+| ¿Dónde está cada server y en qué puerto? | hoy: §3 de este mapa; **destino:** `C:\Users\frans\MinecraftServer\tienda\mundos.json` (sesión S2) |
+| ¿Cómo se arma y se prueba un pack? | `tienda/armar.py` (resolver, castigos, cache, `lado_por_jar`, server de prueba, publicar, `--activar`, `--server --propio`) |
+| ¿Cómo se pone al día una instancia? | `tienda/sincronizar.ps1` (comando previo de Prism, compara SHA-1); `tienda/verificar-instancia.ps1` sólo mide |
+| ¿Qué hace el programa de cada máquina? | `tienda/lanzador/Lanzador.cs` (compila `tienda/lanzador/compilar.ps1`); el `.exe` no se versiona |
+| ¿Cómo se prueba que las barreras frenan? | `tienda/probar_tienda.py` (sabotajes S1-S4), `tienda/probar_sin_publicar.py`, `tienda/verificar_cartas.py` |
+| ¿Qué falló antes y cómo se arregló? | `perfil-global/aprendizaje/fichas/proyectos/minecraft-amigos.md` (lecciones, por síntoma) y `HANDOFF.md` |
+| ¿Cómo se maneja la PC desde la note? | proyecto `pc-casa-control` (SSH `~\.ssh\pc-cable` a `Fran@10.147.20.3` o 192.168.1.10) |
+| ¿El mundo Vegeta (1.21.4)? | congelado (R-05): server `C:\Users\frans\MinecraftServer\agus-1.21.4` (:25566), pack `pack/agregar.txt` + `herramientas/armar_pack.py`, instancia «Nuevo 1.21.4» |
+| ¿Herramientas de rescate de un server colgado? | `herramientas/jvm/` (SaveAgent, Mirar, Banderas, Foto; `LEEME.md`) y `herramientas/escribir-en-consola.ps1` |
+
+## 2. El contrato entre la Casa y el programa (lo fija S2, lo usa S3)
+
+La Casa sigue en `C:\Users\frans\MinecraftServer\tienda\` (no se muda: lo que ya anda no se toca). El servicio local es
+`tienda/tienda.py` en `:8765`.
+
+**`mundos.json`** (una lista; la Casa es dueña, el programa sólo lee):
+
+```json
+{"id": "conejito", "nombre": "Mundo conejito", "combo": "granja-bichos", "concepto": "…", "version": "1.21.1-neoforge",
+ "puerto": 25570, "carpeta": "server-conejito", "ram_gb": 6, "estado": "vivo", "instancia": "Conejito 1.21.1"}
+```
+
+`estado`: `vivo` (se juega y recibe mods) o `congelado` (se juega como está: Vegeta, juntada, bmc5). Sin tope de
+cantidad (R-06).
+
+**Endpoints** (todos GET salvo indicado; respuestas JSON):
+
+| Endpoint | Qué devuelve o hace | Requisito |
+|---|---|---|
+| `/api/mundos` | `mundos.json` más el estado de cada server (prendido, jugadores) | L1-30, L1-52 |
+| `/pack/mundo-<id>.json` | la lista del mundo, mismo formato que hoy `lista.json` | L1-03, L1-50 |
+| `/pack/archivos/<archivo>` | un jar de la biblioteca (para máquinas sin internet) | L1-34 |
+| `POST /api/server/<id>/prender` y `/apagar` | prende o apaga el server de ese mundo (avisa si no entra en memoria) | L1-52 |
+| `POST /api/armar` `{mundo, cartas, nuevo?}` | lectura de jars → choques → pruebas → publica o rechaza con motivo; respalda antes | L1-02, L1-22..24, L1-38, L1-49, L1-51 |
+| `/api/estado` | progreso del armado en curso | L1-02 |
+| `/api/programa` y `/programa/Minecraft.exe` | versión publicada del programa y el archivo | L1-36 |
+| `/instalar` | el instalador para máquinas invitadas | L1-32 |
+
+## 3. Puertos y carpetas hoy (2026-11-30)
+
+| Qué | Puerto | Carpeta |
+|---|---|---|
+| Tienda 1.21.1 (página y pack) | 8765 | `tienda/tienda.py` |
+| Tienda 1.21.4 (se retira, §5 del concepto) | 8766 | ídem con `TIENDA_VERSION=1.21.4` |
+| Vegeta (congelado) | 25566 | `MinecraftServer\agus-1.21.4` |
+| bmc5 (se congela) | 25567 | `MinecraftServer\bmc5` |
+| Server de la tienda (Apretundo, combo Todo) | 25568 | `MinecraftServer\tienda\server` |
+| Server tienda 1.21.4 (se retira) | 25569 | `MinecraftServer\tienda-1.21.4\server` |
+| Mundo conejito | 25570 | `MinecraftServer\tienda\server-conejito` |
+| Server de prueba | `P["puerto_prueba"]` en `tienda/perfil.py` | `MinecraftServer\tienda\prueba` |
+
+## 4. El orden de fabricación (una sesión por fila, de a una: cada una arranca cuando la anterior cerró en verde)
+
+| Sesión | Qué fabrica | Requisitos | Archivos | Cierra con |
+|---|---|---|---|---|
+| **S1 — el motor** | Modrinth en lote (`catalogar.py`, `modrinth.py`, `herramientas/armar_pack.py`), descargas en paralelo, lectura de jars (dependencias, `incompatible`/`breaks`, lado), `choques.json`, prueba de cliente sola en paralelo con la de server (lee `debug.log`), presupuesto de tick con spark | L1-02, L1-21, L1-22, L1-23, L1-24, L1-25, L1-37 | `tienda/*.py`, `tienda/datos/choques.json` | sabotajes nuevos en rojo por su motivo (Cosmicore+Galosphere, dependencia no declarada, incompatible declarado, Deeper Dark sin freno) y el catálogo igual al de hoy en < 60 s |
+| **S2 — mundos y servers** | `mundos.json`, un server por mundo, crear mundo, respaldo y «volver al de ayer», la API del §2 | L1-38, L1-49, L1-50, L1-51, L1-52 | `tienda/armar.py`, `tienda/tienda.py`, `tienda/mundos.py` | crear un mundo nuevo por la API y entrar; cambiar uno sin re-probar los otros |
+| **S3 — Minecraft.exe** | Jugar · Armar · Al día, Avanzado plegado, RAM en tres opciones, puesta al día adentro, autoactualización, un acceso por máquina | L1-26, L1-27, L1-30, L1-31, L1-35, L1-36 | `tienda/lanzador/` | Male entra desde la PC con un doble clic (captura de Fran) |
+| **S4 — indicadores y combos** | `aspectos.json`, puntajes en vivo, perilla de dificultad, texturas y shaders en el armado, los cuatro combos de entrada con su concepto | L1-28, L1-29, L1-39 … L1-48 | `tienda/datos/aspectos.json`, `tienda/web/`, `curado.json` | calibración L1-45..48 en verde |
+| **S5 — invitados** | spike AutoModpack (240 mods, sin internet, dos mundos en una instancia), instalador, `.mrpack` por mundo | L1-04, L1-32, L1-34 | `tienda/instalador/` | una máquina invitada instalada y adentro, con el cronómetro |
+| **S6 — limpieza y validación** | se aparta lo del §5 del concepto; prueba sin internet; Fran crea un mundo y suma un mod solo | L0-10, L0-11, L1-33, L1-35 | — | la fila 3 del `PDP.md` |
+
+Cada sesión: lee este mapa y `HANDOFF.md`, declara `.\cascada.ps1 minecraft-amigos -Necesidad diseno` (y
+`-Sistema juegos-pc` si toca la PC o los servers), cita en cada commit los IDs que cumple, corta y deja retome al
+pasar ~50 % de contexto, y antes de cerrar escribe el retome de la siguiente en `HANDOFF.md`.

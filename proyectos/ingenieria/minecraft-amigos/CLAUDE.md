@@ -24,6 +24,7 @@ andando para jugar con el hermano.
 | **jugar en casa con el hermano** (server `juntada`, mundo de los hermanos) | `JUNTADA-EN-CASA.md` |
 | **la fase 2: el pack nuevo (1.21.1 NeoForge) y la tienda de mods** | `docs/10-requisitos.md` (contra qué se construye) y `docs/fase-2-tienda.md` (la versión medida, Better MC 5, packwiz, las combinaciones, la V&V) |
 | **usar o tocar la tienda** (qué hace cada script, sumar un mod) | `tienda/LEEME.md` |
+| **buscar cualquier cosa** (qué archivo, qué puerto, qué endpoint, qué sesión fabrica qué) — **empezar acá** | `docs/14-mapa.md` |
 | **repensar o fabricar el sistema entero** (un solo programa, la Casa como fuente, compatibilidad en cuatro barreras, máquinas invitadas, combos con concepto) | `docs/13-concepto-sistema.md` (el concepto y la arquitectura, borrador hasta el sí de Fran) y `docs/12-investigacion-sistema.md` (lo medido y lo de afuera, con fuente) |
 | el comando previo de Prism y por qué se escapan las comillas | `docs/comando-previo-prism.md` |
 | ideas de la tienda que no se hicieron (shaders por combinación, packs de cielo, «Espacio B» con Stellaris) y los candidatos espaciales medidos | `docs/mc-tienda-hallazgos.md` |
