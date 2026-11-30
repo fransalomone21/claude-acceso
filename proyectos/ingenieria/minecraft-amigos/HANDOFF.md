@@ -17,6 +17,10 @@ Registro mínimo a pedido de Fran (sin tokens): **falta** pasar esto a ESTADO, l
 - Sin verificar: Vegeta en esta sesión, el .exe abierto en la PC, y que el server de prueba no detecta fallos que
   aparecen recién del lado del cliente (los tres de hoy).
 
+**16:00 — Mundo conejito con espacio y server propio** (puerto 25570, `tienda\server-conejito`, instancia «Conejito
+1.21.1» en note y PC, pack `combo-granja-bichos.json`; ya no comparte con Apretundo). La note entró (L1-02, L1-03).
+Tras tocar la combinación: `armar.py --combo granja-bichos` y después `--activar todo`. Falta entrar desde la PC.
+
 ## Lo anterior (2026-11-29, 23:30): todo cerrado; Vegeta arreglado, Apretundo arreglado, Minecraft.exe
 
 - **Vegeta:** CorgiLib 6.0.0.3 en el server, en «Nuevo 1.21.4» de la note (por `armar_pack.py` con la fija) y de

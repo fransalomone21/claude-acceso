@@ -332,13 +332,20 @@ def activar(combo, log=print):
     return True
 
 
-def sincronizar_server(log=print):
-    """Lo corre iniciar-server-tienda.bat antes de prender el server: lo deja igual a lo publicado, un mundo por combo."""
-    d = json.load(open(os.path.join(PUBLICADO, "lista.json"), encoding="utf-8"))
+# Combinaciones con server propio (Fran, 2026-11-30: Mundo conejito): carpeta y puerto; leen combo-<id>.json, asi
+# publicar otra cosa en la tienda no las cambia
+PROPIOS = {"granja-bichos": ("server-conejito", 25570)}
+
+
+def sincronizar_server(log=print, propio=None):
+    """Lo corre iniciar-server-tienda.bat antes de prender el server: lo deja igual a lo publicado, un mundo por combo.
+    Con propio=<combo> pone al dia el server propio de esa combinacion (iniciar-server-conejito.bat)."""
+    d = json.load(open(os.path.join(PUBLICADO, f"combo-{propio}.json" if propio else "lista.json"), encoding="utf-8"))
     for e in d["mods"]:
         al_cache(e, log)
     nivel = "mundo-" + (d.get("combo") or "seleccion-" + "".join(ch for ch in d["nombre"].lower() if ch.isalnum()))
-    preparar_server(SERVER, d["mods"], PUERTO_SERVER, nivel, log)
+    carpeta, puerto = (os.path.join(RAIZ, PROPIOS[propio][0]), PROPIOS[propio][1]) if propio else (SERVER, PUERTO_SERVER)
+    preparar_server(carpeta, d["mods"], puerto, nivel, log)
     log(f"server de la tienda: '{d['nombre']}' ({d['publicado']}), mundo {nivel}")
 
 
@@ -409,14 +416,15 @@ if __name__ == "__main__":
     a.add_argument("--arrancar", action="store_true", help="con --server: despues lo arranca en esta consola")
     a.add_argument("--preparar-fabric", metavar="SERVER_FABRIC", nargs="?", const="",
                    help="1.21.4: baja el lanzador de Fabric; si se da un server Fabric que anda, copia lo que ya bajo de Mojang")
+    a.add_argument("--propio", choices=sorted(PROPIOS), help="con --server: el server propio de esa combinacion")
     o = a.parse_args()
     if o.preparar_fabric is not None:
         preparar_fabric(o.preparar_fabric or None); sys.exit(0)
     if o.activar:
         sys.exit(0 if activar(o.activar) else 1)
     if o.server:
-        sincronizar_server()
-        if o.arrancar:   # la consola queda en el server: se cierra escribiendo stop
+        sincronizar_server(propio=o.propio)
+        if o.arrancar:  # la consola queda en el server: se cierra escribiendo stop
             sys.exit(subprocess.call(comando_server(), cwd=SERVER))
         sys.exit(0)
     r = armar([c for c in o.cartas.split(",") if c], o.combo, o.nombre, solo_resolver=o.solo_resolver)

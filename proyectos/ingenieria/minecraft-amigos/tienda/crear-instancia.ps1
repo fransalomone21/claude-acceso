@@ -11,12 +11,14 @@ param(
     [ValidateSet("1.21.1", "1.21.4")][string]$Version = "1.21.1",
     [string]$NeoForge = "21.1.267",
     [string]$FabricLoader = "0.20.1",   # el de la tienda 1.21.4 (perfil.py); el mundo con Agus sigue en 0.19.3
-    [int]$MemoriaMB = 0
+    [int]$MemoriaMB = 0,
+    [switch]$Conejito             # la instancia del Mundo conejito: su pack (combo-granja-bichos) y su server (:25570)
 )
 $PuertoWeb = if ($Version -eq "1.21.4") { 8766 } else { 8765 }
 $PuertoServer = if ($Version -eq "1.21.4") { 25569 } else { 25568 }
 $Nombre = "Tienda $Version"
 $Pack = "http://${Notebook}:${PuertoWeb}/pack/lista.json"
+if ($Conejito) { $Nombre = "Conejito 1.21.1"; $PuertoServer = 25570; $Pack = "http://${Notebook}:8765/pack/combo-granja-bichos.json" }
 if ($MemoriaMB -le 0) {
     $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
     $MemoriaMB = if ($ramGB -ge 15) { 8192 } elseif ($ramGB -ge 11) { 6144 } else { 4096 }

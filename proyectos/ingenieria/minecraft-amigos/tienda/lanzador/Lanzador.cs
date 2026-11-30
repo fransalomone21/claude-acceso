@@ -47,8 +47,8 @@ class Lanzador : Form
             "Nuevo 1.21.4", 25566, SERVERS + @"\agus-1.21.4", SERVERS + @"\agus-1.21.4\start.bat", "8766", null));
         mundos.Add(new Mundo("1.21.1", "Apretundo", "NeoForge 1.21.1, el combo Todo de la tienda (con espacio). Tarda unos 3 minutos en abrir.",
             "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765", "todo"));
-        mundos.Add(new Mundo("1.21.1", "Mundo conejito", "NeoForge 1.21.1, granja, bichos y conejos. Comparte server con Apretundo: se prende uno a la vez.",
-            "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765", "granja-bichos"));
+        mundos.Add(new Mundo("1.21.1", "Mundo conejito", "NeoForge 1.21.1, granja, bichos, conejos y espacio. Tiene su propio server.",
+            "Conejito 1.21.1", 25570, SERVERS + @"\tienda\server-conejito", REPO + @"\tienda\iniciar-server-conejito.bat", "8765", null));
 
         Text = "Minecraft - " + (enNote ? "notebook" : "PC");
         Font = new Font("Segoe UI", 10f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
@@ -216,6 +216,9 @@ class Lanzador : Form
             }
             Msg("Preparando los mods de " + m.Nombre + "...");
             if (Salida("python", "\"" + REPO + "\\tienda\\armar.py\" --activar " + m.Combo) != 0) { Msg("No se pudo publicar el pack de " + m.Nombre + "."); return false; }
+        }
+        if (m.Tienda == "8765")
+        {
             if (!Escucha("127.0.0.1", 8765))
             {
                 ProcessStartInfo t = new ProcessStartInfo("python", "\"" + REPO + "\\tienda\\tienda.py\""); t.WindowStyle = ProcessWindowStyle.Minimized; Process.Start(t);

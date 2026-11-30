@@ -1544,8 +1544,10 @@
   {
    "id": "granja-bichos",
    "nombre": "Granja, bichos y conejos",
-   "desc": "Para jugar tranqui: animales de todo tipo (con conejos para domesticar y de cada estación), biomas lindos, cocina y casa para armar una granja grande entre los dos. Con algunas estructuras para salir a explorar.",
+   "desc": "Para jugar tranqui: animales de todo tipo (con conejos para domesticar y de cada estación), biomas lindos, cocina y casa para armar una granja grande entre los dos. Con algunas estructuras para salir a explorar, y el espacio con cohetes.",
    "cartas": [
+    "ad-astra",
+    "espacio-extra",
     "yung",
     "lootr",
     "friends-foes",
