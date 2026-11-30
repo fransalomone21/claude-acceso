@@ -32,7 +32,9 @@ Fase: 3 (NASA Phase C). Sigue S1 -- lo que falta:
  5. Cronometrar la publicacion de Apretundo (combo todo) con las dos pruebas: <= 360 s; con cache frio, medir
     las descargas en paralelo.
 Motor: Opus, esfuerzo alto, sin fan-out (diseno de pruebas con sabotaje). Plan Pro: mirar get_usage antes de
-correr la suite (~25 min con servers y clientes).
+cada tramo caro (servers, prueba de cliente, catalogo, la suite ~25 min). TOPE DE FRAN (2026-11-30): el uso
+SEMANAL no pasa del 80 % («como mucho podemos llegar al 80 por ciento de uso semanal, mientras avanza
+tranquilo»); al 75 % semanal: commit + push, retome aca, y cortar. Al cortar S1 el semanal estaba en 61 %.
 Despues de S1 en verde: ESTADO + HANDOFF con el retome de S2 (fila S2 del mapa) + auditar-sesion.py.
 ```
 
