@@ -1,6 +1,19 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-29
+**Última actualización:** 2026-11-30
+
+**Lo nuevo del 2026-11-30 a la tarde: el sistema repensado (concepto, esperando el sí de Fran).** Fran pidió pensar
+Minecraft como un sistema y ser independiente. Se reabre el concepto de la fase 2 (delta de requisitos): nada grande se
+fabrica hasta su sí.
+
+| Qué | Evidencia |
+|---|---|
+| Investigación con fuente: AutoModpack, packwiz, `.mrpack`, Prism por línea de comandos, API de Modrinth en lote, declaraciones de choque en los jars, packs de referencia por concepto | `docs/12-investigacion-sistema.md` |
+| **Catálogo: de a uno 14,2 s por mod (~89 min los 376); en lote, los 376 en 2,0 s** (35 con versión más nueva) | medido con `POST /v2/version_files/update` (confirmado) |
+| El «15-20 minutos esperando» es la suma en serie: Modrinth de a uno, server de prueba 44-198 s, cliente 183 s hasta el menú y prueba de cliente a mano | logs de `MinecraftServer\tienda\publicar-*.log` y del cliente |
+| Concepto y arquitectura: la Casa (la note) como única fuente, un solo programa (Jugar · Armar · Al día), compatibilidad en cuatro barreras, un server por mundo, instalador para máquinas invitadas, combos de entrada con concepto, lo que se saca, siete ideas de la sesión | `docs/13-concepto-sistema.md` |
+| Requisitos **v0.4** (borrador): N-10 a N-17, R-04, R-05, L0-10 a L0-19, L1-21 a L1-38; cambian N-09, L0-09 (Vegeta congelado), L1-02 (360 s con prueba de cliente), L1-04, L1-20 | `verificar-requisito.py`: 0 VIOLA, 47 REVISAR sobre los 32 enunciados nuevos o cambiados |
+| Inventario: note 6 accesos, PC 7 accesos + 2 tareas `mc-abrir-*` + 6 scripts en `C:\Games\_scripts`; instancias Conejito 1.21.1, Nuevo 1.21.4, Tienda 1.21.1 en las dos | listado de las dos máquinas (PC por SSH) |
 
 ## Dónde estamos
 

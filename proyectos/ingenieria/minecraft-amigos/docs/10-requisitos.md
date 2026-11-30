@@ -1,9 +1,12 @@
 # Requisitos — fase 2: el pack nuevo y la tienda de mods
 
-**Versión 0.3, 27 de noviembre de 2026** (0.1 del 24; la 0.2 suma L1-18 y L1-19 por el pedido de Fran del 25; la
-0.3 suma la versión del mundo con Agus —N-09, L0-09 y L1-20— y acota L1-01, con el sí de Fran del 27).
-Estado: **borrador**; entra en línea base con el sí de Fran (en la sesión del 2026-11-24 aprobó la forma: «sí, así,
-quiero que sea sencillo y que esté probado»).
+**Versión 0.4, 30 de noviembre de 2026** (0.1 del 24; la 0.2 suma L1-18 y L1-19 por el pedido de Fran del 25; la
+0.3 suma la versión del mundo con Agus —N-09, L0-09 y L1-20— y acota L1-01, con el sí de Fran del 27; **la 0.4** es el
+repienso como sistema del 30: una sola versión para lo nuevo, Vegeta congelado, independencia sin internet,
+compatibilidad automática, combinaciones con concepto, un solo programa, máquinas invitadas y tiempos máximos —N-10 a
+N-17, R-04, R-05, L0-10 a L0-19, L1-21 a L1-38—; cambian N-09, L0-09, L1-02, L1-04 y L1-20). Concepto y arquitectura:
+[`13-concepto-sistema.md`](13-concepto-sistema.md). Estado: **borrador**; la 0.4 entra en línea base con el sí de Fran
+(en la sesión del 2026-11-24 aprobó la forma: «sí, así, quiero que sea sencillo y que esté probado»).
 
 Escrito con los libros abiertos: `perfil-global/pilares/nucleo-ise.md` §4, el INCOSE GtWR, la cátedra de
 IISE (M17 y M21) y NASA (`nasa-seh/requisitos.md` §4-14, App. C). Se mide con
@@ -25,7 +28,17 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | **instancia** | la instalación de Minecraft con mods de una máquina, en Prism Launcher |
 | **server de prueba** | un server efímero que arranca la selección antes de publicarla |
 | **versión principal** | las selecciones de Minecraft 1.21.1 de la tienda (las de L0-06) |
-| **versión del mundo con Agus** | las selecciones de Minecraft 1.21.4 de la tienda (las de L0-09) |
+| **versión del mundo con Agus** | el mundo Vegeta, Minecraft 1.21.4 con Fabric, congelado desde el 2026-11-30 (L0-09) |
+| **la Casa** | la notebook de Fran como única fuente: biblioteca de mods, catálogo, mundos, servers y el servicio local |
+| **biblioteca** | los archivos de mod guardados en la Casa, cada uno con su SHA-1 |
+| **mundo** | una partida guardada con su combinación, su server y su puerto propios |
+| **programa** | la aplicación de entrada de cada máquina: elegir mundo, jugadores y memoria, armar y poner al día |
+| **máquina de la casa** | la notebook de Fran o la PC de casa |
+| **máquina invitada** | una computadora con Windows que no es de la casa (la de un amigo, la de Kevin) |
+| **concepto de una combinación** | lo que la combinación contiene, lo que excluye y su balance, escrito antes de elegir los mods |
+| **balance Vanilla+** | minerales con la frecuencia de Minecraft 1.21.1 sin mods; mobs hostiles que con armadura completa de hierro necesitan dos golpes o más para matar a un jugador con la vida llena; jefes que aparecen únicamente por acción del jugador |
+| **lista de choques** | los pares de mods que fallan juntos, cada uno con su motivo, la fecha y la evidencia |
+| **prueba de cliente** | abrir una instancia de la selección en la Casa hasta el menú principal, sin jugador |
 
 ## 2. Necesidades de Fran
 
@@ -39,7 +52,15 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-06 | La versión más nueva entre las que tienen más mods. |
 | N-07 | Que sea sencillo y que esté probado. |
 | N-08 | El server en la notebook, que tiene más memoria. |
-| N-09 | Elegir también los mods del mundo 1.21.4 que Fran juega con Agus. |
+| N-09 | Seguir jugando el mundo 1.21.4 con Agus como está (desde el 2026-11-30 no recibe mods nuevos). |
+| N-10 | Armar mundos, poner y sacar mods y poner al día las máquinas él solo, sin internet y sin pedirle a una sesión. |
+| N-11 | Que al poner un mod entren solas sus dependencias y que ande. |
+| N-12 | Combinaciones fáciles de identificar: cuál es más loca, cuál más minecrafty, cuál balanceada. |
+| N-13 | Un apartado sencillo para armar la partida —quién juega y cuánta memoria— con lo avanzado aparte. |
+| N-14 | Que un amigo que trae su notebook o juega desde su casa instale y se ponga al día fácil. |
+| N-15 | No quedarse 15 a 20 minutos esperando cada vez que se cambia algo. |
+| N-16 | Un solo programa, todo local, con pocos accesos directos. |
+| N-17 | Que un mod o un datapack no trabe el server. |
 
 ## 3. Restricciones
 
@@ -48,6 +69,8 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | R-01 | La cuenta offline de Prism la resuelve cada jugador. | Fran (regla 2 del contrato) |
 | R-02 | La clave de RCON, la red de ZeroTier y sus miembros no entran al repo, que es público. | Fran (regla 1 del contrato) |
 | R-03 | La notebook de Kevin no está a mano: su instalación se deja preparada. | Fran, 2026-11-24 |
+| R-04 | Todo mundo nuevo usa Minecraft 1.21.1 con NeoForge. | Fran, 2026-11-30 |
+| R-05 | El mundo Vegeta (1.21.4 Fabric) conserva su lista de mods del 2026-11-30. | Fran, 2026-11-30 |
 
 ## 4. Nivel 0
 
@@ -61,17 +84,27 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-06 | N-06 | El sistema deberá correr en la versión de Minecraft más nueva entre las versiones con mayor cantidad de mods publicados. | restricción | análisis |
 | L0-07 | N-07 | El sistema deberá probar cada selección antes de entregarla a los jugadores. | funcional | ensayo |
 | L0-08 | N-08 | El sistema deberá alojar el server en la máquina de la casa con más memoria. | restricción | inspección |
-| L0-09 | N-09 | El sistema deberá ofrecer selecciones de mods para Minecraft 1.21.4. | funcional | demostración |
+| L0-09 | N-09, R-05 | El sistema deberá conservar jugable el mundo Vegeta con la lista de mods del mundo Vegeta del 2026-11-30. | funcional | demostración |
+| L0-10 | N-10 | El sistema deberá permitir que Fran arme un mundo, ponga y saque mods y ponga al día cada máquina sin una sesión de Claude. | funcional | demostración |
+| L0-11 | N-10 | Sin conexión a internet, el sistema deberá ejecutar cada operación que use mods de la biblioteca. | funcional | ensayo |
+| L0-12 | N-11 | Cuando Fran pone un mod, el sistema deberá sumar las dependencias obligatorias del mod. | funcional | ensayo |
+| L0-13 | N-11 | El sistema deberá detectar las incompatibilidades de una selección antes de publicarla. | funcional | ensayo |
+| L0-14 | N-12 | El sistema deberá presentar cada combinación con el concepto de la combinación. | funcional | inspección |
+| L0-15 | N-13 | El programa deberá armar la partida a partir del mundo, de los jugadores y de la memoria elegidos. | funcional | demostración |
+| L0-16 | N-14 | El sistema deberá instalar y poner al día una máquina invitada. | funcional | demostración |
+| L0-17 | N-15 | El sistema deberá completar cada operación dentro del plazo fijado para la operación en el nivel 1. | desempeño | ensayo (cronómetro) |
+| L0-18 | N-16 | El sistema deberá ofrecer en cada máquina un único programa de entrada. | restricción | inspección |
+| L0-19 | N-17 | El sistema deberá medir el costo por tick del server de cada selección antes de publicarla. | funcional | ensayo |
 
 ## 5. Nivel 1
 
 | ID | Padre | Requisito | Tipo | Verificación |
 |---|---|---|---|---|
 | L1-01 | L0-06 | En la versión principal, el sistema deberá usar Minecraft 1.21.1 con el cargador NeoForge. | restricción | inspección |
-| L1-20 | L0-09 | En la versión del mundo con Agus, el sistema deberá usar Minecraft 1.21.4 con el cargador Fabric. | restricción | inspección |
-| L1-02 | L0-02 | Cuando Fran confirma una selección en la tienda, el sistema deberá publicar el pack dentro de los 300 s posteriores a la confirmación. | desempeño | ensayo (cronómetro) |
+| L1-20 | L0-09 | En el mundo Vegeta, el sistema deberá usar Minecraft 1.21.4 con el cargador Fabric. | restricción | inspección |
+| L1-02 | L0-02, L0-17 | Cuando Fran confirma una selección, el sistema deberá publicarla o rechazarla, con la prueba de server y la prueba de cliente terminadas, dentro de los 360 s posteriores a la confirmación [TBR]. | desempeño | ensayo (cronómetro) |
 | L1-03 | L0-02 | Al abrir el juego, la instancia de cada máquina deberá igualar la lista de mods del pack, comparada por hash SHA-1. | funcional | ensayo |
-| L1-04 | L0-02 | El sistema deberá sincronizar la instancia de la notebook de Fran, la instancia de la PC y la instancia de Kevin con el pack. | interfaz | demostración |
+| L1-04 | L0-02, L0-16 | El sistema deberá sincronizar con el pack la instancia de cada máquina de la casa y de cada máquina invitada. | interfaz | demostración |
 | L1-05 | L0-07 | Antes de publicar una selección, el sistema deberá arrancar el server de prueba con la selección. | funcional | ensayo |
 | L1-06 | L0-07 | El sistema deberá publicar una selección únicamente después de que el server de prueba complete el arranque. | funcional | ensayo (sabotaje: una selección rota no se publica) |
 | L1-07 | L0-03 | La tienda deberá mostrar para cada mod el nombre, una imagen, una descripción en castellano, la familia de contenido y el peso en memoria. | funcional | inspección |
@@ -87,6 +120,24 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-15 | L0-01 | El cliente de la combinación más pesada deberá llegar al menú principal con 8 GB de memoria asignada. | desempeño | ensayo |
 | L1-16 | L0-08 | El sistema deberá alojar el server en la notebook de Fran. | restricción | inspección |
 | L1-17 | L0-02 | El sistema deberá dejar listo un paquete de instalación para la notebook de Kevin. | funcional | inspección |
+| L1-21 | L0-12 | El sistema deberá leer las dependencias obligatorias declaradas dentro del archivo de cada mod de la selección. | funcional | ensayo (sabotaje: un mod con una dependencia que Modrinth no declara) |
+| L1-22 | L0-13 | El sistema deberá bloquear la publicación de una selección que contenga un par de la lista de choques. | funcional | ensayo (sabotaje: Cosmicore con Galosphere) |
+| L1-23 | L0-13 | El sistema deberá bloquear la publicación de una selección con un par de mods declarado incompatible en el archivo de uno de los dos mods. | funcional | ensayo (sabotaje) |
+| L1-24 | L0-07, L0-13 | Antes de publicar una selección, el sistema deberá completar la prueba de cliente sin la línea «Caught exception during event» en `debug.log`. | funcional | ensayo (sabotaje: el caso de Cosmicore tiene que dar rojo) |
+| L1-25 | L0-17 | El sistema deberá actualizar las versiones del catálogo completo dentro de los 60 s [TBR]. | desempeño | ensayo (cronómetro) |
+| L1-26 | L0-17 | Con el mundo elegido igual al publicado, el programa deberá dejar la máquina al día dentro de los 15 s posteriores a apretar Jugar [TBR]. | desempeño | ensayo (cronómetro) |
+| L1-27 | L0-17 | En la red de la casa, el programa deberá traer a la PC un mod nuevo de 100 MB dentro de los 60 s [TBR]. | desempeño | ensayo (cronómetro) |
+| L1-28 | L0-14 | La tienda deberá mostrar para cada combinación el contenido, las exclusiones y el balance de la combinación. | funcional | inspección |
+| L1-29 | L0-14 | La combinación Full Minecrafty deberá generar cada bioma de superficie de Minecraft 1.21.1 sin mods. | funcional | ensayo (`/locate biome` de seis biomas en el server de prueba) |
+| L1-30 | L0-15 | La vista principal del programa deberá contener cuatro controles: mundo, jugadores, memoria y Jugar. | funcional | inspección |
+| L1-31 | L0-15 | El programa deberá agrupar los demás ajustes en una sección Avanzado cerrada al abrir. | funcional | inspección |
+| L1-32 | L0-16 | El instalador deberá dejar lista una máquina invitada con Windows 10 u 11 dentro de los 20 min posteriores a ejecutarlo [TBR]. | desempeño | ensayo (cronómetro) |
+| L1-33 | L0-11 | Sin conexión a internet, el sistema deberá publicar una selección formada por mods de la biblioteca. | funcional | ensayo (cable de internet sacado) |
+| L1-34 | L0-11 | Sin conexión a internet, el sistema deberá poner al día la PC y una máquina invitada desde la notebook. | funcional | ensayo (cable de internet sacado) |
+| L1-35 | L0-18 | Cada máquina de la casa deberá tener un único acceso de Minecraft en el Escritorio. | restricción | inspección |
+| L1-36 | L0-18 | Al abrirse, el programa deberá igualar la versión del programa a la versión publicada en la notebook. | funcional | ensayo |
+| L1-37 | L0-19 | Con el mundo de prueba cargado, el server de prueba deberá sostener un tiempo por tick de 30 ms o menos, promediado por spark durante 60 s [TBR]. | desempeño | ensayo (sabotaje: el datapack de Deeper Dark sin el freno) |
+| L1-38 | L0-10 | Ante el pedido de Fran, el sistema deberá devolver el mundo elegido y la lista de mods del mundo al respaldo previo al último cambio de mods. | funcional | ensayo |
 
 ## 6. Rationale
 
@@ -103,8 +154,37 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
   L1-20 los fija (SEH p. 60; GtWR R31, restricción del interesado). Lo que se pierde, medido en Modrinth el mismo
   día: en Fabric 1.21.4 no hay mods de naves ni de planetas; esos siguen en la versión principal. El resto de los
   L1 (prueba antes de publicar, castigos, cartas, combinaciones) rige igual para las dos versiones.
-- **L1-02, 300 s.** TBR: incluye el arranque del server de prueba (el de 1.21.4 tardó 10,9 s con 62 mods;
-  con 270 mods se estima un orden más). Se mide en la sesión de la tienda.
+- **L1-02, 360 s (v0.4; antes 300 s sin prueba de cliente).** TBR: medido el server de prueba del combo Todo (240
+  mods) en 113-198 s y su cliente en 183 s hasta el menú (`12-investigacion-sistema.md` §1); corriendo los dos en
+  paralelo más la lectura de jars, 360 s deja margen. Lo cierra la sesión que fabrique la prueba de cliente, con el
+  cronómetro sobre el combo más grande. La prueba de cliente entra porque las tres fallas del 29-30/11 llegaron al
+  jugador con el server en verde (lección del proyecto).
+- **N-09, L0-09 y L1-20 (v0.4): Vegeta congelado.** Fran, 2026-11-30: una sola versión para todo lo nuevo, 1.21.1
+  NeoForge; Vegeta «se juega como está, no recibe mods nuevos». La tienda 1.21.4 (`:8766`, server `:25569`) deja de
+  tener padre y se aparta con el sí de Fran (`13-concepto-sistema.md` §5).
+- **N-10 a N-17 (v0.4)** son el pedido de Fran del 2026-11-30, resumido en sus palabras (independencia, compatibilidad
+  automática, combos identificables, apartado sencillo, notebooks ajenas, velocidad, un programa, server sin trabas).
+- **L0-11, L1-33 y L1-34 (sin internet).** «Sin internet» es el pedido de Fran; buscar un mod que no está en la
+  biblioteca necesita Modrinth, y por eso L0-11 se limita a lo que usa la biblioteca.
+- **L1-21 a L1-24 (compatibilidad como sistema).** Las cuatro barreras de `13-concepto-sistema.md` §4, de la más
+  barata a la más cara. Cada una nace de una falla del 29-30/11: dependencias que Modrinth no declara
+  (`deps_faltan`), Cosmicore con Galosphere (`ClassCastException` sólo en `debug.log`), Reese's con Sodium Options
+  API. L1-23 usa lo que el autor declara en el jar (`incompatible` en NeoForge, `breaks` en Fabric).
+- **L1-25, 60 s.** TBR: medido el 2026-11-30, `POST /version_files/update` resuelve los 376 SHA-1 en 2,0 s; de a uno,
+  14,2 s por mod. 60 s deja lugar a las fotos y a los proyectos nuevos.
+- **L1-26, 15 s, y L1-27, 60 s.** TBR: comparar ~240 SHA-1 locales contra la lista son segundos; 100 MB por la red de
+  la casa (100 Mb/s o más) son ~8 s más el arranque. Se cierran con el cronómetro en la PC.
+- **L1-29.** «Full Minecrafty: nada que borre los biomas vanilla» es de Fran; el ensayo con `/locate biome` es idea de
+  la sesión (`13-concepto-sistema.md` §6, idea 2): seis biomas de muestra (llanura, cerezal, desierto, manglar, taiga,
+  jungla) como verificación de un requisito que pide todos.
+- **L1-30 y L1-31.** El pedido de Fran: «quién juega, cuánta RAM, y un submenú de avanzado que no ensucie la vista».
+- **L1-32, 20 min.** TBR: Prism + Java 21 (~200 MB) + un mundo de 240 mods (1,2 GB) por la red de casa. No cuenta
+  unirse a ZeroTier ni la cuenta sin conexión (R-01).
+- **L1-35.** Hoy son 6 accesos en la note y 7 en la PC, más 2 tareas programadas (medido el 2026-11-30).
+- **L1-37, 30 ms.** TBR: 50 ms es el límite de 20 ticks por segundo; 30 ms deja el margen para jugadores y
+  generación. Lo de Deeper Dark (2434 entidades recorridas ~69 veces por tick) es el sabotaje.
+- **L1-38 (volver al de ayer).** Idea de la sesión (`13-concepto-sistema.md` §6, idea 3), derivada de N-10: sin una
+  vuelta atrás, probar un mod nuevo sin la sesión es un riesgo que Fran no va a correr. Entra con su sí.
 - **L1-06 y L1-10** son lo «probado» de N-07: la tienda no puede publicar lo que no arranca ni lo que trae
   un castigo. Cada uno nace con su sabotaje.
 - **L1-14, 18 a 20 TPS.** 20 es el máximo del juego; 18 deja el margen que spark muestra sin que se note.

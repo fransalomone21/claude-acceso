@@ -3,7 +3,19 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-30, 15:46): Apretundo andando en las dos, Mundo conejito, .exe por versión
+## Lo último (2026-11-30, tarde): el sistema repensado — esperando el sí de Fran
+
+- Concepto y arquitectura en `docs/13-concepto-sistema.md`; investigación con fuente en `docs/12-investigacion-sistema.md`;
+  requisitos v0.4 (borrador) en `docs/10-requisitos.md`. Nada se fabricó: el concepto pide el sí de Fran (y su
+  respuesta a «¿cuántos mundos vivos?», que es de valor).
+- Con el sí, el orden es `13-concepto-sistema.md` §11: (1) catálogo en lote + descargas en paralelo + lectura de jars +
+  `choques.json` (spikes 2 y 3 del §10), (2) registro de mundos, (3) Minecraft.exe nuevo, (4) instalador y `.mrpack`
+  después del spike de AutoModpack, (5) combos de entrada.
+- Medido: `POST /v2/version_files/update` resuelve los 376 SHA-1 en 2,0 s (de a uno: 14,2 s por mod).
+- AutoModpack (lo leído, sin medir): una instancia guarda los packs de varios servers; 1 reinicio la primera vez; los
+  mods extra del jugador siguen cargando; sin internet y 200+ mods: no documentado → spike.
+
+## Antes (2026-11-30, 15:46): Apretundo andando en las dos, Mundo conejito, .exe por versión
 
 Registro mínimo a pedido de Fran (sin tokens): **falta** pasar esto a ESTADO, lecciones y auditoría.
 
