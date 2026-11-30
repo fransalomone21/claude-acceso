@@ -3,7 +3,24 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-29, 22:30): en Vegeta los chunks dejaron de cargar — arreglo listo, falta reiniciar el server
+## Lo último (2026-11-29, 23:30): todo cerrado; Vegeta arreglado, Apretundo arreglado, Minecraft.exe
+
+- **Vegeta:** CorgiLib 6.0.0.3 en el server, en «Nuevo 1.21.4» de la note (por `armar_pack.py` con la fija) y de
+  la PC (mismo SHA-1). Medido: server arriba con 6.0.0.3, Chunky generó 2601 chunks alrededor de (-380, 3250) con
+  **0** `NoSuchMethodError`, y el `stop` ahora termina en 3 s. El apagado de las 22:30 se había colgado (el chunk
+  roto): se guardó desde adentro con `herramientas/jvm/SaveAgent` («Saving chunks» en las 4 dimensiones) y recién
+  ahí se cerró. Respaldo previo: `MinecraftServer\respaldos\agus-world-2026-11-29-antes-corgilib`.
+- **Apretundo:** la causa del cuelgue en Mojang era Galosphere tirando `ClassCastException` contra el caballo
+  traslúcido de **Cosmicore** al final de la carga (`debug.log`); el juego quedaba con `gameLoadFinished=false`.
+  Confirmado: sin Cosmicore llega al menú. Sacado de la carta «Más para el espacio» en `curado.json` y
+  republicado el combo Todo (`armar.py --combo todo`, log en `MinecraftServer\tienda\publicar-todo-sin-cosmicore.log`).
+- **Minecraft.exe** (`tienda/lanzador/`, se compila con `compilar.ps1`): elegir mundo y quién juega (las cuentas sin
+  conexión de Prism de esa máquina), estado del server con quién está adentro, prender/apagar (note), respaldar el
+  mundo, tienda, carpeta del juego. Instalado en `MinecraftServer\lanzador\` (note) y `C:\Games\_scripts\` (PC),
+  acceso «Minecraft (elegir quien juega)» en `Escritorio\Juegos\Minecraft` de las dos. En la PC, por defecto
+  **deadshot1234** (Agus); también en `jugar.ps1` y en las tareas `mc-abrir-*`.
+
+## Antes (2026-11-29, 22:30): en Vegeta los chunks dejaron de cargar — arreglo listo, falta reiniciar el server
 
 Causa (**probable**): a las 21:35 un hilo de generación del server reventó con `NoSuchMethodError
 RandomTickScheduler.scheduleRandomTick` (Oh The Biomes We've Gone 3.2.5 generando un lago grande). **Confirmado**

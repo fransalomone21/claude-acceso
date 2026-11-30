@@ -28,7 +28,11 @@ generar lagos (javap, confirmado); el hilo de generación revienta y la zona que
 fijar CorgiLib 6.0.0.3 (`agregar.txt`, `armar_pack.py` con `slug==version`); el jar espera en
 `agus-1.21.4\pendiente-reinicio\` hasta reiniciar el server. Detalle en `HANDOFF.md`.
 
-**Pendiente Apretundo:** encontrar qué cuelga la carga (primero sin las texturas nuevas; después por mitades de mods). Ya tiene espacio (Ad Astra) y cielo con galaxias (Stellar View).
+**23:30 — resuelto y cerrado.** Vegeta: CorgiLib 6.0.0.3 en server y en las dos instancias; Chunky generó 2601
+chunks de la zona sin el error y el `stop` tarda 3 s. **Apretundo: la carga se colgaba por Cosmicore** (Galosphere
+revienta contra su caballo traslúcido y el juego queda con `gameLoadFinished=false`); sin Cosmicore llega al menú
+(confirmado), sacado de `curado.json` y republicado el Todo. **Minecraft.exe** en las dos máquinas: elegir mundo y
+quién juega (en la PC, Agus = deadshot1234 por defecto). Detalle: `HANDOFF.md`; agentes: `herramientas/jvm/`.
 
 **Lo nuevo del 2026-11-29 (pedido de Fran: «todo, sin conflictos», enemigos más difíciles pero justos, ambiente
 minecraftero, shaders; instancias Apretundo / Vegeta / Bro):**

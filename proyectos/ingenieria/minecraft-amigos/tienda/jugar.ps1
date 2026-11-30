@@ -1,12 +1,13 @@
 # Un doble clic para jugar: prende el server si hace falta (solo en la notebook, que es donde viven) y abre el juego
 # directo adentro del mundo. Lo llaman "Jugar Vegeta.bat" y "Jugar Apretundo.bat" del Escritorio de cada maquina.
 # Sin acentos a proposito: PowerShell 5.1 lee los .ps1 sin BOM como ANSI.
-param([ValidateSet('vegeta', 'apretundo')][string]$Mundo = 'vegeta')
+param([ValidateSet('vegeta', 'apretundo')][string]$Mundo = 'vegeta', [string]$Cuenta = '')
 $NOTE = '10.147.20.2'
 # La maquina se reconoce por lo que tiene, no por el usuario: en la note USERNAME es "Franco Salomone" (2026-11-29).
 $enNote = Test-Path 'C:\Users\frans\MinecraftServer'
 Start-Transcript -Path (Join-Path $env:TEMP "jugar-$Mundo.log") -Force | Out-Null
-$cuenta = if ($enNote) { 'fran' } else { 'APRETIN1' }
+# En la PC juega Agus con deadshot1234 (Fran, 2026-11-29); para otro, -Cuenta o Minecraft.exe (elige quien juega).
+$cuenta = if ($Cuenta) { $Cuenta } elseif ($enNote) { 'fran' } else { 'deadshot1234' }
 $ip = if ($enNote) { '127.0.0.1' } else { $NOTE }
 if ($Mundo -eq 'vegeta') { $inst = 'Nuevo 1.21.4'; $puerto = 25566; $bat = 'C:\Users\frans\MinecraftServer\agus-1.21.4\start.bat' }
 else { $inst = 'Tienda 1.21.1'; $puerto = 25568; $bat = 'C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos\tienda\iniciar-server-tienda.bat' }
