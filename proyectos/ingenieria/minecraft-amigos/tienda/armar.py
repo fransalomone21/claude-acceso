@@ -140,6 +140,65 @@ def sha1(ruta):
     return h.hexdigest()
 
 
+def al_cache_todos(es, log, hilos=6):
+    """Las descargas en paralelo (S1): cada una con su SHA-1 verificado igual que de a una; el primer error corta."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(hilos) as ex:
+        list(ex.map(lambda e: al_cache(e, log), es))
+
+
+CHOQUES = os.path.join(AQUI, "datos", "choques.json")
+
+
+def cartas_de(cur, cartas=(), combo=None):
+    c = next((x for x in cur["combos"] if x["id"] == combo), None) if combo else None
+    return list(cartas) + (c["cartas"] if c else [])
+
+
+def choques_de(cat, slugs, cartas, combo):
+    """Barrera 2 (L1-22): la lista de choques conocidos. Devuelve (los que bloquean, avisos), cada uno con su motivo."""
+    bloquea, avisos = [], []
+    for c in json.load(open(CHOQUES, encoding="utf-8"))["choques"]:
+        if c.get("minecraft") not in (None, MC):
+            continue
+        if "mods" in c:
+            if not all(m in slugs for m in c["mods"]):
+                continue
+            if any(v not in cat["versiones"][m]["version"] for m, v in (c.get("version") or {}).items()):
+                continue
+        elif not (all(x in cartas for x in c["cartas"]) and (not c.get("combos") or combo not in c["combos"])):
+            continue
+        texto = f"choque conocido {' + '.join(c.get('mods') or c['cartas'])}: {c['motivo']} ({c['fecha']}; {c['evidencia']})"
+        (bloquea if c.get("bloquea") else avisos).append(texto)
+    return bloquea, avisos
+
+
+def barrera_jars(cat, es, log, sin_proveedor=()):
+    """Barrera 1 (L1-21, L1-23): lo que declara cada jar. Devuelve (slugs a sumar, motivo de bloqueo o '')."""
+    import jars as J
+    idx = J.Indice(CACHE, CARGADOR)
+    carg = {"minecraft": MC, ("neoforge" if CARGADOR == "neoforge" else "fabricloader"): P["cargador_version"]}
+    r = J.revisar(es, idx, carg)
+    tengo = {e["slug"] for e in es}
+    sumar, sin = [], []
+    for a, de, mid, rango in r["faltan"]:
+        s = None if mid in sin_proveedor else J.quien_da(mid, cat, idx, CACHE)
+        if s and s not in tengo:
+            if s not in sumar:
+                sumar.append(s)
+                log(f"lectura de jars: {a} pide {mid} {rango} y Modrinth no lo declara: se suma {s}")
+        else:
+            sin.append(f"{a} ({de}) pide {mid} {rango} y no esta en la seleccion ni en el catalogo")
+    for x in r["fuera_rango"] + r["avisos"]:   # rango: aviso, no bloqueo -- 12 falsos en el Todo que anda (2026-11-30)
+        log(f"lectura de jars, aviso: {x}")
+    if sin:
+        return [], "lectura de jars (L1-21): " + " | ".join(sin[:6])
+    if r["incompatibles"]:
+        return [], "lectura de jars (L1-23): " + " | ".join(
+            f"{de} ({a}) se declara incompatible con {otro} {rango} {mot}".strip() for a, de, otro, rango, mot in r["incompatibles"][:6])
+    return sumar, ""
+
+
 def al_cache(e, log):
     os.makedirs(CACHE, exist_ok=True)
     dst = os.path.join(CACHE, e["archivo"])
@@ -373,27 +432,52 @@ def preparar_fabric(origen=None, log=print):
     log(f"fabric listo en {FABRIC}: {props.strip()}")
 
 
-def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False):
-    """Todo el camino. Devuelve dict con ok, motivo, segundos. saltear_dep: SOLO para el sabotaje."""
+def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False,
+          saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None):
+    """Todo el camino. Devuelve dict con ok, motivo, segundos.
+    SOLO para los sabotajes: saltear_dep (saca una dependencia), saltear_choques (salta la barrera 2 para llegar a la
+    1 o al cliente), sin_curado_deps (ignora deps_faltan: la barrera 1 tiene que encontrarlas sola), sin_proveedor
+    (modIds que se hacen no hallables), hasta='jars' (corta despues de las barreras 1 y 2, sin servers)."""
     t0 = time.time()
     cat, cur = cargar()
-    try:
-        n, slugs, todo = resolver(cat, cur, cartas, combo, slugs_extra)
-    except Bloqueado as e:
-        log(f"BLOQUEADO: {e}")
-        return {"ok": False, "motivo": str(e), "segundos": time.time() - t0}
-    if saltear_dep:
-        slugs = [s for s in slugs if s != saltear_dep]
-    es = entradas(cat, slugs, todo)
-    log(f"seleccion: {len(es)} mods ({sum(e['bytes'] for e in es) / 1e6:.0f} MB)")
-    if solo_resolver:
-        return {"ok": True, "motivo": "", "segundos": time.time() - t0, "mods": len(es)}
-    try:
-        for e in es:
-            al_cache(e, log)
-    except Exception as ex:
-        log(f"BLOQUEADO: {ex}")
-        return {"ok": False, "motivo": str(ex), "segundos": time.time() - t0}
+    if sin_curado_deps:
+        cur = dict(cur, deps_faltan={})
+    elegidas = cartas_de(cur, cartas, combo)
+    fin = lambda ok, motivo="", **k: dict(ok=ok, motivo=motivo, segundos=time.time() - t0, **k)
+    sumados = []
+    for _vuelta in range(6):   # la barrera 1 puede sumar dependencias que el jar pide y Modrinth no declara
+        try:
+            n, slugs, todo = resolver(cat, cur, cartas, combo, list(slugs_extra) + sumados)
+        except Bloqueado as e:
+            log(f"BLOQUEADO: {e}")
+            return fin(False, str(e))
+        if saltear_dep:
+            slugs = [s for s in slugs if s != saltear_dep]
+        malos, avisos = choques_de(cat, slugs, elegidas, combo)
+        for a in avisos:
+            log(f"aviso: {a}")
+        if malos and not saltear_choques:
+            log(f"BLOQUEADO: {malos[0]}")
+            return fin(False, " | ".join(malos))
+        es = entradas(cat, slugs, todo)
+        log(f"seleccion: {len(es)} mods ({sum(e['bytes'] for e in es) / 1e6:.0f} MB)")
+        if solo_resolver:
+            return fin(True, mods=len(es))
+        try:
+            al_cache_todos(es, log)
+        except Exception as ex:
+            log(f"BLOQUEADO: {ex}")
+            return fin(False, str(ex))
+        nuevos, motivo = barrera_jars(cat, es, log, sin_proveedor)
+        if motivo:
+            log(f"BLOQUEADO: {motivo}")
+            return fin(False, motivo)
+        if not nuevos:
+            break
+        sumados += nuevos
+    log(f"barreras 1 y 2 (jars y choques): bien en {time.time() - t0:.0f} s")
+    if hasta == "jars":
+        return fin(True, mods=len(es), sumados=sumados)
     lado_por_jar(es, log)
     ok, motivo = probar(es, log)
     if not ok:

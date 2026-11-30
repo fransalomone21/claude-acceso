@@ -16,7 +16,8 @@ Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-siste
 | ¿Qué mods hay en el catálogo, con qué versión y SHA-1? | `tienda/datos/catalogo.json` (generado por `tienda/catalogar.py`; no se edita a mano). `--ultimas` sube versiones en lote (~13 s); `--salida <archivo>` escribe aparte para comparar |
 | ¿Cómo se habla con Modrinth? | `tienda/modrinth.py`: en lote (`ultimas_por_hash`, `versiones_por_hash`, `proyectos`), lo demás `en_paralelo` a ≤ 280 pedidos/min; `tienda/red.py` pone IPv4 primero (la red de casa no saca IPv6: 1-42 s por pedido) |
 | ¿Qué cartas, combos, castigos y arreglos de dependencias hay? | `tienda/datos/curado.json` (lo único del catálogo que se edita a mano) |
-| ¿Qué choca con qué y por qué? | hoy: `curado.json` (`deps_faltan`, `sin_dep`, `lado_forzado`, `fuera` de cada combo) y `pack/agregar.txt` (`slug==versión`); **destino:** `tienda/datos/choques.json` (sesión S1) |
+| ¿Qué choca con qué y por qué? | `tienda/datos/choques.json` (barrera 2, L1-22: pares con motivo, fecha y evidencia; `bloquea` o aviso); siguen andando `curado.json` (`deps_faltan`, `sin_dep`, `lado_forzado`, `fuera`) y `pack/agregar.txt` (`slug==versión`) |
+| ¿Qué declara cada jar (dependencias, incompatibles)? | `tienda/jars.py` (barrera 1, L1-21/L1-23; lee jarjar y multi-cargador); lo leído se guarda por SHA-1 en `MinecraftServer\tienda\cache\indice-jars-v2-neoforge.json`. En `armar.py`: `barrera_jars`, `choques_de`, `armar(..., hasta="jars")` corta antes de los servers |
 | ¿Qué está publicado ahora y para qué mundo? | `C:\Users\frans\MinecraftServer\tienda\publicado\` (`lista.json` y `combo-<id>.json`) |
 | ¿Dónde están los jars bajados? | `C:\Users\frans\MinecraftServer\tienda\cache\` (note); copia por familia en `C:\Games\Minecraft-mods\` (PC) |
 | ¿Dónde está cada server y en qué puerto? | hoy: §3 de este mapa; **destino:** `C:\Users\frans\MinecraftServer\tienda\mundos.json` (sesión S2) |
