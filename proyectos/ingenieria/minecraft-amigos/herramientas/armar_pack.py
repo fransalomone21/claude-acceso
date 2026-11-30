@@ -18,7 +18,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-API = "https://api.modrinth.com/v2"
+# IPv4 primero (2026-11-30): la red de casa no saca IPv6 y urllib esperaba 1-42 s por pedido antes de caer a IPv4
+import socket
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_gai(*a, **k), key=lambda x: x[0] != socket.AF_INET)
+
+API ="https://api.modrinth.com/v2"
 UA = {"User-Agent": "fransalomone21/minecraft-amigos (setup juntada)",
       "Content-Type": "application/json"}
 NO_COPIAR = {"saves", "logs", "crash-reports", "screenshots", ".cache", "debug",
@@ -85,9 +90,18 @@ def main():
     cola = [(s.split("==")[0], "nuevo") for s in pedidos if s]
     # las fijas van primero: si una dependencia las pide, ya estan en su version
     cola.sort(key=lambda c: c[0] not in fijas)
+    # en lote (L1-25): slug -> id de todos los pedidos en un pedido; lo que la instancia ya tiene no se vuelve a pedir
+    # (antes se pedia la version de cada uno, de a uno, para descubrir que ya estaba)
+    slugs = [c[0] for c in cola]
+    slug_a_id = {}
+    for i in range(0, len(slugs), 80):
+        for p in req(f"{API}/projects?" + urllib.parse.urlencode({"ids": json.dumps(slugs[i:i + 80])})):
+            slug_a_id[p["slug"]] = p["id"]
     faltan = []
     while cola:
         ident, motivo = cola.pop(0)
+        if ident not in fijas and slug_a_id.get(ident, ident) in tengo:
+            continue
         v = ultima_version(ident, a.mc, fijas.get(ident))
         if v is None:
             faltan.append(ident + (f"=={fijas[ident]}" if ident in fijas else ""))

@@ -13,6 +13,7 @@ Uso por consola (la pagina usa las mismas funciones):
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.request, zipfile
 
+import red   # noqa: F401  IPv4 primero para las descargas (la red de casa no saca IPv6)
 from perfil import P, VERSION   # 1.21.1 NeoForge o 1.21.4 Fabric, por TIENDA_VERSION (L1-01, L1-20)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))

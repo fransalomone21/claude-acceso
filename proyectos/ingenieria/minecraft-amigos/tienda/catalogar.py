@@ -9,7 +9,7 @@ Fuentes:
   python catalogar.py --base "<carpeta mods de la instancia>"   (lee, no escribe en la instancia)
   python catalogar.py                                           (solo re-resuelve los extras)
 """
-import argparse, glob, hashlib, json, os, re, sys
+import argparse, glob, hashlib, json, os, re, sys, time
 
 import modrinth as M
 
@@ -87,11 +87,29 @@ def registrar(cat, proj, v, tipo, origen):
         "deps": [d["project_id"] for d in v.get("dependencies", []) if d["dependency_type"] == "required" and d.get("project_id")]}
 
 
+def resolver_lote(pares):
+    """[(slug o id, tipo)] -> {clave: (proyecto o None, version o None)}: los proyectos en lote (/projects?ids=) y la
+    mejor version de cada uno en paralelo (L1-25). Reemplaza el pedir de a uno, que tardaba 14 s por mod."""
+    claves = list(dict.fromkeys(k for k, _ in pares))
+    tipo = dict(pares)
+    por = {}
+    for p in M.proyectos(claves):
+        por[p["slug"]] = p
+        por[p["id"]] = p
+    hallados = [k for k in claves if k in por]
+    vs = M.en_paralelo(lambda k: M.mejor_version(por[k]["id"], LOADERS_TIPO[tipo[k]]), hallados)
+    out = {k: (None, None) for k in claves}
+    out.update({k: (por[k], v) for k, v in zip(hallados, vs)})
+    return out
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--base")
     a.add_argument("--ultimas", action="store_true")
+    a.add_argument("--salida", help="escribir el catalogo en otro archivo (para comparar sin tocar el de la tienda)")
     o = a.parse_args()
+    t0 = time.time()
     os.makedirs(DATOS, exist_ok=True)
     cat = json.load(open(CAT, encoding="utf-8-sig")) if os.path.exists(CAT) else {"proyectos": {}, "versiones": {}, "base": []}
     por_id = {p["id"]: s for s, p in cat["proyectos"].items()}
@@ -115,89 +133,103 @@ def main():
             por_id[p["id"]] = p["slug"]
         print(f"base: {len(jars)} jars, {len(cat['base'])} en el catalogo, sin identificar en Modrinth: {sin or 'ninguno'}")
 
-    pendientes = []
-    for item in curado.get("extras", []):
-        slug, tipo = item["slug"], item.get("tipo", "mod")
-        pendientes.append((slug, tipo))
+    faltan = []
+    extras = {i["slug"] for i in curado.get("extras", [])}
+    conocido = lambda d: d in por_id or d in cat["proyectos"]   # deps: ids recien pedidos o slugs ya guardados
+
+    def resolver_nuevos(nivel, origen_de):
+        """BFS por niveles: cada nivel, proyectos en lote y versiones en paralelo; sus dependencias, al siguiente."""
+        visto = set()
+        while nivel:
+            hacer = []
+            for slug, tipo in nivel:
+                if slug in visto or conocido(slug):
+                    continue   # lo resuelto no se vuelve a pedir (las versiones nuevas son de --ultimas)
+                visto.add(slug)
+                hacer.append((slug, tipo))
+            res = resolver_lote(hacer) if hacer else {}
+            nivel = []
+            for slug, tipo in hacer:
+                p, v = res[slug]
+                if not p:
+                    faltan.append(slug + " (no existe)")
+                    continue
+                if not v:
+                    faltan.append(slug + f" (sin version {M.MC} para el cargador)")
+                    continue
+                registrar(cat, p, v, tipo, origen_de(slug))
+                por_id[p["id"]] = p["slug"]
+                print(f"  {p['slug']} {v['version_number']}", flush=True)
+                nivel += [(d, "mod") for d in cat["versiones"][p["slug"]]["deps"] if not conocido(d)]
+
+    pendientes = [(i["slug"], i.get("tipo", "mod")) for i in curado.get("extras", [])]
     for ds in curado.get("deps_faltan", {}).values():   # las que Modrinth no declara tambien van al catalogo
         pendientes += [(d, "mod") for d in ds]
-    visto = set()
-    faltan = []
-    while pendientes:
-        slug, tipo = pendientes.pop(0)
-        if slug in visto:
-            continue
-        visto.add(slug)
-        if slug in cat["proyectos"] and cat["proyectos"][slug].get("origen") == ORIGEN_BASE:
-            continue
-        # lo que ya esta resuelto no se vuelve a pedir (2026-11-29: re-pedir los ~100 extras uno por uno tardaba
-        # minutos y ademas movia versiones ya probadas); para traer versiones nuevas esta --ultimas
-        if slug in cat["proyectos"] and slug in cat["versiones"] and not o.ultimas:
-            continue
-        p = (M.proyectos([slug]) or [None])[0]
-        if not p:
-            faltan.append(slug + " (no existe)")
-            continue
-        v = M.mejor_version(p["id"], LOADERS_TIPO[tipo])
-        if not v:
-            faltan.append(slug + " (sin version 1.21.1 para el cargador)")
-            continue
-        registrar(cat, p, v, tipo, "extra" if slug in {i["slug"] for i in curado["extras"]} else "dependencia")
-        por_id[p["id"]] = p["slug"]
-        print(f"  {p['slug']} {v['version_number']}", flush=True)
-        for d in cat["versiones"][p["slug"]]["deps"]:
-            if d not in por_id:
-                pendientes.append((d, "mod"))
-    # las dependencias de la base que no son de la base
-    for slug in list(cat["versiones"]):
-        for d in list(cat["versiones"][slug]["deps"]):
-            if d not in por_id:
-                dp = (M.proyectos([d]) or [None])[0]
-                if dp and dp["slug"] not in cat["proyectos"]:
-                    v = M.mejor_version(dp["id"], LOADERS_TIPO["mod"])
-                    if v:
-                        registrar(cat, dp, v, "mod", "dependencia")
-                        por_id[dp["id"]] = dp["slug"]
-                    elif cat["proyectos"][slug].get("origen") == ORIGEN_BASE:
-                        # la base ya arranco y se jugo sin ese jar: viene adentro del mod (medido 2026-11-27: Mod Menu
-                        # declara placeholder-api y lo trae adentro; el server de Agus lo muestra en .fabric/processedMods)
-                        cat["versiones"][slug]["deps"].remove(d)
-                        cat["versiones"][slug].setdefault("deps_adentro", []).append(dp["slug"])
-                        print(f"  aviso: {dp['slug']} (de {slug}) sin version suelta: viene adentro del mod de la base")
-                    else:
-                        faltan.append(dp["slug"] + " (dependencia de " + slug + ", sin version)")
+    resolver_nuevos(pendientes, lambda s: "extra" if s in extras else "dependencia")
+
     # --ultimas: cada proyecto a su ultima version 1.21.1 + NeoForge (la de Better MC 5 queda en 'fijadas').
     # Medido el 2026-11-25: con las versiones de Better MC 5, Aquamirae y Mowzie's pedian una geckolib mas nueva
-    # y el server de prueba no arrancaba.
+    # y el server de prueba no arrancaba. En lote (L1-25): un POST /version_files/update por tipo con los SHA-1 que
+    # ya estan; lo que vuelve beta, con otro Minecraft en el nombre o sin respuesta, por mejor_version en paralelo.
     if o.ultimas:
         cat.setdefault("fijadas", {})
-        mr = {p["slug"]: p for p in M.proyectos([v["id"] for v in cat["proyectos"].values()])}
-        cola = list(cat["proyectos"])
-        hechos = set()
-        while cola:
-            slug = cola.pop(0)
-            if slug in hechos:
-                continue
-            hechos.add(slug)
-            p = mr.get(slug) or (M.proyectos([slug]) or [None])[0]
+        slugs = [s for s in cat["proyectos"] if s in cat["versiones"]]
+        tipo_de = lambda s: cat["proyectos"][s].get("tipo", "mod")
+        nuevas = {}
+        for t, loaders in LOADERS_TIPO.items():
+            grupo = {cat["versiones"][s]["sha1"]: s for s in slugs if tipo_de(s) == t}
+            if grupo:
+                r = M.ultimas_por_hash(list(grupo), loaders or ("minecraft",))
+                for h, s in grupo.items():
+                    v = r.get(h)
+                    if v and v["version_type"] == "release" and not M.nombra_otra(v):
+                        nuevas[s] = v
+        resto = [s for s in slugs if s not in nuevas]
+        for s, v in zip(resto, M.en_paralelo(lambda s: M.mejor_version(cat["proyectos"][s]["id"], LOADERS_TIPO[tipo_de(s)]), resto)):
+            if v:
+                nuevas[s] = v
+        mr = {p["id"]: p for p in M.proyectos([cat["proyectos"][s]["id"] for s in slugs])}
+        subieron = 0
+        for s in slugs:
+            p, v = mr.get(cat["proyectos"][s]["id"]), nuevas.get(s)
             if not p:
-                faltan.append(slug + " (no existe)")
+                faltan.append(s + " (no existe)")
                 continue
-            tipo = cat["proyectos"].get(p["slug"], {}).get("tipo", "mod")
-            v = M.mejor_version(p["id"], LOADERS_TIPO[tipo])
             if not v:
-                if p["slug"] not in cat["proyectos"]:
-                    faltan.append(slug + " (dependencia sin version)")
                 continue
-            if p["slug"] in cat["versiones"] and p["slug"] not in cat["fijadas"]:
-                cat["fijadas"][p["slug"]] = cat["versiones"][p["slug"]]
-            origen = cat["proyectos"].get(p["slug"], {}).get("origen", "dependencia")
-            registrar(cat, p, v, tipo, origen)
+            if s not in cat["fijadas"]:
+                cat["fijadas"][s] = cat["versiones"][s]
+            subieron += cat["versiones"][s]["version_id"] != v["id"]
+            registrar(cat, p, v, tipo_de(s), cat["proyectos"][s].get("origen", "dependencia"))
             por_id[p["id"]] = p["slug"]
-            for d in cat["versiones"][p["slug"]]["deps"]:
-                if d not in por_id and d not in hechos:
-                    cola.append(d)
-        print(f"ultimas: {len(hechos)} proyectos revisados")
+        print(f"ultimas: {len(slugs)} proyectos revisados ({len(slugs) - len(resto)} en lote, {len(resto)} de a uno en paralelo); {subieron} con version nueva")
+        resolver_nuevos([(d, "mod") for s in list(cat["versiones"]) for d in cat["versiones"][s]["deps"] if not conocido(d)],
+                        lambda s: "dependencia")
+
+    # las dependencias de la base que no son de la base
+    falta_dep = {}   # id -> [slugs que la piden]
+    for slug in list(cat["versiones"]):
+        for d in cat["versiones"][slug]["deps"]:
+            if not conocido(d):
+                falta_dep.setdefault(d, []).append(slug)
+    res = resolver_lote([(d, "mod") for d in falta_dep]) if falta_dep else {}
+    for d, quienes in falta_dep.items():
+        dp, v = res[d]
+        if not dp or dp["slug"] in cat["proyectos"]:
+            continue
+        if v:
+            registrar(cat, dp, v, "mod", "dependencia")
+            por_id[dp["id"]] = dp["slug"]
+            continue
+        for slug in quienes:
+            if cat["proyectos"][slug].get("origen") == ORIGEN_BASE:
+                # la base ya arranco y se jugo sin ese jar: viene adentro del mod (medido 2026-11-27: Mod Menu
+                # declara placeholder-api y lo trae adentro; el server de Agus lo muestra en .fabric/processedMods)
+                cat["versiones"][slug]["deps"].remove(d)
+                cat["versiones"][slug].setdefault("deps_adentro", []).append(dp["slug"])
+                print(f"  aviso: {dp['slug']} (de {slug}) sin version suelta: viene adentro del mod de la base")
+            else:
+                faltan.append(dp["slug"] + " (dependencia de " + slug + ", sin version)")
     # lado_forzado: Modrinth marca un mod como de un solo lado y otro mod lo pide en los dos (medido 2026-11-27:
     # Rechiseled pide Fusion en el server y Modrinth dice que Fusion es solo de cliente)
     for s, l in curado.get("lado_forzado", {}).items():
@@ -209,8 +241,9 @@ def main():
     # slugs en deps: pasar ids a slugs
     for s, v in cat["versiones"].items():
         v["deps"] = [por_id.get(d, d) for d in v["deps"]]
-    json.dump(cat, open(CAT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(cat, open(o.salida or CAT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"catalogo: {len(cat['proyectos'])} proyectos ({len(cat['base'])} de la base); no resueltos: {faltan or 'ninguno'}")
+    print(f"tiempo: {time.time() - t0:.1f} s, {M.PEDIDOS[0]} pedidos a Modrinth (L1-25: 60 s)")
     return 1 if faltan else 0
 
 

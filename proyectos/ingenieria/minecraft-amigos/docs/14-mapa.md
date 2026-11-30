@@ -13,7 +13,8 @@ Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-siste
 |---|---|
 | ¿Qué tiene que cumplir el sistema? | `docs/10-requisitos.md` (IDs N-, R-, L0-, L1-) |
 | ¿Cómo es una noche de juego, qué piezas hay y por qué? | `docs/13-concepto-sistema.md` §1-§2 (ConOps y arquitectura), §3 (decisiones) |
-| ¿Qué mods hay en el catálogo, con qué versión y SHA-1? | `tienda/datos/catalogo.json` (generado por `tienda/catalogar.py`; no se edita a mano) |
+| ¿Qué mods hay en el catálogo, con qué versión y SHA-1? | `tienda/datos/catalogo.json` (generado por `tienda/catalogar.py`; no se edita a mano). `--ultimas` sube versiones en lote (~13 s); `--salida <archivo>` escribe aparte para comparar |
+| ¿Cómo se habla con Modrinth? | `tienda/modrinth.py`: en lote (`ultimas_por_hash`, `versiones_por_hash`, `proyectos`), lo demás `en_paralelo` a ≤ 280 pedidos/min; `tienda/red.py` pone IPv4 primero (la red de casa no saca IPv6: 1-42 s por pedido) |
 | ¿Qué cartas, combos, castigos y arreglos de dependencias hay? | `tienda/datos/curado.json` (lo único del catálogo que se edita a mano) |
 | ¿Qué choca con qué y por qué? | hoy: `curado.json` (`deps_faltan`, `sin_dep`, `lado_forzado`, `fuera` de cada combo) y `pack/agregar.txt` (`slug==versión`); **destino:** `tienda/datos/choques.json` (sesión S1) |
 | ¿Qué está publicado ahora y para qué mundo? | `C:\Users\frans\MinecraftServer\tienda\publicado\` (`lista.json` y `combo-<id>.json`) |
