@@ -19,7 +19,7 @@ Casos:
   S9  un datapack que recorre 2434 entidades 200 veces por tick (Deeper Dark sin el freno): frena el tick  (L1-37)
   C3  control: Apretundo (combo todo) se publica con las dos pruebas, cronometrado                         (L1-02: 360 s)
   C4  control: Mundo conejito (granja-bichos) se publica con las dos pruebas                               (L1-02)
-  Solo los nuevos: python probar_tienda.py --barreras
+  Solo los nuevos: python probar_tienda.py --barreras ; solo los de la tienda: --tienda
 """
 import hashlib, json, os, shutil, subprocess, sys, tempfile
 
@@ -185,8 +185,13 @@ def casos():
          f"server de prueba: {next((l for l in log if 'server de prueba' in l), 'NO CORRIO')}; lista.json {'igual' if huella() == base else 'CAMBIO'}")
 
     # S3/C2 sobre una copia de mods sincronizada desde cero
+    # una instancia entera (instance.cfg + .minecraft/mods): desde el 2026-11-29 verificar-instancia.ps1 exige tambien el
+    # comando previo bien escapado, y con una carpeta mods suelta daba rojo con 0 diferencias (C2a/C2b, 2026-11-30)
     tmp = tempfile.mkdtemp(prefix="tienda-prueba-")
-    mods = os.path.join(tmp, "mods")
+    mods = os.path.join(tmp, ".minecraft", "mods")
+    previo = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INST_DIR/sincronizar.ps1" -Pack ' + PACK + ' -Mods "$INST_MC_DIR/mods"'
+    open(os.path.join(tmp, "instance.cfg"), "w", encoding="utf-8").write(
+        "[General]\nPreLaunchCommand=" + previo.replace("\\", "\\\\").replace('"', '\\"') + "\n")
     rc, out = ps("sincronizar.ps1", "-Pack", PACK, "-Mods", mods)
     rc0, out0 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods)
     caso("C2a instancia recien sincronizada da verde", rc0 == 0, out0.splitlines()[0] if out0 else "sin salida")
@@ -200,7 +205,7 @@ def casos():
     caso("S3 de mas, de menos y distinto dan rojo", rc1 == 1 and vio, " | ".join(l.strip() for l in out1.splitlines()[:4]))
     rc2, out2 = ps("sincronizar.ps1", "-Pack", PACK, "-Mods", mods)
     rc3, out3 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods)
-    apartado = os.path.exists(os.path.join(tmp, "mods_fuera_de_pack", "mod-de-mas-sabotaje.jar"))
+    apartado = os.path.exists(os.path.join(tmp, ".minecraft", "mods_fuera_de_pack", "mod-de-mas-sabotaje.jar"))
     caso("C2b sincronizar lo deja igual al pack", rc3 == 0 and apartado, f"{out2.splitlines()[-1] if out2 else ''} || {out3.splitlines()[0] if out3 else ''}")
 
     rc4, out4 = ps("verificar-instancia.ps1", "-Pack", "http://127.0.0.1:9/pack/lista.json", "-Mods", mods)
@@ -208,7 +213,8 @@ def casos():
     shutil.rmtree(tmp, ignore_errors=True)
 
     mal = [n for n, ok in resultados if not ok]
-    barreras()
+    if "--tienda" not in sys.argv:   # --tienda: solo C1, S1-S4 y C2 (sin las barreras, ~15 min menos)
+        barreras()
     mal = [n for n, ok in resultados if not ok]
     print(f"\n{len(resultados) - len(mal)} de {len(resultados)} casos bien" + (f"; MAL: {mal}" if mal else ""))
     return 1 if mal else 0

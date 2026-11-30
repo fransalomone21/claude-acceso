@@ -23,6 +23,10 @@ Dark con 69 recorridas por tick daba 26,9 ms (debajo del tope: el real hacía m�
 cliente identifica el juego por los java nuevos desde el lanzamiento: Sodium reescribe la línea de comando y buscarlo
 por la carpeta dejaba los clientes abiertos (medido y arreglado).
 
+La suite entera (`probar_tienda.py`) dio además 13 de 15: C2a y C2b en rojo con 0 diferencias, heredado del
+2026-11-29 (el verificador exige `instance.cfg` y el caso armaba una carpeta `mods` suelta). Arreglado el caso: con
+`--tienda` (C1, S1-S4, C2) da **7 de 7** (`probar-tienda-2026-11-30-b.log`).
+
 Hecho antes, en la misma sesión:
 
 | Qué | Evidencia |
