@@ -11,7 +11,7 @@ Uso por consola (la pagina usa las mismas funciones):
   python armar.py --cartas yung,lootr --nombre "mi prueba"
   python armar.py --combo liviana --solo-resolver
 """
-import argparse, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.request
+import argparse, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.request, zipfile
 
 from perfil import P, VERSION   # 1.21.1 NeoForge o 1.21.4 Fabric, por TIENDA_VERSION (L1-01, L1-20)
 
@@ -155,6 +155,54 @@ def al_cache(e, log):
         raise Bloqueado(f"SHA-1 distinto al bajar {e['archivo']}")
     log(f"bajado {e['archivo']}")
     return dst
+
+
+def _leer_jar(ruta):
+    """(modIds que da el jar, modIds que pide obligatorios del lado del cliente), leidos del propio jar."""
+    import tomllib
+    da, pide = set(), set()
+    try:
+        with zipfile.ZipFile(ruta) as z:
+            nombres = set(z.namelist())
+            for t in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+                if t in nombres:
+                    d = tomllib.loads(z.read(t).decode("utf-8", "replace"))
+                    for m in d.get("mods", []):
+                        da.add(m.get("modId"))
+                    for deps in (d.get("dependencies") or {}).values():
+                        for x in deps if isinstance(deps, list) else []:
+                            obligatorio = x.get("type", "required" if x.get("mandatory", True) else "optional") == "required"
+                            if obligatorio and str(x.get("side", "BOTH")).upper() in ("BOTH", "CLIENT"):
+                                pide.add(x.get("modId"))
+            if "fabric.mod.json" in nombres:
+                d = json.loads(z.read("fabric.mod.json").decode("utf-8", "replace"), strict=False)
+                da.add(d.get("id")); da.update(d.get("provides", []))
+                pide.update((d.get("depends") or {}).keys())
+    except Exception:
+        pass
+    return da, pide
+
+
+def lado_por_jar(es, log):
+    """Modrinth a veces marca de server una libreria que un mod de cliente pide (lithostitched, biolith, Oh The
+    Trees: 2026-11-29). Se mira lo que piden los jars de verdad y toda dependencia obligatoria de un mod que va al
+    cliente pasa a 'both', hasta que no cambie nada. Asi no depende de acordarse de lado_forzado ni de catalogar."""
+    info = {e["archivo"]: _leer_jar(os.path.join(CACHE, e["archivo"])) for e in es if e.get("tipo", "mod") == "mod"}
+    quien = {}
+    for e in es:
+        for mid in info.get(e["archivo"], (set(), set()))[0]:
+            quien[mid] = e
+    cambio = True
+    while cambio:
+        cambio = False
+        for e in es:
+            if e["lado"] == "server" or e["archivo"] not in info:
+                continue
+            for mid in info[e["archivo"]][1]:
+                d = quien.get(mid)
+                if d is not None and d["lado"] == "server":
+                    d["lado"] = "both"; cambio = True
+                    log(f"al cliente tambien: {d['archivo']} (lo pide {e['archivo']})")
 
 
 def preparar_server(dir_, es, puerto, nivel, log):
@@ -315,6 +363,7 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
     except Exception as ex:
         log(f"BLOQUEADO: {ex}")
         return {"ok": False, "motivo": str(ex), "segundos": time.time() - t0}
+    lado_por_jar(es, log)
     ok, motivo = probar(es, log)
     if not ok:
         log("NO SE PUBLICA: el server de prueba no arranco")
