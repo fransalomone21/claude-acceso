@@ -75,3 +75,6 @@ proyectos/documentos/cohete-de-agua/
 proyectos/ingenieria/telescopio/fotos/
 proyectos/documentos/malena/
 proyectos/documentos/trabajo-final-iise/
+
+# minecraft-amigos: el programa compilado no se versiona (lo arma tienda/lanzador/compilar.ps1; docs/14-mapa.md)
+proyectos/ingenieria/minecraft-amigos/tienda/lanzador/Minecraft.exe
