@@ -1,6 +1,24 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30
+**Última actualización:** 2026-11-30 (noche, S1 a medias)
+
+**Fase 3, sesión S1 — el motor (a medias: cortada por el plan al 85 %).** Hecho y medido:
+
+| Qué | Evidencia |
+|---|---|
+| **La lentitud de Modrinth era IPv6**: la red de casa no lo saca y urllib esperaba 1-42 s por pedido antes de caer a IPv4 (0,07 s). `tienda/red.py` pone IPv4 primero | 5 pedidos: `[42.35, 1.12, 3.12, 1.11, 1.09]` s contra `[0.07 … 0.09]` s (confirmado) |
+| **L1-25: catálogo `--ultimas` en 12,5 s** (antes ~89 min), 336 de 376 en un solo `POST /version_files/update`, el resto en paralelo; 22 suben de versión | `catalogar.py --ultimas --salida`: «tiempo: 12.5 s, 50 pedidos»; muestra de 40 contra el camino de a uno: misma versión (la 40.ª, coroutil, sin versión nueva por los dos caminos) |
+| Control del catálogo: sin `--ultimas`, **mismo SHA-1 en los 376**; sólo cambia el lado de lithostitched, biolith y Oh The Trees, que `lado_forzado` ya pedía y el catálogo no tenía | `comparar_cat.py` (scratchpad): «SHA-1 distinto: 0»; el catálogo de la tienda no se reescribió |
+| `armar_pack.py` (Vegeta): en lote, 5,3 s; el manifiesto suma los 2 mods bajados a mano el 29 (Ender Zoology, SIHYWTCAMD) | corrida sobre una copia de la instancia, sin tocar Vegeta |
+| **Barrera 1 (L1-21, L1-23)**: `tienda/jars.py` lee del jar dependencias obligatorias (con jarjar), incompatibles y el lado Fabric; suma sola lo que Modrinth no declara | Iron's Spells sin `deps_faltan`: suma irons-lib (y geckolib, playeranimator, curios); sin proveedor: **rojo** «pide irons_lib». Reese's + Sodium Options API: **rojo** «se declara incompatible» |
+| **Barrera 2 (L1-22)**: `tienda/datos/choques.json` con Cosmicore+Galosphere, Reese's+API, CorgiLib SNAPSHOT+BWG (1.21.4), Celestria y los `fuera` del Todo (aviso) | Cosmicore+Galosphere: **rojo** por el choque, sin bajar ni arrancar nada |
+| Controles positivos de las barreras 1-2: Todo (238 mods) y Mundo conejito (113) en verde en ≤ 1 s | `armar(..., hasta="jars")` |
+| Descargas en paralelo al cache (`al_cache_todos`, 6 hilos, SHA-1 igual que antes) | sin cronometrar todavía con cache frío |
+
+**Falta de S1:** prueba de cliente en paralelo (L1-24, L1-02), presupuesto de tick con spark (L1-37), los sabotajes en
+`probar_tienda.py` (hoy sólo probados en un script del scratchpad) y la publicación de Apretundo cronometrada ≤ 360 s.
+El rango de versión de las dependencias queda como **aviso**: con el Todo que anda daba 12 falsos (`[1.21,1.21.1)` de
+`minecraft` y esquemas mezclados); NeoForge lo exige igual en el server de prueba. Retome: `HANDOFF.md`.
 
 **Lo nuevo del 2026-11-30 a la tarde: el sistema repensado (concepto, esperando el sí de Fran).** Fran pidió pensar
 Minecraft como un sistema y ser independiente. Se reabre el concepto de la fase 2 (delta de requisitos): nada grande se

@@ -3,7 +3,40 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-30, noche): concepto aprobado, fase 3 abierta, fabricación en sesiones
+## Lo último (2026-11-30, noche): S1 a medias — retome
+
+Hecho (commits `ef6a24e`, `0abb685`; detalle y evidencia en `ESTADO_ACTUAL.md` arriba): Modrinth en lote + IPv4
+primero (catálogo `--ultimas` 12,5 s), barreras 1 y 2 (`tienda/jars.py`, `tienda/datos/choques.json`, en `armar.py`:
+`barrera_jars`, `choques_de`, `al_cache_todos`, `armar(hasta="jars", saltear_choques, sin_curado_deps, sin_proveedor)`).
+Lo publicado de Fran no se tocó (sólo se leyó `combo-todo.json` y `combo-granja-bichos.json`).
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (y -Sistema juegos-pc si toca servers); leer lo que pida.
+Leer: docs/14-mapa.md §4 fila S1, ESTADO_ACTUAL.md (bloque S1), tienda/armar.py (armar, probar), tienda/jars.py.
+Fase: 3 (NASA Phase C). Sigue S1 -- lo que falta:
+ 1. tienda/cliente.py (L1-24): instancia de prueba "Prueba cliente 1.21.1" en %APPDATA%\PrismLauncher\instances
+    (mmc-pack como crear-instancia.ps1, SIN PreLaunchCommand ni JoinServer), mods = los de lado != server de la
+    seleccion por hardlink desde el cache; prismlauncher --launch "<inst>" --profile fran (NO matar Prism: jugar.ps1 lo
+    mata, aca no); esperar "Game took" en logs/latest.log (tope ~280 s), +10 s, buscar "Caught exception during event"
+    en logs/debug.log (leccion: no en latest.log); cerrar el java cuyo comando nombra la carpeta de la instancia.
+ 2. En armar(): server de prueba y cliente en dos hilos; publicar solo si los dos dan verde (L1-02: <= 360 s).
+ 3. L1-37: spark (esta en el catalogo) SOLO en prueba/mods; tras Done esperar 60 s y mandar "spark tps"; parsear
+    "Tick durations ... 1m" (spark da min/mediana/95%/max, no promedio: usar la mediana y decirlo); > 30 ms rechaza.
+    Sabotaje Deeper Dark: el freno vive en pack/datapacks/vegeta-optimizacion (1.21.4); para 1.21.1 hace falta un
+    datapack de prueba con una funcion de tick que recorra miles de entidades (como Deeper Dark sin el freno).
+ 4. probar_tienda.py: sumar S5 choque Cosmicore+Galosphere, S6 dep no declarada (hechizos, sin_curado_deps,
+    sin_proveedor=irons_lib), S7 incompatible (Reese's+API, saltear_choques), S8 cliente Cosmicore+Galosphere
+    (saltear_choques, rojo por "Caught exception"), S9 tick Deeper Dark; controles: combo todo y granja-bichos
+    publican en verde; la suite ya guarda y devuelve publicado\ (hash al final). El script de prueba rapida de
+    las barreras 1-2 esta en el scratchpad de esta sesion (barreras12.py): pasarlo a la suite.
+ 5. Cronometrar la publicacion de Apretundo (combo todo) con las dos pruebas: <= 360 s; con cache frio, medir
+    las descargas en paralelo.
+Motor: Opus, esfuerzo alto, sin fan-out (diseno de pruebas con sabotaje). Plan Pro: mirar get_usage antes de
+correr la suite (~25 min con servers y clientes).
+Despues de S1 en verde: ESTADO + HANDOFF con el retome de S2 (fila S2 del mapa) + auditar-sesion.py.
+```
+
+## Antes (2026-11-30, noche): concepto aprobado, fase 3 abierta, fabricación en sesiones
 
 Fran: «me gusta el concepto, mandale y hacelo, organizate todo para saber dónde buscar cada cosa […] me importa lo
 funcional del .exe, después ajustamos la estética»; «dedicaremos más sesiones, que salga bien». Requisitos v0.4 en
