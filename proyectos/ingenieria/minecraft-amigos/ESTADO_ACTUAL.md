@@ -1,8 +1,29 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30 (noche, S1 a medias)
+**Última actualización:** 2026-11-30 (noche, S1 cerrada)
 
-**Fase 3, sesión S1 — el motor (a medias: cortada por el plan al 85 %).** Hecho y medido:
+**Fase 3, sesión S1 — el motor: CERRADA EN VERDE.** Las cuatro barreras frenan cada una por su motivo y los dos
+mundos de Fran se publican con las dos pruebas dentro del tope (`python tienda/probar_tienda.py --barreras`: «8 de 8
+casos bien»; log en `MinecraftServer\tienda\probar-barreras-2026-11-30-b.log`; lo publicado volvió igual, SHA-1 de
+`lista.json`, `combo-todo.json` y `combo-granja-bichos.json` comparados antes y después; ningún java ni Prism quedó abierto):
+
+| Caso | Resultado medido |
+|---|---|
+| S5 Cosmicore+Galosphere (L1-22) | rojo por el choque conocido, sin arrancar nada |
+| S6 dependencia que Modrinth no declara (L1-21) | rojo: «irons_spellbooks pide irons_lib [1.21.1-2,1.21.1-3)», sin arrancar nada; C6: con irons-lib en el catálogo la suma sola (y geckolib, playeranimator, curios) |
+| S7 incompatible declarado (L1-23) | rojo: «reeses_sodium_options se declara incompatible con sodiumoptionsapi», sin arrancar nada |
+| S8 cliente con Cosmicore+Galosphere (L1-24) | el server arranca (39 s) y el cliente da rojo: «Caught exception during event» con la `ClassCastException` del caballo traslúcido |
+| S9 tick sin freno (L1-37) | rojo: mediana 60,7 ms por tick (tope 30 ms) |
+| C3 **Apretundo** (todo) | **publicado en 227 s** con las dos pruebas (L1-02: ≤ 360 s): server 162 s, cliente cargó en 119 s, tick 2,1 ms |
+| C4 **Mundo conejito** | publicado en 125 s: server 62 s, cliente 94 s, tick 0,4 ms |
+
+Notas: los 227 s son con el cache lleno (los jars ya bajados); con cache frío falta cronometrar. La réplica de Deeper
+Dark con 69 recorridas por tick daba 26,9 ms (debajo del tope: el real hacía más por entidad); con 200, 57-61 ms y
+«Can't keep up» como en Vegeta. spark no da promedio: L1-37 se mide con la **mediana** del último minuto. La prueba de
+cliente identifica el juego por los java nuevos desde el lanzamiento: Sodium reescribe la línea de comando y buscarlo
+por la carpeta dejaba los clientes abiertos (medido y arreglado).
+
+Hecho antes, en la misma sesión:
 
 | Qué | Evidencia |
 |---|---|
@@ -15,10 +36,8 @@
 | Controles positivos de las barreras 1-2: Todo (238 mods) y Mundo conejito (113) en verde en ≤ 1 s | `armar(..., hasta="jars")` |
 | Descargas en paralelo al cache (`al_cache_todos`, 6 hilos, SHA-1 igual que antes) | sin cronometrar todavía con cache frío |
 
-**Falta de S1:** prueba de cliente en paralelo (L1-24, L1-02), presupuesto de tick con spark (L1-37), los sabotajes en
-`probar_tienda.py` (hoy sólo probados en un script del scratchpad) y la publicación de Apretundo cronometrada ≤ 360 s.
 El rango de versión de las dependencias queda como **aviso**: con el Todo que anda daba 12 falsos (`[1.21,1.21.1)` de
-`minecraft` y esquemas mezclados); NeoForge lo exige igual en el server de prueba. Retome: `HANDOFF.md`.
+`minecraft` y esquemas mezclados); NeoForge lo exige igual en el server de prueba. Sigue S2: `HANDOFF.md`.
 
 **Lo nuevo del 2026-11-30 a la tarde: el sistema repensado (concepto, esperando el sí de Fran).** Fran pidió pensar
 Minecraft como un sistema y ser independiente. Se reabre el concepto de la fase 2 (delta de requisitos): nada grande se

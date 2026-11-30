@@ -11,7 +11,7 @@ Uso por consola (la pagina usa las mismas funciones):
   python armar.py --cartas yung,lootr --nombre "mi prueba"
   python armar.py --combo liviana --solo-resolver
 """
-import argparse, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.request, zipfile
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, threading, time, urllib.request, zipfile
 
 import red   # noqa: F401  IPv4 primero para las descargas (la red de casa no saca IPv6)
 from perfil import P, VERSION   # 1.21.1 NeoForge o 1.21.4 Fabric, por TIENDA_VERSION (L1-01, L1-20)
@@ -38,7 +38,7 @@ NEOFORGE = P["cargador_version"] if CARGADOR == "neoforge" else None   # 21.1.26
 FABRIC_LOADER = P["cargador_version"] if CARGADOR == "fabric" else None
 MC = P["mc"]
 ARGS_NEOFORGE = f"@libraries/net/neoforged/neoforge/{NEOFORGE}/win_args.txt"
-TOPE_PRUEBA_S = 280          # L1-02 pide publicar en 300 s
+TOPE_PRUEBA_S = 280          # hasta el Done; L1-02 pide publicar o rechazar en 360 s con las dos pruebas (v0.4)
 PUERTO_PRUEBA = P["puerto_prueba"]
 PUERTO_SERVER = P["puerto_server"]
 
@@ -313,10 +313,46 @@ def preparar_server(dir_, es, puerto, nivel, log):
     log(f"server en {dir_}: {len(quiero)} mods de lado server")
 
 
-def probar(es, log, tope=TOPE_PRUEBA_S):
-    """L1-05/L1-06: arranca la seleccion en un server efimero; True solo si llega a 'Done ('."""
+TICK_MS = 30          # L1-37 [TBR]: 50 ms es el limite de 20 TPS; 30 deja margen para jugadores y generacion
+TICK_S = 60
+
+
+def _spark(log):
+    """El jar de spark, solo para el server de prueba (no se publica)."""
+    cat, _ = cargar()
+    if "spark" not in cat["versiones"]:
+        return None
+    e = entradas(cat, ["spark"], False)[0]
+    e["lado"] = "both"
+    al_cache(e, log)
+    return e
+
+
+def _mediana_tick(lineas):
+    """De la salida de 'spark tps': 'Tick durations (min/med/95%ile/max ms) from last 10s, 1m:' y en el renglon
+    siguiente 'a/b/c/d; e/f/g/h'. Devuelve la mediana del ultimo minuto (spark no da promedio: da min, mediana, 95 % y
+    max; la mediana es el valor tipico, que es lo que pide L1-37)."""
+    for i, l in enumerate(lineas):
+        if "Tick durations" in l:
+            for sig in lineas[i + 1:i + 4]:
+                grupos = re.findall(r"([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)", sig)
+                if grupos:
+                    g = grupos[-1]
+                    return float(g[1]), float(g[2])
+    return None
+
+
+def probar(es, log, tope=TOPE_PRUEBA_S, tick=True, datapack=None):
+    """L1-05/L1-06: arranca la seleccion en un server efimero; True solo si llega a 'Done ('.
+    L1-37 (tick=True): con el mundo de prueba cargado corre spark TICK_S segundos; si la mediana del tick pasa de
+    TICK_MS, no se publica. datapack: carpeta que se copia al mundo de prueba (SOLO para el sabotaje)."""
     mundo = os.path.join(PRUEBA, "prueba-mundo")
     shutil.rmtree(mundo, ignore_errors=True)
+    if datapack:
+        shutil.copytree(datapack, os.path.join(mundo, "datapacks", os.path.basename(datapack)))
+    spark = _spark(log) if tick else None
+    if spark and spark["archivo"] not in {e["archivo"] for e in es}:
+        es = list(es) + [spark]
     preparar_server(PRUEBA, es, PUERTO_PRUEBA, "prueba-mundo", log)
     t0 = time.time()
     p = subprocess.Popen(comando_server(), cwd=PRUEBA, stdin=subprocess.PIPE,
@@ -334,6 +370,28 @@ def probar(es, log, tope=TOPE_PRUEBA_S):
     while done is None and hilo.is_alive() and p.poll() is None and time.time() - t0 < tope:
         time.sleep(1)
     ok = done is not None
+    motivo_tick = ""
+    if ok and spark:   # L1-37: el mundo de prueba cargado, TICK_S segundos, y spark dice cuanto tarda cada tick
+        hasta = time.time() + TICK_S
+        while time.time() < hasta and p.poll() is None:
+            time.sleep(1)
+        desde = len(todas)
+        try:
+            p.stdin.write("spark tps\n"); p.stdin.flush()
+        except Exception:
+            pass
+        med = None
+        for _ in range(60):   # un tick muy largo demora la respuesta: hasta 60 s
+            time.sleep(1)
+            med = _mediana_tick(todas[desde:])
+            if med or p.poll() is not None:
+                break
+        if med is None:
+            ok, motivo_tick = False, "presupuesto de tick (L1-37): spark no respondio 'spark tps'"
+        elif med[0] > TICK_MS:
+            ok, motivo_tick = False, f"presupuesto de tick (L1-37): mediana {med[0]:.1f} ms por tick en {TICK_S} s (95 %: {med[1]:.1f} ms), tope {TICK_MS} ms"
+        else:
+            log(f"server de prueba: tick mediana {med[0]:.1f} ms (95 %: {med[1]:.1f} ms) en {TICK_S} s, tope {TICK_MS} ms")
     if p.poll() is None:
         try:
             p.stdin.write("stop\n"); p.stdin.flush(); p.wait(60)
@@ -345,6 +403,9 @@ def probar(es, log, tope=TOPE_PRUEBA_S):
     if ok:
         log(f"server de prueba: arranco en {done:.0f} s")
         return True, ""
+    if motivo_tick:
+        log(f"server de prueba: arranco en {done:.0f} s, pero {motivo_tick}")
+        return False, motivo_tick
     open(os.path.join(PRUEBA, "ultimo-fallo.log"), "w", encoding="utf-8").write("\n".join(todas))
     # el detalle de NeoForge viene DESPUES de "Loading errors encountered:", en renglones "\t- ..."
     detalle = []
@@ -433,7 +494,7 @@ def preparar_fabric(origen=None, log=print):
 
 
 def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False,
-          saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None):
+          saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None, cliente=True, tick=True, datapack=None, saltear_jars=False):
     """Todo el camino. Devuelve dict con ok, motivo, segundos.
     SOLO para los sabotajes: saltear_dep (saca una dependencia), saltear_choques (salta la barrera 2 para llegar a la
     1 o al cliente), sin_curado_deps (ignora deps_faltan: la barrera 1 tiene que encontrarlas sola), sin_proveedor
@@ -468,7 +529,7 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
         except Exception as ex:
             log(f"BLOQUEADO: {ex}")
             return fin(False, str(ex))
-        nuevos, motivo = barrera_jars(cat, es, log, sin_proveedor)
+        nuevos, motivo = ([], "") if saltear_jars else barrera_jars(cat, es, log, sin_proveedor)
         if motivo:
             log(f"BLOQUEADO: {motivo}")
             return fin(False, motivo)
@@ -477,12 +538,25 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
         sumados += nuevos
     log(f"barreras 1 y 2 (jars y choques): bien en {time.time() - t0:.0f} s")
     if hasta == "jars":
-        return fin(True, mods=len(es), sumados=sumados)
+        return fin(True, mods=len(es), sumados=sumados, es=es)
     lado_por_jar(es, log)
-    ok, motivo = probar(es, log)
-    if not ok:
-        log("NO SE PUBLICA: el server de prueba no arranco")
-        return {"ok": False, "motivo": motivo, "segundos": time.time() - t0}
+    # barreras 3 y 4 a la vez (L1-02): el server de prueba (con el presupuesto de tick, L1-37) y el cliente (L1-24)
+    res = {}
+    def _server():
+        res["server"] = probar(es, log, tick=tick, datapack=datapack)
+    def _cliente():
+        import cliente as C
+        res["cliente"] = C.probar(es, CACHE, log) if cliente else (True, "")
+    hilos = [threading.Thread(target=_server), threading.Thread(target=_cliente)]
+    for h in hilos:
+        h.start()
+    for h in hilos:
+        h.join()
+    malos = [res[k][1] or f"la prueba de {k} fallo sin motivo" for k in ("server", "cliente") if not res.get(k, (False,))[0]]
+    if malos:
+        log(f"NO SE PUBLICA: {' | '.join(malos)}")
+        return fin(False, " | ".join(malos))
+    log(f"pruebas de server y de cliente: bien, {time.time() - t0:.0f} s desde la confirmacion")
     sh = next((x.get("shader") for x in cur["combos"] if x["id"] == combo), None) if combo else None
     publicar(nombre or n, combo, es, log, cat["versiones"][sh]["archivo"] if sh in cat["versiones"] else None)
     s = time.time() - t0

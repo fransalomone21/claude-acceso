@@ -10,8 +10,18 @@ Casos:
   S3  una instancia con un jar de mas, uno de menos y uno cambiado da ROJO nombrando los tres                 (L1-03)
   C2  despues de sincronizar, la misma instancia da VERDE y el de mas quedo en mods_fuera_de_pack             (L1-03)
   S4  el verificador con el pack inalcanzable no da verde (sale 2)
+  -- las cuatro barreras de la compatibilidad (S1 de Minecraft Casa, 2026-11-30); cada una en rojo por SU motivo --
+  S5  Cosmicore + Galosphere: frena la lista de choques, sin arrancar nada                                 (L1-22)
+  S6  Iron's Spells sin deps_faltan y sin quien de irons_lib: frena la lectura de jars                     (L1-21)
+  C6  lo mismo con irons-lib en el catalogo: la lectura de jars la suma sola y pasa                       (L1-21)
+  S7  Reese's + Sodium Options API sin la lista de choques: frena el incompatible declarado en el jar      (L1-23)
+  S8  Cosmicore + Galosphere sin la lista de choques: el server arranca y frena la prueba de cliente       (L1-24)
+  S9  un datapack que recorre 2434 entidades 200 veces por tick (Deeper Dark sin el freno): frena el tick  (L1-37)
+  C3  control: Apretundo (combo todo) se publica con las dos pruebas, cronometrado                         (L1-02: 360 s)
+  C4  control: Mundo conejito (granja-bichos) se publica con las dos pruebas                               (L1-02)
+  Solo los nuevos: python probar_tienda.py --barreras
 """
-import hashlib, os, shutil, subprocess, sys, tempfile
+import hashlib, json, os, shutil, subprocess, sys, tempfile
 
 import armar as A
 from perfil import P, VERSION
@@ -75,7 +85,86 @@ def main():
             servidor.kill()
 
 
+def datapack_sin_freno(dir_):
+    """S9: lo que hacia Deeper Dark en Vegeta antes del freno (2434 entidades recorridas ~69 veces por tick), como
+    datapack de 1.21.1. Se arma con json.dump y texto plano, no a mano en un .zip."""
+    dp = os.path.join(dir_, "sabotaje-tick")
+    for d in ("data/minecraft/tags/function", "data/sabotaje/function"):
+        os.makedirs(os.path.join(dp, *d.split("/")), exist_ok=True)
+    json.dump({"pack": {"pack_format": 48, "description": "sabotaje L1-37"}}, open(os.path.join(dp, "pack.mcmeta"), "w"))
+    json.dump({"values": ["sabotaje:cargar"]}, open(os.path.join(dp, "data", "minecraft", "tags", "function", "load.json"), "w"))
+    json.dump({"values": ["sabotaje:tick"]}, open(os.path.join(dp, "data", "minecraft", "tags", "function", "tick.json"), "w"))
+    f = os.path.join(dp, "data", "sabotaje", "function")
+    open(os.path.join(f, "cargar.mcfunction"), "w").write(
+        "scoreboard objectives add sab dummy\nforceload add 0 0\n"
+        "execute unless score n sab matches 2434.. run function sabotaje:llenar\n")
+    open(os.path.join(f, "llenar.mcfunction"), "w").write(
+        "summon armor_stand 0 200 0 {NoGravity:1b,Invisible:1b,Tags:[\"s\"]}\nscoreboard players add n sab 1\n"
+        "execute if score n sab matches ..2433 run function sabotaje:llenar\n")
+    # 69 recorridas (lo que se midio en Vegeta) dan 26,9 ms en la note: debajo del tope, porque Deeper Dark hacia mas
+    # por entidad (21 s de atraso en Vegeta). Con 200: 57,2 ms y 'Can't keep up', como en Vegeta (medido 2026-11-30)
+    open(os.path.join(f, "tick.mcfunction"), "w").write("execute as @e[tag=s,limit=200] run tag @e[tag=s] add x\n")
+    return dp
+
+
+def barreras():
+    """S5-S9, C6, C3, C4: las cuatro barreras de la compatibilidad, cada sabotaje con el motivo que tiene que dar."""
+    import time
+    log = []
+    sin_server = lambda: not any("server de prueba" in l or "prueba de cliente" in l for l in log)
+    base = huella()
+
+    log.clear()
+    r = A.armar(combo="liviana", slugs_extra=["cosmicore", "galosphere"], log=log.append)
+    caso("S5 Cosmicore+Galosphere: frena la lista de choques (L1-22)",
+         not r["ok"] and "choque conocido cosmicore + galosphere" in r["motivo"] and sin_server() and huella() == base,
+         f"motivo: {r['motivo'][:110]!r}; arranco algo: {not sin_server()}; lista.json {'igual' if huella() == base else 'CAMBIO'}")
+
+    log.clear()
+    r = A.armar(cartas=["hechizos"], sin_curado_deps=True, sin_proveedor=("irons_lib",), log=log.append)
+    caso("S6 dependencia que Modrinth no declara: frena la lectura de jars (L1-21)",
+         not r["ok"] and "L1-21" in r["motivo"] and "irons_lib" in r["motivo"] and sin_server() and huella() == base,
+         f"motivo: {r['motivo'][:140]!r}; arranco algo: {not sin_server()}")
+    log.clear()
+    r = A.armar(cartas=["hechizos"], sin_curado_deps=True, hasta="jars", log=log.append)
+    caso("C6 la lectura de jars suma irons-lib sola", r["ok"] and "irons-lib" in (r.get("sumados") or []),
+         f"sumados: {r.get('sumados')}")
+
+    log.clear()
+    r = A.armar(combo="liviana", slugs_extra=["reeses-sodium-options", "sodium-options-api"], saltear_choques=True, log=log.append)
+    caso("S7 incompatible declarado en el jar (L1-23)",
+         not r["ok"] and "L1-23" in r["motivo"] and "incompatible con sodiumoptionsapi" in r["motivo"] and sin_server(),
+         f"motivo: {r['motivo'][:140]!r}; arranco algo: {not sin_server()}")
+
+    log.clear()
+    r = A.armar(combo="liviana", slugs_extra=["cosmicore", "galosphere"], saltear_choques=True, tick=False, log=log.append)
+    srv = next((l for l in log if "server de prueba: arranco" in l), "")
+    caso("S8 Cosmicore+Galosphere sin la lista: frena la prueba de cliente (L1-24)",
+         not r["ok"] and "Caught exception during event" in r["motivo"] and "cosmicore" in r["motivo"].lower() and bool(srv) and huella() == base,
+         f"server: {srv or 'NO ARRANCO'}; motivo: {r['motivo'][:160]!r}")
+
+    log.clear()
+    tmp = tempfile.mkdtemp(prefix="sabotaje-tick-")
+    r = A.armar(combo="liviana", cliente=False, datapack=datapack_sin_freno(tmp), log=log.append)
+    shutil.rmtree(tmp, ignore_errors=True)
+    caso("S9 datapack sin freno: frena el presupuesto de tick (L1-37)",
+         not r["ok"] and "presupuesto de tick (L1-37): mediana" in r["motivo"] and huella() == base,
+         f"motivo: {r['motivo'][:160]!r}")
+
+    for nombre, combo, req in (("C3 Apretundo (todo)", "todo", "L1-02: <= 360 s"), ("C4 Mundo conejito (granja-bichos)", "granja-bichos", "L1-02")):
+        log.clear()
+        r = A.armar(combo=combo, log=log.append)
+        lineas = [l for l in log if any(k in l for k in ("server de prueba", "prueba de cliente: cargo", "tick mediana", "listo en"))]
+        caso(f"{nombre} se publica con las dos pruebas", r["ok"] and r["segundos"] <= 360,
+             f"{r['segundos']:.0f} s ({req}); " + " | ".join(lineas) + (f"; motivo: {r['motivo'][:200]!r}" if not r["ok"] else ""))
+
+
 def casos():
+    if "--barreras" in sys.argv:
+        barreras()
+        mal = [n for n, ok in resultados if not ok]
+        print(f"\n{len(resultados) - len(mal)} de {len(resultados)} casos bien" + (f"; MAL: {mal}" if mal else ""))
+        return 1 if mal else 0
     log = []
     # C1 primero: deja publicado un pack conocido (la liviana) sobre el que miden los demas
     r = A.armar(combo="liviana", log=log.append)
@@ -89,7 +178,8 @@ def casos():
 
     log.clear()
     carta, dep, clave = S2
-    r = A.armar(cartas=[carta], nombre="sabotaje", saltear_dep=dep, log=log.append)
+    # saltear_jars: la lectura de jars ya frena esto antes (S6); aca se prueba que el SERVER tambien lo frena (L1-06)
+    r = A.armar(cartas=[carta], nombre="sabotaje", saltear_dep=dep, saltear_jars=True, cliente=False, tick=False, log=log.append)
     llego = any("server de prueba: NO arranco" in l for l in log)
     caso(f"S2 dependencia faltante ({dep}) no se publica", (not r["ok"]) and llego and clave in r["motivo"].lower() and huella() == base,
          f"server de prueba: {next((l for l in log if 'server de prueba' in l), 'NO CORRIO')}; lista.json {'igual' if huella() == base else 'CAMBIO'}")
@@ -117,6 +207,8 @@ def casos():
     caso("S4 pack inalcanzable no da verde", rc4 == 2, out4.splitlines()[0] if out4 else "sin salida")
     shutil.rmtree(tmp, ignore_errors=True)
 
+    mal = [n for n, ok in resultados if not ok]
+    barreras()
     mal = [n for n, ok in resultados if not ok]
     print(f"\n{len(resultados) - len(mal)} de {len(resultados)} casos bien" + (f"; MAL: {mal}" if mal else ""))
     return 1 if mal else 0

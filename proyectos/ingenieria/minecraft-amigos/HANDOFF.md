@@ -3,16 +3,45 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-30, noche): S1 a medias — retome
+## Lo último (2026-11-30, noche): S1 cerrada en verde — sigue S2
 
-Hecho (commits `ef6a24e`, `0abb685`; detalle y evidencia en `ESTADO_ACTUAL.md` arriba): Modrinth en lote + IPv4
-primero (catálogo `--ultimas` 12,5 s), barreras 1 y 2 (`tienda/jars.py`, `tienda/datos/choques.json`, en `armar.py`:
-`barrera_jars`, `choques_de`, `al_cache_todos`, `armar(hasta="jars", saltear_choques, sin_curado_deps, sin_proveedor)`).
-Lo publicado de Fran no se tocó (sólo se leyó `combo-todo.json` y `combo-granja-bichos.json`).
+S1 (el motor) terminada: `probar_tienda.py --barreras` 8 de 8; Apretundo publicado con las dos pruebas en 227 s;
+catálogo en 12,5 s. Evidencia en `ESTADO_ACTUAL.md` arriba. Lo publicado de Fran quedó igual (SHA-1 antes y después).
+Piezas nuevas (todas en `docs/14-mapa.md` §1): `tienda/red.py`, `tienda/jars.py`, `tienda/cliente.py`,
+`tienda/datos/choques.json`; en `armar.py`: `al_cache_todos`, `choques_de`, `barrera_jars`, `probar(tick, datapack)`,
+`armar(cliente, tick, hasta="jars", saltear_*)` (los `saltear_*`, `sin_*` y `datapack` son sólo para sabotajes).
+
+Retome de S2:
 
 ```
-Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (y -Sistema juegos-pc si toca servers); leer lo que pida.
-Leer: docs/14-mapa.md §4 fila S1, ESTADO_ACTUAL.md (bloque S1), tienda/armar.py (armar, probar), tienda/jars.py.
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno -Sistema juegos-pc (S2 toca servers); leer lo que pida.
+Leer: docs/14-mapa.md entero (§2 es el contrato que S2 fija: mundos.json y la API), docs/13-concepto-sistema.md §6c
+(mundos sin limite), docs/10-requisitos.md L1-38, L1-49 a L1-52 con su rationale, tienda/armar.py (PROPIOS,
+sincronizar_server, publicar, activar) y tienda/tienda.py. NO releer jars.py/cliente.py: estan en verde.
+Fase: 3 (NASA Phase C). S2 -- mundos y servers:
+ 1. MinecraftServer\tienda\mundos.json (la Casa es duena): migrar lo que hoy es PROPIOS de armar.py (conejito :25570)
+    y el server de la tienda (Apretundo, combo todo, :25568); Vegeta, juntada y bmc5 como 'congelado'. tienda/mundos.py.
+ 2. Un server por mundo: publicar(mundo) escribe pack/mundo-<id>.json (formato de lista.json) y deja lista.json
+    como hoy hasta que S3 cambie el programa (no romper Minecraft.exe ni las instancias de las dos maquinas).
+ 3. Crear mundo (L1-51): combo + nombre -> carpeta, puerto libre, server propio; respaldo antes de cada cambio y
+    'volver al de ayer' (L1-38); cambiar un mundo no re-prueba los otros (L1-49); traer solo los mods del mundo
+    elegido (L1-50); avisar memoria (L1-52: libre < server + 2 GB).
+ 4. La API del mapa §2 en tienda.py (/api/mundos, /pack/mundo-<id>.json, prender/apagar, POST /api/armar, /api/estado).
+ 5. Sabotajes en probar_tienda.py: un mundo cambiado no toca el SHA-1 de los otros; prender sin memoria avisa;
+    volver al de ayer deja la lista igual a la del respaldo. Control: crear un mundo de prueba por la API, entrar
+    (prueba de cliente con --server) y borrarlo (apartarlo, no borrar).
+Cierra con: crear un mundo nuevo por la API y entrar; cambiar uno sin re-probar los otros (fila S2 del mapa).
+Motor: Opus, esfuerzo alto, sin fan-out (contrato entre piezas). TOPE DE FRAN: semanal <= 80 %; al 75 %, commit +
+push + retome aca y cortar; al 50 % de contexto, retome y cortar. La suite --barreras tarda ~15 min.
+Lo publicado de Fran (Apretundo, Mundo conejito) queda igual al terminar: comparar SHA-1 antes y despues.
+```
+
+Pendientes que deja S1 (no bloquean S2): cronometrar una publicación con el cache frío (descargas en paralelo); el
+rango de versión de las dependencias es aviso, no bloqueo (12 falsos en el Todo).
+
+## Antes (2026-11-30, noche): S1 a medias — retome (ya hecho)
+
+```
 Fase: 3 (NASA Phase C). Sigue S1 -- lo que falta:
  1. tienda/cliente.py (L1-24): instancia de prueba "Prueba cliente 1.21.1" en %APPDATA%\PrismLauncher\instances
     (mmc-pack como crear-instancia.ps1, SIN PreLaunchCommand ni JoinServer), mods = los de lado != server de la
