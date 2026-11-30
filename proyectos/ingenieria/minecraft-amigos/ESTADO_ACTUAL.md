@@ -23,6 +23,11 @@ rojo; (c) Fran y Kevin juegan en el server de la notebook (`PDP.md` §4).
 | **Vegeta: de 100 a 148 jars** (41 mods medidos de la tienda 1.21.4 + dependencias; Nuit para que se vean los cielos de resource pack; Lad's Skybox con nebulosas y New Glowing Ores prendidos). Afuera: BOP, Traverse, Amplified Nether, Cinderscapes (chocan), Veinminer (pide cargador nuevo), Rechiseled (Fusion). Espacio con cohetes en Fabric 1.21.4: sigue sin haber | `armar_pack.py`: «[ok] 148 jars»; server: 126 mods, `Done (1.552s)` y después `Done (3.072s)`; **APRETIN1 (PC) y fran (note) joined the game** 17:57-17:58. Respaldo: `MinecraftServer\respaldos\agus-world-2026-11-29-antes-mods.zip` |
 | **Apretundo: la carga del juego se cuelga** en la pantalla de Mojang (barra llena, CPU quieta) en note y PC. El combo Todo nunca se había abierto del lado del cliente. Arreglado en el camino: 3 librerías que Modrinth marca de server y el cliente pide (lithostitched, biolith, Oh The Trees) y Reese's Sodium Options + Sodium Options API (chocan) — en `publicado/lista.json` en caliente y en `datos/curado.json` (`lado_forzado`, núcleo). Texturas sumadas: Better Leaves, Fancy Crops, New Glowing Ores, Low On Fire, Fresh Animations + extensiones | log del cliente: «Game took 183 s to start» y nada más; volcado de hilos: carga terminada, ventana esperando |
 
+**22:30 — Vegeta: chunks que no cargan.** CorgiLib 6.0.0.5-SNAPSHOT renombró el método que BWG 3.2.5 llama al
+generar lagos (javap, confirmado); el hilo de generación revienta y la zona queda sin cargar (probable). Arreglo:
+fijar CorgiLib 6.0.0.3 (`agregar.txt`, `armar_pack.py` con `slug==version`); el jar espera en
+`agus-1.21.4\pendiente-reinicio\` hasta reiniciar el server. Detalle en `HANDOFF.md`.
+
 **Pendiente Apretundo:** encontrar qué cuelga la carga (primero sin las texturas nuevas; después por mitades de mods). Ya tiene espacio (Ad Astra) y cielo con galaxias (Stellar View).
 
 **Lo nuevo del 2026-11-29 (pedido de Fran: «todo, sin conflictos», enemigos más difíciles pero justos, ambiente

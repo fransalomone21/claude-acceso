@@ -3,7 +3,19 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-29, ~18 h): Vegeta jugándose; Apretundo cuelga al cargar
+## Lo último (2026-11-29, 22:30): en Vegeta los chunks dejaron de cargar — arreglo listo, falta reiniciar el server
+
+Causa (**probable**): a las 21:35 un hilo de generación del server reventó con `NoSuchMethodError
+RandomTickScheduler.scheduleRandomTick` (Oh The Biomes We've Gone 3.2.5 generando un lago grande). **Confirmado**
+con javap: CorgiLib 1.21.4-6.0.0.5-SNAPSHOT lo renombró a `corgilib$scheduleRandomTick`; la 6.0.0.3 tiene el que
+BWG llama. Sólo BWG depende de CorgiLib (pide ≥6.0.0.0). Con el server ocioso (0,8 núcleos) y los jugadores
+esperando chunks, la generación quedó trabada alrededor de ese chunk. Listo: el jar 6.0.0.3 (SHA-1 50a9ec83…) en
+`MinecraftServer\agus-1.21.4\pendiente-reinicio\` con su LEEME; `agregar.txt` lo fija (`corgilib==…`) y
+`armar_pack.py` ahora acepta `slug==version`. **Falta, con el server apagado:** el cambio de jar y arrancar; con los
+clientes cerrados, `armar_pack.py` sobre «Nuevo 1.21.4» de la note y la PC (el cliente no genera mundo: no apura).
+El efecto a ver: que la zona (z≈3000-3500) cargue y que el log no repita el `NoSuchMethodError`.
+
+## Antes (2026-11-29, ~18 h): Vegeta jugándose; Apretundo cuelga al cargar
 
 Fran y su hermano entraron a **Vegeta** (server `agus-1.21.4` prendido en la note, 148 mods). Detalle en
 `ESTADO_ACTUAL.md`, bloque «a la tarde». El server de la tienda (Apretundo) quedó apagado.

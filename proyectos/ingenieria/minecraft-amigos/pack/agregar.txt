@@ -89,6 +89,7 @@ entitytexturefeatures
 nuit                          # cielos de resource pack (Dramatic Skys, Lad's Skybox): sin esto no se ven
 nuit-interop                  # lee el formato de cielos de OptiFine que usan esos packs
 oh-the-biomes-weve-gone
+corgilib==1.21.4-6.0.0.3-Fabric   # 29/11: la 6.0.0.5-SNAPSHOT renombro scheduleRandomTick y BWG 3.2.5 revienta al generar lagos (los chunks no cargan)
 wilder-wild
 galosphere
 variants-and-ventures

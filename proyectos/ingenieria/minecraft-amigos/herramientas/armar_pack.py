@@ -5,7 +5,8 @@ Uso:
   python armar_pack.py --origen <instancia base> --destino <instancia nueva> \
       --mc 1.21.4 --agregar agregar.txt --manifiesto pack-manifiesto.json
 
-  agregar.txt: un slug de Modrinth por linea; '#' comenta.
+  agregar.txt: un slug de Modrinth por linea; '#' comenta. 'slug==version_number' fija esa
+  version (y aparta la que haya en la instancia): para cuando la ultima rompe a otro mod.
   Si --destino ya existe NO se vuelve a copiar la base: solo se suman mods (idempotente).
 """
 import argparse
@@ -39,10 +40,12 @@ def sha1(p):
     return h.hexdigest()
 
 
-def ultima_version(pid, mc):
+def ultima_version(pid, mc, fija=None):
     q = urllib.parse.urlencode({"loaders": json.dumps(["fabric"]),
                                 "game_versions": json.dumps([mc])})
     vs = req(f"{API}/project/{pid}/version?{q}")
+    if fija:  # 'slug==version_number' en agregar.txt: esa y ninguna otra
+        return next((v for v in vs if v["version_number"] == fija), None)
     # preferir release; si no hay, lo mas nuevo
     rel = [v for v in vs if v["version_type"] == "release"]
     return (rel or vs or [None])[0]
@@ -78,18 +81,27 @@ def main():
 
     # 2. lo pedido, con dependencias, en anchura
     pedidos = [l.split("#")[0].strip() for l in Path(a.agregar).read_text("utf-8").splitlines()]
-    cola = [(s, "nuevo") for s in pedidos if s]
+    fijas = dict(s.split("==", 1) for s in pedidos if "==" in s)   # slug -> version_number
+    cola = [(s.split("==")[0], "nuevo") for s in pedidos if s]
+    # las fijas van primero: si una dependencia las pide, ya estan en su version
+    cola.sort(key=lambda c: c[0] not in fijas)
     faltan = []
     while cola:
         ident, motivo = cola.pop(0)
-        v = ultima_version(ident, a.mc)
+        v = ultima_version(ident, a.mc, fijas.get(ident))
         if v is None:
-            faltan.append(ident)
+            faltan.append(ident + (f"=={fijas[ident]}" if ident in fijas else ""))
             continue
         pid = v["project_id"]
+        f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+        if pid in tengo and ident in fijas and tengo[pid] != f["filename"]:
+            # fijada y la instancia tiene otra version: se aparta la que hay
+            viejo = mods / tengo[pid]
+            viejo.rename(viejo.with_name(viejo.name + ".apartado"))
+            print(f"[fija] {tengo[pid]} -> {f['filename']}")
+            del tengo[pid]
         if pid in tengo:
             continue
-        f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
         dst = mods / f["filename"]
         if not dst.exists():
             with urllib.request.urlopen(urllib.request.Request(f["url"], headers=UA), timeout=120) as r:
