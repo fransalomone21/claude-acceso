@@ -13,9 +13,10 @@ grande hasta el sí de Fran.
 ## 0. La pregunta de marco
 
 *¿Qué tendría que ser verdad para que este sea el problema equivocado?* Que lo lento y lo frágil no fuera la tienda
-sino **la cantidad de cosas vivas**: hoy hay 6 mundos, 5 servers, 2 páginas, 3-4 instancias por máquina, 13 accesos y
-2 tareas programadas para 5 jugadores. Cada mundo vivo es un pack que probar, un server que prender y una instancia que
-poner al día en dos máquinas. Por eso el concepto arranca **restando** (§5) antes de sumar.
+sino **la cantidad de piezas a mano**: hoy hay 5 servers con puertos sueltos, 2 páginas, 13 accesos y 2 tareas
+programadas, y cada mundo se prueba y se pone al día a mano. Por eso el concepto arranca **restando piezas** (§5).
+**La cantidad de mundos no se limita** (Fran, 2026-11-30: «no quiero limitar los servers que quiera tener»): el diseño
+hace que agregar un mundo no le cueste nada a nadie (§6c).
 
 ## 1. Cómo es una noche (ConOps)
 
@@ -104,10 +105,7 @@ Lo que pasa las cuatro se publica. Lo que no, no se publica, y el motivo queda e
 
 ## 6. Ideas mías (no las pediste; te las propongo)
 
-1. **Minecraftómetro y dificultómetro en cada tarjeta.** Cada carta lleva marcas (agrega dimensión, cambia biomas,
-   suma bichos bravos, cambia minerales…); cada combo muestra dos barras calculadas solas: «qué tan Minecraft se
-   siente» y «qué tan difícil». Así «más loco o más minecrafty» se ve de un vistazo y no depende de que alguien
-   escriba bien la descripción.
+1. **Minecraftómetro y dificultómetro en cada tarjeta.** Lo pidió Fran después, ampliado a siete aspectos: §6b.
 2. **El concepto de un combo se prueba, no se promete.** «Full Minecrafty: nada que borre los biomas vanilla» se
    vuelve un ensayo: el server de prueba pide `/locate biome` de seis biomas de siempre (llanura, cerezos, desierto,
    pantano de manglar, taiga, jungla); si alguno no aparece, ese combo no se publica como Minecrafty.
@@ -123,10 +121,62 @@ Lo que pasa las cuatro se publica. Lo que no, no se publica, y el motivo queda e
 7. **QR para invitados.** El programa de la note muestra un QR con la dirección del instalador; el amigo lo abre con el
    celular o lo tipea.
 
-**Mi opinión franca:** el mayor ahorro no está en ninguna pieza sino en **tener menos mundos vivos**. Seis mundos para
-cinco personas multiplican por seis cada prueba y cada puesta al día. Te propongo **tres vivos** (uno grande para
-todos, uno tranqui para Male, uno de temporada que va rotando) y el resto congelados, que se reabren cuando quieras.
-Es tu decisión: es una de valor, no técnica.
+## 6c. Mundos sin límite (Fran, 2026-11-30)
+
+La sesión había propuesto tener tres mundos vivos, porque hoy cada mundo suma pruebas y puestas al día a mano. Fran lo
+corrigió: con el programa y la compatibilidad automática, armar o actualizar un server tiene que ser cosa suya, sin
+techo. Tiene razón: el costo de un mundo era de **trabajo a mano**, y eso es justo lo que este concepto saca. Para
+que un mundo más no cueste nada:
+
+- **Se prueba y se pone al día sólo el mundo que se toca o que se va a jugar.** Cambiar Mundo conejito no re-prueba
+  Apretundo; la PC baja lo del mundo que eligió Male, no los de todos.
+- **La biblioteca guarda cada jar una sola vez**, aunque lo usen diez mundos (ya es así en `cache\`).
+- **Cada server está apagado hasta que alguien lo elige** en Jugar. El único límite real es de memoria: **cuántos
+  servers prendidos a la vez** entran en la note (24 GB), no cuántos existen. El programa lo calcula y avisa antes de
+  prender uno que no entra.
+- **Crear un mundo** es elegir un combo (o partir de otro mundo), ponerle nombre y Probar y publicar: el puerto, la
+  carpeta y el server los arma el programa.
+
+## 6b. Indicadores por aspecto (pedido de Fran, 2026-11-30)
+
+Fran: «que se pueda agregar más o menos dificultad con mods de dificultad que muestren como un indicador del modpack
+armado o en armado […] distintos puntajes de aspectos de cómo será, aventurero, dificultad […] agrega texture y
+resource pack con la misma lógica». Nadie lo hace hecho (`12-investigacion-sistema.md` §3): se diseña acá. Absorbe la
+idea 1 (minecraftómetro y dificultómetro).
+
+**Los siete aspectos** (de 0 a 10 cada uno, en barras que se recalculan al tildar o destildar):
+
+| Aspecto | Qué mide | Suben | Bajan |
+|---|---|---|---|
+| **Dificultad** | qué tan bravo es sobrevivir | mods de mobs más listos o más fuertes, jefes que aparecen solos, recursos más escasos | mods de comodidad que acortan el peligro (teletransporte, mochilas enormes) |
+| **Aventura** | cuánto hay para explorar y pelear | estructuras, dimensiones, jefes, mobs nuevos (`adventure`, `worldgen`, `mobs`) | — |
+| **Minecraftidad** | qué tan «Minecraft de siempre» se siente | texturas `vanilla-like`, mods que pulen lo que ya existe | dimensiones nuevas, biomas que reemplazan a los de siempre, máquinas complejas, estilos `realistic` o `cursed` |
+| **Granja y vida tranqui** | cuánto hay para construir, cultivar, cocinar y criar | `food`, `decoration`, animales de granja, conejos | — |
+| **Técnica y magia** | cuánto sistema hay que aprender | `technology`, `magic`, `storage`, `management` | — |
+| **Visual** | cuánto cambia cómo se ve | shaders, texturas de más resolución, animaciones | texturas `vanilla-like` restan cambio |
+| **Peso** | cuánto le pide a la máquina | megabytes y cantidad de mods; shaders por nivel (`potato` 1 … `high` 4); texturas por resolución (16x 0 … 512x 4); tiempo de carga medido cuando lo hay | mods de rendimiento (`optimization`) |
+
+**Cómo se puntúa (el criterio, escrito antes de los números):**
+
+1. Cada mod, shader y texture pack trae **aportes por aspecto** de −3 a +3. El aporte base sale de sus categorías de
+   Modrinth por una tabla fija (`aspectos.json`: «`worldgen` → aventura +1, minecraftidad −1 si reemplaza biomas»…).
+2. Lo que Modrinth no dice se **cura por carta** con su motivo, igual que `deps_faltan`: «Enhanced AI: dificultad +3,
+   mobs que cavan y rompen bloques». La dificultad es casi toda curada.
+3. El puntaje del pack en cada aspecto es la suma de aportes llevada a 0-10 con **rendimiento decreciente**
+   (`10 × (1 − e^(−suma/k))`): el primer mod de dificultad se nota mucho y el décimo poco, y nada pasa de 10.
+   Minecraftidad arranca en 10 y baja igual.
+4. Cada barra dice **quién la mueve**: tocándola muestra los tres mods que más aportan, para arriba y para abajo.
+
+**La perilla de dificultad.** En Armar, una perilla de cuatro escalones (Tranqui · Vanilla+ · Bravo · Muy bravo).
+Cada escalón es un conjunto de mods de dificultad curados; moverla suma o saca esos mods y la barra lo muestra en el
+momento. Tranqui además saca jefes que aparecen solos.
+
+**Las texturas y los shaders entran al mismo armado.** Se tildan como cualquier carta, suman a Visual, Peso y
+Minecraftidad, y viajan con el mundo (ya lo hace `sincronizar.ps1` con `tipo`).
+
+**Cómo se sabe que los puntajes sirven** (calibración contra el concepto de cada combo): Tranqui para Male con
+dificultad ≤ 3; Difícil con dificultad ≥ 7; Full Minecrafty con minecraftidad ≥ 8; Mega pack con aventura ≥ 8. Si un
+combo no cae donde dice su concepto, el que está mal es el combo o la tabla, y se ve antes de jugar.
 
 ## 7. Los combos de entrada
 

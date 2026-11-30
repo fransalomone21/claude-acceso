@@ -3,8 +3,8 @@
 **Versión 0.4, 30 de noviembre de 2026** (0.1 del 24; la 0.2 suma L1-18 y L1-19 por el pedido de Fran del 25; la
 0.3 suma la versión del mundo con Agus —N-09, L0-09 y L1-20— y acota L1-01, con el sí de Fran del 27; **la 0.4** es el
 repienso como sistema del 30: una sola versión para lo nuevo, Vegeta congelado, independencia sin internet,
-compatibilidad automática, combinaciones con concepto, un solo programa, máquinas invitadas y tiempos máximos —N-10 a
-N-17, R-04, R-05, L0-10 a L0-19, L1-21 a L1-38—; cambian N-09, L0-09, L1-02, L1-04 y L1-20). Concepto y arquitectura:
+compatibilidad automática, combinaciones con concepto, un solo programa, máquinas invitadas, tiempos máximos, indicadores por
+aspecto y mundos sin límite —N-10 a N-18, R-04 a R-06, L0-10 a L0-20, L1-21 a L1-52—; cambian N-09, L0-09, L1-02, L1-04 y L1-20). Concepto y arquitectura:
 [`13-concepto-sistema.md`](13-concepto-sistema.md). Estado: **borrador**; la 0.4 entra en línea base con el sí de Fran
 (en la sesión del 2026-11-24 aprobó la forma: «sí, así, quiero que sea sencillo y que esté probado»).
 
@@ -61,6 +61,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-15 | No quedarse 15 a 20 minutos esperando cada vez que se cambia algo. |
 | N-16 | Un solo programa, todo local, con pocos accesos directos. |
 | N-17 | Que un mod o un datapack no trabe el server. |
+| N-18 | Ver cómo va a ser un pack —aventurero, difícil y demás aspectos— con indicadores que cambian mientras lo arma, subir o bajar la dificultad con mods de dificultad, y que los texture y resource packs entren con la misma lógica. |
 
 ## 3. Restricciones
 
@@ -71,6 +72,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | R-03 | La notebook de Kevin no está a mano: su instalación se deja preparada. | Fran, 2026-11-24 |
 | R-04 | Todo mundo nuevo usa Minecraft 1.21.1 con NeoForge. | Fran, 2026-11-30 |
 | R-05 | El mundo Vegeta (1.21.4 Fabric) conserva su lista de mods del 2026-11-30. | Fran, 2026-11-30 |
+| R-06 | La cantidad de mundos y de servers no tiene tope. | Fran, 2026-11-30 («no quiero limitar los servers que quiera tener») |
 
 ## 4. Nivel 0
 
@@ -95,6 +97,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-17 | N-15 | El sistema deberá completar cada operación dentro del plazo fijado para la operación en el nivel 1. | desempeño | ensayo (cronómetro) |
 | L0-18 | N-16 | El sistema deberá ofrecer en cada máquina un único programa de entrada. | restricción | inspección |
 | L0-19 | N-17 | El sistema deberá medir el costo por tick del server de cada selección antes de publicarla. | funcional | ensayo |
+| L0-20 | N-18 | El sistema deberá mostrar el perfil por aspecto de cada selección. | funcional | demostración |
 
 ## 5. Nivel 1
 
@@ -137,6 +140,20 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-35 | L0-18 | Cada máquina de la casa deberá tener un único acceso de Minecraft en el Escritorio. | restricción | inspección |
 | L1-36 | L0-18 | Al abrirse, el programa deberá igualar la versión del programa a la versión publicada en la notebook. | funcional | ensayo |
 | L1-37 | L0-19 | Con el mundo de prueba cargado, el server de prueba deberá sostener un tiempo por tick de 30 ms o menos, promediado por spark durante 60 s [TBR]. | desempeño | ensayo (sabotaje: el datapack de Deeper Dark sin el freno) |
+| L1-39 | L0-20 | La tienda deberá mostrar para la selección en armado un puntaje de 0 a 10 en cada aspecto: dificultad, aventura, minecraftidad, granja, técnica y magia, visual y peso. | funcional | inspección |
+| L1-40 | L0-20 | Al tildar o destildar una carta, la tienda deberá recalcular los puntajes de la selección dentro de 1 s [TBR]. | desempeño | ensayo (cronómetro) |
+| L1-41 | L0-20 | El sistema deberá asignar a cada mod, shader y texture pack del catálogo un aporte por aspecto entre −3 y +3, con el motivo escrito. | funcional | inspección (script: ningún proyecto sin aporte ni motivo) |
+| L1-42 | L0-20 | La tienda deberá mostrar para cada aspecto los tres mods de mayor aporte de la selección. | funcional | inspección |
+| L1-43 | L0-20 | La tienda deberá ofrecer una perilla de dificultad de cuatro escalones, con cada escalón formado por un conjunto de cartas de dificultad. | funcional | demostración |
+| L1-44 | L0-20 | La tienda deberá mostrar el perfil por aspecto de cada combinación. | funcional | inspección |
+| L1-45 | L0-14, L0-20 | La combinación Tranqui para Male deberá tener un puntaje de dificultad entre 0 y 3 puntos. | funcional | ensayo (script de calibración) |
+| L1-46 | L0-14, L0-20 | La combinación Difícil deberá tener un puntaje de dificultad entre 7 y 10 puntos. | funcional | ensayo (script de calibración) |
+| L1-47 | L0-14, L0-20 | La combinación Full Minecrafty deberá tener un puntaje de minecraftidad entre 8 y 10 puntos. | funcional | ensayo (script de calibración) |
+| L1-48 | L0-14, L0-20 | La combinación Mega pack deberá tener un puntaje de aventura entre 8 y 10 puntos. | funcional | ensayo (script de calibración) |
+| L1-49 | L0-10, R-06 | Cuando Fran cambia la lista de mods de un mundo, el sistema deberá probar y publicar el mundo cambiado sin probar los demás mundos. | funcional | ensayo |
+| L1-50 | L0-17, R-06 | Al apretar Jugar, el programa deberá traer a la máquina los mods del mundo elegido sin traer los mods de los demás mundos. | funcional | ensayo |
+| L1-51 | L0-10, R-06 | El programa deberá crear un mundo nuevo con server, carpeta y puerto propios a partir de un combo y un nombre elegidos por Fran. | funcional | demostración |
+| L1-52 | L0-08, R-06 | Antes de prender un server, el programa deberá avisar si la memoria libre de la notebook queda por debajo de la memoria del server más 2 GB [TBR]. | funcional | ensayo |
 | L1-38 | L0-10 | Ante el pedido de Fran, el sistema deberá devolver el mundo elegido y la lista de mods del mundo al respaldo previo al último cambio de mods. | funcional | ensayo |
 
 ## 6. Rationale
@@ -183,6 +200,19 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 - **L1-35.** Hoy son 6 accesos en la note y 7 en la PC, más 2 tareas programadas (medido el 2026-11-30).
 - **L1-37, 30 ms.** TBR: 50 ms es el límite de 20 ticks por segundo; 30 ms deja el margen para jugadores y
   generación. Lo de Deeper Dark (2434 entidades recorridas ~69 veces por tick) es el sabotaje.
+- **N-18, L0-20 y L1-39 a L1-45 (indicadores por aspecto).** Pedido de Fran del 2026-11-30, traído por la sesión
+  «Vegeta world loading issue»: «quiero que se pueda agregar más o menos dificultad con mods de dificultad que
+  muestren como un indicador del modpack armado o en armado va obteniendo distintos puntajes de aspectos de cómo será,
+  aventurero, dificultad […] agrega texture y resource pack con la misma lógica». Ninguna tienda lo hace
+  (`12-investigacion-sistema.md` §3); la base de cada aporte son las categorías de Modrinth y lo que falta se cura por
+  carta (`13-concepto-sistema.md` §6b). Los siete aspectos y la perilla de cuatro escalones son decisión de la sesión,
+  a confirmar por Fran. L1-40 (1 s, TBR): la suma es local sobre unos cientos de proyectos; 1 s es lo que se percibe
+  como «en el momento». L1-45 a L1-48 son la calibración: si un combo no cae en su concepto, está mal el combo o la tabla.
+- **R-06 y L1-49 a L1-52 (mundos sin límite).** La sesión propuso limitar a tres mundos vivos y Fran lo rechazó: con
+  el programa, actualizar un server sin la sesión es lo que pide N-10. El costo de cada mundo se vuelve cero haciendo
+  que el trabajo dependa del mundo que se toca o se juega, no de cuántos hay (`13-concepto-sistema.md` §6c). El único
+  límite físico es la memoria de los servers prendidos a la vez (L1-52; 2 GB de margen para Windows y el cliente de
+  Fran, TBR).
 - **L1-38 (volver al de ayer).** Idea de la sesión (`13-concepto-sistema.md` §6, idea 3), derivada de N-10: sin una
   vuelta atrás, probar un mod nuevo sin la sesión es un riesgo que Fran no va a correr. Entra con su sí.
 - **L1-06 y L1-10** son lo «probado» de N-07: la tienda no puede publicar lo que no arranca ni lo que trae

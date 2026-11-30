@@ -7,7 +7,10 @@ y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
 - Concepto y arquitectura en `docs/13-concepto-sistema.md`; investigación con fuente en `docs/12-investigacion-sistema.md`;
   requisitos v0.4 (borrador) en `docs/10-requisitos.md`. Nada se fabricó: el concepto pide el sí de Fran (y su
-  respuesta a «¿cuántos mundos vivos?», que es de valor).
+  respuesta sobre los indicadores por aspecto). **Mundos sin límite** (Fran, 2026-11-30: R-06, L1-49 a L1-52,
+  `13-concepto-sistema.md` §6c): la propuesta de «tres vivos» quedó descartada.
+- Indicadores por aspecto (pedido de Fran traído por la sesión «Vegeta world loading issue»): N-18, L0-20, L1-39 a
+  L1-48 y `13-concepto-sistema.md` §6b. La página para aprobar todavía no los muestra.
 - Con el sí, el orden es `13-concepto-sistema.md` §11: (1) catálogo en lote + descargas en paralelo + lectura de jars +
   `choques.json` (spikes 2 y 3 del §10), (2) registro de mundos, (3) Minecraft.exe nuevo, (4) instalador y `.mrpack`
   después del spike de AutoModpack, (5) combos de entrada.

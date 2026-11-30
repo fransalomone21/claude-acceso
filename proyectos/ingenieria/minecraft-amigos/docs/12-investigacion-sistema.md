@@ -38,6 +38,20 @@ paralelo, prueba automática), no de máquina.
 | **Tranqui / granja en 1.21.1 NeoForge** | Farmer's Delight 1.3, Farm & Charm, Cozy Home (muebles) | El combo de Male | Naturalist y Macaw's sin confirmar para esta versión | modrinth.com/mod/farmers-delight; curseforge.com/minecraft/mc-mods/lets-do-farm-charm |
 | **Packs de referencia** | Vanilla Modernized (vanilla+, granja y cocina, ~358 mods), NeoFrontier (vanilla+ liviano), Better MC 5 (ya medido) | Copiar el **concepto** y la lista de un pack probado por otros, no armar desde cero | ARR: se usa en casa, no se republica | curseforge.com/minecraft/modpacks/vanilla-modernized-neoforge; moddex.gg/modpack/neofrontier |
 
+## 3. Indicadores por aspecto (pedido de Fran del 2026-11-30, más tarde)
+
+| Qué existe | Qué hace | Qué le falta | Fuente |
+|---|---|---|---|
+| **ModDex — buscador de packs** | ordena packs ya armados por género, tema, dificultad y largo; la dificultad sale de horas promedio de reseñas | es de packs hechos, no se recalcula mientras uno arma; muchos packs sin reseñas | moddex.gg/pack-finder; moddex.gg/pack-comparison |
+| ModDex / Modpack Index — comparar packs | compara listas de mods entre packs | sin puntajes por aspecto | moddex.gg/pack-comparison; modpackindex.com/modpacks/compare |
+| Pack Master, Modpack Conflict Radar, Pack Doctor | analizan un pack desde adentro del juego (contenido por mod, choques de recetas y tags) | informes de texto, sin perfil del pack | curseforge.com/minecraft/mc-mods/pack-master; …/modpack-conflict-radar |
+| **Categorías de Modrinth** (`/v2/tag/category`) | cada proyecto trae etiquetas: mods (adventure, worldgen, mobs, food, decoration, magic, technology, equipment, game-mechanics, optimization…), shaders (potato, low, medium, high, vanilla-like, realistic…) y resource packs (16x a 512x+, vanilla-like, realistic, simplistic…) | son etiquetas, no puntajes; no dicen dificultad | medido el 2026-11-30: en el catálogo, utility 153, adventure 129, worldgen 115, decoration 100, mobs 67, game-mechanics 67, food 34, magic 18, technology 17 de 376 proyectos |
+
+**Conclusión:** ningún launcher ni tienda muestra un perfil por aspecto que se recalcule mientras se arma: hay que hacerlo.
+La base sale gratis de las categorías de Modrinth (todo el catálogo las tiene, shaders y texturas incluidos); lo que
+Modrinth no dice —la dificultad, sobre todo— va curado a mano por carta, con su motivo, como ya se hace con
+`deps_faltan`.
+
 ## Conclusión
 
 1. **La lentitud es de estructura**: pedir de a uno a Modrinth cuesta ~89 min donde el lote cuesta 2 s; las pruebas
