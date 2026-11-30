@@ -1,5 +1,6 @@
 {
  "lado_forzado": {"lithostitched": "both", "biolith": "both", "oh-the-trees-youll-grow": "both"},
+ "sin_dep": ["sodium-options-api"],
  "base_excluir": [
   "sereneseasons",
   "serene-seasons",
@@ -497,8 +498,7 @@
     "dungeon-and-village-ad-astra",
     "ad-astra-asteroid-belt",
     "stellarview",
-    "adastra-stellarview-compatibility",
-    "celestria"
+    "adastra-stellarview-compatibility"
    ],
    "desc": "Complementos de Ad Astra: trajes y tanques más cómodos, estructuras, mazmorras y pueblos en los planetas, un cinturón de asteroides, un cielo estrellado de verdad (con el cielo propio de cada planeta) y estrellas fugaces."
   },

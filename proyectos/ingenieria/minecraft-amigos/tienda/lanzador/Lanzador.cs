@@ -14,9 +14,10 @@ using System.Windows.Forms;
 
 class Mundo
 {
-    public string Nombre, Detalle, Instancia, ServerDir, Arranque, Tienda; public int Puerto;
-    public Mundo(string n, string d, string i, int p, string sd, string a, string t)
-    { Nombre = n; Detalle = d; Instancia = i; Puerto = p; ServerDir = sd; Arranque = a; Tienda = t; }
+    public string Version, Nombre, Detalle, Instancia, ServerDir, Arranque, Tienda, Combo; public int Puerto;
+    // combo: la combinacion de la tienda que sirve este mundo (nivel mundo-<combo>); null = server de un solo mundo
+    public Mundo(string v, string n, string d, string i, int p, string sd, string a, string t, string combo)
+    { Version = v; Nombre = n; Detalle = d; Instancia = i; Puerto = p; ServerDir = sd; Arranque = a; Tienda = t; Combo = combo; }
     public override string ToString() { return Nombre; }
 }
 
@@ -29,7 +30,7 @@ class Lanzador : Form
     readonly string prismDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PrismLauncher");
     readonly string ajustes;
     readonly List<Mundo> mundos = new List<Mundo>();
-    ComboBox cMundo = new ComboBox(), cQuien = new ComboBox();
+    ComboBox cVersion = new ComboBox(), cMundo = new ComboBox(), cQuien = new ComboBox();
     Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label();
     Button bJugar = new Button(), bPrender = new Button(), bApagar = new Button(), bRespaldo = new Button(),
            bTienda = new Button(), bCarpeta = new Button(), bPrism = new Button();
@@ -42,17 +43,20 @@ class Lanzador : Form
     Lanzador()
     {
         ajustes = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "lanzador.ini");
-        mundos.Add(new Mundo("Vegeta (1.21.4, el mundo con Agus)", "Fabric 1.21.4, 148 mods. El server vive en la notebook.",
-            "Nuevo 1.21.4", 25566, SERVERS + @"\agus-1.21.4", SERVERS + @"\agus-1.21.4\start.bat", "8766"));
-        mundos.Add(new Mundo("Apretundo (1.21.1, la tienda)", "NeoForge 1.21.1, el combo Todo de la tienda (con espacio). Tarda unos 3 minutos en abrir.",
-            "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765"));
+        mundos.Add(new Mundo("1.21.4", "Vegeta (el mundo con Agus)", "Fabric 1.21.4, 148 mods. El server vive en la notebook.",
+            "Nuevo 1.21.4", 25566, SERVERS + @"\agus-1.21.4", SERVERS + @"\agus-1.21.4\start.bat", "8766", null));
+        mundos.Add(new Mundo("1.21.1", "Apretundo", "NeoForge 1.21.1, el combo Todo de la tienda (con espacio). Tarda unos 3 minutos en abrir.",
+            "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765", "todo"));
+        mundos.Add(new Mundo("1.21.1", "Mundo conejito", "NeoForge 1.21.1, granja, bichos y conejos. Comparte server con Apretundo: se prende uno a la vez.",
+            "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765", "granja-bichos"));
 
         Text = "Minecraft - " + (enNote ? "notebook" : "PC");
         Font = new Font("Segoe UI", 10f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
-        ClientSize = new Size(520, 400); StartPosition = FormStartPosition.CenterScreen;
+        ClientSize = new Size(520, 434); StartPosition = FormStartPosition.CenterScreen;
         try { Icon = Icon.ExtractAssociatedIcon(Prism()); } catch { }
 
         int y = 14;
+        Rotulo("Version", y); cVersion.SetBounds(130, y, 370, 28); cVersion.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cVersion); y += 34;
         Rotulo("Mundo", y); cMundo.SetBounds(130, y, 370, 28); cMundo.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cMundo); y += 34;
         lDetalle.SetBounds(130, y, 370, 40); lDetalle.ForeColor = Color.DimGray; Controls.Add(lDetalle); y += 44;
         Rotulo("Quien juega", y); cQuien.SetBounds(130, y, 370, 28); cQuien.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cQuien); y += 38;
@@ -66,15 +70,17 @@ class Lanzador : Form
 
         if (!enNote) { bPrender.Enabled = false; bApagar.Enabled = false; bRespaldo.Enabled = false; }
 
-        foreach (Mundo m in mundos) cMundo.Items.Add(m);
+        foreach (Mundo m in mundos) if (!cVersion.Items.Contains(m.Version)) cVersion.Items.Add(m.Version);
         foreach (string c in Cuentas()) cQuien.Items.Add(c);
         string[] ult = Leer();
-        cMundo.SelectedIndex = Math.Max(0, IndiceDe(cMundo, ult[0]));
+        Mundo previo = mundos.Find(delegate(Mundo x) { return x.Nombre == ult[0]; }) ?? mundos[0];
+        cVersion.SelectedItem = previo.Version; Listar(); cMundo.SelectedItem = previo;
         int iq = IndiceDe(cQuien, ult[1]);
         if (iq < 0) iq = IndiceDe(cQuien, enNote ? "fran" : "deadshot1234");   // PC: Agus por defecto (Fran, 2026-11-29)
         if (cQuien.Items.Count > 0) cQuien.SelectedIndex = Math.Max(0, iq);
         else lMsg.Text = "No hay cuentas sin conexion en Prism: agregala en Prism (Cuentas) y volve a abrir esto.";
 
+        cVersion.SelectedIndexChanged += delegate { Listar(); };
         cMundo.SelectedIndexChanged += delegate { lDetalle.Text = Sel().Detalle; Refrescar(); };
         lDetalle.Text = Sel().Detalle;
         bJugar.Click += delegate { Jugar(); };
@@ -88,6 +94,7 @@ class Lanzador : Form
         Refrescar();
     }
 
+    void Listar() { cMundo.Items.Clear(); foreach (Mundo m in mundos) if (m.Version == cVersion.Text) cMundo.Items.Add(m); cMundo.SelectedIndex = 0; }
     void Rotulo(string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); Controls.Add(l); }
     void Boton(Button b, string t, int x, int y) { b.Text = t; b.SetBounds(x, y, 156, 34); Controls.Add(b); }
     Mundo Sel() { return (Mundo)cMundo.SelectedItem; }
@@ -134,16 +141,19 @@ class Lanzador : Form
             string t = "apagado"; ipServer = null;
             foreach (string ip in (enNote ? new string[] { "127.0.0.1" } : IPS_NOTE))
             {
-                string r = Ping(ip, m.Puerto);
-                if (r != null) { t = "PRENDIDO - " + r; ipServer = ip; break; }
+                string motd; string r = Ping(ip, m.Puerto, out motd);
+                if (r != null) { t = (EsEste(m, motd) ? "PRENDIDO - " : "Prendido con OTRO mundo - ") + r; ipServer = ip; break; }
             }
             if (!enNote && ipServer == null) t = "apagado (o la notebook apagada / sin ZeroTier). Se prende desde la notebook.";
             BeginInvoke((Action)delegate { if (Sel() == m) { lEstado.Text = t; lEstado.ForeColor = ipServer != null ? Color.DarkGreen : Color.Firebrick; } });
         });
     }
 
-    static string Ping(string host, int port)
+    static bool EsEste(Mundo m, string motd) { return m.Combo == null || motd.Contains("mundo-" + m.Combo + "\""); }
+
+    static string Ping(string host, int port, out string motd)
     {
+        motd = "";
         try
         {
             using (TcpClient c = new TcpClient())
@@ -160,6 +170,7 @@ class Lanzador : Form
                 byte[] buf = new byte[n]; int lei = 0; while (lei < n) { int k = s.Read(buf, lei, n - lei); if (k <= 0) break; lei += k; }
                 var js = new JavaScriptSerializer(); js.MaxJsonLength = int.MaxValue;
                 var d = (Dictionary<string, object>)js.DeserializeObject(Encoding.UTF8.GetString(buf, 0, lei));
+                if (d.ContainsKey("description")) motd = js.Serialize(d["description"]);
                 var pl = (Dictionary<string, object>)d["players"];
                 string t = pl["online"] + " de " + pl["max"] + " adentro";
                 if (pl.ContainsKey("sample"))
@@ -195,6 +206,22 @@ class Lanzador : Form
     bool PrenderYEsperar()
     {
         Mundo m = Sel();
+        if (m.Combo != null)
+        {
+            string motd; string r = Ping("127.0.0.1", m.Puerto, out motd);
+            if (r != null && !EsEste(m, motd))
+            {
+                if (!r.StartsWith("0 de") && MessageBox.Show("Esta prendido otro mundo (" + r + "). Apagarlo y prender " + m.Nombre + "?", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return false;
+                if (!Parar(m.Puerto)) return false;
+            }
+            Msg("Preparando los mods de " + m.Nombre + "...");
+            if (Salida("python", "\"" + REPO + "\\tienda\\armar.py\" --activar " + m.Combo) != 0) { Msg("No se pudo publicar el pack de " + m.Nombre + "."); return false; }
+            if (!Escucha("127.0.0.1", 8765))
+            {
+                ProcessStartInfo t = new ProcessStartInfo("python", "\"" + REPO + "\\tienda\\tienda.py\""); t.WindowStyle = ProcessWindowStyle.Minimized; Process.Start(t);
+                Thread.Sleep(3000);
+            }
+        }
         if (Escucha("127.0.0.1", m.Puerto)) { Msg("El server ya estaba prendido."); return true; }
         Msg("Prendiendo el server de " + m.Nombre + "... (tarda 1 a 3 minutos)");
         ProcessStartInfo si = new ProcessStartInfo(m.Arranque); si.WorkingDirectory = Path.GetDirectoryName(m.Arranque);
@@ -223,7 +250,8 @@ class Lanzador : Form
             if (enNote) { if (!PrenderYEsperar()) return; ip = "127.0.0.1"; }
             else
             {
-                ip = null; foreach (string i in IPS_NOTE) if (Escucha(i, m.Puerto)) { ip = i; break; }
+                ip = null; string motd = ""; foreach (string i in IPS_NOTE) if (Ping(i, m.Puerto, out motd) != null) { ip = i; break; }
+                if (ip != null && !EsEste(m, motd)) { Msg("La notebook tiene prendido otro mundo: alla elegi " + m.Nombre + " y toca JUGAR, y despues aca."); return; }
                 if (ip == null) { Msg("El server esta apagado: en la notebook, abri este mismo programa y toca JUGAR (o Prender server). Despues aca de nuevo."); return; }
             }
             foreach (Process p in Process.GetProcessesByName("javaw")) try { p.CloseMainWindow(); p.WaitForExit(10000); if (!p.HasExited) p.Kill(); } catch { }
@@ -244,19 +272,28 @@ class Lanzador : Form
     {
         Mundo m = Sel();
         if (MessageBox.Show("Apagar el server de " + m.Nombre + "? Guarda el mundo y saca a todos.", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-        EnFondo(delegate
+        EnFondo(delegate { Parar(m.Puerto); });
+    }
+
+    bool Parar(int port)
+    {
+        int pid = PidServer(port);
+        if (pid == 0) { Msg("El server ya estaba apagado."); return true; }
+        Msg("Guardando y apagando...");
+        Correr("powershell", "-NoProfile -ExecutionPolicy Bypass -File \"" + REPO + "\\herramientas\\escribir-en-consola.ps1\" -Proceso " + pid + " -Texto stop");
+        for (int i = 0; i < 60; i++)
         {
-            int pid = PidServer(m.Puerto);
-            if (pid == 0) { Msg("El server ya estaba apagado."); return; }
-            Msg("Guardando y apagando...");
-            Correr("powershell", "-NoProfile -ExecutionPolicy Bypass -File \"" + REPO + "\\herramientas\\escribir-en-consola.ps1\" -Proceso " + pid + " -Texto stop");
-            for (int i = 0; i < 60; i++)
-            {
-                try { Process.GetProcessById(pid); } catch { Msg("Server apagado, mundo guardado."); return; }
-                Thread.Sleep(2000);
-            }
-            Msg("El server no termino de apagarse en 2 minutos: NO lo cierres a la fuerza (se pierde lo no guardado). Avisale a Claude.");
-        });
+            try { Process.GetProcessById(pid); } catch { Msg("Server apagado, mundo guardado."); return true; }
+            Thread.Sleep(2000);
+        }
+        Msg("El server no termino de apagarse en 2 minutos: NO lo cierres a la fuerza (se pierde lo no guardado). Avisale a Claude.");
+        return false;
+    }
+
+    static int Salida(string exe, string args)
+    {
+        ProcessStartInfo si = new ProcessStartInfo(exe, args); si.UseShellExecute = false; si.CreateNoWindow = true;
+        using (Process p = Process.Start(si)) { p.WaitForExit(); return p.ExitCode; }
     }
 
     void Respaldar()
@@ -265,8 +302,8 @@ class Lanzador : Form
         EnFondo(delegate
         {
             if (Escucha("127.0.0.1", m.Puerto)) { Msg("Primero apaga el server (boton Apagar server): un mundo prendido se copia a medias."); return; }
-            string nivel = "world";
-            try { foreach (string l in File.ReadAllLines(Path.Combine(m.ServerDir, "server.properties"))) if (l.StartsWith("level-name=")) nivel = l.Substring(11); } catch { }
+            string nivel = m.Combo == null ? "world" : "mundo-" + m.Combo;
+            if (m.Combo == null) try { foreach (string l in File.ReadAllLines(Path.Combine(m.ServerDir, "server.properties"))) if (l.StartsWith("level-name=")) nivel = l.Substring(11); } catch { }
             string origen = Path.Combine(m.ServerDir, nivel);
             string destino = Path.Combine(SERVERS, @"respaldos\" + Path.GetFileName(m.ServerDir) + "-" + nivel + "-" + DateTime.Now.ToString("yyyy-MM-dd-HHmm"));
             Msg("Copiando el mundo a " + destino + " ...");

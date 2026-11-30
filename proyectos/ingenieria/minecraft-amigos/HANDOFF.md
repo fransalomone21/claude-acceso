@@ -3,7 +3,21 @@
 **Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-29, 23:30): todo cerrado; Vegeta arreglado, Apretundo arreglado, Minecraft.exe
+## Lo último (2026-11-30, 15:46): Apretundo andando en las dos, Mundo conejito, .exe por versión
+
+Registro mínimo a pedido de Fran (sin tokens): **falta** pasar esto a ESTADO, lecciones y auditoría.
+
+- Arreglos (L1-02, L1-03, L1-06): `sin_dep` para `sodium-options-api` (pedía Reese's); `lado_por_jar` manda al cliente
+  los mods con sonidos o bichos propios (Luminous Monsters: «registries with unknown keys»); Celestria fuera
+  (crasheaba al entrar). Medido: note y PC adentro de Apretundo > 100 s sin crash.
+- **Mundo conejito** = combo `granja-bichos`, nivel `mundo-granja-bichos`; la note entró (89/89 mods).
+- `armar.py --activar <combo>` cambia de mundo sin re-probar (usa `publicado/combo-<id>.json`; tras tocar
+  `curado.json`, rearmar con `--combo`). `sincronizar.ps1` recupera los mods apartados; la copia de cada instancia
+  (note y PC) está actualizada. Minecraft.exe nuevo en las dos.
+- Sin verificar: Vegeta en esta sesión, el .exe abierto en la PC, y que el server de prueba no detecta fallos que
+  aparecen recién del lado del cliente (los tres de hoy).
+
+## Lo anterior (2026-11-29, 23:30): todo cerrado; Vegeta arreglado, Apretundo arreglado, Minecraft.exe
 
 - **Vegeta:** CorgiLib 6.0.0.3 en el server, en «Nuevo 1.21.4» de la note (por `armar_pack.py` con la fija) y de
   la PC (mismo SHA-1). Medido: server arriba con 6.0.0.3, Chunky generó 2601 chunks alrededor de (-380, 3250) con

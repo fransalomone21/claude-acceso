@@ -46,6 +46,9 @@ foreach ($m in $todos) {
     $t = if ($m.tipo) { $m.tipo } else { 'mod' }
     $dst = Join-Path $carpeta[$t] $m.archivo
     if ((Test-Path -LiteralPath $dst) -and ((Get-FileHash -LiteralPath $dst -Algorithm SHA1).Hash -eq $m.sha1.ToUpper())) { continue }
+    # al cambiar de mundo vuelven los apartados, sin bajarlos otra vez
+    $viejo = Join-Path $fuera $m.archivo
+    if ($t -eq 'mod' -and (Test-Path -LiteralPath $viejo) -and ((Get-FileHash -LiteralPath $viejo -Algorithm SHA1).Hash -eq $m.sha1.ToUpper())) { Move-Item -LiteralPath $viejo -Destination $dst -Force; continue }
     $url = if ($m.url -match '^https?://') { $m.url } else { $base + $m.url }
     try { $wc.DownloadFile($url, "$dst.part"); Move-Item -LiteralPath "$dst.part" -Destination $dst -Force } catch { $mal += "$($m.archivo) (no bajo: $($_.Exception.Message))"; continue }
     if ((Get-FileHash -LiteralPath $dst -Algorithm SHA1).Hash -ne $m.sha1.ToUpper()) { Remove-Item -LiteralPath $dst; $mal += "$($m.archivo) (SHA-1 distinto)" } else { $bajados++ }

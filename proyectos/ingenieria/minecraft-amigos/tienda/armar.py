@@ -107,7 +107,9 @@ def resolver(cat, cur, cartas=(), combo=None, slugs_extra=()):
             raise Bloqueado(f"'{s}' no esta en el catalogo")
         out.append(s)
         # deps_faltan: las que el mod pide al arrancar y Modrinth no declara (medido 2026-11-26: irons_lib, patchouli, fzzy_config)
-        cola += [d for d in cat["versiones"][s]["deps"] + cur.get("deps_faltan", {}).get(s, []) if d not in out]
+        # sin_dep: Modrinth la declara pero el jar no la pide, y no abre sin Reese's, que choca (2026-11-30)
+        cola += [d for d in cat["versiones"][s]["deps"] + cur.get("deps_faltan", {}).get(s, [])
+                 if d not in out and d not in cur.get("sin_dep", [])]
     for s in out:   # y sobre lo resuelto (una dependencia tambien cuenta)
         c = es_castigo(s, cur) or es_castigo(cat["versiones"][s]["archivo"], cur)
         if c:
@@ -192,6 +194,14 @@ def lado_por_jar(es, log):
     for e in es:
         for mid in info.get(e["archivo"], (set(), set()))[0]:
             quien[mid] = e
+    # Un mod 'server' que trae sonidos o bichos propios registra contenido: sin el jar, el cliente es rechazado al
+    # entrar ("registries with unknown keys": luminous-monsters, 2026-11-30)
+    for e in es:
+        if e["lado"] == "server" and e["archivo"] in info:
+            with zipfile.ZipFile(os.path.join(CACHE, e["archivo"])) as z:
+                if any(n.startswith("assets/") and (n.endswith(".ogg") or "/textures/entity/" in n) for n in z.namelist()):
+                    e["lado"] = "both"
+                    log(f"al cliente tambien: {e['archivo']} (registra contenido propio)")
     cambio = True
     while cambio:
         cambio = False
@@ -306,7 +316,20 @@ def publicar(nombre, combo, es, log, shader_defecto=None):
     tmp = os.path.join(PUBLICADO, "lista.json.tmp")
     json.dump(doc, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     os.replace(tmp, os.path.join(PUBLICADO, "lista.json"))
+    if combo:   # copia ya probada de cada combinacion: --activar vuelve a ella sin re-probar
+        shutil.copy2(os.path.join(PUBLICADO, "lista.json"), os.path.join(PUBLICADO, f"combo-{combo}.json"))
     log(f"publicado: {nombre}, {len(es)} mods (el server toma el cambio la proxima vez que se prenda)")
+
+
+def activar(combo, log=print):
+    """Cambia de mundo (lo usa Minecraft.exe): deja publicada la combinacion ya probada; si nunca se probo, la arma."""
+    copia = os.path.join(PUBLICADO, f"combo-{combo}.json")
+    if not os.path.exists(copia):
+        return armar(combo=combo, log=log)["ok"]
+    shutil.copy2(copia, os.path.join(PUBLICADO, "lista.json.tmp"))
+    os.replace(os.path.join(PUBLICADO, "lista.json.tmp"), os.path.join(PUBLICADO, "lista.json"))
+    log(f"activada la combinacion {combo}")
+    return True
 
 
 def sincronizar_server(log=print):
@@ -380,6 +403,7 @@ if __name__ == "__main__":
     a.add_argument("--combo")
     a.add_argument("--cartas", default="")
     a.add_argument("--nombre")
+    a.add_argument("--activar", metavar="COMBO", help="dejar publicada una combinacion ya probada")
     a.add_argument("--solo-resolver", action="store_true")
     a.add_argument("--server", action="store_true", help="solo poner al dia el server de la tienda con lo publicado")
     a.add_argument("--arrancar", action="store_true", help="con --server: despues lo arranca en esta consola")
@@ -388,6 +412,8 @@ if __name__ == "__main__":
     o = a.parse_args()
     if o.preparar_fabric is not None:
         preparar_fabric(o.preparar_fabric or None); sys.exit(0)
+    if o.activar:
+        sys.exit(0 if activar(o.activar) else 1)
     if o.server:
         sincronizar_server()
         if o.arrancar:   # la consola queda en el server: se cierra escribiendo stop
