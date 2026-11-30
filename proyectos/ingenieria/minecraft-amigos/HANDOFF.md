@@ -214,3 +214,8 @@ Apretundo sin las texturas nuevas SIGUE colgado en Mojang con la musica sonando 
 ## 2026-11-30 ~00:20: Vegeta en la base
 
 El server de Vegeta se atrasa 10-14 s cada medio minuto con los dos adentro; con jstack, la mitad del tiempo del server son funciones de datapack que corren cada tick con selectores @e y lecturas de NBT (sin identificar cual: buscar tick.json en los jars del server). En la base hay 72 entidades a 48 bloques. Fran pidio solo calidad grafica: en la note se sumo Faithful 32x (1.21.4, SHA-1 afd81fdd..., Modrinth) abajo de Fresh Animations, Better Leaves y Fancy Crops; options.txt con copia en options.txt.antes-faithful.
+
+
+## 2026-11-30 ~00:40: Vegeta destrabado y con enemigos
+
+Causa del lag en la base: Deeper Dark recorria las 2434 entidades ~69 veces por tick. Arreglo sin tocar el jar: datapack del mundo pack/datapacks/vegeta-optimizacion (copiado en world/datapacks): su main corre entero si alguien esta en su dimension y si no cada 10 ticks; los chequeos de inventario solo con un fragmento de eco en la mano. El atraso bajo de 21 s a 2 s y el stop tarda 2 s. Ojo: el tick.json del datapack reemplaza la lista (battle_towers, true_ending, vegeta_opt): si se suma un mod con funcion de tick, agregarla ahi. Config de Photon, radar de Xaero y EMF por herramientas/vegeta-config.py en note y PC (copias .antes-vegeta-config). Mods: Ender Zoology (server y las dos instancias) y SIHYWTCAMD (solo server), bajados con SHA-1 a mano porque armar_pack tardaba demasiado: falta correr armar_pack para que el manifiesto los registre.

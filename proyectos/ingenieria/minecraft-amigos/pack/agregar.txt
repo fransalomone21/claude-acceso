@@ -128,3 +128,7 @@ macaws-paths-and-pavings
 macaws-roofs
 macaws-trapdoors
 macaws-windows
+
+# 30/11 (Fran: enemigos mas fuertes): bichos hostiles nuevos y mobs que pelean mejor (solo server). Aviones (Immersive Aircraft) y espacio: no hay para 1.21.4.
+ender-zoology
+difficulty
