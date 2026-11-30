@@ -209,3 +209,8 @@ Los lanzadores son `Jugar Vegeta.vbs` y `Jugar Apretundo.vbs` (sin consola), en 
 
 Apretundo sin las texturas nuevas SIGUE colgado en Mojang con la musica sonando (o sea, llego al menu y la pantalla de carga no se va). Se apagaron los shaders (enableShaders=false en iris.properties de las dos). Si sigue: por mitades de mods, en una copia de la instancia.
 
+
+
+## 2026-11-30 ~00:20: Vegeta en la base
+
+El server de Vegeta se atrasa 10-14 s cada medio minuto con los dos adentro; con jstack, la mitad del tiempo del server son funciones de datapack que corren cada tick con selectores @e y lecturas de NBT (sin identificar cual: buscar tick.json en los jars del server). En la base hay 72 entidades a 48 bloques. Fran pidio solo calidad grafica: en la note se sumo Faithful 32x (1.21.4, SHA-1 afd81fdd..., Modrinth) abajo de Fresh Animations, Better Leaves y Fancy Crops; options.txt con copia en options.txt.antes-faithful.
