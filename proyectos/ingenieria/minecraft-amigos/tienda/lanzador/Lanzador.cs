@@ -27,7 +27,8 @@ class Lanzador : Form
     const string SERVERS = @"C:\Users\frans\MinecraftServer";
     const string REPO = @"C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos";
     const int PUERTO_CASA = 8765;
-    static readonly string[] CASAS = { "192.168.1.2", "10.147.20.2" };   // la note por la red de casa y por ZeroTier
+    // la note por ZeroTier (fija) y por la red de casa (DHCP: el 2026-11-30 era .7, no .2; queda de respaldo)
+    static readonly string[] CASAS = { "10.147.20.2", "192.168.1.2" };
     const int WINDOWS_GB = 3;   // lo que se le deja a Windows al calcular la memoria (idea 6 del concepto)
     const string NEOFORGE = "21.1.267";
 
@@ -48,7 +49,12 @@ class Lanzador : Form
     volatile bool ocupado;
     int altoBase;
 
-    [STAThread] static void Main() { Application.EnableVisualStyles(); Application.Run(new Lanzador()); }
+    [STAThread] static void Main()
+    {
+        // el .NET Framework de Windows arranca sin TLS 1.2 y Modrinth lo exige: sin esto no baja ningun mod (medido 2026-11-30)
+        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        Application.EnableVisualStyles(); Application.Run(new Lanzador());
+    }
 
     Lanzador()
     {
@@ -314,11 +320,11 @@ class Lanzador : Form
             string error = PrepararInstancia(m, inst, gb);
             if (error == null && S(m, "estado") == "vivo") error = PonerAlDia(id, Path.Combine(inst, ".minecraft"));
             double alDia = reloj.Elapsed.TotalSeconds;
-            if (error != null) { Msg("No se pudo poner al dia: " + error); return; }
+            if (error != null) { Registro("NO al dia " + id + ": " + error); Msg("No se pudo poner al dia: " + error); return; }
             Registro("al dia " + id + " " + alDia.ToString("0.0") + " s");
             if (server.IsAlive) Msg("Al dia en " + alDia.ToString("0") + " s. Esperando el server (tarda 1 a 3 minutos)...");
             server.Join();
-            if (errorServer != null) { Msg("El server no prendio: " + errorServer); return; }
+            if (errorServer != null) { Registro("server " + id + " no prendio: " + errorServer); Msg("El server no prendio: " + errorServer); return; }
             Msg("Abriendo " + S(m, "nombre") + " como " + quien + "... (al dia en " + alDia.ToString("0") + " s)");
             string ip = enNote ? "127.0.0.1" : casa;
             Process.Start(Prism(), "--launch \"" + Path.GetFileName(inst) + "\" --server " + ip + ":" + I(m, "puerto", 0) + " --profile \"" + quien + "\"");

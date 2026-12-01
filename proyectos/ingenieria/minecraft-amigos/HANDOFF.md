@@ -1,9 +1,63 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-11-30 (S2) · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
-y probada con sus 86 mods; falta la validación con Fran y Kevin.
+**Escrito el:** 2026-11-30 (S3) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3 fabricadas; S3 espera la
+captura de Fran.
 
-## Lo último (2026-11-30, noche): S2 cerrada en verde — sigue S3
+## Lo último (2026-11-30, noche): S3 fabricada — falta la captura de Fran; sigue S4
+
+Minecraft.exe nuevo (`tienda/lanzador/Lanzador.cs`): los mundos salen de `/api/mundos`; la vista principal es mundo,
+quién juega, memoria (Liviano/Normal/A fondo) y JUGAR; Avanzado cerrado (crear mundo, volver al de ayer, apagar,
+tienda, carpeta, Prism). JUGAR prende el server por la Casa (también desde la PC) y en paralelo pone al día la
+instancia contra `/pack/mundo-<id>.json` adentro del programa, crea la instancia si el mundo es nuevo, y abre Prism al
+server. Se actualiza solo (`/api/programa`). Instalado en las dos con **un** acceso `Escritorio\Minecraft.lnk`; `legado`
+vacío. Evidencia en `ESTADO_ACTUAL.md` arriba; dónde está todo, `docs/14-mapa.md`.
+
+**Lo que cierra S3 (de Fran):** Male, en la PC, doble clic en «Minecraft» del Escritorio → elige «Malita :3» → JUGAR,
+y una captura con ella adentro. Si la note está apagada o sin la Casa, el programa lo dice: en la note se abre
+Minecraft primero (prende la Casa sola).
+
+Pendientes que deja S3: en la PC siguen las tareas `mc-abrir-*` y los accesos que arma el índice de juegos-casa en
+`Escritorio\Juegos\Minecraft` (Prism, Tienda, Servidores, Otros launchers): se apartan en S6 desde
+`juegos-casa/scripts/catalogo.json` (entrada `minecraft`), su dueño. `jugar.ps1`, `preparar-prism.ps1` y
+`sincronizar.ps1` quedan sin uso desde el programa (S6 los aparta). Lo que ya no escribe nadie: `lista.json` y
+`combo-*.json` (congelados).
+
+**Antes de S4 va S3b** (pedido de Fran del 2026-11-30, fila S3b de `docs/14-mapa.md`: logos de cada mundo y la carpeta
+de Minecraft sin accesos inútiles). Retome de S3b:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno -Sistema juegos-pc, y .\cascada.ps1 juegos-casa (su catalogo es
+el dueño de Escritorio\Juegos\Minecraft); leer lo que pidan.
+Leer: docs/14-mapa.md fila S3b y §1 (el programa), tienda/lanzador/Lanzador.cs (el combo de mundos y el icono),
+juegos-casa/scripts/catalogo.json entrada minecraft e indice.py (plan/generar/verificar).
+Hacer: tres logos dibujados con codigo (Pillow): Vegeta estilizado propio (pelo en punta, armadura azul y blanca, sin copiar
+una imagen oficial), dos conejitos abrazados (Mundo conejito), gatito atigrado (Apretundo); al programa (al lado de cada
+mundo) y a la instancia de Prism (iconKey). La entrada minecraft del catalogo queda con un solo lanzador: el programa;
+lo demas de Escritorio\Juegos\Minecraft (Prism, Tienda, Servidores, Otros launchers, Biblioteca) a cuarentena, no se borra;
+en la PC tambien las tareas mc-abrir-*. Nada se saca antes de probar que el programa anda en esa maquina.
+Cierra con: capturas de las dos carpetas y del programa con los tres logos; indice.py verificar en verde en las dos.
+Motor: Opus, esfuerzo medio, sin fan-out. TOPE DE FRAN: semanal <= 80 %; al 75 % commit + push + retome y cortar.
+```
+
+Retome de S4:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno; leer lo que pida.
+Leer: docs/14-mapa.md (fila S4 y §1), docs/13-concepto-sistema.md §6b (indicadores) y §7 (los combos de entrada),
+docs/10-requisitos.md L1-28, L1-29, L1-39 a L1-48 con su rationale, tienda/web/ (la pagina) y tienda/datos/curado.json
+(cartas y combos). NO releer Lanzador.cs, mundos.py ni armar.py: estan en verde.
+Fase: 3 (NASA Phase C). S4 -- indicadores y combos: tienda/datos/aspectos.json (aporte -3..+3 por aspecto con motivo,
+L1-41), puntajes 0-10 en vivo al tildar (L1-39, L1-40 <= 1 s), los tres mods de mayor aporte (L1-42), perilla de
+dificultad de cuatro escalones (L1-43), perfil de cada combo (L1-44), texturas y shaders en el armado, y los cuatro
+combos de entrada con su concepto (L1-28; Tranqui para Male, Dificil, Full Minecrafty, Mega pack).
+Cierra con: la calibracion L1-45..48 en verde (script) y L1-29 (/locate biome de seis biomas en Full Minecrafty).
+Antes de cerrar S4, mirar si Fran mando la captura de S3 (Male adentro desde la PC): si no, recordarlo en el cuadro.
+Motor: Opus, esfuerzo alto, sin fan-out; lo largo (pruebas de server/cliente) en segundo plano. TOPE DE FRAN: semanal
+<= 80 %; al 75 %, commit + push + retome aca y cortar; al 50 % de contexto, igual. Lo publicado de Fran (Apretundo,
+Mundo conejito) queda igual: SHA-1 antes y despues.
+```
+
+## Antes (2026-11-30, noche): S2 cerrada en verde — sigue S3
 
 S2 (mundos y servers) terminada: `probar_tienda.py --mundos` 12 de 12 (crear por la API y entrar, cambiar uno sin
 tocar los otros, respaldo y volver, aviso de memoria); evidencia en `ESTADO_ACTUAL.md` arriba. Lo publicado de Fran

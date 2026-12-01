@@ -1,6 +1,20 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30 (noche, S2 cerrada)
+**Última actualización:** 2026-11-30 (noche, S3 fabricada)
+
+**Fase 3, sesión S3 — Minecraft.exe: FABRICADA, falta la captura de Fran** (Male entra desde la PC con un doble clic).
+Lo publicado de Fran igual (SHA-1 antes y después: `mundo-apretundo.json`/`lista.json`/`combo-todo.json` `A8870D8AF7CE`,
+`mundo-conejito.json`/`combo-granja-bichos.json` `1645E500F1A1`).
+
+| Qué | Resultado medido |
+|---|---|
+| Vista principal (L1-30, L1-31) | UI Automation lee mundo, quién juega, memoria y JUGAR; Avanzado no aparece hasta abrirlo |
+| JUGAR en la note con Mundo conejito (L1-26, L1-50) | al día en **0,7 s** (98 mods, contra `/pack/mundo-conejito.json`), server prendido por la Casa en 44 s, **fran entró** a los 2,5 min del clic; instancia con 8 GB y sin comando previo; server apagado por `POST /apagar` (3 s) |
+| Autoactualización (L1-36) | una copia con un byte de más se bajó la publicada (SHA-1 igual) y se reabrió; el instalado de la note pasó solo a la versión nueva; también prende la Casa si estaba apagada |
+| Instalado (L1-35) | note `MinecraftServer\lanzador\`, PC `C:\Games\_scripts\`, un `Escritorio\Minecraft.lnk` en cada una; lo de antes en `MinecraftServer\lanzador-antes-S3\` (nada borrado). Los accesos que arma el índice de juegos-casa quedan para S6 |
+| Desde la PC | llega a la Casa por ZeroTier (`/api/programa` 200); por la red de casa no: la IP de la note es DHCP (hoy .7) → el programa prueba ZeroTier primero |
+| `legado` vacío en `mundos.json` | `lista.json` y `combo-*.json` ya no se escriben al publicar un mundo |
+| Mundo nuevo «Prueba S3» (L1-51, punto 5) | creado por `POST /api/armar` en 98 s (liviana, 57 mods); primer JUGAR: **0 de 45 mods bajados** — el .NET de Windows sin TLS 1.2 no llega a Modrinth (conejito no lo mostró: no tuvo que bajar nada). Arreglado (`Tls12`); segunda corrida: ver abajo |
 
 **Fase 3, sesión S2 — mundos y servers: CERRADA EN VERDE.** Un server por mundo con su registro, crear un mundo por la
 API y entrar, cambiar uno sin tocar los otros, respaldo y «volver al de ayer», aviso de memoria
