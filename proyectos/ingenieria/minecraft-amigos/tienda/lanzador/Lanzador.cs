@@ -60,7 +60,7 @@ class Lanzador : Form
     {
         exe = Application.ExecutablePath;
         ajustes = Path.Combine(Path.GetDirectoryName(exe), "lanzador.ini");
-        try { File.Delete(exe + ".viejo"); } catch { }
+        BorrarViejos();
 
         Text = "Minecraft - " + (enNote ? "notebook" : "PC");
         Font = new Font("Segoe UI", 10f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
@@ -188,11 +188,12 @@ class Lanzador : Form
         {
             using (WebClient wc = new WebClient()) wc.DownloadFile(Url("/programa/Minecraft.exe"), nuevo);
             if (Sha1(nuevo) != quiero) { File.Delete(nuevo); Msg("La version nueva llego rota: sigo con esta."); return false; }
-            try { File.Delete(exe + ".viejo"); } catch { }
-            File.Move(exe, exe + ".viejo");   // Windows deja renombrar un .exe abierto, no pisarlo
+            BorrarViejos();
+            // Windows deja renombrar un .exe abierto, no pisarlo; nombre unico por si un .viejo sigue tomado
+            File.Move(exe, exe + ".viejo-" + DateTime.Now.Ticks);
             File.Move(nuevo, exe);
             Process.Start(exe);
-            UI(delegate { Close(); });
+            Environment.Exit(0);   // Close() dejaba vivo este proceso (hilos de fondo) y trababa la actualizacion siguiente
             return true;
         }
         catch (Exception e) { Msg("No pude actualizar el programa (" + e.Message + "): sigo con esta version."); return false; }
@@ -627,6 +628,12 @@ class Lanzador : Form
     void Msg(string t) { UI(delegate { lMsg.Text = t; }); }
     void Rotulo(Control p, string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); p.Controls.Add(l); }
     void Combo(Control p, ComboBox c, int y) { c.SetBounds(130, y, 370, 28); c.DropDownStyle = ComboBoxStyle.DropDownList; p.Controls.Add(c); }
+    void BorrarViejos()
+    {
+        foreach (string v in Directory.GetFiles(Path.GetDirectoryName(exe), Path.GetFileName(exe) + ".viejo*"))
+            try { File.Delete(v); } catch { }
+    }
+
     // El alto de cada texto sigue al texto (medido con su fuente y su ancho): nada se pisa y no quedan huecos fijos.
     int AltoTexto(Label l)
     {
