@@ -1,9 +1,37 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-11-30 (S3) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3 fabricadas; S3 espera la
-captura de Fran.
+**Escrito el:** 2026-11-30 (S4a) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3b fabricadas, S4 a medias
+(motor hecho); S3 espera la captura de Fran.
 
-## Lo último (2026-11-30, noche): S3b hecha — sigue S4
+## Lo último (2026-11-30, noche): S4a hecha — sigue S4b
+
+Ventana del Minecraft.exe sin cortes (captura mirada), mundo nuevo que entra solo al server (82 s), autoactualización
+que ya no deja el programa viejo abierto, y el motor de los indicadores (`tienda/aspectos.py` + `datos/aspectos.json`,
+verificar VERDE, sabotaje ROJO). Detalle: `ESTADO_ACTUAL.md` arriba. Cortada en 77 % semanal (tope de Fran: 80 %).
+Hechos de la lista de S3b: (c) options.txt y la auditoría de S3b no se corrió (se corre la de esta sesión).
+
+Retome de S4b:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno; leer lo que pida.
+Leer: docs/13-concepto-sistema.md §6b y §7, docs/10-requisitos.md L1-08, L1-28, L1-29, L1-39 a L1-48, tienda/aspectos.py y
+tienda/datos/aspectos.json (el motor, ya en verde: python tienda/aspectos.py --verificar), tienda/web/ (la pagina).
+Fase: 3 (NASA Phase C). S4b:
+ 1. Los cuatro combos de entrada en datos/curado.json con su concepto (contenido, exclusiones, balance: L1-28): Tranqui
+    para Male, Dificil, Full Minecrafty, Mega pack. OJO L1-08 (4 a 8 combos): hoy hay 7; los viejos (aventura,
+    dimensiones-jefes, mecanismos, espacial, liviana, granja-bichos) se apartan o se dejan fuera de la vista; decidirlo
+    contra L1-08 y decirselo a Fran en una linea.
+ 2. aspectos.py --calibrar: L1-45..48 (Tranqui dificultad <= 3, Dificil >= 7, Full Minecrafty minecraftidad >= 8, Mega
+    aventura >= 8), con sabotaje (un combo fuera de rango da rojo). Si un combo no cae, se corrige el combo o la tabla.
+ 3. La pagina: barras 0-10 en vivo al tildar (L1-39, L1-40 <= 1 s), los tres que mas aportan (L1-42), perilla de
+    dificultad de cuatro escalones (L1-43), perfil de cada combo (L1-44); un endpoint /api/aspectos que use puntajes().
+ 4. Probar y publicar los cuatro combos (server + cliente, L1-02) y L1-29 (/locate biome de seis biomas en Full Minecrafty).
+Antes de cerrar: si Fran no mando la captura de S3 (Male desde la PC), recordarlo en el cuadro.
+Motor: Opus, esfuerzo alto, sin fan-out; lo largo en segundo plano. TOPE DE FRAN: semanal <= 80 %; antes de pasarlo,
+commit + push + retome aca y cortar. Lo publicado de Fran (Apretundo, Mundo conejito) queda igual: SHA-1 antes y despues.
+```
+
+## Antes (2026-11-30, noche): S3b hecha — sigue S4
 
 Logos en el programa, en Prism y en los accesos; `Escritorio\Juegos\Minecraft` con un solo acceso en las dos; lo
 sobrante en cuarentena (detalle y evidencia: `ESTADO_ACTUAL.md` arriba). Cortada por el tope semanal de Fran (74 %).

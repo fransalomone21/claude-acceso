@@ -1,6 +1,20 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30 (noche, S3 fabricada)
+**Última actualización:** 2026-11-30 (noche, S4a: ventana arreglada y motor de puntajes)
+
+**Fase 3, sesión S4a — ventana sin cortes, mundo nuevo que entra solo y el motor de los indicadores: HECHA; la S4 sigue
+(combos nuevos, página y calibración).** Cortada en un punto limpio por el tope semanal de Fran (80 %; quedó en 77 %).
+
+| Qué | Resultado medido |
+|---|---|
+| Minecraft.exe: el texto de memoria del Avanzado se cortaba y quedaba un hueco bajo JUGAR (captura de Fran) | el alto de cada texto sigue al texto (`Acomodar()` en `Lanzador.cs`); captura con Avanzado abierto: memoria en dos renglones, nada pisado, sin hueco |
+| Mundo nuevo que no entraba solo al server (pendiente de S3) | el programa escribe `options.txt` de una instancia nueva sin la pantalla de la primera vez; «Prueba S4» (liviana, 45 mods) creada por la API en 107 s y **fran joined a los 82 s de JUGAR** (confirmado); apartada después (`tienda\apartados\prueba-s4-…`, instancia en `instancias-fuera\`) |
+| Autoactualización (L1-36) | el programa viejo quedaba abierto tras actualizarse y trababa la actualización siguiente (la primera prueba corrió con el exe sin el arreglo). Ahora sale con `Environment.Exit` y el `.viejo` lleva nombre único: instalado = compilado (`3EBEE386…`), un solo proceso |
+| Motor de indicadores (L1-39, L1-41, L1-42, L1-44) | `tienda/datos/aspectos.json` (tabla por categoría de Modrinth + 40 cartas curadas con motivo) y `tienda/aspectos.py`: `--combos` da el perfil de los 7 combos (Granja 0 de dificultad, Liviana 9,0 de minecraftidad, Todo 9,2/10/0,6…); `--verificar` VERDE (96 cartas con aporte y motivo); `--sabotaje` ROJO «cataclysm: curada sin motivo» |
+| Lo publicado de Fran | igual antes y después: `mundo-apretundo.json` `A8870D8AF7CE`, `mundo-conejito.json` `1645E500F1A1` |
+
+Decisión de la sesión: el aporte se asigna **por carta** (las categorías de todos sus proyectos, una vez), no por mod:
+por mod, una carta de cuatro jars contaba cuatro veces; el peso sí suma cada mod.
 
 **Fase 3, sesión S3b — logos y carpeta ordenada: HECHA en las dos máquinas (2026-11-30); falta que Fran la mire.**
 
