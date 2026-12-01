@@ -14,7 +14,9 @@ Lo publicado de Fran igual (SHA-1 antes y después: `mundo-apretundo.json`/`list
 | Instalado (L1-35) | note `MinecraftServer\lanzador\`, PC `C:\Games\_scripts\`, un `Escritorio\Minecraft.lnk` en cada una; lo de antes en `MinecraftServer\lanzador-antes-S3\` (nada borrado). Los accesos que arma el índice de juegos-casa quedan para S6 |
 | Desde la PC | llega a la Casa por ZeroTier (`/api/programa` 200); por la red de casa no: la IP de la note es DHCP (hoy .7) → el programa prueba ZeroTier primero |
 | `legado` vacío en `mundos.json` | `lista.json` y `combo-*.json` ya no se escriben al publicar un mundo |
-| Mundo nuevo «Prueba S3» (L1-51, punto 5) | creado por `POST /api/armar` en 98 s (liviana, 57 mods); primer JUGAR: **0 de 45 mods bajados** — el .NET de Windows sin TLS 1.2 no llega a Modrinth (conejito no lo mostró: no tuvo que bajar nada). Arreglado (`Tls12`); segunda corrida: ver abajo |
+| Mundo nuevo «Prueba S3» (L1-51, punto 5) | creado por `POST /api/armar` en 98 s (liviana, 57 mods); primer JUGAR: **0 de 45 mods bajados** — el .NET de Windows sin TLS 1.2 no llega a Modrinth (conejito no lo mostró: no tuvo que bajar nada). Arreglado (`Tls12`); segunda corrida **en frío: 45 de 45 bajados, al día en 3 s**, instancia «Prueba S3» creada (6 GB), juego abierto en 48 s, pero **no entró solo al server** en 3 min (sin «Connecting to» en el log; probable: la pantalla de la primera vez de una instancia nueva frena el `--server`). Pendiente: el programa escribe `options.txt` de una instancia nueva y se prueba de nuevo. «Prueba S3» apartada (`tienda\apartados\prueba-s3-…`, instancia en `MinecraftServer\instancias-fuera\`) |
+
+Lo que **no** se midió: JUGAR desde la PC (lo cierra la captura de Fran con Male) y L1-27 (100 MB a la PC en ≤ 60 s).
 
 **Fase 3, sesión S2 — mundos y servers: CERRADA EN VERDE.** Un server por mundo con su registro, crear un mundo por la
 API y entrar, cambiar uno sin tocar los otros, respaldo y «volver al de ayer», aviso de memoria

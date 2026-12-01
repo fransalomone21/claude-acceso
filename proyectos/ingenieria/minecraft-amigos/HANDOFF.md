@@ -16,6 +16,12 @@ vacío. Evidencia en `ESTADO_ACTUAL.md` arriba; dónde está todo, `docs/14-mapa
 y una captura con ella adentro. Si la note está apagada o sin la Casa, el programa lo dice: en la note se abre
 Minecraft primero (prende la Casa sola).
 
+**Pendiente de S3 que va primero en la próxima que toque el programa:** un mundo NUEVO baja sus mods en frío (45 en 3 s)
+y abre el juego, pero no entró solo al server (probable: la pantalla de la primera vez de una instancia recién creada;
+hipótesis, no medida). Arreglo propuesto: al crear la instancia, el programa escribe `options.txt` con
+`onboardAccessibility:false`, y se repite la prueba con un mundo nuevo (crear por la API, JUGAR, «joined» en su log,
+apartarlo). Los mundos de hoy (Apretundo, conejito, Vegeta) no tienen este problema: sus instancias ya existen.
+
 Pendientes que deja S3: en la PC siguen las tareas `mc-abrir-*` y los accesos que arma el índice de juegos-casa en
 `Escritorio\Juegos\Minecraft` (Prism, Tienda, Servidores, Otros launchers): se apartan en S6 desde
 `juegos-casa/scripts/catalogo.json` (entrada `minecraft`), su dueño. `jugar.ps1`, `preparar-prism.ps1` y
