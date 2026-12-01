@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Maqueta: indicadores</title>
+<style>
+body{font-family:"Segoe UI",sans-serif;background:#1e2128;color:#e8e8e8;margin:0;padding:24px;display:flex;gap:24px}
+.panel{background:#2a2e37;border-radius:14px;padding:20px 22px;width:520px;box-shadow:0 6px 20px #0006}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#9aa3ad;font-size:13px;margin-bottom:16px}
+.ind{margin:0 0 16px} .cab{display:flex;align-items:baseline;gap:8px}
+.ico{font-size:20px} .nom{font-weight:600;font-size:15px;flex:1} .num{font-weight:700;font-size:20px} .num small{font-size:12px;color:#9aa3ad}
+.pal{font-size:12px;color:#9aa3ad;width:52px;text-align:right}
+.barra{position:relative;height:12px;background:#3a3f4a;border-radius:6px;margin:6px 0 4px;overflow:hidden}
+.lleno{height:100%;border-radius:6px;transition:width .4s} .marca{position:absolute;top:0;width:1px;height:100%;background:#0004}
+.que{font-size:12.5px;color:#c9ced4} .que span{color:#8e97a1}
+details summary{cursor:pointer;color:#7fb8ff;font-size:12.5px;margin-top:3px}
+.por{background:#232730;border-radius:8px;padding:6px 12px;margin-top:6px;font-size:12.5px}
+.por p{margin:6px 0 2px;color:#9aa3ad} ul{margin:0;padding-left:18px} li i{color:#8e97a1}
+.v{font-weight:700} .mas{color:#7ad17a} .menos{color:#ff8a7a} .nada{color:#8e97a1}
+.perilla{display:flex;margin:6px 0 4px;border-radius:8px;overflow:hidden;border:1px solid #444b57}
+.perilla span{flex:1;text-align:center;padding:6px 0;font-size:13px;color:#9aa3ad} .perilla .on{background:#e5533d;color:#fff;font-weight:600}
+.nota{font-size:12px;color:#8e97a1}
+</style>
+<div class="panel"><h1>Aventura minecraftera</h1><div class="sub">Así va a ser tu mundo · 19 cartas · los números cambian al tildar</div>
+<div class="ind">
+  <div class="cab"><span class="ico">⚔️</span><span class="nom">Dificultad</span><span class="num" style="color:#e5533d">6.8<small>/10</small></span><span class="pal">mucho</span></div>
+  <div class="barra"><div class="lleno" style="width:68%;background:#e5533d"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Qué tan bravo es sobrevivir. <span>Suben los jefes y los mobs más fuertes; bajan las comodidades como mochilas grandes.</span></div>
+  <details><summary>¿Por qué da 6.8?</summary>
+    <div class="por"><p>Suben:</p><ul><li><b>L_Ender&#x27;s Cataclysm</b> <span class="v mas">+3</span> <i>jefes muy duros con mazmorras propias</i></li><li><b>Illagers y saqueos</b> <span class="v mas">+2</span> <i>mas illagers y asaltos</i></li><li><b>Mowzie&#x27;s Mobs</b> <span class="v mas">+2</span> <i>jefes y mobs que pelean con patrones</i></li></ul><p>Bajan:</p><ul><li><b>Ayudas de viaje y minería</b> <span class="v menos">-1</span> <i>comodidades que acortan el peligro</i></li></ul></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">🗺️</span><span class="nom">Aventura</span><span class="num" style="color:#e8a33d">9.9<small>/10</small></span><span class="pal">al palo</span></div>
+  <div class="barra"><div class="lleno" style="width:99%;background:#e8a33d"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Cuánto hay para explorar y pelear. <span>Suben las estructuras, dimensiones, jefes y bichos nuevos.</span></div>
+  <details><summary>¿Por qué da 9.9?</summary>
+    <div class="por"><p>Suben:</p><ul><li><b>Las mejoras de YUNG</b> <span class="v mas">+3</span> <i>pule las estructuras de siempre</i></li><li><b>When Dungeons Arise</b> <span class="v mas">+3</span> <i>Modrinth: worldgen</i></li><li><b>Dungeons and Taverns</b> <span class="v mas">+3</span> <i>Modrinth: worldgen</i></li></ul><p class="nada">Nada lo baja.</p></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">🟩</span><span class="nom">Minecraftidad</span><span class="num" style="color:#5aa83c">5.5<small>/10</small></span><span class="pal">medio</span></div>
+  <div class="barra"><div class="lleno" style="width:55%;background:#5aa83c"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Qué tan «Minecraft de siempre» se siente. <span>Arranca en 10. Bajan las dimensiones nuevas, los biomas que reemplazan a los de siempre y las máquinas; suben los mods que pulen lo que ya existe.</span></div>
+  <details><summary>¿Por qué da 5.5?</summary>
+    <div class="por"><p>Suben:</p><ul><li><b>Las mejoras de YUNG</b> <span class="v mas">+1</span> <i>pule las estructuras de siempre</i></li></ul><p>Bajan:</p><ul><li><b>Ayudas de viaje y minería</b> <span class="v menos">-2</span> <i>Modrinth: technology</i></li><li><b>Mowzie&#x27;s Mobs</b> <span class="v menos">-1</span> <i>Modrinth: magic</i></li><li><b>Aquamirae</b> <span class="v menos">-1</span> <i>Modrinth: magic</i></li></ul></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">🐰</span><span class="nom">Granja y vida tranqui</span><span class="num" style="color:#d9779b">7.1<small>/10</small></span><span class="pal">mucho</span></div>
+  <div class="barra"><div class="lleno" style="width:71%;background:#d9779b"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Cuánto hay para construir, cultivar y criar. <span>Suben la comida, la decoración, los animales de granja y los conejos.</span></div>
+  <details><summary>¿Por qué da 7.1?</summary>
+    <div class="por"><p>Suben:</p><ul><li><b>The Aether</b> <span class="v mas">+2</span> <i>Modrinth: food</i></li><li><b>Farmer&#x27;s Delight</b> <span class="v mas">+2</span> <i>Modrinth: food</i></li><li><b>Las mejoras de YUNG</b> <span class="v mas">+1</span> <i>Modrinth: decoration</i></li></ul><p class="nada">Nada lo baja.</p></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">⚙️</span><span class="nom">Tecnica y magia</span><span class="num" style="color:#4f8fd6">6.8<small>/10</small></span><span class="pal">mucho</span></div>
+  <div class="barra"><div class="lleno" style="width:68%;background:#4f8fd6"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Cuánto sistema hay que aprender. <span>Suben las máquinas (Create), la magia y el almacenamiento.</span></div>
+  <details><summary>¿Por qué da 6.8?</summary>
+    <div class="por"><p>Suben:</p><ul><li><b>Ayudas de viaje y minería</b> <span class="v mas">+3</span> <i>Modrinth: transportation</i></li><li><b>Mowzie&#x27;s Mobs</b> <span class="v mas">+2</span> <i>Modrinth: magic</i></li><li><b>Aquamirae</b> <span class="v mas">+2</span> <i>Modrinth: magic</i></li></ul><p class="nada">Nada lo baja.</p></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">✨</span><span class="nom">Visual</span><span class="num" style="color:#a66ad6">0.0<small>/10</small></span><span class="pal">nada</span></div>
+  <div class="barra"><div class="lleno" style="width:0%;background:#a66ad6"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Cuánto cambia cómo se ve. <span>Suben los shaders, las texturas y las animaciones.</span></div>
+  <details><summary>¿Por qué da 0.0?</summary>
+    <div class="por"><p class="nada">Nada lo baja.</p></div></details>
+</div>
+<div class="ind">
+  <div class="cab"><span class="ico">🎒</span><span class="nom">Peso</span><span class="num" style="color:#7d8790">5.8<small>/10</small></span><span class="pal">medio</span></div>
+  <div class="barra"><div class="lleno" style="width:58%;background:#7d8790"></div><span class="marca" style="left:25%"></span><span class="marca" style="left:50%"></span><span class="marca" style="left:75%"></span></div>
+  <div class="que">Cuánto le pide a la máquina. <span>Suma cada mod; los shaders suman más.</span></div>
+  <details><summary>¿Por qué da 5.8?</summary>
+    <div class="por"></div></details>
+</div></div>
+<div class="panel" style="width:360px;height:fit-content"><h1>Perilla de dificultad</h1>
+<div class="sub">Mueve un conjunto de mods de dificultad de una; la barra roja lo muestra al instante.</div>
+<div class="perilla"><span class="esc">Tranqui</span><span class="esc on">Vanilla+</span><span class="esc">Bravo</span><span class="esc">Muy bravo</span></div>
+<p class="nota">Tranqui saca los jefes que aparecen solos · Vanilla+ es el balance de siempre · Bravo suma mobs más listos ·
+Muy bravo suma mobs más fuertes y menos recursos.</p></div>
+</html>

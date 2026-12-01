@@ -23,7 +23,8 @@ Fase: 3 (NASA Phase C). S4b:
     contra L1-08 y decirselo a Fran en una linea.
  2. aspectos.py --calibrar: L1-45..48 (Tranqui dificultad <= 3, Dificil >= 7, Full Minecrafty minecraftidad >= 8, Mega
     aventura >= 8), con sabotaje (un combo fuera de rango da rojo). Si un combo no cae, se corrige el combo o la tabla.
- 3. La pagina: barras 0-10 en vivo al tildar (L1-39, L1-40 <= 1 s), los tres que mas aportan (L1-42), perilla de
+ 3. La pagina SEGUN EL DISENO de docs/15-indicadores-diseno.md (pedido de Fran: «didacticos» y que «se vea copado»;
+    maqueta docs/maqueta-indicadores.html, generada por tienda/maqueta_indicadores.py): barras 0-10 en vivo al tildar (L1-39, L1-40 <= 1 s), los tres que mas aportan (L1-42), perilla de
     dificultad de cuatro escalones (L1-43), perfil de cada combo (L1-44); un endpoint /api/aspectos que use puntajes().
  4. Probar y publicar los cuatro combos (server + cliente, L1-02) y L1-29 (/locate biome de seis biomas en Full Minecrafty).
 Antes de cerrar: si Fran no mando la captura de S3 (Male desde la PC), recordarlo en el cuadro.
