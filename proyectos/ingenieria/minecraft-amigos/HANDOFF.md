@@ -3,6 +3,16 @@
 **Escrito el:** 2026-11-30 (S3) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3 fabricadas; S3 espera la
 captura de Fran.
 
+## Lo último (2026-11-30, noche): S3b hecha — sigue S4
+
+Logos en el programa, en Prism y en los accesos; `Escritorio\Juegos\Minecraft` con un solo acceso en las dos; lo
+sobrante en cuarentena (detalle y evidencia: `ESTADO_ACTUAL.md` arriba). Cortada por el tope semanal de Fran (74 %).
+
+**Falta:** (a) Fran abre «Minecraft» y mira los tres logos (el programa no se abrió); (b) la captura de S3 (Male desde
+la PC); (c) el arreglo de `options.txt` para mundos nuevos (abajo, no se hizo en la S3b); (d) la auditoría de la S3b
+(`auditar-sesion.py`) no se corrió; (e) temporales míos en la PC: `C:\Games\_indice\s3b-paquete`. S6 ya no tiene
+que apartar accesos ni tareas. Retomar: el bloque «Retome de S4», con presupuesto semanal disponible.
+
 ## Lo último (2026-11-30, noche): S3 fabricada — falta la captura de Fran; sigue S4
 
 Minecraft.exe nuevo (`tienda/lanzador/Lanzador.cs`): los mundos salen de `/api/mundos`; la vista principal es mundo,
@@ -28,7 +38,7 @@ Pendientes que deja S3: en la PC siguen las tareas `mc-abrir-*` y los accesos qu
 `sincronizar.ps1` quedan sin uso desde el programa (S6 los aparta). Lo que ya no escribe nadie: `lista.json` y
 `combo-*.json` (congelados).
 
-**Antes de S4 va S3b** (pedido de Fran del 2026-11-30, fila S3b de `docs/14-mapa.md`: logos de cada mundo y la carpeta
+**(Hecha) Antes de S4 iba S3b** (pedido de Fran del 2026-11-30, fila S3b de `docs/14-mapa.md`: logos de cada mundo y la carpeta
 de Minecraft sin accesos inútiles). Retome de S3b:
 
 ```

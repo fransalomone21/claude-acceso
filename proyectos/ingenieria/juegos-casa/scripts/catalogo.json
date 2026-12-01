@@ -169,17 +169,9 @@
     {"id": "ninja-kiwi-archive", "nombre": "Ninja Kiwi Archive (Bloons clásicos)", "sistema": "PC", "modo": ["un jugador"], "tipo": ["estrategia y puzzle"], "version": "innovacion",
      "detectar": [{"clase": "acceso", "nombre": "^Ninja Kiwi Archive$"}], "lanzadores": [{"acceso": "^Ninja Kiwi Archive$"}]},
     {"id": "minecraft", "nombre": "Minecraft", "sistema": "PC", "modo": ["un jugador", "cooperativo", "cada uno en su pantalla"], "tipo": ["construccion", "mundo libre"], "version": "con mods",
-     "detectar": [{"clase": "acceso", "nombre": "^(Prism Launcher|SKlauncher)$"}], "destacado": true,
-     "lanzadores": [{"acceso": "^Prism Launcher$", "nombre": "Jugar (Prism Launcher)"},
-                    {"programa": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe", "nombre": "Jugar (Prism Launcher)", "si_no_hay_nombre": "Jugar (Prism Launcher)"},
-                    {"acceso": "^Tienda de mods$", "nombre": "Tienda de mods (la pagina para elegir mods)", "icono": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"},
-                    {"acceso": "^Server de la tienda$", "nombre": "Server de la tienda (1.21.1, puerto 25568)", "sub": "Servidores", "icono": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"},
-                    {"programa": "%USERPROFILE%\\MinecraftServer\\juntada\\iniciar-server.bat", "nombre": "Server de la juntada (1.21.4, puerto 25565)", "sub": "Servidores", "icono": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"},
-                    {"programa": "%USERPROFILE%\\MinecraftServer\\bmc5\\iniciar-server.bat", "nombre": "Server Better MC 5 (puerto 25567)", "sub": "Servidores", "icono": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"},
-                    {"programa": "%USERPROFILE%\\MinecraftServer\\agus-1.21.4\\start.bat", "nombre": "Server del mundo con Agus - Vegeta (1.21.4, puerto 25566)", "sub": "Servidores", "icono": "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"},
-                    {"acceso": "^(SKlauncher|CurseForge)$", "sub": "Otros launchers"},
-                    {"carpeta": "C:\\Games\\Minecraft-mods", "nombre": "Biblioteca de mods (todos los jars, por familia)"}],
-     "de_a_dos": {"forma": "Cada uno en su compu, en el server de la tienda de la notebook (1.21.1 con NeoForge).", "pasos": ["En la notebook: «Server de la tienda» (prende el server y el pack; queda una ventana: no cerrarla).", "En cada máquina: Prism Launcher > instancia «Tienda 1.21.1» > Jugar: se pone igual al pack y entra solo al server.", "Para cambiar los mods: «Tienda de mods» en la notebook, elegir y confirmar; al próximo Jugar se actualizan las dos.", "Kevin desde su casa: el paquete de Kevin (ZeroTier + Prism), una sola vez."], "estado": "sin probar", "nota": "El server 1.21.4 (juntada) se jugó con el hermano el 2026-11-15; la tienda 1.21.1 todavía no se jugó de a dos."}}
+     "detectar": [{"clase": "acceso", "nombre": "^Minecraft$"}], "destacado": true, "icono_carpeta": "C:\\Games\\_indice\\iconos\\minecraft.ico",
+     "lanzadores": [{"acceso": "^Minecraft$", "nombre": "Minecraft", "icono": "C:\\Games\\_indice\\iconos\\minecraft.ico"}],
+     "de_a_dos": {"forma": "Cada uno en su compu, en el server del mundo que aloja la notebook.", "pasos": ["En cada maquina: doble clic en «Minecraft».", "Elegir el mundo y quien juega, y apretar JUGAR: prende el server, pone al dia los mods y entra.", "Un mundo nuevo se crea en Avanzado."], "estado": "sin probar", "nota": "El server 1.21.4 (juntada) se jugó con el hermano el 2026-11-15; la tienda 1.21.1 todavía no se jugó de a dos."}}
   ],
   "herramientas": [
     {"acceso": "^rpcs3\\.exe - Acceso directo$", "carpeta": "Emuladores", "nombre": "RPCS3 (PS3)"}

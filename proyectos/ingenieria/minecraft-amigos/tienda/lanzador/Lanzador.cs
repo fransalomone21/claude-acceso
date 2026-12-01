@@ -65,10 +65,11 @@ class Lanzador : Form
         Text = "Minecraft - " + (enNote ? "notebook" : "PC");
         Font = new Font("Segoe UI", 10f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        try { Icon = Icon.ExtractAssociatedIcon(Prism()); } catch { }
+        try { Icon = Icon.ExtractAssociatedIcon(exe); } catch { }
 
         int y = 14;
         Rotulo(this, "Mundo", y); Combo(this, cMundo, y); y += 34;
+        cMundo.DrawMode = DrawMode.OwnerDrawFixed; cMundo.ItemHeight = 26; cMundo.DrawItem += DibujarMundo;
         lDetalle.SetBounds(130, y, 370, 40); lDetalle.ForeColor = Color.DimGray; Controls.Add(lDetalle); y += 44;
         Rotulo(this, "Quien juega", y); Combo(this, cQuien, y); y += 34;
         Rotulo(this, "Memoria", y); Combo(this, cRam, y); y += 38;
@@ -113,6 +114,24 @@ class Lanzador : Form
         Botones(false);
         Msg("Buscando la Casa (la notebook)...");
         new Thread(Arrancar).Start();
+    }
+
+    // El logo de cada mundo, al lado de su nombre (van adentro del exe: compilar.ps1).
+    readonly Dictionary<string, Image> logos = new Dictionary<string, Image>();
+
+    void DibujarMundo(object s, DrawItemEventArgs e)
+    {
+        e.DrawBackground();
+        if (e.Index < 0) return;
+        string texto = cMundo.Items[e.Index].ToString(), t = texto.ToLowerInvariant();
+        string logo = t.Contains("vegeta") ? "vegeta" : t.Contains("conejit") ? "conejitos" : t.Contains("apretundo") ? "gatito" : null;
+        if (logo != null)
+        {
+            if (!logos.ContainsKey(logo)) logos[logo] = Image.FromStream(GetType().Assembly.GetManifestResourceStream(logo + ".png"));
+            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            e.Graphics.DrawImage(logos[logo], e.Bounds.X + 2, e.Bounds.Y + 1, 24, 24);
+        }
+        TextRenderer.DrawText(e.Graphics, texto, e.Font, new Point(e.Bounds.X + 32, e.Bounds.Y + 3), e.ForeColor);
     }
 
     // ================= arranque: la Casa, la version del programa, los mundos

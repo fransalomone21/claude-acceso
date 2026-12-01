@@ -2,6 +2,17 @@
 
 **Última actualización:** 2026-11-30 (noche, S3 fabricada)
 
+**Fase 3, sesión S3b — logos y carpeta ordenada: HECHA en las dos máquinas (2026-11-30); falta que Fran la mire.**
+
+| Qué | Resultado medido |
+|---|---|
+| Tres logos dibujados con código (`tienda/iconos/dibujar.py`, .png y .ico de 16 a 256) | Vegeta, dos conejitos abrazados, gatito atigrado; mirados a 256 y a 32 px |
+| Programa con el logo al lado de cada mundo; ícono del exe: el gatito | compila (exit 0), los 3 recursos adentro; mismo SHA-1 (`CAF5EBC8…`) en note y PC. **No se abrió** (pedido de Fran): la vista queda sin ver |
+| Prism (`iconKey` mc-vegeta / mc-conejitos / mc-gatito) | las 3 instancias de cada máquina; copias de cada `instance.cfg` en la cuarentena. En la note quedan sin logo «Prueba cliente 1.21.1» y «Prueba S3» |
+| Un acceso por cosa (L1-35) | `Escritorio\Minecraft.lnk` y `Escritorio\Juegos\Minecraft\Minecraft.lnk` (más «Cómo jugar de a dos.txt»): el destino existe en las dos; los de «Clasificados» abren la carpeta |
+| Cuarentena, nada borrado | `C:\Games\_indice\accesos-fuera\minecraft-S3b-2026-11-30\` con su `lista-*.csv`: note Prism, Server de la tienda, SKlauncher, Tienda de mods; PC CurseForge y SKlauncher; tareas `mc-abrir-apretundo` y `mc-abrir-vegeta` desactivadas (XML guardado) |
+| Índice de juegos-casa | `indice.py verificar --maquina ambas`: VERDE (note 409/409, PC 460/460) |
+
 **Fase 3, sesión S3 — Minecraft.exe: FABRICADA, falta la captura de Fran** (Male entra desde la PC con un doble clic).
 Lo publicado de Fran igual (SHA-1 antes y después: `mundo-apretundo.json`/`lista.json`/`combo-todo.json` `A8870D8AF7CE`,
 `mundo-conejito.json`/`combo-granja-bichos.json` `1645E500F1A1`).

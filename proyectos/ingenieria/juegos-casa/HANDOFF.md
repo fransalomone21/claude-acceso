@@ -3,6 +3,12 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-11-30 (desde minecraft-amigos S3b)
+
+La entrada `minecraft` del catálogo quedó con un solo lanzador (el programa «Minecraft», que cada máquina guarda en
+`C:\Games\_indice\accesos\Juegos\Minecraft\Minecraft.lnk`); lo viejo, en `C:\Games\_indice\accesos-fuera\`.
+`indice.py verificar` en verde en las dos.
+
 ## Lo último (2026-11-29, ~17:30: entorno verde, Roblox afuera, Zombie Trailer Park investigado)
 
 - **Entorno verde en las dos**: `indice.py verificar --maquina ambas` y `era-flash.py medir` (71/71) sin rojos. El
