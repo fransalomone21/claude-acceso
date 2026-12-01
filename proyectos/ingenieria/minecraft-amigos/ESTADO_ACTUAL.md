@@ -13,6 +13,16 @@
 | Motor de indicadores (L1-39, L1-41, L1-42, L1-44) | `tienda/datos/aspectos.json` (tabla por categoría de Modrinth + 40 cartas curadas con motivo) y `tienda/aspectos.py`: `--combos` da el perfil de los 7 combos (Granja 0 de dificultad, Liviana 9,0 de minecraftidad, Todo 9,2/10/0,6…); `--verificar` VERDE (96 cartas con aporte y motivo); `--sabotaje` ROJO «cataclysm: curada sin motivo» |
 | Lo publicado de Fran | igual antes y después: `mundo-apretundo.json` `A8870D8AF7CE`, `mundo-conejito.json` `1645E500F1A1` |
 
+**La tienda, por mundo y desde el programa (pedido de Fran: «incorporar al exe … aun nombra la instancia de prism»; «0
+divergencias»):**
+
+| Qué | Resultado medido |
+|---|---|
+| La página arma los mods de **un mundo** (o crea uno): selector arriba del carrito; el carrito arranca con lo que el mundo tiene (combo + cartas); nada de «instancia Tienda» ni de Prism; sin link a la tienda 1.21.4 (Vegeta congelado) | `/?mundo=conejito`: elige Mundo conejito, 18 cartas en el carrito, sin errores de consola |
+| Minecraft.exe: «Mods de este mundo» (Avanzado) abre la tienda como **ventana propia** (Edge en modo app) con el mundo elegido | compila; `/api/programa` = el compilado (`CE7D87AF4185`). El instalado de la note no se pisó (había un Minecraft abierto): se actualiza solo al abrir |
+| El canal único de antes cerrado: `POST /api/armar` sin mundo ni nuevo → **400** (nada escribe `lista.json`) | medido: 400 |
+| Sacar una carta del combo de un mundo (`reemplazar`) | «Prueba S4b» (liviana, 4 cartas) creada en 100 s; quitada `yung` en 100 s → combo vacío, 3 cartas, sin yung; apartada. Publicado de Fran igual (`A8870D8AF7CE`, `1645E500F1A1`) |
+
 Decisión de la sesión: el aporte se asigna **por carta** (las categorías de todos sus proyectos, una vez), no por mod:
 por mod, una carta de cuatro jars contaba cuatro veces; el peso sí suma cada mod.
 

@@ -88,7 +88,7 @@ class Lanzador : Form
         tNombre.SetBounds(110, a, 150, 26); pAvanzado.Controls.Add(tNombre);
         cCombo.SetBounds(266, a, 214, 28); cCombo.DropDownStyle = ComboBoxStyle.DropDownList; pAvanzado.Controls.Add(cCombo); a += 32;
         Boton(bCrear, "Crear mundo (prueba y publica, unos 5 min)", 0, a, 480); a += 38;
-        Boton(bVolver, "Volver al de ayer", 0, a, 156); Boton(bApagar, "Apagar server", 162, a, 156); Boton(bTienda, "Tienda de mods", 324, a, 156); a += 38;
+        Boton(bVolver, "Volver al de ayer", 0, a, 156); Boton(bApagar, "Apagar server", 162, a, 156); Boton(bTienda, "Mods de este mundo", 324, a, 156); a += 38;
         Boton(bCarpeta, "Carpeta del juego", 0, a, 156); Boton(bPrism, "Abrir Prism", 162, a, 156); a += 40;
         pAvanzado.SetBounds(20, altoBase, 480, a); pAvanzado.Visible = false; Controls.Add(pAvanzado);
         foreach (Control c in pAvanzado.Controls) c.Tag = c.Top;   // posicion base: Acomodar() corre lo de abajo del texto
@@ -109,7 +109,7 @@ class Lanzador : Form
         bCrear.Click += delegate { Crear(); };
         bVolver.Click += delegate { Volver(); };
         bApagar.Click += delegate { Apagar(); };
-        bTienda.Click += delegate { if (casa != null) Abrir(Url("/")); };
+        bTienda.Click += delegate { if (casa != null) AbrirTienda(); };
         bCarpeta.Click += delegate { if (Sel() != null) Abrir(Path.Combine(Instancia(Sel()), ".minecraft")); };
         bPrism.Click += delegate { Abrir(Prism()); };
         reloj.Interval = 5000; reloj.Tick += delegate { if (!ocupado && casa != null) ThreadPool.QueueUserWorkItem(delegate { Cargar(false); }); };
@@ -739,6 +739,21 @@ class Lanzador : Form
     static string Sha1(string f)
     {
         using (SHA1 h = SHA1.Create()) using (FileStream s = File.OpenRead(f)) return BitConverter.ToString(h.ComputeHash(s)).Replace("-", "");
+    }
+
+    // La tienda como ventana propia del programa (Edge en modo app: sin pestanas ni barra), con el mundo elegido ya puesto.
+    void AbrirTienda()
+    {
+        string url = Url("/") + (Sel() != null ? "?mundo=" + Uri.EscapeDataString(S(Sel(), "id")) : "");
+        foreach (string pf in new string[] { Environment.GetEnvironmentVariable("ProgramFiles(x86)"), Environment.GetEnvironmentVariable("ProgramFiles") })
+        {
+            string edge = pf == null ? null : Path.Combine(pf, @"Microsoft\Edge\Application\msedge.exe");
+            if (edge != null && File.Exists(edge))
+            {
+                try { Process.Start(edge, "--app=\"" + url + "\" --window-size=1280,900"); return; } catch { }
+            }
+        }
+        Abrir(url);
     }
 
     void Abrir(string que) { try { Process.Start(que); } catch (Exception e) { Msg("No se pudo abrir " + que + ": " + e.Message); } }

@@ -10,6 +10,13 @@ que ya no deja el programa viejo abierto, y el motor de los indicadores (`tienda
 verificar VERDE, sabotaje ROJO). Detalle: `ESTADO_ACTUAL.md` arriba. Cortada en 77 % semanal (tope de Fran: 80 %).
 Hechos de la lista de S3b: (c) options.txt y la auditoría de S3b no se corrió (se corre la de esta sesión).
 
+**Después, en la misma sesión (pedido de Fran):** la tienda pasó a ser **por mundo** y la abre Minecraft.exe («Mods de
+este mundo», ventana propia); el canal único de Prism (`lista.json`) quedó cerrado (400); `reemplazar` para sacar
+cartas del combo, probado de punta a punta. Lo que todavía nombra el método viejo y es de **S6**: la instancia «Tienda
+1.21.1» y «Tienda 1.21.4» en el Prism de las dos máquinas, `crear-instancia.ps1`/`verificar-instancia.ps1` con su
+nombre por defecto, la tienda 1.21.4 (`:8766`) y la fila 1.21.4 de `tienda/LEEME.md`: apartarlos con el sí de Fran.
+Ojo: la página tarda ~5 s en mostrar los mundos (`/api/mundos` pregunta a cada server); acelerarlo en S4b.
+
 Retome de S4b:
 
 ```

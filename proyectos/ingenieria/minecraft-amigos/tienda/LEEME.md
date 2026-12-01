@@ -15,7 +15,7 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | Archivo | Qué hace | Requisitos |
 |---|---|---|
 | `abrir-tienda.bat` | abre `tienda.py` (página + pack en `:8765`) y el navegador | L0-02, L1-07..09 |
-| `tienda.py` | la página, `/api/catalogo`, `/api/armar` (POST), `/api/estado`, `/pack/...` | L1-02 |
+| `tienda.py` | la página (por mundo: la abre Minecraft.exe con `?mundo=<id>`), `/api/catalogo`, `/api/armar` (POST, siempre de un mundo: detalle en `docs/14-mapa.md` §2), `/api/estado`, `/pack/...` | L1-02, L1-49, L1-51 |
 | `armar.py` | resolver (núcleo + cartas + dependencias), castigos, cache con SHA-1, server de prueba, publicar; `--server` pone al día el server de la tienda | L1-05, L1-06, L1-10 |
 | `mundos.py` (S2) | el registro `MinecraftServer\tienda\mundos.json`: un server por mundo, crear, respaldar y volver al de ayer, apartar, prender y apagar con aviso de memoria; `python mundos.py` los lista (detalle y API: `docs/14-mapa.md` §2) | L1-38, L1-49..L1-52 |
 | `perfil.py` | las dos versiones: Minecraft, cargador, puertos, carpetas y nombre de la instancia | L1-01, L1-20 |

@@ -517,7 +517,7 @@ def preparar_fabric(origen=None, log=print):
 
 def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False,
           saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None, cliente=True, tick=True, datapack=None, saltear_jars=False,
-          mundo=None, nuevo=None):
+          mundo=None, nuevo=None, reemplazar=False):
     """Todo el camino. Devuelve dict con ok, motivo, segundos.
     mundo=<id> (S2, L1-49): arma y prueba SOLO ese mundo (su combo y sus cartas, o las cartas nuevas que se den),
     respalda antes de publicar (L1-38) y publica en su mundo-<id>.json. nuevo={'nombre', 'combo', 'ram_gb'?} (L1-51):
@@ -541,9 +541,12 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
                 m_obj = M.uno(mundo)
                 if m_obj["estado"] != "vivo":
                     return fin(False, f"{m_obj['nombre']} esta congelado: se juega como esta, no recibe mods (R-05)")
-                if not cartas and not combo:
-                    cartas = m_obj.get("cartas", [])
-                combo = combo or m_obj.get("combo")
+                if reemplazar:   # la tienda manda la lista entera (sacaron una carta del combo): sin combo de base
+                    combo = None
+                else:
+                    if not cartas and not combo:
+                        cartas = m_obj.get("cartas", [])
+                    combo = combo or m_obj.get("combo")
         except M.Error as e:
             log(f"BLOQUEADO: {e}")
             return fin(False, str(e))

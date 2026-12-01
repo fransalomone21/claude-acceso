@@ -3,13 +3,14 @@
   python tienda.py            -> http://localhost:8765  (desde la PC o Kevin: http://10.147.20.2:8765)
   /               la pagina
   /api/catalogo   cartas, familias, combinaciones y lo publicado
-  /api/armar      POST {"combo": id} o {"cartas": [...], "nombre": "..."}: resuelve, prueba y publica
+  /api/armar      POST: siempre de un mundo (abajo); sin "mundo" ni "nuevo" responde 400 (el canal unico de antes no existe)
   /api/estado     el avance del armado en curso
   /pack/...       lo publicado (lista.json y los jars que no estan en Modrinth)
   -- S2 (mundos y servers, docs/14-mapa.md §2) --
   /api/mundos                    mundos.json mas si cada server esta prendido, quien juega y la memoria libre
   /pack/mundo-<id>.json          la lista de un mundo (mismo formato que lista.json)
-  POST /api/armar {"mundo": id, "cartas"?: [...]}             cambia los mods de UN mundo (respalda antes)
+  POST /api/armar {"mundo": id, "cartas"?: [...], "reemplazar"?: true}   cambia los mods de UN mundo (respalda antes);
+                  sin reemplazar, las cartas se suman al combo del mundo; con reemplazar, son la lista entera
   POST /api/armar {"nuevo": true, "nombre": "...", "combo": id, "ram_gb"?: n}   crea un mundo nuevo
   POST /api/server/<id>/prender | /apagar                      (prender avisa y no prende si no entra en memoria)
   POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
@@ -88,7 +89,7 @@ def _trabajo(pedido):
         nuevo = {"nombre": pedido["nombre"], "combo": pedido.get("combo"), "ram_gb": pedido.get("ram_gb", 8),
                  "concepto": pedido.get("concepto", "")} if pedido.get("nuevo") else None
         r = A.armar(cartas=pedido.get("cartas", []), combo=pedido.get("combo"), nombre=None if nuevo else pedido.get("nombre"),
-                    log=log, mundo=pedido.get("mundo"), nuevo=nuevo)
+                    log=log, mundo=pedido.get("mundo"), nuevo=nuevo, reemplazar=bool(pedido.get("reemplazar")))
     except Exception as e:   # cualquier rotura del armado es un no-publicado, nunca un publicado a medias
         log(f"ERROR: {e}")
         r = {"ok": False, "motivo": str(e)}
@@ -169,6 +170,9 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"error": "no existe"}, 404)
         n = int(self.headers.get("Content-Length", 0))
         pedido = json.loads(self.rfile.read(n) or b"{}")
+        if not (pedido.get("mundo") or pedido.get("nuevo")):
+            # el canal unico de antes (lista.json, la instancia Tienda de Prism) ya no existe: todo armado es de un mundo
+            return self._json({"error": "elegí un mundo (o uno nuevo): la tienda arma los mods de un mundo"}, 400)
         with _lock:
             if _estado["ocupado"]:
                 return self._json({"error": "ya hay un armado en curso"}, 409)

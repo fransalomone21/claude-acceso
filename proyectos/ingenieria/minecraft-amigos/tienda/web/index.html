@@ -75,30 +75,37 @@
     <div id="familias"></div>
   </section>
   <aside>
+    <h2>¿Para qué mundo?</h2>
+    <select id="mundo" class="buscar" style="margin:0 0 6px"></select>
+    <div class="nota" id="mundoinfo"></div>
     <h2>Tu carrito</h2>
-    <input type="text" id="nombre" placeholder="Nombre (opcional)">
+    <input type="text" id="nombre" placeholder="Nombre del mundo nuevo">
     <div class="total" id="total">Vacío</div>
     <ul id="lista"></ul>
     <button class="grande" id="confirmar" disabled>Confirmar y armar</button>
     <div id="log"></div>
-    <div class="nota">Después de confirmar: abrí la instancia «<b class="inst">Tienda</b>» en Prism y se pone al día sola antes de arrancar. Cada combinación tiene su propio mundo en el server.</div>
+    <div class="nota">Después de confirmar: en Minecraft elegí el mundo y tocá JUGAR; se pone al día solo. Cada mundo tiene su server y sus mods, y cambiar uno no toca a los otros (si algo sale mal: «Volver al de ayer»).</div>
   </aside>
 </main>
 <script>
-let C = null, carrito = new Set(), combo = null;
+let C = null, M = [], carrito = new Set(), combo = null;
 const $ = id => document.getElementById(id);
 
 async function cargar() {
   C = await (await fetch('/api/catalogo')).json();
   $('nnucleo').textContent = C.nucleo;
   // las dos versiones de la tienda (L1-01, L1-20): cada una en su puerto, la otra es un link
-  $('versiones').innerHTML = `<span>Minecraft ${C.version_nombre}</span>` + C.otras.map(o =>
-    `<a href="http://${location.hostname}:${o.puerto}/">Pasar a ${o.nombre}</a>`).join('');
+  // una sola version para todo lo nuevo (R-04); Vegeta 1.21.4 esta congelado (R-05): sin link a la otra tienda
+  $('versiones').innerHTML = `<span>Minecraft ${C.version_nombre}</span>`;
   document.title = `Tienda de mods ${C.version} — Minecraft de los pibes`;
-  document.querySelectorAll('.inst').forEach(e => e.textContent = C.instancia);
-  $('pub').innerHTML = C.publicado
-    ? `Publicado ahora: <b>${C.publicado.nombre}</b> · ${C.publicado.mods} mods · ${C.publicado.publicado}`
-    : 'Todavía no hay nada publicado.';
+  // los mundos (S2): la tienda arma los mods de UN mundo, o crea uno nuevo; ?mundo=<id> lo elige (lo pasa Minecraft.exe)
+  M = ((await (await fetch('/api/mundos')).json()).mundos || [])
+    .filter(m => m.estado === 'vivo' && (m.version || '').startsWith(C.version));
+  const pedido = new URLSearchParams(location.search).get('mundo');
+  const antes = $('mundo').value || pedido || (M[0] && M[0].id) || 'nuevo';
+  $('mundo').innerHTML = M.map(m => `<option value="${m.id}">${m.nombre}</option>`).join('') + '<option value="nuevo">+ Mundo nuevo</option>';
+  $('mundo').value = M.some(m => m.id === antes) ? antes : 'nuevo';
+  $('pub').innerHTML = `${M.length} mundo${M.length === 1 ? '' : 's'} de Minecraft ${C.version_nombre}: elegí uno a la derecha y cambiale los mods, o armá uno nuevo.`;
   $('combos').innerHTML = C.combos.map(c => `
     <div class="combo" data-id="${c.id}">
       ${c.recomendada ? '<span class="reco">Recomendada</span>' : ''}
@@ -130,8 +137,25 @@ async function cargar() {
     return `<details class="familia" open><summary><h2>${fnom}</h2><span class="cuenta">${cs.length}</span></summary>${cuerpo}</details>`;
   }).join('');
   document.querySelectorAll('.carta button').forEach(b => b.onclick = () => alternar(b.dataset.id));
+  elegirMundo();
+}
+
+// al elegir un mundo, el carrito arranca con lo que ese mundo tiene hoy
+function elegirMundo() {
+  const m = M.find(x => x.id === $('mundo').value);
+  $('nombre').style.display = m ? 'none' : '';
+  if (m) {
+    const cb = C.combos.find(x => x.id === m.combo);
+    carrito = new Set([...(cb ? cb.cartas : []), ...(m.cartas || [])]);   // el mundo = su combo + sus cartas (armar.cartas_de)
+    combo = null; $('nombre').value = m.nombre;
+    $('mundoinfo').innerHTML = `Tiene hoy: <b>${cb ? cb.nombre : 'su selección'}${m.cartas && m.cartas.length ? ' + ' + m.cartas.length + ' cartas' : ''}</b> (${carrito.size} cartas)${m.prendido ? ' · <b>server prendido</b>: apagalo antes de cambiarle los mods' : ''}. Tildá o destildá y confirmá: se prueba y se publica sólo este mundo.`;
+  } else {
+    carrito = new Set(); combo = null; $('nombre').value = '';
+    $('mundoinfo').textContent = 'Elegí una combinación o armala vos, ponele nombre y confirmá: se crea con su server propio.';
+  }
   pintar();
 }
+$('mundo').onchange = elegirMundo;
 
 $('buscar').oninput = () => {
   const q = $('buscar').value.trim().toLowerCase();
@@ -170,7 +194,14 @@ function pintar() {
 }
 
 $('confirmar').onclick = async () => {
-  const pedido = combo ? { combo, nombre: $('nombre').value || undefined } : { cartas: [...carrito], nombre: $('nombre').value || 'Mi selección' };
+  const mid = $('mundo').value, nom = $('nombre').value.trim();
+  if (mid === 'nuevo' && !nom) { $('nombre').focus(); $('nombre').placeholder = 'Ponele nombre al mundo nuevo'; return; }
+  // mundo existente: si el carrito conserva todo su combo, van sólo las cartas de más; si sacaron alguna, la lista entera
+  const mm = M.find(x => x.id === mid), base = mm && C.combos.find(x => x.id === mm.combo);
+  const conserva = base && base.cartas.every(id => carrito.has(id));
+  const pedido = mid !== 'nuevo'
+    ? (conserva ? { mundo: mid, cartas: [...carrito].filter(id => !base.cartas.includes(id)) } : { mundo: mid, cartas: [...carrito], reemplazar: true })
+    : (combo ? { nuevo: true, nombre: nom, combo } : { nuevo: true, nombre: nom, cartas: [...carrito] });
   $('confirmar').disabled = true; $('log').style.display = 'block'; $('log').textContent = 'Armando…\n';
   const r = await fetch('/api/armar', { method: 'POST', body: JSON.stringify(pedido) });
   if (r.status !== 202) { $('log').textContent += (await r.json()).error; $('confirmar').disabled = false; return; }
@@ -179,7 +210,7 @@ $('confirmar').onclick = async () => {
     $('log').textContent = e.log.filter(l => !l.startsWith('bajado ')).join('\n');
     if (!e.ocupado && e.resultado) {
       clearInterval(t);
-      $('log').innerHTML += e.resultado.ok ? `\n<span class="ok">Listo: abrí «${C.instancia}» en Prism.</span>` : `\n<span class="mal">No se publicó: ${e.resultado.motivo}</span>`;
+      $('log').innerHTML += e.resultado.ok ? `\n<span class="ok">Listo: en Minecraft elegí «${nom || mid}» y tocá JUGAR.</span>` : `\n<span class="mal">No se publicó: ${e.resultado.motivo}</span>`;
       $('confirmar').disabled = false; cargar();
     }
   }, 1500);
