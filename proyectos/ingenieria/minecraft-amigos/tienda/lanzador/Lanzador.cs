@@ -1,105 +1,617 @@
-// Minecraft.exe: elegir mundo y quien juega, ver si el server esta prendido y quien esta adentro, y entrar.
-// El mismo .exe en la note y en la PC: se da cuenta solo de en cual esta (la note tiene MinecraftServer).
+// Minecraft.exe (Minecraft Casa, S3): la unica puerta de cada maquina (L0-18).
+//   Vista principal (L1-30): mundo, quien juega, memoria y JUGAR. Lo demas en Avanzado, cerrado al abrir (L1-31).
+//   Los mundos salen de la Casa (GET /api/mundos, docs/14-mapa.md §2): nada fijo aca.
+//   JUGAR: prende el server del mundo por la Casa (POST /api/server/<id>/prender; 409 = aviso de memoria, L1-52),
+//   y mientras tanto deja la instancia igual a /pack/mundo-<id>.json por SHA-1 trayendo solo lo de ESE mundo
+//   (L1-26, L1-50; lo que hacia sincronizar.ps1, ahora adentro), crea la instancia si el mundo es nuevo, y abre
+//   Prism directo al server.
+//   Al abrirse se iguala a la version publicada en la Casa (GET /api/programa, L1-36).
+// El mismo .exe en la note y en la PC: en la note la Casa es 127.0.0.1 (y la prende si esta apagada).
 // Lo compila compilar.ps1 con el csc del .NET Framework que trae Windows (C# 5: sin $"" ni ?.).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-class Mundo
-{
-    public string Version, Nombre, Detalle, Instancia, ServerDir, Arranque, Tienda, Combo; public int Puerto;
-    // combo: la combinacion de la tienda que sirve este mundo (nivel mundo-<combo>); null = server de un solo mundo
-    public Mundo(string v, string n, string d, string i, int p, string sd, string a, string t, string combo)
-    { Version = v; Nombre = n; Detalle = d; Instancia = i; Puerto = p; ServerDir = sd; Arranque = a; Tienda = t; Combo = combo; }
-    public override string ToString() { return Nombre; }
-}
-
 class Lanzador : Form
 {
     const string SERVERS = @"C:\Users\frans\MinecraftServer";
     const string REPO = @"C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos";
-    static readonly string[] IPS_NOTE = { "192.168.1.2", "10.147.20.2" };   // red de casa, ZeroTier
-    readonly bool enNote = Directory.Exists(SERVERS);
+    const int PUERTO_CASA = 8765;
+    static readonly string[] CASAS = { "192.168.1.2", "10.147.20.2" };   // la note por la red de casa y por ZeroTier
+    const int WINDOWS_GB = 3;   // lo que se le deja a Windows al calcular la memoria (idea 6 del concepto)
+    const string NEOFORGE = "21.1.267";
+
+    readonly bool enNote = Directory.Exists(SERVERS + @"\tienda");
     readonly string prismDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PrismLauncher");
-    readonly string ajustes;
-    readonly List<Mundo> mundos = new List<Mundo>();
-    ComboBox cVersion = new ComboBox(), cMundo = new ComboBox(), cQuien = new ComboBox();
-    Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label();
-    Button bJugar = new Button(), bPrender = new Button(), bApagar = new Button(), bRespaldo = new Button(),
+    readonly string ajustes, exe;
+    string casa;   // host de la Casa que contesto
+    List<Dictionary<string, object>> mundos = new List<Dictionary<string, object>>();
+    readonly int totalGB = MemoriaTotalGB();
+
+    ComboBox cMundo = new ComboBox(), cQuien = new ComboBox(), cRam = new ComboBox(), cCombo = new ComboBox();
+    Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label(), lRam = new Label();
+    Button bJugar = new Button(), bAvanzado = new Button(), bCrear = new Button(), bVolver = new Button(), bApagar = new Button(),
            bTienda = new Button(), bCarpeta = new Button(), bPrism = new Button();
+    TextBox tNombre = new TextBox();
+    Panel pAvanzado = new Panel();
     System.Windows.Forms.Timer reloj = new System.Windows.Forms.Timer();
     volatile bool ocupado;
-    string ipServer;   // donde contesto el server la ultima vez
+    int altoBase;
 
     [STAThread] static void Main() { Application.EnableVisualStyles(); Application.Run(new Lanzador()); }
 
     Lanzador()
     {
-        ajustes = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "lanzador.ini");
-        mundos.Add(new Mundo("1.21.4", "Vegeta (el mundo con Agus)", "Fabric 1.21.4, 148 mods. El server vive en la notebook.",
-            "Nuevo 1.21.4", 25566, SERVERS + @"\agus-1.21.4", SERVERS + @"\agus-1.21.4\start.bat", "8766", null));
-        mundos.Add(new Mundo("1.21.1", "Apretundo", "NeoForge 1.21.1, el combo Todo de la tienda (con espacio). Tarda unos 3 minutos en abrir.",
-            "Tienda 1.21.1", 25568, SERVERS + @"\tienda\server", REPO + @"\tienda\iniciar-server-tienda.bat", "8765", "todo"));
-        mundos.Add(new Mundo("1.21.1", "Mundo conejito", "NeoForge 1.21.1, granja, bichos, conejos y espacio. Tiene su propio server.",
-            "Conejito 1.21.1", 25570, SERVERS + @"\tienda\server-conejito", REPO + @"\tienda\iniciar-server-conejito.bat", "8765", null));
+        exe = Application.ExecutablePath;
+        ajustes = Path.Combine(Path.GetDirectoryName(exe), "lanzador.ini");
+        try { File.Delete(exe + ".viejo"); } catch { }
 
         Text = "Minecraft - " + (enNote ? "notebook" : "PC");
         Font = new Font("Segoe UI", 10f); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
-        ClientSize = new Size(520, 434); StartPosition = FormStartPosition.CenterScreen;
+        StartPosition = FormStartPosition.CenterScreen;
         try { Icon = Icon.ExtractAssociatedIcon(Prism()); } catch { }
 
         int y = 14;
-        Rotulo("Version", y); cVersion.SetBounds(130, y, 370, 28); cVersion.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cVersion); y += 34;
-        Rotulo("Mundo", y); cMundo.SetBounds(130, y, 370, 28); cMundo.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cMundo); y += 34;
+        Rotulo(this, "Mundo", y); Combo(this, cMundo, y); y += 34;
         lDetalle.SetBounds(130, y, 370, 40); lDetalle.ForeColor = Color.DimGray; Controls.Add(lDetalle); y += 44;
-        Rotulo("Quien juega", y); cQuien.SetBounds(130, y, 370, 28); cQuien.DropDownStyle = ComboBoxStyle.DropDownList; Controls.Add(cQuien); y += 38;
-        Rotulo("Server", y); lEstado.SetBounds(130, y, 370, 44); Controls.Add(lEstado); y += 50;
+        Rotulo(this, "Quien juega", y); Combo(this, cQuien, y); y += 34;
+        Rotulo(this, "Memoria", y); Combo(this, cRam, y); y += 38;
+        lEstado.SetBounds(20, y, 480, 24); Controls.Add(lEstado); y += 28;
         bJugar.Text = "JUGAR"; bJugar.Font = new Font("Segoe UI", 14f, FontStyle.Bold); bJugar.SetBounds(20, y, 480, 50);
         bJugar.BackColor = Color.FromArgb(76, 175, 80); bJugar.ForeColor = Color.White; bJugar.FlatStyle = FlatStyle.Flat;
-        Controls.Add(bJugar); y += 60;
-        Boton(bPrender, "Prender server", 20, y); Boton(bApagar, "Apagar server", 182, y); Boton(bRespaldo, "Respaldar mundo", 344, y); y += 40;
-        Boton(bTienda, "Tienda de mods", 20, y); Boton(bCarpeta, "Carpeta del juego", 182, y); Boton(bPrism, "Abrir Prism", 344, y); y += 44;
-        lMsg.SetBounds(20, y, 480, 44); lMsg.ForeColor = Color.DarkBlue; Controls.Add(lMsg);
+        Controls.Add(bJugar); y += 58;
+        lMsg.SetBounds(20, y, 480, 44); lMsg.ForeColor = Color.DarkBlue; Controls.Add(lMsg); y += 48;
+        bAvanzado.Text = "Avanzado  >"; bAvanzado.FlatStyle = FlatStyle.Flat; bAvanzado.SetBounds(20, y, 120, 28); Controls.Add(bAvanzado); y += 34;
+        altoBase = y;
 
-        if (!enNote) { bPrender.Enabled = false; bApagar.Enabled = false; bRespaldo.Enabled = false; }
+        // ---- Avanzado (L1-31): cerrado al abrir
+        int a = 0;
+        lRam.SetBounds(0, a, 480, 24); lRam.ForeColor = Color.DimGray; pAvanzado.Controls.Add(lRam); a += 30;
+        Label l = new Label(); l.Text = "Mundo nuevo:"; l.SetBounds(0, a + 3, 110, 24); pAvanzado.Controls.Add(l);
+        tNombre.SetBounds(110, a, 150, 26); pAvanzado.Controls.Add(tNombre);
+        cCombo.SetBounds(266, a, 214, 28); cCombo.DropDownStyle = ComboBoxStyle.DropDownList; pAvanzado.Controls.Add(cCombo); a += 32;
+        Boton(bCrear, "Crear mundo (prueba y publica, unos 5 min)", 0, a, 480); a += 38;
+        Boton(bVolver, "Volver al de ayer", 0, a, 156); Boton(bApagar, "Apagar server", 162, a, 156); Boton(bTienda, "Tienda de mods", 324, a, 156); a += 38;
+        Boton(bCarpeta, "Carpeta del juego", 0, a, 156); Boton(bPrism, "Abrir Prism", 162, a, 156); a += 40;
+        pAvanzado.SetBounds(20, altoBase, 480, a); pAvanzado.Visible = false; Controls.Add(pAvanzado);
+        ClientSize = new Size(520, altoBase + 6);
 
-        foreach (Mundo m in mundos) if (!cVersion.Items.Contains(m.Version)) cVersion.Items.Add(m.Version);
         foreach (string c in Cuentas()) cQuien.Items.Add(c);
-        string[] ult = Leer();
-        Mundo previo = mundos.Find(delegate(Mundo x) { return x.Nombre == ult[0]; }) ?? mundos[0];
-        cVersion.SelectedItem = previo.Version; Listar(); cMundo.SelectedItem = previo;
-        int iq = IndiceDe(cQuien, ult[1]);
-        if (iq < 0) iq = IndiceDe(cQuien, enNote ? "fran" : "deadshot1234");   // PC: Agus por defecto (Fran, 2026-11-29)
-        if (cQuien.Items.Count > 0) cQuien.SelectedIndex = Math.Max(0, iq);
-        else lMsg.Text = "No hay cuentas sin conexion en Prism: agregala en Prism (Cuentas) y volve a abrir esto.";
-
-        cVersion.SelectedIndexChanged += delegate { Listar(); };
-        cMundo.SelectedIndexChanged += delegate { lDetalle.Text = Sel().Detalle; Refrescar(); };
-        lDetalle.Text = Sel().Detalle;
+        cMundo.SelectedIndexChanged += delegate { Mostrar(); };
+        cRam.SelectedIndexChanged += delegate { Mostrar(); };
         bJugar.Click += delegate { Jugar(); };
-        bPrender.Click += delegate { EnFondo(delegate { PrenderYEsperar(); }); };
+        bAvanzado.Click += delegate
+        {
+            pAvanzado.Visible = !pAvanzado.Visible;
+            bAvanzado.Text = pAvanzado.Visible ? "Avanzado  v" : "Avanzado  >";
+            ClientSize = new Size(520, altoBase + (pAvanzado.Visible ? pAvanzado.Height + 6 : 6));
+        };
+        bCrear.Click += delegate { Crear(); };
+        bVolver.Click += delegate { Volver(); };
         bApagar.Click += delegate { Apagar(); };
-        bRespaldo.Click += delegate { Respaldar(); };
-        bTienda.Click += delegate { Abrir("http://" + (enNote ? "127.0.0.1" : IPS_NOTE[1]) + ":" + Sel().Tienda); };
-        bCarpeta.Click += delegate { Abrir(Path.Combine(prismDir, @"instances\" + Sel().Instancia + @"\.minecraft")); };
+        bTienda.Click += delegate { if (casa != null) Abrir(Url("/")); };
+        bCarpeta.Click += delegate { if (Sel() != null) Abrir(Path.Combine(Instancia(Sel()), ".minecraft")); };
         bPrism.Click += delegate { Abrir(Prism()); };
-        reloj.Interval = 5000; reloj.Tick += delegate { Refrescar(); }; reloj.Start();
-        Refrescar();
+        reloj.Interval = 5000; reloj.Tick += delegate { if (!ocupado && casa != null) ThreadPool.QueueUserWorkItem(delegate { Cargar(false); }); };
+
+        Botones(false);
+        Msg("Buscando la Casa (la notebook)...");
+        new Thread(Arrancar).Start();
     }
 
-    void Listar() { cMundo.Items.Clear(); foreach (Mundo m in mundos) if (m.Version == cVersion.Text) cMundo.Items.Add(m); cMundo.SelectedIndex = 0; }
-    void Rotulo(string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); Controls.Add(l); }
-    void Boton(Button b, string t, int x, int y) { b.Text = t; b.SetBounds(x, y, 156, 34); Controls.Add(b); }
-    Mundo Sel() { return (Mundo)cMundo.SelectedItem; }
+    // ================= arranque: la Casa, la version del programa, los mundos
+    void Arrancar()
+    {
+        try
+        {
+            casa = BuscarCasa();
+            if (casa == null)
+            {
+                Msg(enNote ? "No pude prender la Casa (tienda.py). Mira que este Python instalado."
+                           : "No encuentro la notebook: tiene que estar prendida, con la Casa abierta (en la note, abri Minecraft).");
+                return;
+            }
+            if (Actualizarme()) return;
+            Cargar(true);
+            UI(delegate { CargarCombos(); reloj.Start(); });
+        }
+        catch (Exception e) { Msg("Error: " + e.Message); }
+    }
+
+    string BuscarCasa()
+    {
+        if (enNote)
+        {
+            if (Escucha("127.0.0.1", PUERTO_CASA)) return "127.0.0.1";
+            Msg("Prendiendo la Casa...");
+            ProcessStartInfo t = new ProcessStartInfo("python", "\"" + REPO + "\\tienda\\tienda.py\"");
+            t.WorkingDirectory = REPO + "\\tienda"; t.UseShellExecute = false; t.CreateNoWindow = true;
+            Process.Start(t);
+            for (int i = 0; i < 30; i++) { Thread.Sleep(500); if (Escucha("127.0.0.1", PUERTO_CASA)) return "127.0.0.1"; }
+            return null;
+        }
+        foreach (string ip in CASAS) if (Escucha(ip, PUERTO_CASA)) return ip;
+        return null;
+    }
+
+    string Url(string p) { return "http://" + casa + ":" + PUERTO_CASA + p; }
+
+    // L1-36: si la Casa publica otro Minecraft.exe, lo bajo, me reemplazo y me vuelvo a abrir.
+    bool Actualizarme()
+    {
+        Dictionary<string, object> v;
+        try { v = Json(Get(Url("/api/programa"), 5000)); } catch { return false; }   // Casa vieja sin /api/programa: sigo
+        if (v == null || !v.ContainsKey("sha1") || v["sha1"] == null) return false;
+        string quiero = v["sha1"].ToString().ToUpperInvariant();
+        if (Sha1(exe) == quiero) return false;
+        Msg("Hay una version nueva del programa: actualizando...");
+        string nuevo = exe + ".nuevo";
+        try
+        {
+            using (WebClient wc = new WebClient()) wc.DownloadFile(Url("/programa/Minecraft.exe"), nuevo);
+            if (Sha1(nuevo) != quiero) { File.Delete(nuevo); Msg("La version nueva llego rota: sigo con esta."); return false; }
+            try { File.Delete(exe + ".viejo"); } catch { }
+            File.Move(exe, exe + ".viejo");   // Windows deja renombrar un .exe abierto, no pisarlo
+            File.Move(nuevo, exe);
+            Process.Start(exe);
+            UI(delegate { Close(); });
+            return true;
+        }
+        catch (Exception e) { Msg("No pude actualizar el programa (" + e.Message + "): sigo con esta version."); return false; }
+    }
+
+    // Lee /api/mundos. Al primer llamado llena la lista; despues solo refresca el estado del elegido.
+    void Cargar(bool primero)
+    {
+        Dictionary<string, object> r;
+        try { r = Json(Get(Url("/api/mundos"), 8000)); }
+        catch { UI(delegate { lEstado.Text = "La Casa no contesta."; lEstado.ForeColor = Color.Firebrick; }); return; }
+        List<Dictionary<string, object>> ms = new List<Dictionary<string, object>>();
+        foreach (object o in (object[])r["mundos"])
+        {
+            Dictionary<string, object> m = (Dictionary<string, object>)o;
+            // se juegan los vivos y los congelados que tienen instancia (Vegeta); bmc5 y la juntada no tienen
+            if (S(m, "estado") == "vivo" || S(m, "instancia") != null) ms.Add(m);
+        }
+        UI(delegate
+        {
+            string antes = Sel() != null ? S(Sel(), "id") : null;
+            mundos = ms;
+            if (primero || ms.Count != cMundo.Items.Count)
+            {
+                cMundo.Items.Clear();
+                foreach (Dictionary<string, object> m in ms) cMundo.Items.Add(S(m, "nombre"));
+                string[] ult = Leer();
+                string quiero = primero ? ult[0] : antes;
+                int i = ms.FindIndex(delegate (Dictionary<string, object> m) { return S(m, "id") == quiero; });
+                if (cMundo.Items.Count > 0) cMundo.SelectedIndex = Math.Max(0, i);
+                if (primero)
+                {
+                    int iq = IndiceDe(cQuien, ult[1]);
+                    if (iq < 0) iq = IndiceDe(cQuien, enNote ? "fran" : "deadshot1234");   // PC: Agus por defecto (Fran, 2026-11-29)
+                    if (cQuien.Items.Count > 0) cQuien.SelectedIndex = Math.Max(0, iq);
+                    Opciones(ult[2]);
+                    Botones(true);
+                    Msg(cQuien.Items.Count == 0 ? "No hay cuentas sin conexion en Prism: agregala en Prism (Cuentas) y volve a abrir esto." : "");
+                }
+            }
+            Mostrar();
+        });
+    }
+
+    void CargarCombos()
+    {
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            try
+            {
+                Dictionary<string, object> c = Json(Get(Url("/api/catalogo"), 15000));
+                UI(delegate
+                {
+                    cCombo.Items.Clear();
+                    foreach (object o in (object[])c["combos"])
+                    {
+                        Dictionary<string, object> k = (Dictionary<string, object>)o;
+                        cCombo.Items.Add(new Item(S(k, "id"), S(k, "nombre")));
+                    }
+                    if (cCombo.Items.Count > 0) cCombo.SelectedIndex = 0;
+                });
+            }
+            catch { }
+        });
+    }
+
+    class Item { public string Id, Texto; public Item(string i, string t) { Id = i; Texto = t; } public override string ToString() { return Texto; } }
+
+    Dictionary<string, object> Sel() { int i = cMundo.SelectedIndex; return i >= 0 && i < mundos.Count ? mundos[i] : null; }
+
+    void Mostrar()
+    {
+        Dictionary<string, object> m = Sel();
+        if (m == null) return;
+        lDetalle.Text = S(m, "concepto") + (S(m, "estado") == "congelado" ? " (congelado: se juega como esta)" : "");
+        if (cRam.Tag as string != S(m, "id")) Opciones(cRam.SelectedItem == null ? Leer()[2] : ((Item)cRam.SelectedItem).Id);
+        bool prendido = B(m, "prendido");
+        List<string> js = new List<string>();
+        if (m.ContainsKey("jugadores") && m["jugadores"] is object[]) foreach (object o in (object[])m["jugadores"]) js.Add(o.ToString());
+        lEstado.Text = prendido ? "Server PRENDIDO" + (js.Count > 0 ? " - adentro: " + string.Join(", ", js.ToArray()) : " - nadie adentro")
+                                : "Server apagado: se prende solo al tocar JUGAR";
+        lEstado.ForeColor = prendido ? Color.DarkGreen : Color.DimGray;
+        int gb = RamElegida();
+        lRam.Text = "Memoria para el juego: " + gb + " GB (esta maquina tiene " + totalGB + " GB" +
+                    (enNote ? "; el server de este mundo usa " + I(m, "ram_gb", 8) + " GB" : "") + ").";
+    }
+
+    // ================= memoria en tres opciones (idea 6): lo de la maquina, menos Windows, menos el server si es la note
+    void Opciones(string elegida)
+    {
+        Dictionary<string, object> m = Sel();
+        if (m == null) return;
+        int rec = I(m, "ram_gb", 8);
+        int libre = totalGB - WINDOWS_GB - (enNote ? rec : 0);
+        int normal = Math.Max(4, Math.Min(rec, libre));
+        int liviano = Math.Max(4, normal - 2);
+        int fondo = Math.Max(normal, Math.Min(libre, rec + 4));
+        cRam.Tag = S(m, "id");
+        cRam.Items.Clear();
+        cRam.Items.Add(new Item("liviano", "Liviano (" + liviano + " GB)"));
+        cRam.Items.Add(new Item("normal", "Normal (" + normal + " GB)"));
+        cRam.Items.Add(new Item("fondo", "A fondo (" + fondo + " GB)"));
+        cRam.SelectedIndex = elegida == "liviano" ? 0 : elegida == "fondo" ? 2 : 1;
+    }
+
+    int RamElegida()
+    {
+        if (cRam.SelectedItem == null) return 8;
+        string t = cRam.SelectedItem.ToString();
+        int a = t.IndexOf('('), b = t.IndexOf(" GB");
+        int gb; return a >= 0 && b > a && int.TryParse(t.Substring(a + 1, b - a - 1), out gb) ? gb : 8;
+    }
+
+    // ================= JUGAR
+    void Jugar()
+    {
+        Dictionary<string, object> m = Sel();
+        if (m == null || casa == null) return;
+        if (cQuien.SelectedItem == null) { Msg("Elegi quien juega (si no hay nadie, agregalo en Prism > Cuentas)."); return; }
+        string quien = cQuien.Text; int gb = RamElegida();
+        Guardar();
+        if (Process.GetProcessesByName("javaw").Length > 0 &&
+            MessageBox.Show("Ya hay un Minecraft abierto en esta maquina. Cerrarlo y abrir el nuevo?", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+        EnFondo(delegate
+        {
+            string id = S(m, "id");
+            // 1. el server, por la Casa, en paralelo con la puesta al dia
+            string errorServer = null;
+            Thread server = new Thread(delegate ()
+            {
+                if (EstaPrendido(id)) return;
+                try
+                {
+                    int code; string cuerpo = Post(Url("/api/server/" + id + "/prender"), "{}", 330000, out code);
+                    Dictionary<string, object> r = Json(cuerpo);
+                    if (code != 200 || !B(r, "ok")) errorServer = S(r, "motivo") ?? ("la Casa contesto " + code);
+                }
+                catch (Exception e) { errorServer = e.Message; }
+            });
+            server.Start();
+            Msg("Prendiendo el server de " + S(m, "nombre") + " y poniendo al dia esta maquina...");
+            // 2. Prism cerrado antes de tocar la instancia (al cerrarse pisa instance.cfg)
+            foreach (Process p in Process.GetProcessesByName("javaw")) try { p.CloseMainWindow(); p.WaitForExit(10000); if (!p.HasExited) p.Kill(); } catch { }
+            foreach (Process p in Process.GetProcessesByName("prismlauncher")) try { p.Kill(); p.WaitForExit(5000); } catch { }
+            Stopwatch reloj = Stopwatch.StartNew();
+            string inst = Instancia(m);
+            string error = PrepararInstancia(m, inst, gb);
+            if (error == null && S(m, "estado") == "vivo") error = PonerAlDia(id, Path.Combine(inst, ".minecraft"));
+            double alDia = reloj.Elapsed.TotalSeconds;
+            if (error != null) { Msg("No se pudo poner al dia: " + error); return; }
+            Registro("al dia " + id + " " + alDia.ToString("0.0") + " s");
+            if (server.IsAlive) Msg("Al dia en " + alDia.ToString("0") + " s. Esperando el server (tarda 1 a 3 minutos)...");
+            server.Join();
+            if (errorServer != null) { Msg("El server no prendio: " + errorServer); return; }
+            Msg("Abriendo " + S(m, "nombre") + " como " + quien + "... (al dia en " + alDia.ToString("0") + " s)");
+            string ip = enNote ? "127.0.0.1" : casa;
+            Process.Start(Prism(), "--launch \"" + Path.GetFileName(inst) + "\" --server " + ip + ":" + I(m, "puerto", 0) + " --profile \"" + quien + "\"");
+        });
+    }
+
+    bool EstaPrendido(string id)
+    {
+        try
+        {
+            Dictionary<string, object> r = Json(Get(Url("/api/mundos"), 8000));
+            foreach (object o in (object[])r["mundos"]) { Dictionary<string, object> m = (Dictionary<string, object>)o; if (S(m, "id") == id) return B(m, "prendido"); }
+        }
+        catch { }
+        return false;
+    }
+
+    // La instancia del mundo: la que dice mundos.json; si el mundo es nuevo (instancia null), una con su nombre.
+    string Instancia(Dictionary<string, object> m)
+    {
+        return Path.Combine(prismDir, @"instances\" + (S(m, "instancia") ?? S(m, "nombre")));
+    }
+
+    // Crea la instancia si falta (mundos nuevos, 1.21.1 NeoForge: R-04) y deja la memoria elegida. El comando previo
+    // de Prism se saca: la puesta al dia la hace este programa contra /pack/mundo-<id>.json (los 'legado' ya no se leen).
+    string PrepararInstancia(Dictionary<string, object> m, string inst, int gb)
+    {
+        string cfg = Path.Combine(inst, "instance.cfg");
+        if (!File.Exists(cfg))
+        {
+            if (S(m, "version") != "1.21.1-neoforge") return "no existe la instancia " + Path.GetFileName(inst);
+            Msg("Creando la instancia de " + S(m, "nombre") + "...");
+            Directory.CreateDirectory(Path.Combine(inst, @".minecraft\mods"));
+            File.WriteAllText(Path.Combine(inst, "mmc-pack.json"),
+                "{\"components\":[{\"important\":true,\"uid\":\"net.minecraft\",\"version\":\"1.21.1\"},{\"uid\":\"net.neoforged\",\"version\":\"" + NEOFORGE + "\"}],\"formatVersion\":1}",
+                new UTF8Encoding(false));
+            File.WriteAllText(cfg, "[General]\nConfigVersion=1.2\nInstanceType=OneSix\niconKey=default\nname=" + S(m, "nombre") + "\n", new UTF8Encoding(false));
+        }
+        if (S(m, "estado") != "vivo") return null;   // un congelado (Vegeta) queda como esta
+        List<string> ls = new List<string>(File.ReadAllText(cfg).Replace("\r\n", "\n").Split('\n'));
+        Dictionary<string, string> poner = new Dictionary<string, string>();
+        poner["OverrideMemory"] = "true"; poner["MinMemAlloc"] = "2048"; poner["MaxMemAlloc"] = (gb * 1024).ToString();
+        poner["OverrideCommands"] = "false"; poner["PreLaunchCommand"] = null; poner["JoinServerOnLaunch"] = "false";
+        List<string> nuevas = new List<string>();
+        foreach (string l in ls)
+        {
+            int e = l.IndexOf('=');
+            string k = e > 0 ? l.Substring(0, e) : null;
+            if (k != null && poner.ContainsKey(k)) continue;
+            nuevas.Add(l);
+        }
+        while (nuevas.Count > 0 && nuevas[nuevas.Count - 1] == "") nuevas.RemoveAt(nuevas.Count - 1);
+        int g = nuevas.IndexOf("[General]"); if (g < 0) { nuevas.Insert(0, "[General]"); g = 0; }
+        foreach (KeyValuePair<string, string> kv in poner) if (kv.Value != null) nuevas.Insert(++g, kv.Key + "=" + kv.Value);
+        File.WriteAllText(cfg, string.Join("\n", nuevas.ToArray()) + "\n", new UTF8Encoding(false));
+        return null;
+    }
+
+    // ================= puesta al dia (L1-03, L1-26, L1-50): la instancia igual a /pack/mundo-<id>.json, por SHA-1
+    //  mods/: baja lo que falta o cambio (verifica el SHA-1), lo que sobra va a mods_fuera_de_pack (no se borra) y
+    //  vuelve de ahi sin bajarlo; shaderpacks/ y resourcepacks/: baja lo que falta y no saca nada; la primera vez
+    //  prende el shader por defecto y los packs de texturas. Los SHA-1 se recuerdan por nombre, tamano y fecha.
+    string PonerAlDia(string id, string mc)
+    {
+        Dictionary<string, object> lista = Json(Get(Url("/pack/mundo-" + id + ".json"), 15000));
+        string mods = Path.Combine(mc, "mods"), fuera = Path.Combine(mc, "mods_fuera_de_pack");
+        Dictionary<string, string> carpeta = new Dictionary<string, string>();
+        carpeta["mod"] = mods; carpeta["shader"] = Path.Combine(mc, "shaderpacks"); carpeta["resourcepack"] = Path.Combine(mc, "resourcepacks");
+        foreach (string c in carpeta.Values) Directory.CreateDirectory(c);
+        Dictionary<string, Dictionary<string, object>> quiero = new Dictionary<string, Dictionary<string, object>>(StringComparer.OrdinalIgnoreCase);
+        List<Dictionary<string, object>> extras = new List<Dictionary<string, object>>();
+        foreach (object o in (object[])lista["mods"])
+        {
+            Dictionary<string, object> e = (Dictionary<string, object>)o;
+            if (S(e, "lado") == "server") continue;
+            if ((S(e, "tipo") ?? "mod") == "mod") quiero[S(e, "archivo")] = e; else extras.Add(e);
+        }
+        Cache cache = new Cache(Path.Combine(mc, "casa-sha1.txt"));
+        int movidos = 0;
+        foreach (string f in Directory.GetFiles(mods))
+            if (!quiero.ContainsKey(Path.GetFileName(f)))
+            {
+                Directory.CreateDirectory(fuera);
+                string d = Path.Combine(fuera, Path.GetFileName(f));
+                if (File.Exists(d)) File.Delete(d);
+                File.Move(f, d); movidos++;
+            }
+        List<Dictionary<string, object>> bajar = new List<Dictionary<string, object>>();
+        List<Dictionary<string, object>> todos = new List<Dictionary<string, object>>(quiero.Values); todos.AddRange(extras);
+        foreach (Dictionary<string, object> e in todos)
+        {
+            string t = S(e, "tipo") ?? "mod", sha = S(e, "sha1").ToUpperInvariant();
+            string dst = Path.Combine(carpeta[t], S(e, "archivo"));
+            if (File.Exists(dst) && cache.Sha(dst) == sha) continue;
+            string viejo = Path.Combine(fuera, S(e, "archivo"));
+            if (t == "mod" && File.Exists(viejo) && cache.Sha(viejo) == sha) { if (File.Exists(dst)) File.Delete(dst); File.Move(viejo, dst); continue; }
+            bajar.Add(e);
+        }
+        List<string> mal = new List<string>();
+        int bajados = 0, siguiente = -1;
+        string basePack = Url("/pack/");
+        Thread[] hilos = new Thread[Math.Min(6, bajar.Count)];
+        for (int h = 0; h < hilos.Length; h++)
+        {
+            hilos[h] = new Thread(delegate ()
+            {
+                using (WebClient wc = new WebClient())
+                {
+                    wc.Headers.Add("User-Agent", "minecraft-casa");
+                    while (true)
+                    {
+                        int i = Interlocked.Increment(ref siguiente);
+                        if (i >= bajar.Count) break;
+                        Dictionary<string, object> e = bajar[i];
+                        string dst = Path.Combine(carpeta[S(e, "tipo") ?? "mod"], S(e, "archivo"));
+                        string url = S(e, "url"); if (!url.StartsWith("http")) url = basePack + url;
+                        try
+                        {
+                            wc.DownloadFile(url, dst + ".part");
+                            if (Sha1(dst + ".part") != S(e, "sha1").ToUpperInvariant()) { File.Delete(dst + ".part"); lock (mal) mal.Add(S(e, "archivo") + " (SHA-1 distinto)"); continue; }
+                            if (File.Exists(dst)) File.Delete(dst);
+                            File.Move(dst + ".part", dst);
+                            Interlocked.Increment(ref bajados);
+                            Msg("Bajando mods: " + bajados + " de " + bajar.Count + "...");
+                        }
+                        catch (Exception x) { lock (mal) mal.Add(S(e, "archivo") + " (" + x.Message + ")"); }
+                    }
+                }
+            });
+            hilos[h].Start();
+        }
+        foreach (Thread h in hilos) h.Join();
+        cache.Guardar();
+        Prender(mc, lista, extras);
+        Registro("pack " + S(lista, "nombre") + ": " + quiero.Count + " mods, " + extras.Count + " shaders/texturas, " + bajados + " bajados, " + movidos + " apartados");
+        return mal.Count > 0 ? "faltan " + mal.Count + ": " + string.Join(" | ", mal.ToArray()) : null;
+    }
+
+    void Prender(string mc, Dictionary<string, object> lista, List<Dictionary<string, object>> extras)
+    {
+        string iris = Path.Combine(mc, @"config\iris.properties");
+        if (S(lista, "shader_defecto") != null && !File.Exists(iris))
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(iris));
+            File.WriteAllText(iris, "enableShaders=true\r\nshaderPack=" + S(lista, "shader_defecto") + "\r\n");
+        }
+        string hechos = Path.Combine(mc, "tienda-texturas-prendidas.txt");
+        List<string> prendidos = File.Exists(hechos) ? new List<string>(File.ReadAllLines(hechos)) : new List<string>();
+        List<string> nuevos = new List<string>();
+        foreach (Dictionary<string, object> e in extras) if (S(e, "tipo") == "resourcepack" && !prendidos.Contains(S(e, "archivo"))) nuevos.Add(S(e, "archivo"));
+        string opciones = Path.Combine(mc, "options.txt");
+        if (nuevos.Count == 0 || !File.Exists(opciones)) return;
+        string[] ls = File.ReadAllLines(opciones);
+        JavaScriptSerializer js = new JavaScriptSerializer();
+        for (int i = 0; i < ls.Length; i++)
+            if (ls[i].StartsWith("resourcePacks:"))
+            {
+                List<object> lst = new List<object>((object[])js.DeserializeObject(ls[i].Substring(14)));
+                foreach (string n in nuevos) if (!lst.Contains("file/" + n)) lst.Add("file/" + n);
+                ls[i] = "resourcePacks:" + js.Serialize(lst);
+            }
+        File.WriteAllLines(opciones, ls);
+        File.AppendAllLines(hechos, nuevos);
+    }
+
+    class Cache
+    {
+        readonly string ruta; readonly Dictionary<string, string> d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public Cache(string r)
+        {
+            ruta = r;
+            try { foreach (string l in File.ReadAllLines(r)) { int t = l.LastIndexOf('\t'); if (t > 0) d[l.Substring(0, t)] = l.Substring(t + 1); } } catch { }
+        }
+        static string Clave(string f) { FileInfo i = new FileInfo(f); return i.Name + "\t" + i.Length + "\t" + i.LastWriteTimeUtc.Ticks; }
+        public string Sha(string f)
+        {
+            string k = Clave(f), s;
+            if (d.TryGetValue(k, out s)) return s;
+            s = Sha1(f); d[k] = s; return s;
+        }
+        public void Guardar()
+        {
+            List<string> ls = new List<string>();
+            foreach (KeyValuePair<string, string> kv in d) ls.Add(kv.Key + "\t" + kv.Value);
+            try { File.WriteAllLines(ruta, ls.ToArray()); } catch { }
+        }
+    }
+
+    // ================= Avanzado
+    void Crear()
+    {
+        string nombre = tNombre.Text.Trim();
+        if (nombre == "" || cCombo.SelectedItem == null) { Msg("Pone el nombre del mundo y elegi con que combo arranca."); return; }
+        string combo = ((Item)cCombo.SelectedItem).Id;
+        if (MessageBox.Show("Crear el mundo \"" + nombre + "\" con el combo " + cCombo.Text + "? La Casa lo prueba (server y cliente) y lo publica: unos 5 minutos.", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+        EnFondo(delegate
+        {
+            JavaScriptSerializer js = new JavaScriptSerializer();
+            Dictionary<string, object> p = new Dictionary<string, object>();
+            p["nuevo"] = true; p["nombre"] = nombre; p["combo"] = combo;
+            int code; string cuerpo = Post(Url("/api/armar"), js.Serialize(p), 15000, out code);
+            if (code != 202) { Msg("La Casa no lo empezo: " + (S(Json(cuerpo), "error") ?? cuerpo)); return; }
+            Dictionary<string, object> r = Esperar("Creando " + nombre);
+            if (r == null || !B(r, "ok")) { Msg("No se creo: " + (r == null ? "sin respuesta" : S(r, "motivo"))); return; }
+            string id = S(r, "mundo");
+            Guardar(id);
+            Cargar(true);
+            Msg("Listo: " + nombre + " creado y probado. Elegilo y toca JUGAR.");
+        });
+    }
+
+    Dictionary<string, object> Esperar(string que)
+    {
+        DateTime t0 = DateTime.Now;
+        while ((DateTime.Now - t0).TotalMinutes < 20)
+        {
+            Thread.Sleep(3000);
+            Dictionary<string, object> e;
+            try { e = Json(Get(Url("/api/estado"), 8000)); } catch { continue; }
+            if (e.ContainsKey("resultado") && e["resultado"] != null) return (Dictionary<string, object>)e["resultado"];
+            object[] log = e.ContainsKey("log") ? e["log"] as object[] : null;
+            string ultimo = log != null && log.Length > 0 ? log[log.Length - 1].ToString() : "";
+            Msg(que + " (" + (int)(DateTime.Now - t0).TotalSeconds + " s): " + ultimo);
+        }
+        return null;
+    }
+
+    void Volver()
+    {
+        Dictionary<string, object> m = Sel(); if (m == null) return;
+        if (MessageBox.Show("Volver " + S(m, "nombre") + " al de ayer? El mundo y los mods quedan como antes del ultimo cambio de mods (lo de ahora se aparta, no se borra).", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+        AccionCasa("/api/mundos/" + S(m, "id") + "/volver", "Volviendo al de ayer...", S(m, "nombre") + " volvio al de ayer.");
+    }
+
+    void Apagar()
+    {
+        Dictionary<string, object> m = Sel(); if (m == null) return;
+        if (MessageBox.Show("Apagar el server de " + S(m, "nombre") + "? Guarda el mundo y saca a todos.", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+        AccionCasa("/api/server/" + S(m, "id") + "/apagar", "Guardando y apagando...", "Server apagado, mundo guardado.");
+    }
+
+    void AccionCasa(string ruta, string mientras, string listo)
+    {
+        EnFondo(delegate
+        {
+            Msg(mientras);
+            int code; string cuerpo = Post(Url(ruta), "{}", 330000, out code);
+            Dictionary<string, object> r = Json(cuerpo);
+            Msg(code == 200 && B(r, "ok") ? listo : "No: " + (S(r, "motivo") ?? cuerpo));
+        });
+    }
+
+    // ================= utilidades
+    void EnFondo(ThreadStart t)
+    {
+        if (ocupado) return;
+        ocupado = true; Botones(false);
+        new Thread(delegate ()
+        {
+            try { t(); } catch (Exception e) { Msg("Error: " + e.Message); }
+            finally { ocupado = false; UI(delegate { Botones(true); }); ThreadPool.QueueUserWorkItem(delegate { Cargar(false); }); }
+        }).Start();
+    }
+    void Botones(bool on)
+    {
+        foreach (Control c in Controls) if (c is Button || c is ComboBox) c.Enabled = on;
+        foreach (Control c in pAvanzado.Controls) if (c is Button || c is ComboBox || c is TextBox) c.Enabled = on;
+        bAvanzado.Enabled = true;
+    }
+    void UI(MethodInvoker f) { try { if (InvokeRequired) BeginInvoke(f); else f(); } catch { } }
+    void Msg(string t) { UI(delegate { lMsg.Text = t; }); }
+    void Rotulo(Control p, string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); p.Controls.Add(l); }
+    void Combo(Control p, ComboBox c, int y) { c.SetBounds(130, y, 370, 28); c.DropDownStyle = ComboBoxStyle.DropDownList; p.Controls.Add(c); }
+    void Boton(Button b, string t, int x, int y, int w) { b.Text = t; b.SetBounds(x, y, w, 34); pAvanzado.Controls.Add(b); }
     static int IndiceDe(ComboBox c, string t) { for (int i = 0; i < c.Items.Count; i++) if (c.Items[i].ToString() == t) return i; return -1; }
-    void Msg(string t) { if (InvokeRequired) BeginInvoke((Action)delegate { lMsg.Text = t; }); else lMsg.Text = t; }
+    static string S(Dictionary<string, object> d, string k) { return d != null && d.ContainsKey(k) && d[k] != null ? d[k].ToString() : null; }
+    static bool B(Dictionary<string, object> d, string k) { return d != null && d.ContainsKey(k) && d[k] is bool && (bool)d[k]; }
+    static int I(Dictionary<string, object> d, string k, int def) { int v; return d != null && d.ContainsKey(k) && d[k] != null && int.TryParse(d[k].ToString(), out v) ? v : def; }
+
+    string[] Leer()
+    {
+        string[] r = { "", "", "normal" };
+        try { string[] l = File.ReadAllLines(ajustes); for (int i = 0; i < l.Length && i < 3; i++) r[i] = l[i]; } catch { }
+        return r;
+    }
+    void Guardar() { Dictionary<string, object> m = Sel(); Guardar(m != null ? S(m, "id") : ""); }
+    void Guardar(string id)
+    {
+        string q = "", r = "normal";
+        try { q = (string)Invoke((Func<string>)delegate { return cQuien.Text; }); r = (string)Invoke((Func<string>)delegate { return cRam.SelectedItem == null ? "normal" : ((Item)cRam.SelectedItem).Id; }); } catch { }
+        try { File.WriteAllLines(ajustes, new string[] { id, q, r }); } catch { }
+    }
+    void Registro(string t) { try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(exe), "lanzador.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + t + "\r\n"); } catch { } }
 
     string Prism()
     {
@@ -114,79 +626,41 @@ class Lanzador : Form
         List<string> r = new List<string>();
         try
         {
-            var js = new JavaScriptSerializer();
-            var raiz = (Dictionary<string, object>)js.DeserializeObject(File.ReadAllText(Path.Combine(prismDir, "accounts.json")));
+            Dictionary<string, object> raiz = Json(File.ReadAllText(Path.Combine(prismDir, "accounts.json")));
             foreach (object o in (object[])raiz["accounts"])
             {
-                var a = (Dictionary<string, object>)o;
+                Dictionary<string, object> a = (Dictionary<string, object>)o;
                 if (!a.ContainsKey("profile")) continue;
-                var p = (Dictionary<string, object>)a["profile"];
-                if (p.ContainsKey("name") && p["name"] != null && p["name"].ToString() != "") r.Add(p["name"].ToString());
+                string n = S((Dictionary<string, object>)a["profile"], "name");
+                if (!string.IsNullOrEmpty(n)) r.Add(n);
             }
         }
         catch { }
         return r;
     }
 
-    string[] Leer() { try { string[] l = File.ReadAllLines(ajustes); if (l.Length >= 2) return l; } catch { } return new string[] { "", "" }; }
-    void Guardar() { try { File.WriteAllLines(ajustes, new string[] { Sel().Nombre, cQuien.Text }); } catch { } }
-
-    // ---- estado del server: Server List Ping (lo mismo que muestra la lista de servers del juego)
-    void Refrescar()
+    static Dictionary<string, object> Json(string s)
     {
-        if (ocupado) return;
-        Mundo m = Sel();
-        ThreadPool.QueueUserWorkItem(delegate
-        {
-            string t = "apagado"; ipServer = null;
-            foreach (string ip in (enNote ? new string[] { "127.0.0.1" } : IPS_NOTE))
-            {
-                string motd; string r = Ping(ip, m.Puerto, out motd);
-                if (r != null) { t = (EsEste(m, motd) ? "PRENDIDO - " : "Prendido con OTRO mundo - ") + r; ipServer = ip; break; }
-            }
-            if (!enNote && ipServer == null) t = "apagado (o la notebook apagada / sin ZeroTier). Se prende desde la notebook.";
-            BeginInvoke((Action)delegate { if (Sel() == m) { lEstado.Text = t; lEstado.ForeColor = ipServer != null ? Color.DarkGreen : Color.Firebrick; } });
-        });
+        JavaScriptSerializer js = new JavaScriptSerializer(); js.MaxJsonLength = int.MaxValue;
+        try { return js.DeserializeObject(s) as Dictionary<string, object>; } catch { return null; }
     }
 
-    static bool EsEste(Mundo m, string motd) { return m.Combo == null || motd.Contains("mundo-" + m.Combo + "\""); }
-
-    static string Ping(string host, int port, out string motd)
+    static string Get(string url, int ms)
     {
-        motd = "";
-        try
-        {
-            using (TcpClient c = new TcpClient())
-            {
-                IAsyncResult ar = c.BeginConnect(host, port, null, null);
-                if (!ar.AsyncWaitHandle.WaitOne(1500)) return null;
-                c.EndConnect(ar);
-                NetworkStream s = c.GetStream(); s.ReadTimeout = 3000;
-                MemoryStream b = new MemoryStream();
-                VarInt(b, 0); VarInt(b, 769); byte[] h = Encoding.UTF8.GetBytes(host); VarInt(b, h.Length); b.Write(h, 0, h.Length);
-                b.WriteByte((byte)(port >> 8)); b.WriteByte((byte)port); VarInt(b, 1);
-                Enviar(s, b.ToArray()); Enviar(s, new byte[] { 0 });
-                LeerVarInt(s); LeerVarInt(s); int n = LeerVarInt(s);
-                byte[] buf = new byte[n]; int lei = 0; while (lei < n) { int k = s.Read(buf, lei, n - lei); if (k <= 0) break; lei += k; }
-                var js = new JavaScriptSerializer(); js.MaxJsonLength = int.MaxValue;
-                var d = (Dictionary<string, object>)js.DeserializeObject(Encoding.UTF8.GetString(buf, 0, lei));
-                if (d.ContainsKey("description")) motd = js.Serialize(d["description"]);
-                var pl = (Dictionary<string, object>)d["players"];
-                string t = pl["online"] + " de " + pl["max"] + " adentro";
-                if (pl.ContainsKey("sample"))
-                {
-                    List<string> ns = new List<string>();
-                    foreach (object o in (object[])pl["sample"]) ns.Add(((Dictionary<string, object>)o)["name"].ToString());
-                    if (ns.Count > 0) t += ": " + string.Join(", ", ns.ToArray());
-                }
-                return t;
-            }
-        }
-        catch { return null; }
+        HttpWebRequest q = (HttpWebRequest)WebRequest.Create(url); q.Timeout = ms; q.ReadWriteTimeout = ms; q.Proxy = null;
+        using (WebResponse r = q.GetResponse()) using (StreamReader sr = new StreamReader(r.GetResponseStream(), Encoding.UTF8)) return sr.ReadToEnd();
     }
-    static void VarInt(Stream s, int v) { do { byte t = (byte)(v & 0x7F); v = (int)((uint)v >> 7); if (v != 0) t |= 0x80; s.WriteByte(t); } while (v != 0); }
-    static int LeerVarInt(Stream s) { int r = 0, i = 0; while (true) { int b = s.ReadByte(); if (b < 0) throw new IOException(); r |= (b & 0x7F) << (7 * i++); if ((b & 0x80) == 0) return r; if (i > 5) throw new IOException(); } }
-    static void Enviar(Stream s, byte[] p) { MemoryStream m = new MemoryStream(); VarInt(m, p.Length); m.Write(p, 0, p.Length); byte[] a = m.ToArray(); s.Write(a, 0, a.Length); }
+
+    static string Post(string url, string cuerpo, int ms, out int code)
+    {
+        HttpWebRequest q = (HttpWebRequest)WebRequest.Create(url); q.Method = "POST"; q.Timeout = ms; q.ReadWriteTimeout = ms; q.Proxy = null;
+        q.ContentType = "application/json"; byte[] b = Encoding.UTF8.GetBytes(cuerpo); q.ContentLength = b.Length;
+        using (Stream s = q.GetRequestStream()) s.Write(b, 0, b.Length);
+        HttpWebResponse r;
+        try { r = (HttpWebResponse)q.GetResponse(); }
+        catch (WebException e) { r = e.Response as HttpWebResponse; if (r == null) throw; }
+        using (r) using (StreamReader sr = new StreamReader(r.GetResponseStream(), Encoding.UTF8)) { code = (int)r.StatusCode; return sr.ReadToEnd(); }
+    }
 
     static bool Escucha(string ip, int port)
     {
@@ -194,131 +668,15 @@ class Lanzador : Form
         catch { return false; }
     }
 
-    // ---- acciones
-    void EnFondo(ThreadStart t)
+    static string Sha1(string f)
     {
-        if (ocupado) return;
-        ocupado = true; Botones(false);
-        new Thread(delegate () { try { t(); } catch (Exception e) { Msg("Error: " + e.Message); } finally { ocupado = false; BeginInvoke((Action)delegate { Botones(true); Refrescar(); }); } }).Start();
-    }
-    void Botones(bool on) { foreach (Control c in Controls) if (c is Button || c is ComboBox) c.Enabled = on; if (on && !enNote) { bPrender.Enabled = bApagar.Enabled = bRespaldo.Enabled = false; } }
-
-    bool PrenderYEsperar()
-    {
-        Mundo m = Sel();
-        if (m.Combo != null)
-        {
-            string motd; string r = Ping("127.0.0.1", m.Puerto, out motd);
-            if (r != null && !EsEste(m, motd))
-            {
-                if (!r.StartsWith("0 de") && MessageBox.Show("Esta prendido otro mundo (" + r + "). Apagarlo y prender " + m.Nombre + "?", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return false;
-                if (!Parar(m.Puerto)) return false;
-            }
-            Msg("Preparando los mods de " + m.Nombre + "...");
-            if (Salida("python", "\"" + REPO + "\\tienda\\armar.py\" --activar " + m.Combo) != 0) { Msg("No se pudo publicar el pack de " + m.Nombre + "."); return false; }
-        }
-        if (m.Tienda == "8765")
-        {
-            if (!Escucha("127.0.0.1", 8765))
-            {
-                ProcessStartInfo t = new ProcessStartInfo("python", "\"" + REPO + "\\tienda\\tienda.py\""); t.WindowStyle = ProcessWindowStyle.Minimized; Process.Start(t);
-                Thread.Sleep(3000);
-            }
-        }
-        if (Escucha("127.0.0.1", m.Puerto)) { Msg("El server ya estaba prendido."); return true; }
-        Msg("Prendiendo el server de " + m.Nombre + "... (tarda 1 a 3 minutos)");
-        ProcessStartInfo si = new ProcessStartInfo(m.Arranque); si.WorkingDirectory = Path.GetDirectoryName(m.Arranque);
-        si.WindowStyle = ProcessWindowStyle.Hidden; si.UseShellExecute = true;
-        Process.Start(si);
-        DateTime hasta = DateTime.Now.AddMinutes(8); int s = 0;
-        while (DateTime.Now < hasta)
-        {
-            if (Escucha("127.0.0.1", m.Puerto)) { Msg("Server prendido (" + s + " s)."); return true; }
-            Thread.Sleep(5000); s += 5; Msg("Prendiendo el server... " + s + " s");
-        }
-        Msg("El server no prendio en 8 minutos. Mira el log en " + m.ServerDir + @"\logs\latest.log");
-        return false;
+        using (SHA1 h = SHA1.Create()) using (FileStream s = File.OpenRead(f)) return BitConverter.ToString(h.ComputeHash(s)).Replace("-", "");
     }
 
-    void Jugar()
-    {
-        if (cQuien.SelectedItem == null) { Msg("Elegi quien juega (si no hay nadie, agregalo en Prism > Cuentas)."); return; }
-        Guardar();
-        Mundo m = Sel(); string quien = cQuien.Text;
-        if (Process.GetProcessesByName("javaw").Length > 0 &&
-            MessageBox.Show("Ya hay un Minecraft abierto en esta maquina. Cerrarlo y abrir el nuevo?", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-        EnFondo(delegate
-        {
-            string ip;
-            if (enNote) { if (!PrenderYEsperar()) return; ip = "127.0.0.1"; }
-            else
-            {
-                ip = null; string motd = ""; foreach (string i in IPS_NOTE) if (Ping(i, m.Puerto, out motd) != null) { ip = i; break; }
-                if (ip != null && !EsEste(m, motd)) { Msg("La notebook tiene prendido otro mundo: alla elegi " + m.Nombre + " y toca JUGAR, y despues aca."); return; }
-                if (ip == null) { Msg("El server esta apagado: en la notebook, abri este mismo programa y toca JUGAR (o Prender server). Despues aca de nuevo."); return; }
-            }
-            foreach (Process p in Process.GetProcessesByName("javaw")) try { p.CloseMainWindow(); p.WaitForExit(10000); if (!p.HasExited) p.Kill(); } catch { }
-            foreach (Process p in Process.GetProcessesByName("prismlauncher")) try { p.Kill(); p.WaitForExit(5000); } catch { }
-            Thread.Sleep(1000);
-            Msg("Abriendo " + m.Nombre + " como " + quien + "... (Prism se pone al dia y entra solo al mundo)");
-            Process.Start(Prism(), "--launch \"" + m.Instancia + "\" --server " + ip + ":" + m.Puerto + " --profile \"" + quien + "\"");
-        });
-    }
-
-    int PidServer(int port)
-    {
-        string o = Correr("powershell", "-NoProfile -Command \"(Get-NetTCPConnection -LocalPort " + port + " -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess\"");
-        int pid; return int.TryParse(o.Trim(), out pid) ? pid : 0;
-    }
-
-    void Apagar()
-    {
-        Mundo m = Sel();
-        if (MessageBox.Show("Apagar el server de " + m.Nombre + "? Guarda el mundo y saca a todos.", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-        EnFondo(delegate { Parar(m.Puerto); });
-    }
-
-    bool Parar(int port)
-    {
-        int pid = PidServer(port);
-        if (pid == 0) { Msg("El server ya estaba apagado."); return true; }
-        Msg("Guardando y apagando...");
-        Correr("powershell", "-NoProfile -ExecutionPolicy Bypass -File \"" + REPO + "\\herramientas\\escribir-en-consola.ps1\" -Proceso " + pid + " -Texto stop");
-        for (int i = 0; i < 60; i++)
-        {
-            try { Process.GetProcessById(pid); } catch { Msg("Server apagado, mundo guardado."); return true; }
-            Thread.Sleep(2000);
-        }
-        Msg("El server no termino de apagarse en 2 minutos: NO lo cierres a la fuerza (se pierde lo no guardado). Avisale a Claude.");
-        return false;
-    }
-
-    static int Salida(string exe, string args)
-    {
-        ProcessStartInfo si = new ProcessStartInfo(exe, args); si.UseShellExecute = false; si.CreateNoWindow = true;
-        using (Process p = Process.Start(si)) { p.WaitForExit(); return p.ExitCode; }
-    }
-
-    void Respaldar()
-    {
-        Mundo m = Sel();
-        EnFondo(delegate
-        {
-            if (Escucha("127.0.0.1", m.Puerto)) { Msg("Primero apaga el server (boton Apagar server): un mundo prendido se copia a medias."); return; }
-            string nivel = m.Combo == null ? "world" : "mundo-" + m.Combo;
-            if (m.Combo == null) try { foreach (string l in File.ReadAllLines(Path.Combine(m.ServerDir, "server.properties"))) if (l.StartsWith("level-name=")) nivel = l.Substring(11); } catch { }
-            string origen = Path.Combine(m.ServerDir, nivel);
-            string destino = Path.Combine(SERVERS, @"respaldos\" + Path.GetFileName(m.ServerDir) + "-" + nivel + "-" + DateTime.Now.ToString("yyyy-MM-dd-HHmm"));
-            Msg("Copiando el mundo a " + destino + " ...");
-            Correr("robocopy", "\"" + origen + "\" \"" + destino + "\" /E /R:1 /W:1 /XF session.lock /NFL /NDL /NJH /NJS /NP");
-            Msg(Directory.Exists(destino) ? "Respaldo listo: " + destino : "No se pudo copiar el mundo.");
-        });
-    }
-
-    static string Correr(string exe, string args)
-    {
-        ProcessStartInfo si = new ProcessStartInfo(exe, args); si.UseShellExecute = false; si.CreateNoWindow = true; si.RedirectStandardOutput = true;
-        using (Process p = Process.Start(si)) { string o = p.StandardOutput.ReadToEnd(); p.WaitForExit(); return o; }
-    }
     void Abrir(string que) { try { Process.Start(que); } catch (Exception e) { Msg("No se pudo abrir " + que + ": " + e.Message); } }
+
+    [StructLayout(LayoutKind.Sequential)]
+    class MEMORYSTATUSEX { public uint dwLength = 64, dwMemoryLoad; public ulong ullTotalPhys, ullAvailPhys, ullTotalPageFile, ullAvailPageFile, ullTotalVirtual, ullAvailVirtual, ullAvailExtendedVirtual; }
+    [DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx([In, Out] MEMORYSTATUSEX m);
+    static int MemoriaTotalGB() { MEMORYSTATUSEX m = new MEMORYSTATUSEX(); return GlobalMemoryStatusEx(m) ? (int)Math.Round(m.ullTotalPhys / 1073741824.0) : 8; }
 }

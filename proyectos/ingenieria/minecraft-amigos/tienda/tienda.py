@@ -13,6 +13,8 @@
   POST /api/armar {"nuevo": true, "nombre": "...", "combo": id, "ram_gb"?: n}   crea un mundo nuevo
   POST /api/server/<id>/prender | /apagar                      (prender avisa y no prende si no entra en memoria)
   POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
+  -- S3 (Minecraft.exe) --
+  /api/programa, /programa/Minecraft.exe   la version publicada del programa (SHA-1) y el archivo (L1-36)
 """
 import json, math, os, re, sys, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -66,6 +68,18 @@ def catalogo():
             "nucleo": len(cur["nucleo"])}
 
 
+PROGRAMA = os.path.join(A.AQUI, "lanzador", "Minecraft.exe")   # lo que deja compilar.ps1: compilar = publicar (L1-36)
+
+
+def programa():
+    """/api/programa: la version publicada de Minecraft.exe (su SHA-1). El programa se iguala a esta al abrirse."""
+    if not os.path.exists(PROGRAMA):
+        return {"sha1": None}
+    import hashlib
+    b = open(PROGRAMA, "rb").read()
+    return {"sha1": hashlib.sha1(b).hexdigest().upper(), "bytes": len(b), "url": "/programa/Minecraft.exe"}
+
+
 def _trabajo(pedido):
     def log(m):
         with _lock:
@@ -116,6 +130,18 @@ class H(SimpleHTTPRequestHandler):
                 return self._json(M.estado())
             except M.Error as e:
                 return self._json({"error": str(e)}, 500)
+        if self.path.startswith("/api/programa"):
+            return self._json(programa())
+        if self.path.split("?")[0] == "/programa/Minecraft.exe":
+            if not os.path.exists(PROGRAMA):
+                return self._json({"error": "no hay programa compilado"}, 404)
+            b = open(PROGRAMA, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(b)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return self.wfile.write(b)
         return super().do_GET()
 
     def _mundo_accion(self):
