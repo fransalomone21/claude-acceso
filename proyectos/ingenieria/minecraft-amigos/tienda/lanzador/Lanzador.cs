@@ -91,7 +91,10 @@ class Lanzador : Form
         Boton(bVolver, "Volver al de ayer", 0, a, 156); Boton(bApagar, "Apagar server", 162, a, 156); Boton(bTienda, "Tienda de mods", 324, a, 156); a += 38;
         Boton(bCarpeta, "Carpeta del juego", 0, a, 156); Boton(bPrism, "Abrir Prism", 162, a, 156); a += 40;
         pAvanzado.SetBounds(20, altoBase, 480, a); pAvanzado.Visible = false; Controls.Add(pAvanzado);
-        ClientSize = new Size(520, altoBase + 6);
+        foreach (Control c in pAvanzado.Controls) c.Tag = c.Top;   // posicion base: Acomodar() corre lo de abajo del texto
+        lMsg.TextChanged += delegate { Acomodar(); };
+        lRam.TextChanged += delegate { Acomodar(); };
+        Acomodar();
 
         foreach (string c in Cuentas()) cQuien.Items.Add(c);
         cMundo.SelectedIndexChanged += delegate { Mostrar(); };
@@ -101,7 +104,7 @@ class Lanzador : Form
         {
             pAvanzado.Visible = !pAvanzado.Visible;
             bAvanzado.Text = pAvanzado.Visible ? "Avanzado  v" : "Avanzado  >";
-            ClientSize = new Size(520, altoBase + (pAvanzado.Visible ? pAvanzado.Height + 6 : 6));
+            Acomodar();
         };
         bCrear.Click += delegate { Crear(); };
         bVolver.Click += delegate { Volver(); };
@@ -495,7 +498,14 @@ class Lanzador : Form
         List<string> nuevos = new List<string>();
         foreach (Dictionary<string, object> e in extras) if (S(e, "tipo") == "resourcepack" && !prendidos.Contains(S(e, "archivo"))) nuevos.Add(S(e, "archivo"));
         string opciones = Path.Combine(mc, "options.txt");
-        if (nuevos.Count == 0 || !File.Exists(opciones)) return;
+        if (!File.Exists(opciones))
+        {
+            // Instancia nueva: sin esto la primera vez frena en la pantalla de accesibilidad y no entra sola al server (S3).
+            Directory.CreateDirectory(mc);
+            File.WriteAllText(opciones, "onboardAccessibility:false\r\nskipMultiplayerWarning:true\r\njoinedFirstServer:true\r\n");
+            return;
+        }
+        if (nuevos.Count == 0) return;
         string[] ls = File.ReadAllLines(opciones);
         JavaScriptSerializer js = new JavaScriptSerializer();
         for (int i = 0; i < ls.Length; i++)
@@ -617,6 +627,32 @@ class Lanzador : Form
     void Msg(string t) { UI(delegate { lMsg.Text = t; }); }
     void Rotulo(Control p, string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); p.Controls.Add(l); }
     void Combo(Control p, ComboBox c, int y) { c.SetBounds(130, y, 370, 28); c.DropDownStyle = ComboBoxStyle.DropDownList; p.Controls.Add(c); }
+    // El alto de cada texto sigue al texto (medido con su fuente y su ancho): nada se pisa y no quedan huecos fijos.
+    int AltoTexto(Label l)
+    {
+        if (string.IsNullOrEmpty(l.Text)) return 0;
+        return TextRenderer.MeasureText(l.Text, l.Font, new Size(l.Width, 1000), TextFormatFlags.WordBreak).Height + 4;
+    }
+
+    void Acomodar()
+    {
+        int hMsg = AltoTexto(lMsg);
+        lMsg.Height = Math.Max(hMsg, 1); lMsg.Visible = hMsg > 0;
+        bAvanzado.Top = lMsg.Top + (hMsg > 0 ? hMsg + 6 : 0);
+        int y = bAvanzado.Bottom + 6;
+
+        int hRam = Math.Max(AltoTexto(lRam), 24);
+        lRam.Height = hRam;
+        int dy = hRam - 24, alto = 0;
+        foreach (Control c in pAvanzado.Controls)
+        {
+            if (c != lRam && c.Tag is int) c.Top = (int)c.Tag + dy;
+            alto = Math.Max(alto, c.Bottom);
+        }
+        pAvanzado.SetBounds(20, y, 480, alto + 4);
+        ClientSize = new Size(520, pAvanzado.Visible ? pAvanzado.Bottom + 10 : y + 4);
+    }
+
     void Boton(Button b, string t, int x, int y, int w) { b.Text = t; b.SetBounds(x, y, w, 34); pAvanzado.Controls.Add(b); }
     static int IndiceDe(ComboBox c, string t) { for (int i = 0; i < c.Items.Count; i++) if (c.Items[i].ToString() == t) return i; return -1; }
     static string S(Dictionary<string, object> d, string k) { return d != null && d.ContainsKey(k) && d[k] != null ? d[k].ToString() : null; }
