@@ -96,8 +96,10 @@ def _leer(ruta):
         return ""
 
 
-def probar(es, cache, log, tope=TOPE_S):
-    """L1-24: (True, '') si la carga termina sin la excepcion en debug.log; (False, motivo) si no."""
+def probar(es, cache, log, tope=TOPE_S, server=None, entro=None, tope_entrar=150):
+    """L1-24: (True, '') si la carga termina sin la excepcion en debug.log; (False, motivo) si no.
+    server='host:puerto' y entro=funcion (S2, L1-51): el juego abre directo a ese server y la prueba pide ademas que
+    entro() de True (el server anoto al jugador) dentro de tope_entrar segundos despues de la carga."""
     if not PRISM_EXE:
         return False, "prueba de cliente: no esta Prism Launcher en esta maquina"
     _ANTES.clear()
@@ -117,7 +119,8 @@ def probar(es, cache, log, tope=TOPE_S):
     prism_nuevo = subprocess.run(["powershell", "-NoProfile", "-Command", "@(Get-Process prismlauncher -ErrorAction SilentlyContinue).Count"],
                                  capture_output=True, text=True, errors="replace").stdout.strip() in ("", "0")
     t0 = time.time()
-    subprocess.Popen([PRISM_EXE, "--launch", NOMBRE, "--profile", CUENTA], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.Popen([PRISM_EXE, "--launch", NOMBRE, "--profile", CUENTA] + (["--server", server] if server else []),
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     log(f"prueba de cliente: {n} mods, abriendo '{NOMBRE}' con la cuenta {CUENTA}")
     ok, motivo, vio_java, cargo = False, "", False, None
     try:
@@ -139,6 +142,14 @@ def probar(es, cache, log, tope=TOPE_S):
                     motivo = f"prueba de cliente: '{FALLA}' en debug.log ({len(fallas)} veces): {causa[:240]}"
                 else:
                     ok = True
+                    if server and entro:
+                        hasta = time.time() + tope_entrar
+                        while not entro() and time.time() < hasta:
+                            time.sleep(3)
+                        if entro():
+                            log(f"prueba de cliente: {CUENTA} entro a {server} ({time.time() - t0:.0f} s)")
+                        else:
+                            ok, motivo = False, f"prueba de cliente: cargo pero no entro a {server} en {tope_entrar} s"
                 break
             if time.time() - t0 > 60:
                 vivos = bool(_javas())

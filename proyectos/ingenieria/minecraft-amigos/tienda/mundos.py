@@ -1,0 +1,349 @@
+"""Registro de mundos de la Casa (S2 de Minecraft Casa, 2026-11-30): un server por mundo, sin tope (R-06).
+
+  mundos.json            C:\\Users\\frans\\MinecraftServer\\tienda\\mundos.json (la Casa es duena; el programa solo lee)
+  publicado\\mundo-<id>.json   la lista de cada mundo, mismo formato que lista.json (L1-03, L1-50)
+  respaldos\\<id>\\<fecha>\\   lista.json + copia del mundo, antes de cada cambio de mods (L1-38)
+  apartados\\                  lo que se aparta (nunca se borra)
+
+  python mundos.py                       lista los mundos con su estado
+  python mundos.py --migrar              crea mundos.json la primera vez (Apretundo, conejito y los congelados)
+  python mundos.py --prender <id> | --apagar <id> | --volver <id>
+
+Cada entrada: id, nombre, combo, concepto, version, puerto, carpeta (relativa a la Casa o absoluta), nivel, ram_gb,
+estado ('vivo' recibe mods; 'congelado' se juega como esta), instancia (Prism) y legado (archivos de publicado que la
+S2 sigue escribiendo para que Minecraft.exe y las instancias de hoy no se rompan hasta la S3).
+"""
+import argparse, ctypes, json, os, re, shutil, socket, subprocess, sys, time
+
+from perfil import P
+
+RAIZ = os.environ.get("TIENDA_RAIZ", P["raiz"])
+REGISTRO = os.path.join(RAIZ, "mundos.json")
+PUBLICADO = os.path.join(RAIZ, "publicado")
+RESPALDOS = os.path.join(RAIZ, "respaldos")
+APARTADOS = os.path.join(RAIZ, "apartados")
+PUERTO_DESDE = 25571                      # los nuevos: el primero libre desde aca (25565-25570 ya tienen dueno)
+RESERVADOS = {P["puerto_prueba"], 25599}  # server de prueba y el puerto de control de probar_red.py
+MARGEN_GB = 2                             # L1-52 [TBR]: Windows y el cliente de Fran
+SERVERS = r"C:\Users\frans\MinecraftServer"
+
+# la primera vez (Fran, 2026-11-30): lo que era PROPIOS de armar.py y el server de la tienda, mas los congelados
+INICIAL = [
+    {"id": "apretundo", "nombre": "Apretundo", "combo": "todo", "concepto": "todo lo que anda junto, sin choques",
+     "version": "1.21.1-neoforge", "puerto": 25568, "carpeta": "server", "nivel": "mundo-todo", "ram_gb": 8,
+     "estado": "vivo", "instancia": "Tienda 1.21.1", "legado": ["lista.json", "combo-todo.json"]},
+    {"id": "conejito", "nombre": "Mundo conejito", "combo": "granja-bichos", "concepto": "granja, bichos, conejos y espacio",
+     "version": "1.21.1-neoforge", "puerto": 25570, "carpeta": "server-conejito", "nivel": "mundo-granja-bichos",
+     "ram_gb": 8, "estado": "vivo", "instancia": "Conejito 1.21.1", "legado": ["combo-granja-bichos.json"]},
+    {"id": "vegeta", "nombre": "Vegeta", "combo": None, "concepto": "el mundo con Agus, 1.21.4 Fabric (R-05)",
+     "version": "1.21.4-fabric", "puerto": 25566, "carpeta": SERVERS + r"\agus-1.21.4", "nivel": "world", "ram_gb": 8,
+     "estado": "congelado", "instancia": "Nuevo 1.21.4", "legado": []},
+    {"id": "bmc5", "nombre": "Better MC 5", "combo": None, "concepto": "Better MC 5 entero, sin estaciones",
+     "version": "1.21.1-neoforge", "puerto": 25567, "carpeta": SERVERS + r"\bmc5", "nivel": "mundo", "ram_gb": 8,
+     "estado": "congelado", "instancia": None, "legado": []},
+    {"id": "juntada", "nombre": "La juntada", "combo": None, "concepto": "fase 1: el mundo de los hermanos, 1.21.4 Fabric",
+     "version": "1.21.4-fabric", "puerto": 25565, "carpeta": SERVERS + r"\juntada", "nivel": "hermanos-2026-11-15",
+     "ram_gb": 6, "estado": "congelado", "instancia": None, "legado": []},
+]
+
+
+class Error(Exception):
+    pass
+
+
+def leer():
+    if not os.path.exists(REGISTRO):
+        raise Error(f"no existe {REGISTRO}: correr 'python mundos.py --migrar' una vez")
+    return json.load(open(REGISTRO, encoding="utf-8"))
+
+
+def escribir(ms):
+    tmp = REGISTRO + ".tmp"
+    json.dump(ms, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    os.replace(tmp, REGISTRO)
+
+
+def uno(mid, ms=None):
+    m = next((x for x in (ms if ms is not None else leer()) if x["id"] == mid), None)
+    if m is None:
+        raise Error(f"no hay un mundo '{mid}' en mundos.json")
+    return m
+
+
+def carpeta(m):
+    return m["carpeta"] if os.path.isabs(m["carpeta"]) else os.path.join(RAIZ, m["carpeta"])
+
+
+def lista_de(mid):
+    return os.path.join(PUBLICADO, f"mundo-{mid}.json")
+
+
+def migrar(log=print):
+    """Crea mundos.json y las listas mundo-<id>.json de los vivos, copiando lo publicado de hoy (mismo SHA-1)."""
+    if os.path.exists(REGISTRO):
+        log(f"ya existe {REGISTRO}: no se pisa")
+        return leer()
+    for m in INICIAL:
+        if m["estado"] == "vivo":
+            origen = os.path.join(PUBLICADO, m["legado"][-1])   # combo-<id>.json: la copia probada de ese mundo
+            shutil.copy2(origen, lista_de(m["id"]))
+    escribir(INICIAL)
+    log(f"mundos.json con {len(INICIAL)} mundos")
+    return INICIAL
+
+
+def _slug(nombre):
+    s = re.sub(r"[^a-z0-9]+", "-", nombre.lower().translate(str.maketrans("áéíóúñü", "aeiounu"))).strip("-")
+    return s or "mundo"
+
+
+def escucha(puerto, host="127.0.0.1"):
+    try:
+        socket.create_connection((host, puerto), timeout=1).close()
+        return True
+    except OSError:
+        return False
+
+
+def puerto_libre(ms):
+    usados = {m["puerto"] for m in ms} | RESERVADOS
+    p = PUERTO_DESDE
+    while p in usados or escucha(p):
+        p += 1
+    return p
+
+
+def nuevo(nombre, combo, ms, ram_gb=8, concepto=""):
+    """L1-51: la entrada de un mundo nuevo (no se registra hasta que se publica probado)."""
+    base = _slug(nombre)
+    mid, i = base, 2
+    while any(m["id"] == mid for m in ms) or os.path.exists(os.path.join(RAIZ, f"server-{mid}")):
+        mid, i = f"{base}-{i}", i + 1
+    return {"id": mid, "nombre": nombre, "combo": combo, "concepto": concepto, "version": "1.21.1-neoforge",
+            "puerto": puerto_libre(ms), "carpeta": f"server-{mid}", "nivel": f"mundo-{mid}", "ram_gb": ram_gb,
+            "estado": "vivo", "instancia": None, "legado": []}
+
+
+def registrar(m):
+    ms = leer()
+    if any(x["id"] == m["id"] for x in ms):
+        raise Error(f"ya hay un mundo '{m['id']}'")
+    escribir(ms + [m])
+
+
+def actualizar(m):
+    escribir([m if x["id"] == m["id"] else x for x in leer()])
+
+
+# --- respaldo y volver al de ayer (L1-38) ---
+
+def respaldar(m, log=print):
+    """Antes de cambiar los mods: la lista vigente y una copia del mundo. Con el server prendido la copia del mundo se
+    hace igual (el server guarda solo cada 5 min) y queda marcada 'en caliente'."""
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    dst = os.path.join(RESPALDOS, m["id"], stamp)
+    os.makedirs(dst, exist_ok=True)
+    if os.path.exists(lista_de(m["id"])):
+        shutil.copy2(lista_de(m["id"]), os.path.join(dst, "lista.json"))
+    nivel = os.path.join(carpeta(m), m["nivel"])
+    if os.path.isdir(nivel):
+        shutil.copytree(nivel, os.path.join(dst, "mundo"))
+    caliente = escucha(m["puerto"])
+    json.dump({"mundo": m["id"], "fecha": stamp, "en_caliente": caliente}, open(os.path.join(dst, "respaldo.json"), "w"))
+    log(f"respaldo de {m['nombre']}: {dst}" + (" (server prendido: en caliente)" if caliente else ""))
+    return dst
+
+
+def respaldos(mid):
+    d = os.path.join(RESPALDOS, mid)
+    return sorted(os.path.join(d, x) for x in os.listdir(d)) if os.path.isdir(d) else []
+
+
+def volver(mid, log=print):
+    """Deja la lista y el mundo como estaban antes del ultimo cambio de mods. Lo de ahora se aparta, no se borra.
+    Con el server prendido no se hace: el server pisaria el mundo devuelto al guardar."""
+    m = uno(mid)
+    if escucha(m["puerto"]):
+        raise Error(f"el server de {m['nombre']} esta prendido (:{m['puerto']}): apagarlo antes de volver al de ayer")
+    rs = [r for r in respaldos(mid) if os.path.exists(os.path.join(r, "lista.json"))]
+    if not rs:
+        raise Error(f"{m['nombre']} no tiene respaldos")
+    r = rs[-1]
+    aparte = os.path.join(APARTADOS, f"{mid}-antes-de-volver-{time.strftime('%Y%m%d-%H%M%S')}")
+    os.makedirs(aparte, exist_ok=True)
+    if os.path.exists(lista_de(mid)):
+        shutil.move(lista_de(mid), os.path.join(aparte, "lista.json"))
+    shutil.copy2(os.path.join(r, "lista.json"), lista_de(mid))
+    for f in m.get("legado", []):
+        shutil.copy2(lista_de(mid), os.path.join(PUBLICADO, f))
+    nivel = os.path.join(carpeta(m), m["nivel"])
+    if os.path.isdir(os.path.join(r, "mundo")):
+        if os.path.isdir(nivel):
+            shutil.move(nivel, os.path.join(aparte, "mundo"))
+        shutil.copytree(os.path.join(r, "mundo"), nivel)
+    os.replace(r, os.path.join(aparte, "respaldo-usado"))   # el respaldo usado sale de la pila: el siguiente es el anterior
+    log(f"{m['nombre']} volvio al respaldo {os.path.basename(r)}; lo de antes quedo en {aparte}")
+    return aparte
+
+
+def apartar(mid, log=print):
+    """Saca un mundo del registro sin borrar nada: carpeta, lista y respaldos van a apartados\\."""
+    ms = leer()
+    m = uno(mid, ms)
+    if escucha(m["puerto"]):
+        raise Error(f"el server de {m['nombre']} esta prendido: apagarlo antes de apartarlo")
+    aparte = os.path.join(APARTADOS, f"{mid}-{time.strftime('%Y%m%d-%H%M%S')}")
+    os.makedirs(aparte)
+    for src in (carpeta(m) if not os.path.isabs(m["carpeta"]) else None, lista_de(mid), os.path.join(RESPALDOS, mid)):
+        if src and os.path.exists(src):
+            shutil.move(src, os.path.join(aparte, os.path.basename(src)))
+    json.dump(m, open(os.path.join(aparte, "entrada.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    escribir([x for x in ms if x["id"] != mid])
+    log(f"{m['nombre']} apartado en {aparte}")
+    return aparte
+
+
+# --- memoria y servers (L1-52) ---
+
+def libre_gb():
+    class M(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong), ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    m = M(); m.dwLength = ctypes.sizeof(M)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ullAvailPhys / 2**30
+
+
+def aviso_memoria(m, libre=None):
+    """L1-52: '' si entra; el aviso si la memoria libre queda debajo de la del server mas MARGEN_GB."""
+    libre = libre_gb() if libre is None else libre
+    falta = m["ram_gb"] + MARGEN_GB
+    if libre < falta:
+        return (f"no entra: el server de {m['nombre']} pide {m['ram_gb']} GB y quedan {libre:.1f} GB libres "
+                f"(hacen falta {falta} GB con el margen de {MARGEN_GB} GB): apaga otro server o cerra programas")
+    return ""
+
+
+_procesos = {}   # id -> Popen de los servers que prendio este proceso (se apagan escribiendo stop)
+
+
+def jugadores(m):
+    """Quienes estan adentro segun logs/latest.log del server (sin RCON): joined menos left."""
+    log = os.path.join(carpeta(m), "logs", "latest.log")
+    adentro = []
+    try:
+        for l in open(log, encoding="utf-8", errors="replace"):
+            j = re.search(r"\]: (\S+) joined the game", l) or re.search(r"\]: (\S+) left the game", l)
+            if j:
+                (adentro.append if "joined" in l else (lambda n: n in adentro and adentro.remove(n)))(j.group(1))
+    except OSError:
+        pass
+    return adentro
+
+
+def estado():
+    """/api/mundos: el registro mas si cada server esta prendido y quien juega."""
+    out = []
+    for m in leer():
+        prendido = escucha(m["puerto"])
+        out.append(dict(m, prendido=prendido, jugadores=jugadores(m) if prendido else [],
+                        lista=os.path.exists(lista_de(m["id"])), respaldos=len(respaldos(m["id"]))))
+    return {"mundos": out, "libre_gb": round(libre_gb(), 1), "margen_gb": MARGEN_GB}
+
+
+def prender(mid, log=print, libre=None, forzar=False, esperar=True):
+    """Pone al dia el server del mundo (los vivos) y lo prende sin ventana; avisa y no prende si no entra en memoria."""
+    import armar as A
+    m = uno(mid)
+    if escucha(m["puerto"]):
+        return {"ok": True, "motivo": "ya estaba prendido"}
+    aviso = aviso_memoria(m, libre)
+    if aviso and not forzar:
+        log(f"AVISO: {aviso}")
+        return {"ok": False, "motivo": aviso}
+    d = carpeta(m)
+    if m["estado"] == "vivo":
+        A.sincronizar_server(log, mundo=mid)
+        cmd, cwd = A.comando_server(), d
+    else:   # los congelados se prenden con lo suyo, sin tocarles los mods
+        bat = next((os.path.join(d, b) for b in ("start.bat", "iniciar-server.bat", "run.bat") if os.path.exists(os.path.join(d, b))), None)
+        if not bat:
+            return {"ok": False, "motivo": f"{m['nombre']} no tiene start.bat en {d}"}
+        cmd, cwd = ["cmd", "/c", bat], d
+    salida = open(os.path.join(d, "server-prendido-por-la-casa.log"), "w", encoding="utf-8")
+    p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=salida, stderr=subprocess.STDOUT, text=True,
+                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    _procesos[mid] = p
+    log(f"prendiendo {m['nombre']} en :{m['puerto']}")
+    if not esperar:
+        return {"ok": True, "motivo": ""}
+    t0 = time.time()
+    while time.time() - t0 < 300 and p.poll() is None:
+        if escucha(m["puerto"]):
+            log(f"{m['nombre']} escuchando en :{m['puerto']} ({time.time() - t0:.0f} s)")
+            return {"ok": True, "motivo": "", "segundos": time.time() - t0}
+        time.sleep(2)
+    return {"ok": False, "motivo": f"{m['nombre']} no escucho en :{m['puerto']} (mirar {salida.name})"}
+
+
+def _pid_del_puerto(puerto):
+    r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                        f"(Get-NetTCPConnection -LocalPort {puerto} -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess"],
+                       capture_output=True, text=True, errors="replace")
+    return int(r.stdout.strip()) if r.stdout.strip().isdigit() else None
+
+
+def apagar(mid, log=print, tope=120):
+    """stop por la entrada del server (los que prendio la Casa) o escrito en su consola (los prendidos con su .bat)."""
+    m = uno(mid)
+    if not escucha(m["puerto"]):
+        return {"ok": True, "motivo": "ya estaba apagado"}
+    p = _procesos.get(mid)
+    if p and p.poll() is None:
+        p.stdin.write("stop\n"); p.stdin.flush()
+    else:
+        pid = _pid_del_puerto(m["puerto"])
+        if not pid:
+            return {"ok": False, "motivo": f"no encuentro el proceso que escucha en :{m['puerto']}"}
+        script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "escribir-en-consola.ps1")
+        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid)],
+                       capture_output=True, text=True, errors="replace")
+    t0 = time.time()
+    while time.time() - t0 < tope:
+        if not escucha(m["puerto"]) and (not p or p.poll() is not None):
+            log(f"{m['nombre']} apagado ({time.time() - t0:.0f} s)")
+            _procesos.pop(mid, None)
+            return {"ok": True, "motivo": ""}
+        time.sleep(2)
+    return {"ok": False, "motivo": f"{m['nombre']} no se apago en {tope} s (no se mata: ver herramientas/jvm/LEEME.md)"}
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("--migrar", action="store_true")
+    a.add_argument("--prender"); a.add_argument("--apagar"); a.add_argument("--volver")
+    o = a.parse_args()
+    try:
+        if o.migrar:
+            migrar(); sys.exit(0)
+        if o.prender:
+            r = prender(o.prender)
+            if r["ok"] and _procesos.get(o.prender):   # desde la consola: queda prendido hasta escribir stop aca
+                print("prendido: escribir 'stop' para apagarlo")
+                p = _procesos[o.prender]
+                for l in sys.stdin:
+                    p.stdin.write(l); p.stdin.flush()
+                    if l.strip() == "stop":
+                        break
+                p.wait()
+            sys.exit(0 if r["ok"] else 1)
+        if o.apagar:
+            sys.exit(0 if apagar(o.apagar)["ok"] else 1)
+        if o.volver:
+            volver(o.volver); sys.exit(0)
+        for m in estado()["mundos"]:
+            print(f"{m['id']:12} {m['estado']:9} :{m['puerto']}  {'PRENDIDO' if m['prendido'] else 'apagado':8} {m['nombre']}")
+    except Error as e:
+        print(f"ERROR: {e}"); sys.exit(1)

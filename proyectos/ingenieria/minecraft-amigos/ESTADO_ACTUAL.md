@@ -1,6 +1,31 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30 (noche, S1 cerrada)
+**Última actualización:** 2026-11-30 (noche, S2 cerrada)
+
+**Fase 3, sesión S2 — mundos y servers: CERRADA EN VERDE.** Un server por mundo con su registro, crear un mundo por la
+API y entrar, cambiar uno sin tocar los otros, respaldo y «volver al de ayer», aviso de memoria
+(`python tienda/probar_tienda.py --mundos`: «12 de 12 casos bien»; log `MinecraftServer\tienda\probar-mundos-2026-11-30-b.log`;
+lo publicado de Fran igual: `lista.json`/`combo-todo.json` `a8870d8a…`, `combo-granja-bichos.json` `1645e500…`, antes y
+después; ningún java ni Prism quedó abierto):
+
+| Caso | Resultado medido |
+|---|---|
+| S10 publicar un mundo pisando la lista de otro (L1-49) | rojo: el control nombra `mundo-conejito.json` |
+| S11 prender con 1 GB libre (L1-52) | rojo: «no entra: … pide 8 GB y quedan 1.0 GB libres (hacen falta 10 GB)», no prende ni toca el server |
+| S12 volver al de ayer con el server prendido (L1-38) | rojo: 409 «está prendido: apagarlo antes» |
+| C5 crear «Prueba S2» (combo liviana) por `POST /api/armar` (L1-51) | publicado en 104 s, `:25571`, `server-prueba-s2`, una sola prueba de server, los otros intactos |
+| C6m prenderlo por la API y entrar | escuchando en 24 s; la prueba de cliente abrió directo al server y **fran entró** a los 55 s; apagado en 3 s |
+| C7 sumarle la carta Brújula (L1-49, L1-38) | 97 s, una sola prueba de server, otros mundos sin cambio, 1 respaldo |
+| C8 volver al de ayer | la lista quedó con el SHA-1 de antes del cambio |
+| C9 `/pack/mundo-conejito.json` contra la instancia Conejito (L1-50) | 98 esperados, 98 en la instancia, 0 diferencias |
+
+Migración: `MinecraftServer\tienda\mundos.json` con Apretundo (:25568) y Mundo conejito (:25570) vivos; Vegeta (:25566),
+Better MC 5 (:25567) y La juntada (:25565) congelados. `mundo-apretundo.json` y `mundo-conejito.json` nacieron con el
+mismo SHA-1 que sus combos. **Hasta la S3**, publicar un mundo escribe también sus archivos `legado` (Apretundo:
+`lista.json`, `combo-todo.json`; conejito: `combo-granja-bichos.json`): Minecraft.exe, los `.bat` y las instancias de
+hoy siguen andando sin cambios. El primer C9 dio rojo con 0 diferencias: el verificador exige además que el comando
+previo de la instancia apunte a ese pack, y Conejito apunta al legado (caso mal planteado, corregido para medir los
+mods). Detalle de archivos, puertos y endpoints: `docs/14-mapa.md` §1-§3. Sigue S3: `HANDOFF.md`.
 
 **Fase 3, sesión S1 — el motor: CERRADA EN VERDE.** Las cuatro barreras frenan cada una por su motivo y los dos
 mundos de Fran se publican con las dos pruebas dentro del tope (`python tienda/probar_tienda.py --barreras`: «8 de 8

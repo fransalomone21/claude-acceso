@@ -1,9 +1,45 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-11-29 · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
+**Escrito el:** 2026-11-30 (S2) · **Fase al cerrar:** 2 (el pack nuevo y la tienda), abierta: tienda construida
 y probada con sus 86 mods; falta la validación con Fran y Kevin.
 
-## Lo último (2026-11-30, noche): S1 cerrada en verde — sigue S2
+## Lo último (2026-11-30, noche): S2 cerrada en verde — sigue S3
+
+S2 (mundos y servers) terminada: `probar_tienda.py --mundos` 12 de 12 (crear por la API y entrar, cambiar uno sin
+tocar los otros, respaldo y volver, aviso de memoria); evidencia en `ESTADO_ACTUAL.md` arriba. Lo publicado de Fran
+quedó igual (SHA-1). Piezas nuevas (todas en `docs/14-mapa.md`): `tienda/mundos.py`, `MinecraftServer\tienda\mundos.json`,
+`publicado\mundo-<id>.json`, `respaldos\`, `apartados\`; en `armar.py`: `armar(mundo=, nuevo=)`, `publicar(mundo=)`,
+`sincronizar_server(mundo=)`, `--mundo`/`--nuevo`; en `tienda.py`: `/api/mundos`, `POST /api/server/<id>/prender|apagar`,
+`POST /api/mundos/<id>/volver`; en `cliente.py`: `probar(server=, entro=)` (entrar a un server).
+
+Retome de S3:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno -Sistema juegos-pc (S3 toca las dos maquinas); leer lo que pida.
+Leer: docs/14-mapa.md entero (§2 es el contrato que usa el programa: mundos.json, /api/mundos, /pack/mundo-<id>.json,
+prender/apagar, volver, /api/armar), docs/13-concepto-sistema.md §1-§2 y §6 idea 6 (RAM en tres opciones),
+docs/10-requisitos.md L1-26, L1-27, L1-30, L1-31, L1-35, L1-36 con su rationale, tienda/lanzador/Lanzador.cs entero y
+tienda/sincronizar.ps1. NO releer mundos.py/armar.py: estan en verde (python tienda/probar_tienda.py --mundos).
+Fase: 3 (NASA Phase C). S3 -- Minecraft.exe FUNCIONAL (la estetica despues, en otra sesion):
+ 1. Jugar: la lista de mundos sale de GET /api/mundos (no mas mundos fijos en Lanzador.cs); quien juega y RAM en tres
+    opciones (Liviano/Normal/A fondo); Jugar = POST /api/server/<id>/prender (si responde 409, mostrar el aviso de
+    memoria) + poner al dia la instancia del mundo contra /pack/mundo-<id>.json (lo de sincronizar.ps1, adentro del
+    programa) + abrir Prism directo al server. L1-26 (15 s sin cambios), L1-50 (solo los mods de ese mundo).
+ 2. Avanzado plegado (L1-31): crear mundo (POST /api/armar {nuevo}), volver al de ayer, apagar servers.
+ 3. Autoactualizacion (L1-36): /api/programa y /programa/Minecraft.exe en tienda.py.
+ 4. Un acceso por maquina (L1-35) en note y PC; recien ahi se vacia 'legado' de mundos.json (Apretundo y conejito) y
+    las instancias pasan a leer mundo-<id>.json (comando-previo.ps1 -Pack .../mundo-<id>.json).
+ 5. Instancia de un mundo nuevo: hoy 'instancia' es null para los creados; el programa la crea (crear-instancia.ps1).
+Cierra con: Male entra desde la PC con un doble clic (captura de Fran) -- fila S3 del mapa.
+Motor: Opus, esfuerzo alto, sin fan-out. TOPE DE FRAN: semanal <= 80 %; al 75 %, commit + push + retome aca y cortar;
+al 50 % de contexto, retome y cortar. Lo publicado de Fran (Apretundo, Mundo conejito) queda igual: SHA-1 antes y despues.
+```
+
+Pendientes que deja S2 (no bloquean S3): los respaldos no se podan (crecen con cada cambio; los mundos de hoy pesan
+13-17 MB); el respaldo con el server prendido se hace «en caliente» (marcado en `respaldo.json`); `/pack/archivos/` sirve
+sólo los jars que no están en Modrinth (la biblioteca entera es S5).
+
+## Antes (2026-11-30, noche): S1 cerrada en verde — sigue S2
 
 S1 (el motor) terminada: `probar_tienda.py --barreras` 8 de 8; Apretundo publicado con las dos pruebas en 227 s;
 catálogo en 12,5 s. Evidencia en `ESTADO_ACTUAL.md` arriba. Lo publicado de Fran quedó igual (SHA-1 antes y después).

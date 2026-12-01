@@ -17,6 +17,7 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | `abrir-tienda.bat` | abre `tienda.py` (página + pack en `:8765`) y el navegador | L0-02, L1-07..09 |
 | `tienda.py` | la página, `/api/catalogo`, `/api/armar` (POST), `/api/estado`, `/pack/...` | L1-02 |
 | `armar.py` | resolver (núcleo + cartas + dependencias), castigos, cache con SHA-1, server de prueba, publicar; `--server` pone al día el server de la tienda | L1-05, L1-06, L1-10 |
+| `mundos.py` (S2) | el registro `MinecraftServer\tienda\mundos.json`: un server por mundo, crear, respaldar y volver al de ayer, apartar, prender y apagar con aviso de memoria; `python mundos.py` los lista (detalle y API: `docs/14-mapa.md` §2) | L1-38, L1-49..L1-52 |
 | `perfil.py` | las dos versiones: Minecraft, cargador, puertos, carpetas y nombre de la instancia | L1-01, L1-20 |
 | `catalogar.py` + `modrinth.py` | arma `catalogo.json` desde la base (1.21.1: la instancia Better MC 5; 1.21.4: «Nuevo 1.21.4»), por SHA-1, y los extras de `curado.json`; una dependencia de la base sin versión suelta queda en `deps_adentro` (viene dentro del mod) | L0-03 |
 | `datos/curado.json` (y `datos-1.21.4/curado.json`) | cartas en castellano, familias, núcleo, combinaciones, lista de castigos, `deps_faltan` (dependencias que el mod pide al arrancar y Modrinth no declara) y `lado_forzado` (un mod que Modrinth marca de un solo lado y otro lo pide en los dos: Fusion, para Rechiseled) — lo único que se edita a mano | L1-06, L1-07, L1-08, L1-09 |

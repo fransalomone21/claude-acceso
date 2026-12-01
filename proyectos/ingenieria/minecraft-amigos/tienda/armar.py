@@ -275,7 +275,7 @@ def lado_por_jar(es, log):
                     log(f"al cliente tambien: {d['archivo']} (lo pide {e['archivo']})")
 
 
-def preparar_server(dir_, es, puerto, nivel, log):
+def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8):
     """Deja un server (NeoForge o Fabric, segun la version) en dir_ con exactamente los mods de lado server/both."""
     os.makedirs(dir_, exist_ok=True)
     if CARGADOR == "neoforge":   # las librerias del NeoForge de la tienda, por union (no se copian)
@@ -298,7 +298,7 @@ def preparar_server(dir_, es, puerto, nivel, log):
         if not (os.path.exists(dst) and sha1(dst) == e["sha1"]):
             shutil.copy2(os.path.join(CACHE, a), dst)
     open(os.path.join(dir_, "eula.txt"), "w").write("eula=true\n")
-    open(os.path.join(dir_, "user_jvm_args.txt"), "w").write("-Xms2G\n-Xmx8G\n")
+    open(os.path.join(dir_, "user_jvm_args.txt"), "w").write(f"-Xms2G\n-Xmx{ram_gb}G\n")
     props = os.path.join(dir_, "server.properties")
     lineas = open(props, encoding="utf-8").read().splitlines() if os.path.exists(props) else []
     pon = {"server-port": str(puerto), "level-name": nivel, "online-mode": "false", "motd": f"Tienda - {nivel}",
@@ -421,9 +421,14 @@ def probar(es, log, tope=TOPE_PRUEBA_S, tick=True, datapack=None):
     return False, motivo
 
 
-def publicar(nombre, combo, es, log, shader_defecto=None):
+_SABOTAJE_TOCAR = None   # SOLO probar_tienda.py (L1-49): un archivo de otro mundo que publicar pisa a proposito
+
+
+def publicar(nombre, combo, es, log, shader_defecto=None, mundo=None):
     """Escribe lista.json de forma atomica. El server de la tienda se pone al dia al prenderlo (sincronizar_server),
-    asi publicar con el server andando no le saca los mods de abajo."""
+    asi publicar con el server andando no le saca los mods de abajo.
+    Con mundo (S2, L1-49): escribe SOLO publicado\\mundo-<id>.json y los archivos 'legado' de ese mundo (lista.json y
+    combo-todo.json para Apretundo, combo-granja-bichos.json para conejito); lo de los demas mundos no se toca."""
     os.makedirs(os.path.join(PUBLICADO, "archivos"), exist_ok=True)
     for e in es:
         if e["url"].startswith("archivos/"):
@@ -434,12 +439,18 @@ def publicar(nombre, combo, es, log, shader_defecto=None):
         doc["neoforge"] = NEOFORGE   # lo que leia la version de antes
     if shader_defecto:   # el shader que la instancia prende la primera vez (sincronizar.ps1)
         doc["shader_defecto"] = shader_defecto
-    tmp = os.path.join(PUBLICADO, "lista.json.tmp")
-    json.dump(doc, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    os.replace(tmp, os.path.join(PUBLICADO, "lista.json"))
-    if combo:   # copia ya probada de cada combinacion: --activar vuelve a ella sin re-probar
-        shutil.copy2(os.path.join(PUBLICADO, "lista.json"), os.path.join(PUBLICADO, f"combo-{combo}.json"))
-    log(f"publicado: {nombre}, {len(es)} mods (el server toma el cambio la proxima vez que se prenda)")
+    if mundo:
+        doc["mundo"] = mundo["id"]
+        destinos = [f"mundo-{mundo['id']}.json"] + list(mundo.get("legado", []))
+        if _SABOTAJE_TOCAR:
+            destinos.append(_SABOTAJE_TOCAR)
+    else:
+        destinos = ["lista.json"] + ([f"combo-{combo}.json"] if combo else [])   # combo-<id>: --activar sin re-probar
+    tmp = os.path.join(PUBLICADO, "publicar.json.tmp")
+    for d in destinos:
+        json.dump(doc, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        os.replace(tmp, os.path.join(PUBLICADO, d))
+    log(f"publicado: {nombre}, {len(es)} mods en {', '.join(destinos)} (el server toma el cambio la proxima vez que se prenda)")
 
 
 def activar(combo, log=print):
@@ -454,13 +465,24 @@ def activar(combo, log=print):
 
 
 # Combinaciones con server propio (Fran, 2026-11-30: Mundo conejito): carpeta y puerto; leen combo-<id>.json, asi
-# publicar otra cosa en la tienda no las cambia
+# publicar otra cosa en la tienda no las cambia. Desde S2 los mundos viven en mundos.json (mundos.py); esto queda para
+# iniciar-server-conejito.bat hasta que la S3 lo reemplace por el programa.
 PROPIOS = {"granja-bichos": ("server-conejito", 25570)}
 
 
-def sincronizar_server(log=print, propio=None):
+def sincronizar_server(log=print, propio=None, mundo=None):
     """Lo corre iniciar-server-tienda.bat antes de prender el server: lo deja igual a lo publicado, un mundo por combo.
-    Con propio=<combo> pone al dia el server propio de esa combinacion (iniciar-server-conejito.bat)."""
+    Con propio=<combo> pone al dia el server propio de esa combinacion (iniciar-server-conejito.bat).
+    Con mundo=<id> (S2): la carpeta, el puerto, el nivel y la memoria salen de mundos.json y la lista de mundo-<id>.json."""
+    if mundo:
+        import mundos as M
+        m = M.uno(mundo)
+        d = json.load(open(M.lista_de(mundo), encoding="utf-8"))
+        for e in d["mods"]:
+            al_cache(e, log)
+        preparar_server(M.carpeta(m), d["mods"], m["puerto"], m["nivel"], log, m.get("ram_gb", 8))
+        log(f"server de {m['nombre']}: '{d['nombre']}' ({d['publicado']}), mundo {m['nivel']}, :{m['puerto']}")
+        return
     d = json.load(open(os.path.join(PUBLICADO, f"combo-{propio}.json" if propio else "lista.json"), encoding="utf-8"))
     for e in d["mods"]:
         al_cache(e, log)
@@ -494,8 +516,12 @@ def preparar_fabric(origen=None, log=print):
 
 
 def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False,
-          saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None, cliente=True, tick=True, datapack=None, saltear_jars=False):
+          saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None, cliente=True, tick=True, datapack=None, saltear_jars=False,
+          mundo=None, nuevo=None):
     """Todo el camino. Devuelve dict con ok, motivo, segundos.
+    mundo=<id> (S2, L1-49): arma y prueba SOLO ese mundo (su combo y sus cartas, o las cartas nuevas que se den),
+    respalda antes de publicar (L1-38) y publica en su mundo-<id>.json. nuevo={'nombre', 'combo', 'ram_gb'?} (L1-51):
+    un mundo nuevo con carpeta y puerto propios; se registra en mundos.json solo si las pruebas pasan.
     SOLO para los sabotajes: saltear_dep (saca una dependencia), saltear_choques (salta la barrera 2 para llegar a la
     1 o al cliente), sin_curado_deps (ignora deps_faltan: la barrera 1 tiene que encontrarlas sola), sin_proveedor
     (modIds que se hacen no hallables), hasta='jars' (corta despues de las barreras 1 y 2, sin servers)."""
@@ -503,8 +529,28 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
     cat, cur = cargar()
     if sin_curado_deps:
         cur = dict(cur, deps_faltan={})
-    elegidas = cartas_de(cur, cartas, combo)
     fin = lambda ok, motivo="", **k: dict(ok=ok, motivo=motivo, segundos=time.time() - t0, **k)
+    m_obj = None
+    if nuevo or mundo:
+        import mundos as M
+        try:
+            if nuevo:
+                m_obj = M.nuevo(nuevo["nombre"], nuevo.get("combo") or combo, M.leer(), nuevo.get("ram_gb", 8), nuevo.get("concepto", ""))
+                combo = m_obj["combo"]
+            else:
+                m_obj = M.uno(mundo)
+                if m_obj["estado"] != "vivo":
+                    return fin(False, f"{m_obj['nombre']} esta congelado: se juega como esta, no recibe mods (R-05)")
+                if not cartas and not combo:
+                    cartas = m_obj.get("cartas", [])
+                combo = combo or m_obj.get("combo")
+        except M.Error as e:
+            log(f"BLOQUEADO: {e}")
+            return fin(False, str(e))
+        if combo and not any(x["id"] == combo for x in cur["combos"]):
+            return fin(False, f"no existe el combo '{combo}'")
+        log(f"mundo {m_obj['nombre']} ({m_obj['id']}, :{m_obj['puerto']}): {'nuevo' if nuevo else 'cambio de mods'}, solo este mundo")
+    elegidas = cartas_de(cur, cartas, combo)
     sumados = []
     for _vuelta in range(6):   # la barrera 1 puede sumar dependencias que el jar pide y Modrinth no declara
         try:
@@ -558,10 +604,18 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
         return fin(False, " | ".join(malos))
     log(f"pruebas de server y de cliente: bien, {time.time() - t0:.0f} s desde la confirmacion")
     sh = next((x.get("shader") for x in cur["combos"] if x["id"] == combo), None) if combo else None
-    publicar(nombre or n, combo, es, log, cat["versiones"][sh]["archivo"] if sh in cat["versiones"] else None)
+    shader = cat["versiones"][sh]["archivo"] if sh in cat["versiones"] else None
+    if m_obj:
+        if not nuevo:
+            M.respaldar(m_obj, log)   # L1-38: la lista y el mundo de antes, para volver al de ayer
+        m_obj = dict(m_obj, combo=combo, cartas=list(cartas))
+        publicar(nombre or m_obj["nombre"], combo, es, log, shader, mundo=m_obj)
+        (M.registrar if nuevo else M.actualizar)(m_obj)
+    else:
+        publicar(nombre or n, combo, es, log, shader)
     s = time.time() - t0
     log(f"listo en {s:.0f} s")
-    return {"ok": True, "motivo": "", "segundos": s}
+    return {"ok": True, "motivo": "", "segundos": s, "mundo": m_obj["id"] if m_obj else None}
 
 
 if __name__ == "__main__":
@@ -576,7 +630,15 @@ if __name__ == "__main__":
     a.add_argument("--preparar-fabric", metavar="SERVER_FABRIC", nargs="?", const="",
                    help="1.21.4: baja el lanzador de Fabric; si se da un server Fabric que anda, copia lo que ya bajo de Mojang")
     a.add_argument("--propio", choices=sorted(PROPIOS), help="con --server: el server propio de esa combinacion")
+    a.add_argument("--mundo", help="S2: armar y publicar solo ese mundo de mundos.json; con --server, poner al dia su server")
+    a.add_argument("--nuevo", metavar="NOMBRE", help="S2: crear un mundo nuevo con --combo (carpeta y puerto propios)")
     o = a.parse_args()
+    if o.server and o.mundo:
+        sincronizar_server(mundo=o.mundo); sys.exit(0)
+    if o.mundo or o.nuevo:
+        r = armar([c for c in o.cartas.split(",") if c], o.combo, o.nombre, mundo=o.mundo,
+                  nuevo={"nombre": o.nuevo, "combo": o.combo} if o.nuevo else None)
+        sys.exit(0 if r["ok"] else 1)
     if o.preparar_fabric is not None:
         preparar_fabric(o.preparar_fabric or None); sys.exit(0)
     if o.activar:

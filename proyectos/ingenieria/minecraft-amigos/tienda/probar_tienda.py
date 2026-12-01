@@ -19,11 +19,22 @@ Casos:
   S9  un datapack que recorre 2434 entidades 200 veces por tick (Deeper Dark sin el freno): frena el tick  (L1-37)
   C3  control: Apretundo (combo todo) se publica con las dos pruebas, cronometrado                         (L1-02: 360 s)
   C4  control: Mundo conejito (granja-bichos) se publica con las dos pruebas                               (L1-02)
+  -- mundos y servers (S2 de Minecraft Casa, 2026-11-30): python probar_tienda.py --mundos (~10 min) --
+  S10 publicar un mundo pisando la lista de otro: el control de los otros mundos da ROJO nombrandolo      (L1-49)
+  S11 prender un server con la memoria libre debajo de lo que pide + 2 GB: avisa y no prende            (L1-52)
+  C5  crear un mundo nuevo por la API (combo liviana): carpeta y puerto propios, los otros intactos       (L1-51)
+  C6m prenderlo por la API y entrar con la prueba de cliente (fran aparece en el server)                  (L1-51)
+  S12 volver al de ayer con el server prendido: se niega                                                  (L1-38)
+  C7  cambiarle un mod por la API: una sola prueba de server, los otros mundos intactos, respaldo hecho  (L1-49, L1-38)
+  C8  volver al de ayer: la lista queda igual (SHA-1) a la de antes del cambio                            (L1-38)
+  C9  la lista de conejito sirve tal cual a su instancia de Prism (verificar-instancia en verde)          (L1-50)
+  Al final el mundo de prueba se aparta (no se borra) y mundos.json vuelve a como estaba.
   Solo los nuevos: python probar_tienda.py --barreras ; solo los de la tienda: --tienda
 """
-import hashlib, json, os, shutil, subprocess, sys, tempfile
+import hashlib, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 
 import armar as A
+import mundos as M
 from perfil import P, VERSION
 
 TIENDA = os.path.dirname(os.path.abspath(__file__))
@@ -66,6 +77,7 @@ def main():
     habia = os.path.isdir(A.PUBLICADO)   # la 1.21.4 puede no tener nada publicado todavia: se devuelve igual, vacia
     if habia:
         shutil.copytree(A.PUBLICADO, os.path.join(copia, "p"))
+    registro = open(M.REGISTRO, "rb").read() if os.path.exists(M.REGISTRO) else None
     servidor = None
     if not pack_prendido():
         servidor = subprocess.Popen([sys.executable, os.path.join(TIENDA, "tienda.py")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -80,7 +92,9 @@ def main():
         if habia:
             shutil.copytree(os.path.join(copia, "p"), A.PUBLICADO)
         shutil.rmtree(copia, ignore_errors=True)
-        print(f"lo publicado volvio a como estaba: {huella()}")
+        if registro is not None:
+            open(M.REGISTRO, "wb").write(registro)
+        print(f"lo publicado volvio a como estaba: {huella()}; mundos.json {hashlib.sha1(registro).hexdigest()[:12] if registro else 'no habia'}")
         if servidor:
             servidor.kill()
 
@@ -159,7 +173,144 @@ def barreras():
              f"{r['segundos']:.0f} s ({req}); " + " | ".join(lineas) + (f"; motivo: {r['motivo'][:200]!r}" if not r["ok"] else ""))
 
 
+def huellas_publicado(salvo=()):
+    """SHA-1 de cada lista publicada (lista.json, combo-*, mundo-*), salvo las del mundo que se toca."""
+    return {f: hashlib.sha1(open(os.path.join(A.PUBLICADO, f), "rb").read()).hexdigest()
+            for f in sorted(os.listdir(A.PUBLICADO)) if f.endswith(".json") and f not in salvo}
+
+
+def distintos(antes, despues):
+    return sorted(f for f in set(antes) | set(despues) if antes.get(f) != despues.get(f))
+
+
+def api(ruta, cuerpo=None, tope=600):
+    url = f"http://127.0.0.1:{P['puerto_web']}{ruta}"
+    req = urllib.request.Request(url, data=json.dumps(cuerpo).encode() if cuerpo is not None else None,
+                                 headers={"Content-Type": "application/json"}, method="POST" if cuerpo is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=tope) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read() or b"{}")
+
+
+def armar_por_api(pedido, tope=600):
+    """POST /api/armar y espera /api/estado; devuelve (resultado, log)."""
+    code, _ = api("/api/armar", pedido)
+    if code != 202:
+        return {"ok": False, "motivo": f"/api/armar respondio {code}"}, []
+    t0 = time.time()
+    while time.time() - t0 < tope:
+        time.sleep(3)
+        _, e = api("/api/estado")
+        if e.get("resultado") is not None and not e.get("ocupado"):
+            return e["resultado"], e["log"]
+    return {"ok": False, "motivo": f"el armado no termino en {tope} s"}, []
+
+
+def mundos_casos():
+    """S10-S12, C5-C9: un server por mundo, crear, entrar, cambiar sin tocar los otros, respaldo y volver."""
+    import cliente as C
+    code, est = api("/api/mundos")
+    if code != 200:   # una tienda.py vieja prendida no tiene la API: se dice, no se simula
+        caso("C5 /api/mundos responde", False, f"respondio {code}: hay una tienda.py vieja en :{P['puerto_web']}? cerrarla")
+        return
+    base = huellas_publicado()
+
+    # S10: publicar el mundo de prueba con el sabotaje que pisa la lista de conejito -> el control lo nombra
+    falso = M.nuevo("Sabotaje S10", "liviana", M.leer())
+    es = json.load(open(M.lista_de("conejito"), encoding="utf-8"))["mods"][:3]
+    guardado = open(M.lista_de("conejito"), "rb").read()
+    A._SABOTAJE_TOCAR = "mundo-conejito.json"
+    try:
+        A.publicar("sabotaje", "liviana", es, lambda m: None, mundo=falso)
+    finally:
+        A._SABOTAJE_TOCAR = None
+    d = distintos(base, huellas_publicado(salvo=(f"mundo-{falso['id']}.json",)))
+    caso("S10 publicar pisando otro mundo: el control lo nombra (L1-49)", d == ["mundo-conejito.json"], f"distintos: {d}")
+    open(M.lista_de("conejito"), "wb").write(guardado)
+    os.remove(M.lista_de(falso["id"]))
+    caso("S10b deshecho: los otros mundos volvieron", not distintos(base, huellas_publicado()), "huellas comparadas")
+
+    # S11: memoria insuficiente (libre falsa de 1 GB): avisa y no prende ni toca el server
+    mods_antes = sorted(os.listdir(os.path.join(M.carpeta(M.uno("conejito")), "mods")))
+    log = []
+    r = M.prender("conejito", log.append, libre=1.0)
+    caso("S11 sin memoria: avisa y no prende (L1-52)",
+         not r["ok"] and "no entra" in r["motivo"] and not M.escucha(25570)
+         and sorted(os.listdir(os.path.join(M.carpeta(M.uno("conejito")), "mods"))) == mods_antes,
+         f"motivo: {r['motivo'][:120]!r}; escucha :25570: {M.escucha(25570)}")
+
+    # C5: crear un mundo nuevo por la API
+    r, log = armar_por_api({"nuevo": True, "nombre": "Prueba S2", "combo": "liviana", "ram_gb": 4})
+    mid = r.get("mundo")
+    m = M.uno(mid) if mid else None
+    pruebas = [l for l in log if "server de prueba: arranco" in l]
+    d = distintos(base, huellas_publicado(salvo=(f"mundo-{mid}.json",)))
+    caso("C5 mundo nuevo por la API (L1-51)",
+         r["ok"] and m and m["puerto"] not in (25565, 25566, 25567, 25568, 25570) and os.path.exists(M.lista_de(mid))
+         and len(pruebas) == 1 and not d,
+         f"{mid} :{m and m['puerto']} carpeta {m and m['carpeta']}; {r.get('segundos', 0):.0f} s; pruebas de server: {len(pruebas)}; "
+         f"otros cambiados: {d}; motivo: {r.get('motivo', '')[:120]!r}")
+    if not m:
+        return
+
+    try:
+        # C6m: prenderlo por la API y entrar
+        code, rp = api(f"/api/server/{mid}/prender", {})
+        caso("C6m prender por la API", code == 200 and rp["ok"] and M.escucha(m["puerto"]), f"{code} {rp.get('motivo', '')} {rp.get('log')}")
+        code, est = api("/api/mundos")
+        yo = next((x for x in est.get("mundos", []) if x["id"] == mid), {})
+        es = json.load(open(M.lista_de(mid), encoding="utf-8"))["mods"]
+        log = []
+        ok, motivo = C.probar(es, A.CACHE, log.append, server=f"127.0.0.1:{m['puerto']}", entro=lambda: C.CUENTA in M.jugadores(m))
+        caso("C6m entrar con la prueba de cliente (L1-51)", ok and yo.get("prendido"),
+             f"/api/mundos prendido={yo.get('prendido')}; {' | '.join(l for l in log if 'entro' in l or 'cargo' in l) or motivo}")
+
+        # S12: volver con el server prendido se niega
+        code, rv = api(f"/api/mundos/{mid}/volver", {})
+        caso("S12 volver con el server prendido se niega (L1-38)", code == 409 and "prendido" in rv.get("motivo", ""), f"{code} {rv.get('motivo')!r}")
+    finally:
+        code, ra = api(f"/api/server/{mid}/apagar", {})
+        caso("C6m apagar por la API", code == 200 and not M.escucha(m["puerto"]), f"{code} {ra.get('motivo', '')} {ra.get('log')}")
+
+    # C7: cambiarle un mod: solo su prueba, los otros intactos, respaldo hecho
+    lista_antes = hashlib.sha1(open(M.lista_de(mid), "rb").read()).hexdigest()
+    base = huellas_publicado(salvo=(f"mundo-{mid}.json",))
+    r, log = armar_por_api({"mundo": mid, "cartas": ["brujula"]})
+    pruebas = [l for l in log if "server de prueba: arranco" in l]
+    d = distintos(base, huellas_publicado(salvo=(f"mundo-{mid}.json",)))
+    nueva = json.load(open(M.lista_de(mid), encoding="utf-8"))
+    caso("C7 cambiar un mundo sin re-probar los otros (L1-49) y con respaldo (L1-38)",
+         r["ok"] and len(pruebas) == 1 and not d and len(M.respaldos(mid)) == 1
+         and any(e["slug"] == "explorers-compass" for e in nueva["mods"]),
+         f"{r.get('segundos', 0):.0f} s; pruebas de server: {len(pruebas)}; otros cambiados: {d}; respaldos: {len(M.respaldos(mid))}; motivo: {r.get('motivo', '')[:120]!r}")
+
+    # C8: volver al de ayer
+    code, rv = api(f"/api/mundos/{mid}/volver", {})
+    despues = hashlib.sha1(open(M.lista_de(mid), "rb").read()).hexdigest()
+    caso("C8 volver al de ayer deja la lista de antes (L1-38)",
+         code == 200 and despues == lista_antes and os.path.isdir(os.path.join(M.carpeta(m), m["nivel"])),
+         f"{code}; SHA-1 antes del cambio {lista_antes[:12]}, despues de volver {despues[:12]}")
+
+    # C9: la lista de un mundo es lo que lee su instancia (L1-50: cada instancia trae solo lo de su mundo)
+    inst = os.path.join(C.PRISM_DIR, "instances", "Conejito 1.21.1", ".minecraft", "mods")
+    # se miden los mods, no el comando previo: la instancia todavia lee combo-granja-bichos.json (legado) hasta la S3, y
+    # el verificador da 1 por eso aun con 0 diferencias (2026-11-30, primera corrida)
+    rc, out = ps("verificar-instancia.ps1", "-Pack", f"http://localhost:{P['puerto_web']}/pack/mundo-conejito.json", "-Mods", inst)
+    caso("C9 /pack/mundo-conejito.json contra la instancia Conejito (L1-50)",
+         rc in (0, 1) and "de mas: 0 | faltan: 0 | distintos: 0" in out, out.splitlines()[0] if out else "sin salida")
+
+    aparte = M.apartar(mid)
+    caso("C5b el mundo de prueba se aparta, no se borra", os.path.isdir(aparte) and not any(x["id"] == mid for x in M.leer()), aparte)
+
+
 def casos():
+    if "--mundos" in sys.argv:
+        mundos_casos()
+        mal = [n for n, ok in resultados if not ok]
+        print(f"\n{len(resultados) - len(mal)} de {len(resultados)} casos bien" + (f"; MAL: {mal}" if mal else ""))
+        return 1 if mal else 0
     if "--barreras" in sys.argv:
         barreras()
         mal = [n for n, ok in resultados if not ok]

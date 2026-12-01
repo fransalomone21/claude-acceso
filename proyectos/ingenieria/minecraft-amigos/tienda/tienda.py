@@ -6,11 +6,19 @@
   /api/armar      POST {"combo": id} o {"cartas": [...], "nombre": "..."}: resuelve, prueba y publica
   /api/estado     el avance del armado en curso
   /pack/...       lo publicado (lista.json y los jars que no estan en Modrinth)
+  -- S2 (mundos y servers, docs/14-mapa.md §2) --
+  /api/mundos                    mundos.json mas si cada server esta prendido, quien juega y la memoria libre
+  /pack/mundo-<id>.json          la lista de un mundo (mismo formato que lista.json)
+  POST /api/armar {"mundo": id, "cartas"?: [...]}             cambia los mods de UN mundo (respalda antes)
+  POST /api/armar {"nuevo": true, "nombre": "...", "combo": id, "ram_gb"?: n}   crea un mundo nuevo
+  POST /api/server/<id>/prender | /apagar                      (prender avisa y no prende si no entra en memoria)
+  POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
 """
-import json, math, os, sys, threading
+import json, math, os, re, sys, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 import armar as A
+import mundos as M
 from perfil import P, PERFILES, VERSION
 
 PUERTO = P["puerto_web"]   # 8765 la 1.21.1, 8766 la 1.21.4 (TIENDA_VERSION=1.21.4)
@@ -63,7 +71,10 @@ def _trabajo(pedido):
         with _lock:
             _estado["log"].append(m)
     try:
-        r = A.armar(cartas=pedido.get("cartas", []), combo=pedido.get("combo"), nombre=pedido.get("nombre"), log=log)
+        nuevo = {"nombre": pedido["nombre"], "combo": pedido.get("combo"), "ram_gb": pedido.get("ram_gb", 8),
+                 "concepto": pedido.get("concepto", "")} if pedido.get("nuevo") else None
+        r = A.armar(cartas=pedido.get("cartas", []), combo=pedido.get("combo"), nombre=None if nuevo else pedido.get("nombre"),
+                    log=log, mundo=pedido.get("mundo"), nuevo=nuevo)
     except Exception as e:   # cualquier rotura del armado es un no-publicado, nunca un publicado a medias
         log(f"ERROR: {e}")
         r = {"ok": False, "motivo": str(e)}
@@ -100,9 +111,34 @@ class H(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/estado"):
             with _lock:
                 return self._json(dict(_estado))
+        if self.path.startswith("/api/mundos"):
+            try:
+                return self._json(M.estado())
+            except M.Error as e:
+                return self._json({"error": str(e)}, 500)
         return super().do_GET()
 
+    def _mundo_accion(self):
+        """POST /api/server/<id>/prender|apagar y /api/mundos/<id>/volver: corren en el pedido (prender espera el
+        puerto, hasta 5 min) y no chocan con un armado en curso de OTRO mundo."""
+        m = re.match(r"^/api/(server|mundos)/([a-z0-9-]+)/(prender|apagar|volver)$", self.path.split("?")[0])
+        if not m:
+            return self._json({"error": "no existe"}, 404)
+        _, mid, accion = m.groups()
+        log = []
+        try:
+            if accion == "volver":
+                M.volver(mid, log.append)
+                r = {"ok": True, "motivo": ""}
+            else:
+                r = (M.prender if accion == "prender" else M.apagar)(mid, log.append)
+        except M.Error as e:
+            r = {"ok": False, "motivo": str(e)}
+        return self._json(dict(r, log=log), 200 if r["ok"] else 409)
+
     def do_POST(self):
+        if self.path.startswith("/api/server/") or self.path.startswith("/api/mundos/"):
+            return self._mundo_accion()
         if not self.path.startswith("/api/armar"):
             return self._json({"error": "no existe"}, 404)
         n = int(self.headers.get("Content-Length", 0))
