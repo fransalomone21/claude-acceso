@@ -130,6 +130,16 @@ también de a varios.
   - **Conclusión:** de la data vital quedó sólo el código del cliente, y lo tenemos. Los dibujos, sonidos,
     plantillas y el servidor no están en ningún archivo público encontrado. Lo que queda es un fangame (Road Trip)
     o un revival desde cero que reconstruya los dibujos.
+  - **Hilo de Reddit (Fran, 2026-12-02), leído desde la Wayback (Reddit bloquea a la sesión):** «If you have the
+    cache data for PvZ Adventures», de hace unos 5 meses. Es un grupo de restauración, el de «PvZ3 + Mini programs»,
+    que hoy junta gente en [este Discord](https://discord.gg/UTkJ5zE6wX); el link viejo era
+    `discord.gg/7XWuevvXFn`. Tienen el mismo cliente que nosotros y le piden a la gente la **caché del navegador**
+    de computadoras viejas donde se jugó (dibujos, sonidos), con
+    [la guía de Flashpoint](https://flashpointarchive.org/datahub/Recovering_Files_from_Browser_Cache). Pistas
+    del hilo: el Discord de PitchingAce88 (`discord.com/invite/bbv5YNY`, jugaba en su momento) y alguien que dice
+    tener caché en los comentarios del [tráiler](https://www.youtube.com/watch?v=75m1oEdh_Vc). Hubo un troll que
+    hizo perder tiempo, y el servidor de Road Trip en castellano dijo que la caché no les servía. Hace 1 mes y hace
+    26 días preguntaron «¿ya se puede jugar?» y nadie contestó: **sigue sin poder jugarse**.
   [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-franchise-en/pvz-adventures/10385446),
   [video](https://www.youtube.com/watch?v=As6ZrgRYFdc), [wiki rusa](https://pvz-adventures-its-back.fandom.com/ru/).
   [lost media](https://lostmedia.fandom.com/es/wiki/Plants_vs._Zombies_Adventures_(videojuego_inaccesible_de_Facebook;_2013)),
