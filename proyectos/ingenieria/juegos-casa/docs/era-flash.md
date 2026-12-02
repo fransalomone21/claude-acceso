@@ -226,3 +226,13 @@ exacto; con 1 ms más, 404). `scripts/era-flash.py bajar` lo baja, compara el sh
 su `.swf` del htdocs en línea de `Server/proxySettings.json`. Los accesos abren por CLIFp (`play -i <id del juego o
 de su versión>`). La sesión no ejecuta Flashpoint ni CLIFp (el clasificador de permisos frena correr programas
 recién bajados): los abre Fran; el 29/11 abrió uno y anduvo.
+
+#### Quinta vuelta: Discord con la cuenta de Fran (2026-12-02)
+
+Server «The Jolly Spirit, Inc.» (1945 miembros, revival de juegos de Facebook; hilo propio de PvZ Adventures en #game-search). Búsquedas «adventures» (202 resultados) y «cache» (367):
+
+- El hilo de PvZA (oct-nov 2026) sigue en «¿es causa perdida?»: nadie publicó assets; se habla de contactar a los artistas y de remakes (PvzA Project).
+- La guía del server (#guides, 28/10/26) dice que los archivos de PVZA llevan **un hash único en el nombre**, imposible de adivinar: sin una lista de esos nombres el juego queda «prácticamente perdido», y la única salida es la caché de navegador de alguien que lo jugó.
+- 8/11/26 otro usuario con el disco viejo pidió lo mismo; le recomendaron Decache (sindexmon.github.io/decache) y la guía de Flashpoint para recuperar caché. Sin resultado publicado.
+
+Conclusión (confirmado por la comunidad que lo busca): el original no se consigue hoy. Si aparece un disco viejo de alguien que lo jugó, se corre Decache sobre él.
