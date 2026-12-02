@@ -114,6 +114,24 @@ también de a varios.
   guardó 22 direcciones: los dos clientes, la portada, `about.php` y fichas de Open Graph; ningún dibujo, plantilla
   ni respuesta del servidor. Para jugarlo habría que escribir un servidor falso e inventar las plantillas: es un
   proyecto de revival, no una instalación.
+- **Barrido de la data vital (2026-12-02, segunda vuelta):**
+  - Los dibujos y el contenido vivían en un depósito de Amazon, `s3.amazonaws.com/popcapsf/facebook/pvzadventures/`
+    (sale de la página `about.php` guardada). Hoy el depósito **no existe** (`NoSuchBucket`) y la Wayback no guardó
+    **ningún** archivo de ahí: cero por prefijo y por subdominio. El índice sí andaba: el mismo pedido, sobre
+    `ecl.popcapsf.com`, devolvió los dos clientes. Tampoco guardó el logo, que la página nombraba.
+  - El servidor (`pvza-production.popcapsf.com`): sólo la portada, `about.php` y cinco fichas de Open Graph; ninguna
+    respuesta del servidor AMFPHP. `ecs.popcapsf.com`: sólo dos errores 403.
+  - Las direcciones del contenido no están adentro del cliente: se las pasaba la página al arrancar.
+  - **Servidores hechos: ninguno.** GitHub (pvz adventures, pvzadventures): sólo remakes del PvZ de siempre y un
+    proyecto escolar brasileño. En el foro de EA, alguien dice que armaría un servidor propio si tuviera los
+    `.swf`, que cree perdidos (y no lo están). Hay un video titulado «Adventures REBORN», que es PvZ Road Trip.
+    En Internet Archive: una wiki rusa «PvZ Adventures it's BACK!» de 09/2026, vacía (dos páginas, una captura de
+    100 × 118), un volcado de la wiki de Miraheze y una guía de 2013.
+  - **Conclusión:** de la data vital quedó sólo el código del cliente, y lo tenemos. Los dibujos, sonidos,
+    plantillas y el servidor no están en ningún archivo público encontrado. Lo que queda es un fangame (Road Trip)
+    o un revival desde cero que reconstruya los dibujos.
+  [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-franchise-en/pvz-adventures/10385446),
+  [video](https://www.youtube.com/watch?v=As6ZrgRYFdc), [wiki rusa](https://pvz-adventures-its-back.fandom.com/ru/).
   [lost media](https://lostmedia.fandom.com/es/wiki/Plants_vs._Zombies_Adventures_(videojuego_inaccesible_de_Facebook;_2013)),
   [cliente en la Wayback](https://web.archive.org/web/20140323080950/https://ecl.popcapsf.com/facebook/pvzadventures/GameClient.0b73f50325ce0b41821b2195293f8e1a.swf).
 - Lo más cercano: **PvZ Road Trip** (fangame que lo recrea, Game Jolt) y **Plot & Rot** (fangame en desarrollo,

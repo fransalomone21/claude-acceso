@@ -10,7 +10,11 @@
 - **Remake de ZTP** (`docs/zombie-trailer-park.md` §3): Fran, «quiero lo mejor». La sesión no baja ni corre
   ejecutables de autores desconocidos (regla de seguridad); lo baja Fran: release v0.4.4, versión de escritorio
   (zip de 205 MB, `ZombieBuilders.exe`). Leído sin bajar: sin dependencias de ejecución (sólo Electron para armarlo),
-  cuenta de 2023 con 36 repos. Después, la sesión suma el acceso al índice y arma el modo difícil desde sus JSON.
+  cuenta de 2023 con 36 repos. **Hecho:** Fran lo bajó, SHA-256 igual al oficial, descomprimido en
+  `C:\Games\ZombieBuilders`, acceso en `Friv 2010\Tower defense y estrategia\Zombie Trailer Park - Remake
+  (editable).lnk`; sin abrir (lo abre Fran). Falta: el modo difícil desde `resources\app\config\*.json` (los
+  originales están en `config\defaults`) y llevarlo a la PC. PvZ Adventures: el barrido de la data vital está en
+  `docs/era-flash.md` §4, sin servidores ni dibujos en ningún lado.
 - **PvZ Adventures**: dos búsquedas extendidas más, sin copia del cliente ni revival. No se sigue salvo que aparezca
   el .swf.
 
