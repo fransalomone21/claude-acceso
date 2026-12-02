@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-11-29
+**Última actualización:** 2026-12-02 (Zombie Trailer Park difícil en la notebook; la PC pendiente)
 
 ## Dónde estamos
 

@@ -3,6 +3,13 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-02 (Zombie Trailer Park difícil, PvZ Adventures)
+
+- **ZTP «Difícil ×1,5»** instalado en la notebook (`docs/zombie-trailer-park.md` §9). Falta: que Fran lo pruebe, y
+  llevarlo a la PC (no respondía por SSH): copiar el .swf a `localflash` y crear el mismo acceso.
+- **PvZ Adventures**: dos búsquedas extendidas más, sin copia del cliente ni revival. No se sigue salvo que aparezca
+  el .swf.
+
 ## 2026-11-30 (desde minecraft-amigos S3b)
 
 La entrada `minecraft` del catálogo quedó con un solo lanzador (el programa «Minecraft», que cada máquina guarda en

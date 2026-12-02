@@ -162,3 +162,22 @@ juego»**. Queda para esa sesión elegir, con él:
 - **Lo técnico de esa sesión:** leer las oleadas (`bb_leveldata_level1..4`) con `../scripts/ztp/desensamblar.py`,
   escribir el parcheador (§6) con su prueba: el lector tiene que dar los valores nuevos en la versión y los de §5 en
   el original.
+
+## 9. La versión «Difícil ×1,5» (2026-12-02)
+
+Fran eligió **Difícil ×1,5**. `../scripts/ztp/parchear.py` la arma desde una copia del original (corta si el MD5 no
+es el de §0 o si un byte a pisar no es el esperado):
+
+- vida y daño de los zombis por nivel: 1 / 1,25 / 1,5 / 1,75 → **1,5 / 1,875 / 2,25 / 2,625**;
+- aparición: 1000 − 200 × nivel → **700 − 140 × nivel** (un 30 % más seguido).
+
+Ninguna instrucción cambia de largo; los tres decimales nuevos van al final de la tabla del ABC; se vuelve a cifrar
+con la misma clave y la misma envoltura. Medido con los lectores: la versión da los valores nuevos, el original los
+de §5, y el desensamblado entero difiere sólo en esas 10 instrucciones. Archivo: `localflash`, `zombie trailer park -
+dificil.swf` (MD5 `868E6AE31FF2D0CD0E254E65D2F49581`); el original sigue con el MD5 de §0. Acceso: `Friv 2010`,
+carpeta «Versiones modificadas», `Zombie Trailer Park - Dificil x1,5.lnk`: `CLIFp run -a
+"FPSoftware/Flash/flashplayer_32_sa.exe" -p "http://localflash/zombie trailer park - dificil.swf"`.
+
+- **Notebook:** instalada, sin probar en pantalla (la prueba Fran). Riesgo: el candado de dominio o que `run` no
+  levante los servicios de Flashpoint; si no abre, se suma como app adicional de la entrada del juego.
+- **PC:** pendiente; el 2026-12-02 no respondía por SSH. Son los mismos dos pasos (copiar y crear el acceso).
