@@ -7,6 +7,10 @@
 
 - **ZTP «Difícil ×1,5»** instalado en la notebook (`docs/zombie-trailer-park.md` §9). Falta: que Fran lo pruebe, y
   llevarlo a la PC (no respondía por SSH): copiar el .swf a `localflash` y crear el mismo acceso.
+- **Remake de ZTP** (`docs/zombie-trailer-park.md` §3): Fran, «quiero lo mejor». La sesión no baja ni corre
+  ejecutables de autores desconocidos (regla de seguridad); lo baja Fran: release v0.4.4, versión de escritorio
+  (zip de 205 MB, `ZombieBuilders.exe`). Leído sin bajar: sin dependencias de ejecución (sólo Electron para armarlo),
+  cuenta de 2023 con 36 repos. Después, la sesión suma el acceso al índice y arma el modo difícil desde sus JSON.
 - **PvZ Adventures**: dos búsquedas extendidas más, sin copia del cliente ni revival. No se sigue salvo que aparezca
   el .swf.
 
