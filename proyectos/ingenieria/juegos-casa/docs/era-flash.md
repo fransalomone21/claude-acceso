@@ -140,6 +140,19 @@ también de a varios.
     tener caché en los comentarios del [tráiler](https://www.youtube.com/watch?v=75m1oEdh_Vc). Hubo un troll que
     hizo perder tiempo, y el servidor de Road Trip en castellano dijo que la caché no les servía. Hace 1 mes y hace
     26 días preguntaron «¿ya se puede jugar?» y nadie contestó: **sigue sin poder jugarse**.
+  - **Remakes jugables (YouTube + Game Jolt, 2026-12-02).** Fran no tiene la compu vieja, así que la caché queda
+    descartada. Lo que se puede jugar hoy:
+
+    | Remake | Equipo | Estado | Descarga | Fuente |
+    |---|---|---|---|---|
+    | **PvZ World Tour** (el mejor) | TeamRoadTrip, 1143 seguidores | v0.35.0, 02/04/2026; SylviaYSI: «remakes Adventures, REALLY good» (22 mil vistas) | Windows, zip de 380 MB; Android, APK de 446 MB | [Game Jolt](https://gamejolt.com/games/PvZ-World-Tour/808663), [video](https://www.youtube.com/watch?v=pFqBP_0R7mw) |
+    | PvZ Road Trip | TeamRoadTrip, 5253 seguidores | v0.1.2 de 2022, parado | Windows, zip de 106 MB | [Game Jolt](https://gamejolt.com/games/PvZ-Road-Trip/533116) |
+    | PvzA Project | rik2, 3 seguidores | demo 2, del 30/11/2026 | Windows, exe de 147 MB | [Game Jolt](https://gamejolt.com/games/Pvzaproject/1105597), [video](https://www.youtube.com/watch?v=vluHvE4vqyM) |
+    | Fangame de Enxo318 | uno solo | alpha 2.0, 08/2026 | por su Discord | [video](https://www.youtube.com/watch?v=vGe9yAPTfDU) |
+
+    El «PVZ ADVENTURES CACHE FOUND?!» de Carter Gaming es una broma del Día de los Inocentes de 2025. Discords:
+    [inglés](https://discord.gg/SsF4dXyp8p) y
+    [castellano](https://discord.gg/pvz-road-trip-server-espanol-737417832903606272).
   [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-franchise-en/pvz-adventures/10385446),
   [video](https://www.youtube.com/watch?v=As6ZrgRYFdc), [wiki rusa](https://pvz-adventures-its-back.fandom.com/ru/).
   [lost media](https://lostmedia.fandom.com/es/wiki/Plants_vs._Zombies_Adventures_(videojuego_inaccesible_de_Facebook;_2013)),
