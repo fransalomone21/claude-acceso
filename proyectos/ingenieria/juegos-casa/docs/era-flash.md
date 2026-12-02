@@ -160,6 +160,21 @@ también de a varios.
     «pvza», apareció Adventurez. En itch.io sólo hay otros fangames que usan la palabra «adventure» (Last
     Adventure, Adventure Time 2, A World-Class Adventure), ninguno de Adventures. ModDB: nada. Bilibili niega la
     búsqueda a la sesión, así que lo chino quedó sin mirar.
+    **Cuarta vuelta (2026-12-02, «lo quiero como sea»):**
+    - **Por qué no aparecen los dibujos:** el cliente recibe al arrancar `staticClientBaseURL` y `serverBaseURL`;
+      adentro no hay ninguna dirección fija. La página de arranque guardada en la Wayback (`pvza-production`, 9
+      capturas de 2013-2014, unos 535 bytes cada una) sólo redirige al inicio de sesión de Facebook (app
+      `472659226122203`). El robot nunca entró al juego, así que nunca pidió los dibujos.
+    - **Archivos y foros:** archive.today no devolvió nada (o no hay, o bloquea a la sesión). Spriters Resource,
+      Flashpoint (búsqueda web), dumps en Mega/MediaFire/Drive, torrents, rutracker, VK, 4chan/archived.moe,
+      ripper.store, foros chinos y novedades de 2025-2026: ninguno tiene archivos de Adventures. El foro de EA
+      sólo trae pedidos de que vuelva.
+    - **GitHub, por código** (`gh search code`): `popcapsf`, `pvza-production`, `staticClientBaseURL` y el hash
+      del cliente sólo aparecen en listas de dominios y en este repo. `pvzadventures` aparece en
+      [PvZCubed](https://github.com/GrassyDev/PvZCubed), un mod de Minecraft con plantas de Adventures redibujadas.
+      Repositorios: ningún servidor ni volcado.
+    - **Conclusión:** el original no está en ningún lugar público. Sólo podría volver si alguien que lo jugó
+      tiene la caché en una compu vieja, y eso es lo que busca el Discord de restauración.
     El «PVZ ADVENTURES CACHE FOUND?!» de Carter Gaming es una broma del Día de los Inocentes de 2025. Discords:
     [inglés](https://discord.gg/SsF4dXyp8p) y
     [castellano](https://discord.gg/pvz-road-trip-server-espanol-737417832903606272).
