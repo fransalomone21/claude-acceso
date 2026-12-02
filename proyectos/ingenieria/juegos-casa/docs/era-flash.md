@@ -104,6 +104,18 @@ también de a varios.
   2016 de vg-resource no encontró copias, un foro de EA lo da por perdido y el soporte de EA se negó a darlo.
   [vg-resource](https://archive.vg-resource.com/thread-29235.html),
   [foro EA](https://forums.ea.com/discussions/plants-vs-zombies-franchise-en/pvz-adventures/10385446).
+- **Corrección (2026-12-02): el cliente SÍ está en la Wayback**, en otro dominio que el buscado antes
+  (`ecl.popcapsf.com/facebook/pvzadventures/`, pista de la wiki de lost media en castellano). Hay dos versiones,
+  bajadas y medidas: `GameClient.0b73f503...swf` (934 407 bytes, marzo de 2014) y `GameClient.164a556f...swf`
+  (910 790 bytes); el MD5 de cada una coincide con el que PopCap le puso en el nombre, así que son las originales.
+  Están en `C:\Games\_indice\pvz-adventures\` de la notebook. **Solas no arrancan**: el cliente es sólo el código
+  (LZMA, 2,2 MB descomprimido) y le pide todo a un servidor AMFPHP de PopCap (`LoadService.load`, partidas,
+  `gameTemplates/SavedGameStateTemplates.xml`) y los dibujos a otros archivos. De todo `popcapsf.com` la Wayback
+  guardó 22 direcciones: los dos clientes, la portada, `about.php` y fichas de Open Graph; ningún dibujo, plantilla
+  ni respuesta del servidor. Para jugarlo habría que escribir un servidor falso e inventar las plantillas: es un
+  proyecto de revival, no una instalación.
+  [lost media](https://lostmedia.fandom.com/es/wiki/Plants_vs._Zombies_Adventures_(videojuego_inaccesible_de_Facebook;_2013)),
+  [cliente en la Wayback](https://web.archive.org/web/20140323080950/https://ecl.popcapsf.com/facebook/pvzadventures/GameClient.0b73f50325ce0b41821b2195293f8e1a.swf).
 - Lo más cercano: **PvZ Road Trip** (fangame que lo recrea, Game Jolt) y **Plot & Rot** (fangame en desarrollo,
   itch.io). [Road Trip](https://gamejolt.com/games/PvZ-Road-Trip/533116),
   [Plot & Rot](https://cryptbuild.itch.io/plants-vs-zombies-plot-rot).

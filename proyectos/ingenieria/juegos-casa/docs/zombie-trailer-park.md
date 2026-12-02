@@ -67,7 +67,15 @@ vida infinita»; sí «versiones hackeadas o modeadas, o reinventadas que le den
 | Versiones «hacked» (plata infinita) | portales de juegos hackeados | **descartadas por Fran** | [Hacked Free Games](https://www.hackedfreegames.com/game/1305/zombie-trailer-park), [Hacked Online Games](http://www.hackedonlinegames.com/game/248/zombie-trailer-park) |
 | *Trailer Park Zombies* (Steam, Piston Media) | otro juego: un roguelite de disparos estilo *Survivors*, «próximamente», con demo | no es este juego | [Steam](https://store.steampowered.com/app/3104850/Trailer_Park_Zombies/) |
 
-No hay secuela, remake terminado ni mod que le dé vida al juego: además del original sólo hay trampas (descartadas),
+**Corrección (2026-12-02):** hay un remake entero, que la búsqueda del 29/11 no vio:
+[**zombie-builders-rebuild**](https://github.com/learner20230724/zombie-builders-rebuild) (learner20230724, creado el
+22/10/2026, último cambio el 27/10, 0 estrellas). Rehecho en JavaScript (Canvas 2D, sin Flash): los 4 niveles, las
+mismas unidades, zombis y edificios con los valores de §5, versión de escritorio (`ZombieBuilders.exe`) y de
+navegador, y **todo editable en JSON y desde adentro del juego** (multiplicadores de tropas, colas de aparición
+propias, topes de edificios, poderes). Es justo lo que Fran pedía: un juego para construir encima. No se bajó ni se
+corrió: el autor es desconocido y el repo tiene cinco días de vida; decide Fran.
+
+Hasta el 29/11: no hay secuela, remake terminado ni mod que le dé vida al juego: además del original sólo hay trampas (descartadas),
 ports viejos y remakes abandonados. **La versión con vida hay que hacerla**, y se puede (§4 y §5).
 
 ## 4. Cómo está hecho (medido en una copia, sin ejecutar nada)
