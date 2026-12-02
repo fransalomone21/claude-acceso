@@ -148,12 +148,18 @@ también de a varios.
     | **PvZ World Tour** (el mejor) | TeamRoadTrip, 1143 seguidores | v0.35.0, 02/04/2026; SylviaYSI: «remakes Adventures, REALLY good» (22 mil vistas) | Windows, zip de 380 MB; Android, APK de 446 MB | [Game Jolt](https://gamejolt.com/games/PvZ-World-Tour/808663), [video](https://www.youtube.com/watch?v=pFqBP_0R7mw) |
     | PvZ Road Trip | TeamRoadTrip, 5253 seguidores | v0.1.2 de 2022, parado | Windows, zip de 106 MB | [Game Jolt](https://gamejolt.com/games/PvZ-Road-Trip/533116) |
     | PvzA Project | rik2, 3 seguidores | demo 2, del 30/11/2026 | Windows, exe de 147 MB | [Game Jolt](https://gamejolt.com/games/Pvzaproject/1105597), [video](https://www.youtube.com/watch?v=vluHvE4vqyM) |
+    | **PvZ: Adventurez** (segundo) | AGGStudios, 90 seguidores | v0.3.0, último cambio 08/11/2026; «fan re-imagining» de Adventures | zip de 277 MB | [Game Jolt](https://gamejolt.com/games/adventurez/808151) |
+    | PvZ Adventure 0.1.0 | uno solo, 1 seguidor | 2024, rar de 20 MB | — | Game Jolt 871150 |
     | Fangame de Enxo318 | uno solo | alpha 2.0, 08/2026 | por su Discord | [video](https://www.youtube.com/watch?v=vGe9yAPTfDU) |
 
     **Instalado (2026-12-02):** Fran bajó World Tour; el zip pesa lo mismo que declara Game Jolt (380 195 347
     bytes). Quedó en `C:\Games\PvZ-World-Tour`, con su acceso en `Friv 2010\Facebook - versiones sin
     internet\PvZ Adventures - World Tour (remake).lnk`. Sin abrir: lo abre Fran. Es una beta (0.35) que recrea el
     juego, no el original: no es «mejor» que Adventures, es lo único jugable que hay de él.
+    Tercera vuelta (2026-12-02): en Game Jolt, buscando «pvz adventures», «plants vs zombies adventures» y
+    «pvza», apareció Adventurez. En itch.io sólo hay otros fangames que usan la palabra «adventure» (Last
+    Adventure, Adventure Time 2, A World-Class Adventure), ninguno de Adventures. ModDB: nada. Bilibili niega la
+    búsqueda a la sesión, así que lo chino quedó sin mirar.
     El «PVZ ADVENTURES CACHE FOUND?!» de Carter Gaming es una broma del Día de los Inocentes de 2025. Discords:
     [inglés](https://discord.gg/SsF4dXyp8p) y
     [castellano](https://discord.gg/pvz-road-trip-server-espanol-737417832903606272).
