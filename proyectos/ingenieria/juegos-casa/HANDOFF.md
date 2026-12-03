@@ -3,6 +3,17 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-03 tarde (Fireboy y Watergirl lento → Ruffle)
+
+- **Hecho**: FBWG 1-4 iban lentos en Flashpoint y en Chrome; con Ruffle (`C:\Games\Ruffle`, swf en
+  `C:\Games\Fireboy y Watergirl`) Fran dijo «anda muy bien». En la PC los 4 accesos abren Ruffle (lanzadores
+  `programa` del Friv en `catalogo.json`); las copias Flashpoint de 1-4 (y las 4 repetidas del megapack) quedaron
+  `"solo": "note"` en `era-flash.json`. Índice PC verde.
+- **Falta**: medir que el guardado quede: Ruffle escribe en `%LOCALAPPDATA%\ruffle\SharedObjects` y a las 16:40
+  estaba vacío (no habían pasado nivel o escribe al cerrar). Si no queda, cambiar de enfoque. En la note FBWG 1-4
+  siguen por Flashpoint (lentos, sin medir allá). `generar --maquina pc` da 100 ERROR de accesos con nombres
+  chinos/coreanos que no se pueden guardar (`????.lnk`): sin mirar si es de antes.
+
 ## 2026-12-03 (megapack de a dos y juegos de PC gratis de a dos)
 
 - **Hecho**: 1.390 juegos Flash de a dos en `Friv 2010\De a dos en el mismo teclado\<6 tipos>` (note 1.268 bajados,

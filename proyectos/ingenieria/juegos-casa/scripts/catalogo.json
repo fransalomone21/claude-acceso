@@ -6,7 +6,7 @@
     "version": {"original": "Originales", "con mods": "Con mods", "innovacion": "Innovaciones (remakes y versiones de fans)"}
   },
   "no_son_juegos": {
-    "carpeta": ["^RetroArch$", "^PCSX2", "^RPCS3", "^rpcs3", "^PS2-", "^PS3-ISOs$", "^Mods$", "^Minecraft-mods$", "^Isaac-mods$","^_", "^DS4Windows", "^Accesos$", "^BlueStacks$", "^tlou-factions$"],
+    "carpeta": ["^RetroArch$", "^PCSX2", "^RPCS3", "^rpcs3", "^PS2-", "^PS3-ISOs$", "^Mods$", "^Minecraft-mods$", "^Isaac-mods$","^_", "^DS4Windows", "^Accesos$", "^BlueStacks$", "^tlou-factions$", "^Ruffle$", "^Fireboy y Watergirl$"],
     "steam": ["^228980$"],
     "ps3": ["^TEST12345$", "locks$", "^NPUO30130$"]
   },
@@ -164,7 +164,11 @@
      "icono_carpeta": "C:\\Flashpoint\\Launcher\\Flashpoint.exe",
      "lanzadores": [{"acceso": "^Flashpoint$", "nombre": "Flashpoint - buscar más juegos", "uno": true},
                     {"programa": "C:\\Flashpoint\\Launcher\\Flashpoint.exe", "nombre": "Flashpoint - buscar más juegos", "si_no_hay_nombre": "Flashpoint - buscar más juegos", "dir": "C:\\Flashpoint\\Launcher"},
-                    {"flashpoint_lista": "era-flash.json", "clifp": "C:\\Flashpoint\\CLIFp.exe"}],
+                    {"flashpoint_lista": "era-flash.json", "clifp": "C:\\Flashpoint\\CLIFp.exe"},
+                    {"programa": "C:\\Games\\Ruffle\\ruffle.exe", "args": "\"C:\\Games\\Fireboy y Watergirl\\Fireboy y Watergirl 1 - Forest Temple.swf\"", "dir": "C:\\Games\\Fireboy y Watergirl", "nombre": "Fireboy and Watergirl 1 - Forest Temple", "sub": "De a dos en el mismo teclado", "icono": "C:\\Games\\_indice\\iconos\\fp-e0059b62-ad8a-4d5e-bdc9-c59acffc954e.ico"},
+                    {"programa": "C:\\Games\\Ruffle\\ruffle.exe", "args": "\"C:\\Games\\Fireboy y Watergirl\\Fireboy y Watergirl 2 - Light Temple.swf\"", "dir": "C:\\Games\\Fireboy y Watergirl", "nombre": "Fireboy and Watergirl 2 - Light Temple", "sub": "De a dos en el mismo teclado", "icono": "C:\\Games\\_indice\\iconos\\fp-a3cfa640-3f47-4e18-ba44-e5083db99d6b.ico"},
+                    {"programa": "C:\\Games\\Ruffle\\ruffle.exe", "args": "\"C:\\Games\\Fireboy y Watergirl\\Fireboy y Watergirl 3 - Ice Temple.swf\"", "dir": "C:\\Games\\Fireboy y Watergirl", "nombre": "Fireboy and Watergirl 3 - Ice Temple", "sub": "De a dos en el mismo teclado", "icono": "C:\\Games\\_indice\\iconos\\fp-eb9a27b0-834a-4982-af0e-f30aebb4eed3.ico"},
+                    {"programa": "C:\\Games\\Ruffle\\ruffle.exe", "args": "\"C:\\Games\\Fireboy y Watergirl\\Fireboy y Watergirl 4 - Crystal Temple.swf\"", "dir": "C:\\Games\\Fireboy y Watergirl", "nombre": "Fireboy and Watergirl 4 - Crystal Temple", "sub": "De a dos en el mismo teclado", "icono": "C:\\Games\\_indice\\iconos\\fp-aedea00b-4e68-446d-b847-cad06d9d49b0.ico"}],
      "leeme": {"fuente": "docs/friv-2010-LEEME.md", "nombre": "LEEME - qué hay y qué falta.txt"},
      "de_a_dos": {"forma": "Los dos en la misma compu y el mismo teclado (uno con flechas, otro con WASD).", "pasos": ["Abrir la carpeta «De a dos en el mismo teclado».", "Doble clic en el juego.", "En el menú, elegir 2 jugadores."], "estado": "sin probar"}},
     {"id": "ninja-kiwi-archive", "nombre": "Ninja Kiwi Archive (Bloons clásicos)", "sistema": "PC", "modo": ["un jugador"], "tipo": ["estrategia y puzzle"], "version": "innovacion",
