@@ -158,10 +158,10 @@ def main():
         base_img = prefs().get("onDemandBaseUrl", "").rstrip("/") + "/"
         dest = r"C:\Games\_indice\iconos"
         os.makedirs(dest, exist_ok=True)
-        for j in lista:
+        def uno(j):
             ico = os.path.join(dest, f"fp-{j['id']}.ico")
             if os.path.exists(ico):
-                continue
+                return
             gid = j["id"]
             try:
                 req = urllib.request.Request(f"{base_img}Logos/{gid[:2]}/{gid[2:4]}/{gid}.png", headers={"User-Agent": "Flashpoint Launcher"})
@@ -170,9 +170,13 @@ def main():
                 cuadro = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
                 cuadro.paste(im, ((lado - im.width) // 2, (lado - im.height) // 2))
                 cuadro.save(ico, sizes=[(256, 256), (64, 64), (48, 48), (32, 32), (16, 16)])
-                print("icono:", j["nombre"])
+                print("icono:", j["nombre"], flush=True)
             except Exception as e:
-                print("SIN ICONO:", j["nombre"], "->", e)
+                print("SIN ICONO:", j["nombre"], "->", e, flush=True)
+        # el servidor tarda ~10 s por pedido (2026-12-03): de a 12 a la vez
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(12) as ex:
+            list(ex.map(uno, lista))
         return
     if modo != "bajar":
         print(__doc__); sys.exit(2)
@@ -188,6 +192,8 @@ def main():
         db.close(); shutil.copy2(os.path.join(FP, "Data", "flashpoint.sqlite"), resp); db = base()
         print("respaldo de la base:", resp)
     from urllib.parse import quote
+    if "--hilos" in sys.argv:
+        return bajar_en_paralelo(db, lista, sin, fuente, legacy_base, int(sys.argv[sys.argv.index("--hilos") + 1]))
     for j in lista:
         if j["id"] in sin:
             print("salteado:", j["nombre"]); continue
@@ -233,6 +239,57 @@ def main():
                 print("NO EXISTE en la base:", j["nombre"])
         except Exception as e:
             print("FALLO:", j["nombre"], "->", e)
+
+
+def bajar_en_paralelo(db, lista, sin, fuente, legacy_base, hilos):
+    """Lo mismo que el bucle de 'bajar', con N descargas a la vez: el servidor de Flashpoint tarda ~10 s en
+    contestar cada pedido (medido el 2026-12-03), y de a uno 1.390 juegos llevaban horas. La base se lee y se
+    escribe solo en este hilo; los hilos solo bajan y calculan el sha256."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from urllib.parse import quote
+    trabajo = []   # (juego, tipo, dato, url, destino)
+    for j in lista:
+        if j["id"] in sin or j.get("app"):
+            continue    # las versiones alternativas las baja el modo secuencial
+        tipo, x = estado(db, j["id"])
+        if presente(tipo, x)[0]:
+            continue
+        if tipo == "paquete":
+            nz = nombre_zip(x)
+            trabajo.append((j, tipo, x, fuente + nz, os.path.join(FP, "Data", "Games", nz)))
+        elif tipo == "legacy":
+            u = urlsplit(x)
+            trabajo.append((j, tipo, x, legacy_base.rstrip("/") + "/" + u.netloc + quote(unquote(u.path)), ruta_legacy(x)))
+        else:
+            print("NO EXISTE en la base:", j["nombre"], flush=True)
+    print(f"a bajar: {len(trabajo)} con {hilos} hilos", flush=True)
+
+    def uno(t):
+        j, tipo, x, url, dest = t
+        try:
+            if not (tipo == "paquete" and os.path.exists(dest) and os.path.getsize(dest) == x["size"]):
+                bajar_url(url, dest)
+            return t, (sha(dest) if tipo == "paquete" else None)
+        except Exception as e:
+            raise RuntimeError(f"{j['nombre']} -> {e}")
+
+    ok = mal = 0
+    with ThreadPoolExecutor(hilos) as ex:
+        for f in as_completed([ex.submit(uno, t) for t in trabajo]):
+            try:
+                (j, tipo, x, url, dest), h = f.result()
+            except Exception as e:
+                mal += 1; print("FALLO:", e, flush=True); continue
+            if tipo == "paquete":
+                if h.lower() != x["sha256"].lower():
+                    os.remove(dest); mal += 1; print("SHA DISTINTO, borrado:", j["nombre"], flush=True); continue
+                db.execute("update game_data set presentOnDisk=1, path=? where id=?", (os.path.basename(dest), x["id"]))
+                db.execute("update game set activeDataOnDisk=1 where id=?", (j["id"],))
+                db.commit()
+            ok += 1
+            if ok % 50 == 0:
+                print(f"  ... {ok} bajados", flush=True)
+    print(f"listo: {ok} bajados, {mal} con falla", flush=True)
 
 
 if __name__ == "__main__":

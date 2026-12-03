@@ -236,3 +236,22 @@ Server «The Jolly Spirit, Inc.» (1945 miembros, revival de juegos de Facebook;
 - 8/11/26 otro usuario con el disco viejo pidió lo mismo; le recomendaron Decache (sindexmon.github.io/decache) y la guía de Flashpoint para recuperar caché. Sin resultado publicado.
 
 Conclusión (confirmado por la comunidad que lo busca): el original no se consigue hoy. Si aparece un disco viejo de alguien que lo jugó, se corre Decache sobre él.
+
+## 8. El megapack de a dos (2026-12-03)
+
+Fran: «prepara mas juegos de a dos [...] capaz podes conseguir megapacks, y descargalos sin preguntar, ordena todo
+bien». El megapack no hace falta buscarlo afuera: **es la base de Flashpoint**. Medido en `Data/flashpoint.sqlite`
+de la note (Flashpoint 14.0.3 Infinity): 2.202 juegos Flash/HTML5 de la biblioteca arcade, no extremos ni rotos,
+con `playMode` Multiplayer o Cooperative (de 186.000). El filtro de `scripts/era-flash-dos.py` deja los que tienen
+alguna etiqueta de acción, peleas, plataformas, deportes, carreras, tiros o arcade y saca los de ta-te-ti, ajedrez y
+juegos de mesa, preguntas, educativos, solo mouse, Unity WebGL y online muerto: **1.390 juegos (8,0 GB)**, sin
+repetir el mismo título en Flash y HTML5. Van a `era-flash.json` con seis grupos nuevos, subcarpetas de «De a dos en
+el mismo teclado»: deportes 207, carreras 54, peleas 248, tiros 155, plataformas 391, arcade 335.
+
+- **No se probaron uno por uno** (estado: sin probar). La etiqueta Multiplayer de Flashpoint la pone el curador:
+  algunos pueden ser de turnos o tener el modo de dos escondido.
+- **La note** baja los de hasta 15 MB (1.289; ~3,9 GB): los 101 más pesados se bajan solos la primera vez que se
+  abren (CLIFp). **La PC** baja todos.
+- **El servidor tarda ~10 s en contestar cada pedido** (`curl -I`: 12 s por IPv4, 3 s por IPv6, 2026-12-03): de a
+  uno, 1.390 juegos eran horas. `era-flash.py bajar --hilos 12` e `iconos` bajan de a 12.
+- Algunos dan 404 en el servidor (p. ej. «Fart King Brother 2»): quedan con su acceso y se bajan si el archivo vuelve.

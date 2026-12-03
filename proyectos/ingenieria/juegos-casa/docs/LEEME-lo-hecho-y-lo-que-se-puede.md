@@ -40,6 +40,17 @@ aparece con «(disco USB)» en el nombre: hay que enchufarlo antes.
   (el código que venía en la caja), y la 1.11 pide unos mapas gratis de la tienda de PS3, que ya no existe. Hasta
   resolver una de las dos, no se llega a la partida. Los gráficos verdes tienen arreglo puesto (parches oficiales
   de RPCS3 + ajustes de la wiki), sin mirar todavía en pantalla.
+- **Nuevos, gratis y de a dos (3/12/2026)**, sueltos en Juegos y en las dos máquinas, cada uno con su
+  «Como jugar de a dos.txt» en Clasificados\De a dos:
+  - **Super Smash Flash 2** — peleas estilo Smash; en la misma compu o cada uno en la suya (LAN).
+  - **SuperTuxKart** — carreras de karts; pantalla dividida o cada uno en la suya (LAN).
+  - **Teeworlds** — tiros 2D; cada uno en la suya, uno crea la partida en LAN.
+  - **OpenRA** — Red Alert y Comando y Conquista rehechos; cada uno en la suya. La primera vez pide bajar el
+    contenido original desde el menú (gratis).
+  - **Liero** — los gusanos a los tiros, de a dos en el mismo teclado.
+  Para jugar con Kevin por ZeroTier: el que crea la partida le pasa su IP (la de la PC es 10.147.20.3).
+- **Friv 2010 \ De a dos en el mismo teclado**: 1.390 juegos Flash de dos jugadores más, en seis carpetas
+  por tipo (peleas, plataformas, deportes, tiros, carreras, arcade). El detalle, en el LEEME de Friv 2010.
 - **CoD World at War**: pantalla dividida en una compu (la receta entera está en la carpeta PS3 y en «Clasificados\De a dos»).
 - **Minecraft**: abajo.
 - Cada juego de a dos dice en su txt si está **probado**, **probable** o **sin probar**.

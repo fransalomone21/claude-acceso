@@ -1,6 +1,7 @@
 FRIV 2010 — los juegos Flash y de Facebook de 2008 a 2015
 ==========================================================
-Armado el 29/11/2026. Está igual en la notebook y en la PC: 55 juegos y 16 versiones modificadas.
+Armado el 29/11/2026. Está igual en la notebook y en la PC: 55 juegos y 16 versiones modificadas, y desde
+el 3/12/2026 el megapack de a dos (1.390 juegos más, sección 2).
 La investigación completa, con las fuentes: juegos-casa/docs/era-flash.md (en el repo).
 
 
@@ -24,7 +25,23 @@ Acción, tiros y zombies
     The Last Stand 1, 2 y 3, Boxhead The Zombie Wars, SAS Zombie Assault 3, Sonny 2, Super Mario 63
 
 De a dos en el mismo teclado (uno con flechas, el otro con WASD)
-    Fireboy and Watergirl 1 a 6, Gun Mayhem 1, 2 y 3, Boxhead 2Play Rooms, Territory War
+    Arriba de todo, los clásicos: Fireboy and Watergirl 1 a 6, Gun Mayhem 1, 2 y 3, Boxhead 2Play Rooms,
+    Territory War.
+    Y desde el 3/12/2026, EL MEGAPACK: 1.390 juegos más de dos jugadores, todos los de acción, peleas,
+    deportes y carreras que tiene Flashpoint (sacados los de ta-te-ti, ajedrez, preguntas y los de solo
+    mouse). Van en seis subcarpetas, cada una en orden alfabético:
+      Peleas - anime, palitos y luchadores    (248: Dragon Ball Fierce Fighting, Anime Battle, Bleach vs
+                                               Naruto, Super Smash Flash 1, Stick Fighter...)
+      Plataformas en equipo                    (391: todos los Fireboy y Watergirl, Icegirl, Pixel Us...)
+      Deportes - fútbol, básquet, tenis        (207: Sports Heads, Football Legends, Head Soccer, Soccer,
+                                               Volley y Boxing Random...)
+      Tiros, tanques y artillería              (155: TankTrouble, Territory War 3, Tank Wars...)
+      Carreras y autos                         ( 54)
+      Arcade - bombas, laberintos y acción     (335: Bomb It 1 a 7, Achtung die Kurve...)
+    En la notebook están bajados los que pesan hasta 15 MB (casi todos); los 101 más pesados se bajan
+    solos la primera vez que los abrís (hace falta internet esa vez). En la PC están todos bajados.
+    Hay de todo: si uno no te gusta o no arranca, probá el siguiente; la lista sale de Flashpoint, no
+    los probé uno por uno.
 
 Autos, vuelo y física
     Earn to Die 1 a 4, Learn to Fly 1, 2 y 3, Shopping Cart Hero, Crush the Castle, Robot Unicorn Attack,
