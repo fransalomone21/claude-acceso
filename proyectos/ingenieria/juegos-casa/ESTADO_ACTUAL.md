@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-02 (Zombie Trailer Park difícil en la notebook; la PC pendiente)
+**Última actualización:** 2026-12-03 (megapack de a dos: 1.390 juegos Flash y 5 juegos de PC gratis, en las dos)
 
 ## Dónde estamos
 
