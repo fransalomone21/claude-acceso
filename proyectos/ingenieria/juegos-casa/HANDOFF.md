@@ -3,6 +3,16 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-03 (megapack de a dos y juegos de PC gratis de a dos)
+
+- **Hecho**: 1.390 juegos Flash de a dos en `Friv 2010\De a dos en el mismo teclado\<6 tipos>` (note 1.268 bajados,
+  PC 1.367); Super Smash Flash 2, SuperTuxKart, Teeworlds, OpenRA y Liero en `C:\Games` de las dos. Índice PC verde;
+  note con 2 rojos ajenos (carpetas `ZombieBuilders` y `PvZ-World-Tour` sin catalogar: catalogarlas).
+- **Falta**: que Fran pruebe (estado «sin probar» en todo); sacar del pack los que no sirvan si él avisa;
+  la note quedó con ~6 GB libres.
+- Herramientas: `era-flash.py bajar --hilos N` (el servidor tarda ~10 s por pedido), `era-flash-dos.py`,
+  `json_curado.py` (lección 262), `pc-de-a-dos.ps1` (zips en `C:\Games\_descargas\pc-de-a-dos-2026-12-03` de la PC).
+
 ## 2026-12-02 (Zombie Trailer Park difícil, PvZ Adventures)
 
 - **ZTP «Difícil ×1,5»** instalado en la notebook (`docs/zombie-trailer-park.md` §9). Falta: que Fran lo pruebe, y
