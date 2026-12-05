@@ -204,9 +204,18 @@ function Correr($lista, $titulo) {
     $rojos = 0
     foreach ($c in $lista) {
         $sw = [Diagnostics.Stopwatch]::StartNew()
-        $salida = & powershell -NoProfile -ExecutionPolicy Bypass -Command `
-                    "Set-Location '$raiz'; $($c.cmd); exit `$LASTEXITCODE" 2>&1 | Out-String
-        $code = $LASTEXITCODE
+        # Con 'Stop' (arriba), PS 5.1 convierte cada renglon de stderr de un .exe en un error que CORTA el chequeo
+        # entero: el 2026-12-05 un aviso de git ('LF will be replaced by CRLF') del saboteador de traer-perfil lo
+        # mato a mitad y 22 saboteadores no corrieron. La senal es el codigo de salida; stderr es detalle.
+        $eapAntes = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            $salida = & powershell -NoProfile -ExecutionPolicy Bypass -Command `
+                        "Set-Location '$raiz'; $($c.cmd); exit `$LASTEXITCODE" 2>&1 | Out-String
+            $code = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $eapAntes
+        }
         $sw.Stop()
 
         # El codigo de salida es la senal; la salida de texto es el detalle.
