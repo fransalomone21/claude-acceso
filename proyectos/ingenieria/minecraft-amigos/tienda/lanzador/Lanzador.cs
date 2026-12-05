@@ -58,6 +58,14 @@ class Lanzador : Form
         if (Array.IndexOf(args, "--semaforo") >= 0) { Environment.Exit(new Lanzador(true).SemaforoATexto()); return; }
         int ad = Array.IndexOf(args, "--al-dia");
         if (ad >= 0 && args.Length > ad + 2) { Environment.Exit(new Lanzador(true).AlDiaATexto(args[ad + 1], args[ad + 2])); return; }
+        // El comando previo de Prism (L1-04): --previo lo corre Prism antes de abrir; --linea-previo es la UNICA fuente de esa
+        // linea; --preparar deja la instancia del mundo lista (con la linea). Los tres sin ventana y sin auto-actualizarse.
+        int pv = Array.IndexOf(args, "--previo");
+        if (pv >= 0 && args.Length > pv + 2) { Environment.Exit(new Lanzador(true).PrevioATexto(args[pv + 1], args[pv + 2])); return; }
+        int lp = Array.IndexOf(args, "--linea-previo");
+        if (lp >= 0 && args.Length > lp + 1) { Environment.Exit(new Lanzador(true).LineaPrevioATexto(args[lp + 1])); return; }
+        int pp = Array.IndexOf(args, "--preparar");
+        if (pp >= 0 && args.Length > pp + 1) { Environment.Exit(new Lanzador(true).PrepararATexto(args[pp + 1])); return; }
         int vg = Array.IndexOf(args, "--vigia");
         if (vg >= 0 && args.Length > vg + 3) { Environment.Exit(new Lanzador(true).VigiaATexto(args[vg + 1], args[vg + 2], int.Parse(args[vg + 3]))); return; }
         // uno solo por maquina (docs/16 §5.5): dos a la vez ponian al dia la misma instancia; el segundo trae al primero
@@ -107,6 +115,121 @@ class Lanzador : Form
         string linea = (r == null ? "OK" : "ERROR " + r) + " | " + t.Elapsed.TotalSeconds.ToString("0.0") + " s | " + ultimoMsg;
         try { File.WriteAllText(Path.Combine(Path.GetDirectoryName(exe), "al-dia.txt"), linea, new UTF8Encoding(false)); } catch { }
         return r == null ? 0 : 1;
+    }
+
+    // ================= el comando previo de Prism: el exe es el unico dueno (L1-03, L1-04, L1-26, L1-50)
+    bool HayCasa()
+    {
+        if (casa != null) return true;
+        if (enNote) { if (Escucha("127.0.0.1", PUERTO_CASA)) casa = "127.0.0.1"; }
+        else foreach (string ip in Candidatas()) if (Escucha(ip, PUERTO_CASA)) { casa = ip; break; }
+        return casa != null;
+    }
+
+    // Un archivo al lado del exe: el canal de los modos sin ventana (un exe de ventanas no siempre entrega stdout).
+    void Anotar(string archivo, string texto)
+    {
+        try { File.WriteAllText(Path.Combine(Path.GetDirectoryName(exe), archivo), texto, new UTF8Encoding(false)); } catch { }
+    }
+
+    // La linea exacta, ya escapada para el INI de Qt (\\ y \"), con la ruta de ESTE exe (barras normales: Windows las
+    // acepta y Prism no las confunde con escapes) y $INST_MC_DIR, que Prism reemplaza por la carpeta .minecraft.
+    string LineaPrevio(string id)
+    {
+        string previo = "\"" + exe.Replace('\\', '/') + "\" --previo " + id + " \"$INST_MC_DIR\"";
+        return "PreLaunchCommand=" + previo.Replace("\\", "\\\\").Replace("\"", "\\\"");
+    }
+
+    int LineaPrevioATexto(string id)
+    {
+        string l = LineaPrevio(id);
+        Anotar("linea-previo.txt", l);
+        try { Console.Out.Write(l); Console.Out.Flush(); } catch { }
+        return 0;
+    }
+
+    // --previo <mundo> <carpeta .minecraft>: lo corre Prism antes de abrir el juego. Sin Casa (la note apagada) no hay server
+    // al que entrar: sale 0 y se juega con lo que hay. Con Casa: la puesta al dia de siempre; si falla, sale 1 (Prism no abre).
+    int PrevioATexto(string id, string mc)
+    {
+        Stopwatch t = Stopwatch.StartNew();
+        string r = null; bool sinCasa = !HayCasa();
+        if (!sinCasa) { try { r = PonerAlDia(id, mc); } catch (Exception e) { r = e.Message; } }
+        Anotar("previo.txt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + id + " | " +
+               (sinCasa ? "SIN CASA: se juega con lo que hay" : r == null ? "OK" : "ERROR " + r) + " | " + t.Elapsed.TotalSeconds.ToString("0.0") + " s | " + ultimoMsg);
+        return r == null ? 0 : 1;
+    }
+
+    Dictionary<string, object> MundoPorId(string id)
+    {
+        try { foreach (object o in (object[])Json(Get(Url("/api/mundos"), 8000))["mundos"]) { Dictionary<string, object> m = (Dictionary<string, object>)o; if (S(m, "id") == id) return m; } } catch { }
+        return null;
+    }
+
+    // --preparar <mundo>: PrepararInstancia sin ventana (memoria de lanzador.ini). Con Prism abierto no toca nada: al cerrarse
+    // Prism pisa instance.cfg.
+    int PrepararATexto(string id)
+    {
+        string r;
+        try
+        {
+            Dictionary<string, object> m;
+            if (!HayCasa()) r = "no encuentro la Casa";
+            else if (Process.GetProcessesByName("prismlauncher").Length > 0) r = "Prism esta abierto: cerralo y volve a correr esto";
+            else if ((m = MundoPorId(id)) == null) r = "la Casa no tiene un mundo '" + id + "'";
+            else r = PrepararInstancia(m, Instancia(m), GbDe(m, Leer()[2]));
+        }
+        catch (Exception e) { r = e.Message; }
+        Anotar("preparar.txt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + id + " | " + (r == null ? "OK" : "ERROR " + r));
+        return r == null ? 0 : 1;
+    }
+
+    // La linea del comando previo de cada instancia de un mundo vivo que existe en ESTA maquina: la canonica o no. Si no y
+    // Prism esta cerrado, se arregla (con copia instance.cfg.antes-<fecha>, solo si cambia). Devuelve lo que paso, por instancia.
+    List<string> CurarPrevio(out int sinCurar)
+    {
+        List<string> dicho = new List<string>(); sinCurar = 0;
+        if (!HayCasa()) return dicho;
+        bool prismAbierto = Process.GetProcessesByName("prismlauncher").Length > 0;
+        object[] ms;
+        try { ms = (object[])Json(Get(Url("/api/mundos"), 5000))["mundos"]; } catch { return dicho; }
+        foreach (object o in ms)
+        {
+            Dictionary<string, object> m = (Dictionary<string, object>)o;
+            if (S(m, "estado") != "vivo") continue;
+            string inst = Instancia(m), cfg = Path.Combine(inst, "instance.cfg");
+            if (!File.Exists(cfg)) continue;
+            string canon = LineaPrevio(S(m, "id"));
+            List<string> ls = new List<string>(File.ReadAllText(cfg).Replace("\r\n", "\n").Split('\n'));
+            bool bien = ls.Contains(canon) && ls.Contains("OverrideCommands=true");
+            if (bien) continue;
+            if (prismAbierto) { sinCurar++; dicho.Add(Path.GetFileName(inst) + ": el comando previo no es el actual y Prism esta abierto: cerralo y abri de nuevo"); continue; }
+            string arreglo = AplicarPrevio(cfg, canon);
+            dicho.Add(Path.GetFileName(inst) + (arreglo == null ? ": tenia un comando previo viejo o no tenia; lo deje como va (copia instance.cfg.antes-*)" : ": no pude arreglar el comando previo: " + arreglo));
+            if (arreglo != null) sinCurar++;
+        }
+        return dicho;
+    }
+
+    // Deja en instance.cfg OverrideCommands=true y la linea canonica, y nada mas. Copia el cfg viejo antes. null = bien.
+    string AplicarPrevio(string cfg, string canon)
+    {
+        try
+        {
+            string viejo = File.ReadAllText(cfg);
+            List<string> nuevas = new List<string>();
+            foreach (string l in viejo.Replace("\r\n", "\n").Split('\n'))
+                if (!l.StartsWith("PreLaunchCommand=") && !l.StartsWith("OverrideCommands=")) nuevas.Add(l);
+            while (nuevas.Count > 0 && nuevas[nuevas.Count - 1] == "") nuevas.RemoveAt(nuevas.Count - 1);
+            int g = nuevas.IndexOf("[General]"); if (g < 0) { nuevas.Insert(0, "[General]"); g = 0; }
+            nuevas.Insert(++g, "OverrideCommands=true"); nuevas.Insert(++g, canon);
+            string nuevo = string.Join("\n", nuevas.ToArray()) + "\n";
+            if (nuevo == viejo.Replace("\r\n", "\n")) return null;
+            File.Copy(cfg, cfg + ".antes-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), true);
+            File.WriteAllText(cfg, nuevo, new UTF8Encoding(false));
+            return null;
+        }
+        catch (Exception e) { return e.Message; }
     }
 
     List<string> Semaforo()
@@ -167,6 +290,14 @@ class Lanzador : Form
             else if (!B(m, "prendido")) l.Add("VERDE: " + S(m, "nombre") + " apagado: JUGAR lo prende");
             else if (Escucha(enNote ? "127.0.0.1" : casa, I(m, "puerto", 0))) l.Add("VERDE: el server de " + S(m, "nombre") + " contesta");
             else l.Add("ROJO: el server de " + S(m, "nombre") + " esta prendido y no llego a su puerto: en la note, corre tienda\\firewall-privado.ps1.");
+        }
+        // 7. el comando previo de Prism de cada instancia (abrir Prism directo tambien deja el juego al dia): una linea vieja
+        //    o faltante se arregla sola con Prism cerrado, y se dice
+        if (casa != null)
+        {
+            int sinCurar; List<string> cur = CurarPrevio(out sinCurar);
+            if (cur.Count == 0) l.Add("VERDE: el comando previo de Prism esta bien en las instancias de esta maquina");
+            else foreach (string c in cur) l.Add("AVISO: " + c);
         }
         l.Add("tiempo: " + t.Elapsed.TotalSeconds.ToString("0.0") + " s");
         return l;
@@ -443,15 +574,28 @@ class Lanzador : Form
     }
 
     // ================= memoria en tres opciones (idea 6): lo de la maquina, menos Windows, menos el server si es la note
-    void Opciones(string elegida)
+    // liviano, normal y a fondo de un mundo en ESTA maquina (una sola cuenta: la usan la ventana y --preparar)
+    int[] TresGb(Dictionary<string, object> m)
     {
-        Dictionary<string, object> m = Sel();
-        if (m == null) return;
         int rec = I(m, "ram_gb", 8);
         int libre = totalGB - WINDOWS_GB - (enNote ? rec : 0);
         int normal = Math.Max(4, Math.Min(rec, libre));
         int liviano = Math.Max(4, normal - 2);
         int fondo = Math.Max(normal, Math.Min(libre, rec + 4));
+        return new int[] { liviano, normal, fondo };
+    }
+
+    int GbDe(Dictionary<string, object> m, string eleccion)
+    {
+        int[] t = TresGb(m);
+        return eleccion == "liviano" ? t[0] : eleccion == "fondo" ? t[2] : t[1];
+    }
+
+    void Opciones(string elegida)
+    {
+        Dictionary<string, object> m = Sel();
+        if (m == null) return;
+        int[] tres = TresGb(m); int liviano = tres[0], normal = tres[1], fondo = tres[2];
         cRam.Tag = S(m, "id");
         cRam.Items.Clear();
         cRam.Items.Add(new Item("liviano", "Liviano (" + liviano + " GB)"));
@@ -631,8 +775,10 @@ class Lanzador : Form
         return Path.Combine(prismDir, @"instances\" + (S(m, "instancia") ?? S(m, "nombre")));
     }
 
-    // Crea la instancia si falta (mundos nuevos, 1.21.1 NeoForge: R-04) y deja la memoria elegida. El comando previo
-    // de Prism se saca: la puesta al dia la hace este programa contra /pack/mundo-<id>.json (los 'legado' ya no se leen).
+    // Crea la instancia si falta (mundos nuevos, 1.21.1 NeoForge: R-04) y deja la memoria elegida y el comando previo de
+    // Prism: la linea canonica (LineaPrevio), que llama a este programa (--previo), asi abrir Prism directo tambien deja el
+    // juego al dia contra /pack/mundo-<id>.json (los 'legado' ya no se leen). Antes se borraba; el viejo (sincronizar.ps1
+    // contra el pack generico) es lo que le deshizo el mundo a Joaqui el 2026-12-05.
     string PrepararInstancia(Dictionary<string, object> m, string inst, int gb)
     {
         string cfg = Path.Combine(inst, "instance.cfg");
@@ -650,7 +796,7 @@ class Lanzador : Form
         List<string> ls = new List<string>(File.ReadAllText(cfg).Replace("\r\n", "\n").Split('\n'));
         Dictionary<string, string> poner = new Dictionary<string, string>();
         poner["OverrideMemory"] = "true"; poner["MinMemAlloc"] = "2048"; poner["MaxMemAlloc"] = (gb * 1024).ToString();
-        poner["OverrideCommands"] = "false"; poner["PreLaunchCommand"] = null; poner["JoinServerOnLaunch"] = "false";
+        poner["OverrideCommands"] = "true"; poner["PreLaunchCommand"] = LineaPrevio(S(m, "id")).Substring("PreLaunchCommand=".Length); poner["JoinServerOnLaunch"] = "false";
         List<string> nuevas = new List<string>();
         foreach (string l in ls)
         {

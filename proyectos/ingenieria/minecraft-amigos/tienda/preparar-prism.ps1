@@ -2,7 +2,7 @@
 # Lo corre Fran (o Joaqui) con doble clic o desde PowerShell. Sirve en la notebook y en la PC.
 #
 #   1. Mide: la instancia existe, la tienda (pack) contesta, el server esta escuchando.
-#   2. Pone al dia la instancia: nombre "Apretundo 1.21.1" y el sincronizador nuevo (shaders y texturas).
+#   2. Pone al dia la instancia: nombre "Apretundo 1.21.1" y su comando previo (lo arma Minecraft.exe, --preparar).
 #   3. Mira las cuentas de Prism. Si no hay ninguna que sirva, abre Prism y espera a que la agregues vos
 #      (Cuentas > Agregar Microsoft, y despues Agregar sin conexion). La cuenta la resuelve cada jugador:
 #      este script NO toca accounts.json (regla 2 del contrato del proyecto).
@@ -30,7 +30,7 @@ if ($prism) { Ok "Prism: $prism" } else { Mal "no encuentro Prism Launcher insta
 if (Test-Path -LiteralPath $cfg) { Ok "instancia de la tienda" } else { Mal "no existe la instancia de la tienda ($inst): correr crear-instancia.ps1"; $problemas++ }
 try {
     $wc = New-Object Net.WebClient
-    $lista = [Text.Encoding]::UTF8.GetString($wc.DownloadData("http://${ipPack}:8765/pack/lista.json")) | ConvertFrom-Json
+    $lista = [Text.Encoding]::UTF8.GetString($wc.DownloadData("http://${ipPack}:8765/pack/mundo-apretundo.json")) | ConvertFrom-Json
     Ok ("tienda: pack '{0}' con {1} archivos (publicado {2})" -f $lista.nombre, @($lista.mods).Count, $lista.publicado)
 } catch { Mal "la tienda no contesta en ${ipPack}:8765: prender iniciar-server-tienda.bat en la notebook"; $problemas++ }
 $tcp = New-Object Net.Sockets.TcpClient
@@ -42,18 +42,12 @@ $lineas = Get-Content -LiteralPath $cfg
 $lineas = $lineas -replace '^name=.*$', 'name=Apretundo 1.21.1'
 Set-Content -LiteralPath $cfg -Value $lineas -Encoding ASCII
 Ok "nombre: Apretundo 1.21.1"
-$sincNuevo = Join-Path $PSScriptRoot "sincronizar.ps1"
-if (Test-Path -LiteralPath $sincNuevo) {
-    Copy-Item -LiteralPath $sincNuevo -Destination (Join-Path $inst "sincronizar.ps1") -Force
-    Ok "sincronizador nuevo copiado (mods, shaders y texturas)"
-} else {
-    Write-Host "  (el sincronizador sigue el que tenia la instancia: este script no esta al lado de sincronizar.ps1)"
-}
 Get-Process prismlauncher -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep 1
+# el comando previo de Prism (que deja el juego al dia al abrirlo) lo arma Minecraft.exe: --preparar apretundo
 $arreglo = Join-Path $PSScriptRoot "comando-previo.ps1"
 if (Test-Path -LiteralPath $arreglo) {
-    & $arreglo -Instancia $inst -Pack "http://${NOTEBOOK}:8765/pack/lista.json" | ForEach-Object { Ok $_ }
+    & $arreglo -Mundo apretundo | ForEach-Object { Ok $_ }
 }
 
 Paso "3. La cuenta"

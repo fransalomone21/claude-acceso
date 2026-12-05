@@ -60,6 +60,16 @@ def ps(script, *args):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+def linea_previo(exe, mundo):
+    """La linea del comando previo de Prism: la unica fuente es el exe (--linea-previo), que la deja en un archivo al lado."""
+    arch = os.path.join(os.path.dirname(exe), "linea-previo.txt")
+    if os.path.exists(arch):
+        os.remove(arch)
+    if os.path.exists(exe):
+        subprocess.run([exe, "--linea-previo", mundo], capture_output=True, timeout=60)
+    return open(arch, encoding="utf-8").read().strip() if os.path.exists(arch) else ""
+
+
 def pack_prendido():
     import socket
     try:
@@ -297,7 +307,7 @@ def mundos_casos():
     inst = os.path.join(C.PRISM_DIR, "instances", "Conejito 1.21.1", ".minecraft", "mods")
     # se miden los mods, no el comando previo: la instancia todavia lee combo-granja-bichos.json (legado) hasta la S3, y
     # el verificador da 1 por eso aun con 0 diferencias (2026-11-30, primera corrida)
-    rc, out = ps("verificar-instancia.ps1", "-Pack", f"http://localhost:{P['puerto_web']}/pack/mundo-conejito.json", "-Mods", inst)
+    rc, out = ps("verificar-instancia.ps1", "-Mundo", "conejito", "-Pack", f"http://localhost:{P['puerto_web']}/pack/mundo-conejito.json", "-Mods", inst)
     caso("C9 /pack/mundo-conejito.json contra la instancia Conejito (L1-50)",
          rc in (0, 1) and "de mas: 0 | faltan: 0 | distintos: 0" in out, out.splitlines()[0] if out else "sin salida")
 
@@ -336,30 +346,32 @@ def casos():
          f"server de prueba: {next((l for l in log if 'server de prueba' in l), 'NO CORRIO')}; lista.json {'igual' if huella() == base else 'CAMBIO'}")
 
     # S3/C2 sobre una copia de mods sincronizada desde cero
-    # una instancia entera (instance.cfg + .minecraft/mods): desde el 2026-11-29 verificar-instancia.ps1 exige tambien el
-    # comando previo bien escapado, y con una carpeta mods suelta daba rojo con 0 diferencias (C2a/C2b, 2026-11-30)
+    # una instancia entera (instance.cfg + .minecraft/mods): verificar-instancia.ps1 exige tambien el comando previo, y la
+    # linea buena es la que dice Minecraft.exe (--linea-previo): un comando previo viejo (el sincronizador contra el pack
+    # generico) es rojo. Con una carpeta mods suelta daba rojo con 0 diferencias (C2a/C2b, 2026-11-30). La prueba entera
+    # del comando previo (--previo, sin Casa, la curacion) esta en probar_previo.py.
     tmp = tempfile.mkdtemp(prefix="tienda-prueba-")
     mods = os.path.join(tmp, ".minecraft", "mods")
-    previo = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INST_DIR/sincronizar.ps1" -Pack ' + PACK + ' -Mods "$INST_MC_DIR/mods"'
-    open(os.path.join(tmp, "instance.cfg"), "w", encoding="utf-8").write(
-        "[General]\nPreLaunchCommand=" + previo.replace("\\", "\\\\").replace('"', '\\"') + "\n")
+    exe = os.path.join(TIENDA, "lanzador", "Minecraft.exe")
+    open(os.path.join(tmp, "instance.cfg"), "w", encoding="utf-8").write("[General]\n" + linea_previo(exe, "apretundo") + "\n")
+    extra = ["-Mundo", "apretundo", "-Exe", exe]
     rc, out = ps("sincronizar.ps1", "-Pack", PACK, "-Mods", mods)
-    rc0, out0 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods)
+    rc0, out0 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods, *extra)
     caso("C2a instancia recien sincronizada da verde", rc0 == 0, out0.splitlines()[0] if out0 else "sin salida")
     jars = sorted(f for f in os.listdir(mods) if f.endswith(".jar"))
     open(os.path.join(mods, "mod-de-mas-sabotaje.jar"), "wb").write(b"no soy un mod")
     os.remove(os.path.join(mods, jars[0]))
     with open(os.path.join(mods, jars[1]), "ab") as f:
         f.write(b"x")
-    rc1, out1 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods)
+    rc1, out1 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods, *extra)
     vio = all(k in out1 for k in ("DE MAS: mod-de-mas-sabotaje.jar", f"FALTA: {jars[0]}", f"DISTINTO: {jars[1]}"))
     caso("S3 de mas, de menos y distinto dan rojo", rc1 == 1 and vio, " | ".join(l.strip() for l in out1.splitlines()[:4]))
     rc2, out2 = ps("sincronizar.ps1", "-Pack", PACK, "-Mods", mods)
-    rc3, out3 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods)
+    rc3, out3 = ps("verificar-instancia.ps1", "-Pack", PACK, "-Mods", mods, *extra)
     apartado = os.path.exists(os.path.join(tmp, ".minecraft", "mods_fuera_de_pack", "mod-de-mas-sabotaje.jar"))
     caso("C2b sincronizar lo deja igual al pack", rc3 == 0 and apartado, f"{out2.splitlines()[-1] if out2 else ''} || {out3.splitlines()[0] if out3 else ''}")
 
-    rc4, out4 = ps("verificar-instancia.ps1", "-Pack", "http://127.0.0.1:9/pack/lista.json", "-Mods", mods)
+    rc4, out4 = ps("verificar-instancia.ps1", "-Pack", "http://127.0.0.1:9/pack/lista.json", "-Mods", mods, *extra)
     caso("S4 pack inalcanzable no da verde", rc4 == 2, out4.splitlines()[0] if out4 else "sin salida")
     shutil.rmtree(tmp, ignore_errors=True)
 

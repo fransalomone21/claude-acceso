@@ -2,6 +2,11 @@
 
 **Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
 
+**2026-12-05 — El exe es el único dueño de la puesta al día (plan, incremento 1).** Abrir Prism directo ya no deshace el mundo:
+el comando previo de Prism llama a `Minecraft.exe --previo <mundo>` (la línea la arma sólo `--linea-previo`; la instancia la deja
+`--preparar`; el semáforo cura una línea vieja con copia). `probar_previo.py` 8 de 8, Prism real corrió el comando en la note y en
+la PC, la PC entró con la línea canónica (17:28). Detalle: `HANDOFF.md`; plan: `docs/20-plan-hasta-terminar.md`.
+
 **2026-12-05 — Terror para Joaqui.** Apretundo publicado con 8 mods de terror (247 mods; pruebas en verde; respaldos
 `20261205-151823` y `-152815`), la instancia de la PC al día (211 mods) y el server prendido en la note. Joaqui **entró**
 (`APRETIN1 joined the game`, 16:30:33, a la 3.ª apertura): la 1.ª la rechazó el server (comando previo viejo en la

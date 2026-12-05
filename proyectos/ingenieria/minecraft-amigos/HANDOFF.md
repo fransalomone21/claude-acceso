@@ -3,6 +3,24 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
+## Plan hasta terminar: el incremento 1 está HECHO (2026-12-05, 17:30; L1-03, L1-04, L1-26, L1-50)
+
+El plan es `docs/20-plan-hasta-terminar.md` (lo diseñó Opus; la sesión de Sonnet lo ejecuta tal cual). **Incremento 1: el exe
+es el único dueño de la puesta al día.** `Minecraft.exe` suma tres modos sin ventana: `--previo <mundo> <.minecraft>` (lo
+corre Prism antes de abrir; sin Casa sale 0 sin tocar `mods/`; deja `previo.txt` al lado del exe), `--linea-previo <mundo>`
+(la ÚNICA fuente de la línea `PreLaunchCommand=`; la deja en `linea-previo.txt`) y `--preparar <mundo>` (la instancia, la
+memoria y la línea; con Prism cerrado; deja `preparar.txt`). `PrepararInstancia` ya no borra la línea: la deja canónica, y el
+semáforo la cura sola con una copia `instance.cfg.antes-*` (AVISO que nombra la instancia). `crear-instancia.ps1 -Mundo`,
+`comando-previo.ps1 -Mundo`, `preparar-prism.ps1` e `instalar-tienda.ps1` llaman al exe; `verificar-instancia.ps1 -Mundo`
+compara contra `--linea-previo` (ROJO por línea vieja). **Medido:** `python tienda\probar_previo.py` 8 de 8 (la línea se
+parte como la parte Prism, un jar sacado vuelve, la línea vieja da rojo, la de otro mundo no trae el jar, sin Casa sale 0 en
+1,7 s, el programa cura una instancia real); Prism REAL corrió el comando previo en la note (0,2 s) y en la PC (0,1 s), y
+la PC entró (`APRETIN1 joined the game` 17:28:03) con la línea canónica. El doble paso cuesta 0,1-0,2 s (menos de 5 s):
+no hace falta la variable de entorno. La rama `-Version 1.21.4` de `crear-instancia.ps1` (otra Casa en :8766, dormida) sigue
+con el sincronizador. Exe publicado en la Casa (SHA-1 `AF0C98FD…`) y copiado a la PC. **Sigue: incremento 2, el banco
+final sin FPS.** `banco_noche.py` y `banco_pc.ps1` todavía prueban la instancia por `sincronizar.ps1` (clase B de la tabla del
+plan): revisar en el 2 que prueben el camino real, el exe.
+
 ## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado, la PC al día y **Joaqui ADENTRO**
 
 **SEGUNDA TANDA DE TERROR — PUBLICADA Y PROBADA (2026-12-05, 17:03-17:11; L1-05, L1-38, L1-49):** `terror-zombis`

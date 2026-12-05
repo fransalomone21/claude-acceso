@@ -97,3 +97,26 @@ dentro de este incremento.
     hacen él y Joaqui: doble clic y elegir el mundo.
 
 **Terminado** = los incrementos 1 a 10 en verde, salvo lo que es de Fran (lo de Male, lo visual y el rendimiento).
+
+## Tabla del incremento 1: los 19 archivos de `tienda/` que nombran `PreLaunch`, `sincronizar` o `lista.json`
+
+Medido con `grep -rlE "PreLaunch|sincronizar|lista\.json" tienda/` (2026-12-05, sin los `.pyc` ni el `.exe`). A = pasa al
+exe; B = queda como está.
+
+| Archivo | Qué hace con el nombre | Clase |
+|---|---|---|
+| `lanzador/Lanzador.cs` | `PrepararInstancia` borra la línea | **A**: la deja canónica; suma `--previo`, `--linea-previo`, `--preparar` y la curación en el semáforo |
+| `crear-instancia.ps1` | escribe la línea vieja y corre `sincronizar.ps1` | **A**: llama `--preparar <mundo>`; exige `-Mundo` (la rama `-Version 1.21.4`, otra Casa en :8766, queda como está) |
+| `comando-previo.ps1` | escribe la línea vieja | **A**: llama `--preparar <mundo>` |
+| `preparar-prism.ps1` | copia `sincronizar.ps1` y arregla la línea con `comando-previo.ps1` | **A**: llama `--preparar`; deja de copiar el sincronizador |
+| `paquete-kevin/instalar-tienda.ps1` | llama `crear-instancia.ps1` (y toca `lista.json` sólo para ver si la tienda contesta) | **A**: deja el exe antes de preparar |
+| `verificar-instancia.ps1` | exige la línea vieja exacta | **A**: compara contra `--linea-previo` (`-Mundo` obligatorio) |
+| `probar_tienda.py` | líneas 339-362: arma la línea vieja y la prueba | **A**: prueba el contrato nuevo; el resto (`lista.json` publicado) queda |
+| `LEEME.md` | describe `sincronizar.ps1` como comando previo | **A** (sólo el texto) |
+| `sincronizar.ps1` | el sincronizador viejo | **B**: ningún comando previo lo llama más; lo siguen probando `probar_opciones.py` y el banco (`options.txt`) |
+| `probar_opciones.py` | prueba `options.txt` con `sincronizar.ps1` | **B** |
+| `banco_noche.py`, `banco_pc.ps1` | la instancia de prueba y `options.txt` pasan por `sincronizar.ps1` | **B** en este incremento; **se revisa en el 2** (el banco final tiene que probar el camino real: el exe) |
+| `armar.py`, `mundos.py`, `tienda.py` | `lista.json` es la lista publicada y la copia del respaldo | **B** |
+| `probar_red.py`, `probar_sin_publicar.py` | leen `lista.json` publicado | **B** |
+| `iniciar-server-tienda.bat` | un comentario | **B** |
+| `datos/contrato.json` | `PreLaunchCommand` en «_fuera_de_la_casa» (claves de Prism que la Casa no maneja) | **B** |

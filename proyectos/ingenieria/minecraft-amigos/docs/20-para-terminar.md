@@ -1,5 +1,8 @@
 # Qué queda para «terminado» (2026-12-05)
 
+> **Reemplazado** por `docs/20-plan-hasta-terminar.md` (el plan que diseñó la coordinadora con Opus). Queda como registro
+> del primer borrador de la sesión; el orden y los criterios que valen son los del plan.
+
 Reparto (Fran, 2026-12-05): **Fran** maneja shaders, rendimiento y lo visual; la **sesión** hace funcionamiento,
 compatibilidad y el exe. Sin fases en fila: incrementos cortos, cada uno medido y publicado. Cada cierre: qué cambió y el % semanal.
 

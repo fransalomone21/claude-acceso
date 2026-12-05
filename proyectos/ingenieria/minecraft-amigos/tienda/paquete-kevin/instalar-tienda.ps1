@@ -9,7 +9,7 @@ function Mal($m)  { Write-Host "   [X]  $m" -ForegroundColor Red }
 Paso 'ZeroTier (la red de Fran)'
 $zt = Get-Command zerotier-cli.bat -ErrorAction SilentlyContinue
 if ($zt) { Ok 'ZeroTier instalado' } else { Mal 'ZeroTier no esta: instalalo de zerotier.com y uni la red que te pasa Fran (sin eso no llega a la note)' }
-try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 http://10.147.20.2:8765/pack/lista.json | Out-Null; Ok 'la tienda de Fran contesta' }
+try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 http://10.147.20.2:8765/api/programa | Out-Null; Ok 'la tienda de Fran contesta' }
 catch { Mal 'la tienda de Fran no contesta: que Fran abra la tienda en su note y que ZeroTier este conectado; despues volve a correr esto' }
 
 Paso 'Prism Launcher'
@@ -24,8 +24,17 @@ if (Get-Process prismlauncher -ErrorAction SilentlyContinue) { Get-Process prism
 New-Item -ItemType Directory -Force (Join-Path $prismData 'instances') | Out-Null
 Ok 'Prism presente'
 
-Paso 'Instancia Tienda 1.21.1'
-& (Join-Path $aqui 'crear-instancia.ps1') -Prism $prismData
+Paso 'El programa (Minecraft.exe)'
+# El programa es el unico dueno de la instancia y de ponerla al dia al abrir (incluso si abris Prism directo): se baja
+# de la Casa de Fran y queda en tu carpeta; despues se actualiza solo cada vez que lo abris.
+$carpetaExe = Join-Path $env:LOCALAPPDATA 'MinecraftCasa'
+$exe = Join-Path $carpetaExe 'Minecraft.exe'
+New-Item -ItemType Directory -Force $carpetaExe | Out-Null
+try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 http://10.147.20.2:8765/programa/Minecraft.exe -OutFile $exe; Ok "Minecraft.exe en $exe" }
+catch { if (Test-Path -LiteralPath $exe) { Ok 'sigo con el Minecraft.exe que ya tenias (la tienda no contesta)' } else { Mal 'no pude bajar Minecraft.exe: que Fran abra la tienda y que ZeroTier este conectado; despues volve a correr esto' } }
+
+Paso 'Instancia de Apretundo (Tienda 1.21.1)'
+& (Join-Path $aqui 'crear-instancia.ps1') -Mundo apretundo -Exe $exe -Prism $prismData
 
 Write-Host "`n=== LISTO ===" -ForegroundColor Green
 Write-Host "  1. Abri Prism. Si es la primera vez, agrega tu cuenta (eso lo resolves vos)."

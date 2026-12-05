@@ -1,37 +1,26 @@
-# Pone (o arregla) el comando previo de una instancia de la tienda: el que corre sincronizar.ps1 antes de abrir el juego
-# (L1-03, L1-04). Toca SOLO la linea PreLaunchCommand (y OverrideCommands=true); el nombre, la memoria, el Java y los
-# mundos quedan como estan. Correrlo con Prism CERRADO: Prism guarda su copia en memoria al cerrar y la pisaria.
+# Pone (o arregla) el comando previo de la instancia de un mundo (L1-03, L1-04): lo hace Minecraft.exe (--preparar
+# <mundo>), que es el unico que arma esa linea (la misma que Prism corre antes de abrir el juego y que llama al programa
+# con --previo). Antes la armaba este script con el sincronizador contra el pack generico: esa linea le deshizo el mundo a
+# Joaqui el 2026-12-05 (docs/20-plan-hasta-terminar.md, incremento 1). Toca la memoria y el comando previo de la
+# instancia; los mundos, los mods y las cuentas quedan como estan. Con Prism CERRADO: Prism guarda su copia en memoria al
+# cerrar y la pisaria (el programa tampoco toca nada si ve a Prism abierto).
 #
-# Por que existe (2026-11-29): Prism lee instance.cfg con el INI de Qt. Las comillas crudas que escribia
-# crear-instancia.ps1 las toma como comillas de INI, se las come y borra el espacio que sigue, y el comando queda
-# "-File ...sincronizar.ps1-Pack ...": PowerShell contesta que el archivo no tiene extension .ps1 y el juego no abre.
-# Escapadas (\"), Prism las lee y las vuelve a guardar bien (medido con Prism 9.4 en una instancia de prueba).
+# Por que las comillas van escapadas (2026-11-29): Prism lee instance.cfg con el INI de Qt, que se come las comillas
+# crudas y el espacio que sigue; el exe escribe la linea con \" como la guarda Prism mismo.
 #
-# Uso: comando-previo.ps1 -Instancia "<carpeta de la instancia>" -Pack http://10.147.20.2:8765/pack/lista.json
-# Sale 0 si la linea quedo bien (o ya estaba), 1 si no pudo.
+# Uso: comando-previo.ps1 -Mundo apretundo [-Exe C:\Games\_scripts\Minecraft.exe]
+# Sale 0 si la instancia quedo preparada, 1 si no pudo.
+# Sin acentos a proposito: PowerShell 5.1 lee los .ps1 sin BOM como ANSI.
 param(
-    [Parameter(Mandatory = $true)][string]$Instancia,
-    [Parameter(Mandatory = $true)][string]$Pack
+    [Parameter(Mandatory = $true)][string]$Mundo,
+    [string]$Exe = ""
 )
-$cfg = Join-Path $Instancia "instance.cfg"
-if (-not (Test-Path -LiteralPath $cfg)) { "no existe $cfg"; exit 1 }
+# el valor por defecto va aca y no en param(): $PSScriptRoot vale vacio en los valores por defecto con -File (PS 5.1)
+if (-not $Exe) { $Exe = Join-Path $PSScriptRoot "lanzador\Minecraft.exe" }
+if (-not (Test-Path -LiteralPath $Exe)) { "no encuentro Minecraft.exe en $Exe (-Exe <ruta>)"; exit 1 }
 if (Get-Process prismlauncher -ErrorAction SilentlyContinue) { "Prism esta abierto: cerralo y volve a correr esto (si no, al cerrarse pisa el arreglo)"; exit 1 }
-$previo = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$INST_DIR/sincronizar.ps1" -Pack ' + $Pack + ' -Mods "$INST_MC_DIR/mods"'
-$linea = 'PreLaunchCommand=' + $previo.Replace('\', '\\').Replace('"', '\"')
-$texto = [IO.File]::ReadAllText($cfg)
-$lineas = $texto -split "`r?`n"
-if ($lineas -contains $linea) { "comando previo bien: $cfg"; exit 0 }
-$copia = "$cfg.antes-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
-Copy-Item -LiteralPath $cfg -Destination $copia
-$nuevas = @(); $puso = $false; $override = $false
-foreach ($l in $lineas) {
-    if ($l -match '^PreLaunchCommand=') { if (-not $puso) { $nuevas += $linea; $puso = $true }; continue }
-    if ($l -match '^OverrideCommands=') { $nuevas += 'OverrideCommands=true'; $override = $true; continue }
-    $nuevas += $l
-}
-if (-not $puso) { $i = [Array]::IndexOf($nuevas, '[General]'); if ($i -lt 0) { "no hay [General] en $cfg"; exit 1 }; $nuevas = $nuevas[0..$i] + $linea + $nuevas[($i + 1)..($nuevas.Count - 1)] }
-if (-not $override) { $nuevas = $nuevas + 'OverrideCommands=true' }
-while ($nuevas.Count -and $nuevas[-1] -eq '') { $nuevas = $nuevas[0..($nuevas.Count - 2)] }
-[IO.File]::WriteAllText($cfg, (($nuevas -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))
-$ok = ([IO.File]::ReadAllText($cfg) -split "`r?`n") -contains $linea
-if ($ok) { "comando previo ARREGLADO: $cfg (copia de antes: $copia)"; exit 0 } else { "no quedo escrito en $cfg"; exit 1 }
+$salida = Join-Path (Split-Path -Parent (Resolve-Path -LiteralPath $Exe).Path) "preparar.txt"
+Remove-Item -LiteralPath $salida -ErrorAction SilentlyContinue
+Start-Process -FilePath $Exe -ArgumentList @('--preparar', $Mundo) -Wait -WindowStyle Hidden
+$r = if (Test-Path -LiteralPath $salida) { (Get-Content -LiteralPath $salida -Raw).Trim() } else { "el programa no dejo preparar.txt" }
+if ($r -match ' \| OK$') { "comando previo y memoria al dia para '$Mundo': $r"; exit 0 } else { "no quedo: $r"; exit 1 }

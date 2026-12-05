@@ -22,9 +22,11 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | `catalogar.py` + `modrinth.py` | arma `catalogo.json` desde la base (1.21.1: la instancia Better MC 5; 1.21.4: «Nuevo 1.21.4»), por SHA-1, y los extras de `curado.json`; una dependencia de la base sin versión suelta queda en `deps_adentro` (viene dentro del mod) | L0-03 |
 | `datos/curado.json` (y `datos-1.21.4/curado.json`) | cartas en castellano, familias, núcleo, combinaciones, lista de castigos, `deps_faltan` (dependencias que el mod pide al arrancar y Modrinth no declara) y `lado_forzado` (un mod que Modrinth marca de un solo lado y otro lo pide en los dos: Fusion, para Rechiseled) — lo único que se edita a mano | L1-06, L1-07, L1-08, L1-09 |
 | `datos/locales.json` | los 20 jars de Better MC 5 que no están en Modrinth | — |
-| `sincronizar.ps1` | comando previo de Prism: iguala `mods/` al pack por SHA-1 | L1-03, L1-04 |
-| `verificar-instancia.ps1` | compara una instancia contra el pack, sin tocar nada (0 igual, 1 distinto, 2 sin pack) | L1-03 |
-| `crear-instancia.ps1` | crea «Tienda 1.21.1» en un Prism (memoria según RAM, entra a `:25568`); `-Version 1.21.4` crea «Tienda 1.21.4» (Fabric, `:25569`) | L1-04 |
+| `sincronizar.ps1` | el sincronizador de antes (iguala `mods/` al pack genérico por SHA-1). Ningún comando previo de un mundo lo llama desde el 2026-12-05 (el dueño es el exe); queda para la tienda 1.21.4 y para la prueba de `options.txt` | L1-03 |
+| `verificar-instancia.ps1` | compara una instancia contra el pack de su mundo y su comando previo contra la línea que dice `Minecraft.exe --linea-previo <mundo>` (`-Mundo` obligatorio; 0 igual, 1 distinto, 2 sin pack o sin la línea) | L1-03, L1-04 |
+| `crear-instancia.ps1` | `-Mundo <id>`: la instancia del mundo en el Prism de esta máquina, hecha por `Minecraft.exe --preparar` (memoria, comando previo) y su primera puesta al día; `-Version 1.21.4` crea «Tienda 1.21.4» (Fabric, `:25569`, otra Casa) como era | L1-04, L1-26 |
+| `comando-previo.ps1` | `-Mundo <id>`: deja la memoria y el comando previo de la instancia (`Minecraft.exe --preparar`; con Prism cerrado) | L1-04 |
+| `probar_previo.py` | el comando previo de Prism, sobre una copia de Apretundo: la línea se parte como la parte Prism, un jar sacado vuelve, la línea vieja da rojo, la de otro mundo no trae el jar, sin Casa sale 0 sin tocar `mods/`, el programa cura una instancia real | L1-03, L1-04, L1-26, L1-50 |
 | `iniciar-server-tienda.bat` | prende el server de la tienda (25568) con lo último publicado, y el pack (8765) si estaba apagado | L1-12, L1-13 |
 | `probar_red.py` | prende el server, prueba desde la PC el 25568 por ZeroTier y por la red de casa (con un puerto de control) y lo apaga con `stop` | L1-12, L1-13 |
 | `biblioteca.py` | guarda en `C:\Games\Minecraft-mods\<familia>` de la PC **cada** jar del catálogo (baja al cache lo que falte), por SHA-1; `--solo-verificar` sólo mide | L1-11 |
