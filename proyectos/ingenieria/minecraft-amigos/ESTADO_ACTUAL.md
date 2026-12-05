@@ -1,6 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (V1: el banco de la noche, hecho; sigue V2)
+**Última actualización:** 2026-12-05 (V2 en curso: paso 1, la red, hecho)
+
+**2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
+cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
+medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el
+nombre `MSI` y no por IP (DHCP); kit de invitado de ZeroTier (id de la red fuera del repo); Tailscale sólo en la note
+como plan B con disparador (relevo o 10 dispositivos). Descartadas: playit.gg (publica el server sin conexión), e4mc
+(no sirve para servers dedicados), Radmin y NetBird (sin ventaja que pague reinstalar). **Sin fabricar todavía:** los
+rojos 1-5 de V1 siguen abiertos.
 
 **2026-12-05 — V1 HECHA: el banco de la noche mide en frío (no arregla).** `tienda/banco_noche.py` + `tienda/banco_pc.ps1`
 (`docs/17-banco-v1.md`; informes en `C:\Users\frans\MinecraftServer\tienda\banco\`). Corrido con los clientes de la note

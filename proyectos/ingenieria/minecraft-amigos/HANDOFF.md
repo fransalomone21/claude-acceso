@@ -1,7 +1,42 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (V1, el banco de la noche) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V1 hecha,
-sigue V2 (`docs/16-producto-v2.md` §6).
+**Escrito el:** 2026-12-05 (V2, tramo 1: la red) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
+paso 1 hecho.
+
+## Lo último (2026-12-05): V2 tramo 1 — la red investigada; V2 sin cerrar
+
+La primera sesión de V2 gastó el 45 % del contexto en las lecturas que exige la puerta y cortó al llegar al ~50 %.
+Hizo el paso 1: `docs/18-red-v2.md` (ZeroTier se queda; red de casa por el nombre `MSI`; kit de invitado de ZeroTier;
+Tailscale como plan B con disparador). Nada fabricado todavía. Retome de V2, tramo 2 (reemplaza al de V1, abajo):
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (SOLA, primera llamada; leer lo que pida). OJO contexto: las
+lecturas de la puerta con 'investigar' cuestan ~45 % de la ventana; la investigacion ya esta hecha, no declararla.
+Antes de tocar la PC o un server: .\cascada.ps1 -Sistema juegos-pc ... (prediccion y respaldo), como en V1.
+Leer: ESTADO_ACTUAL.md arriba, docs/18-red-v2.md §3 (lo decidido), docs/16-producto-v2.md §5.4-5.5, docs/17-banco-v1.md.
+Fase: 3 (NASA Phase C). V2 = anda siempre. NO rehacer la investigacion de la red.
+ 1. Rojos de V1, cada uno con su saboteador en rojo por su motivo (lista en ESTADO, tabla de V1):
+    a) sincronizar.ps1 rompe options.txt (resourcePacks como {value,Count}): armar el JSON con [string] planos
+       (leccion del proyecto 'PowerShell 5.1 ... ConvertTo-Json'); saboteador: instancia nueva + pack de texturas,
+       el juego no dice 'Failed to load options'.
+    b) cuenta 'Malita :3' rechazada: el programa/Doctor avisa ANTES de jugar si el nombre no cumple [A-Za-z0-9_]{3,16};
+       el nombre valido de Male lo elige Fran (anotado en Lo tuyo, no frena).
+    c) la Casa arranca sola con la note (tarea al iniciar sesion, desinstalable con un comando).
+    d) la PC al dia (se iguala sola con la Casa prendida: medir SHA-1 del exe contra /api/programa).
+    e) firewall de java y python tambien en perfil Privado (o por puerto/programa en todos los perfiles).
+ 2. Red (docs/18 §3): el programa y el semaforo prueban ZeroTier primero y despues 'MSI' por la red de casa, nunca una
+    IP fija; medir desde la PC que resuelve MSI y llega a :8765. Kit paquete/invitado-red.ps1 (winget ZeroTier + join;
+    el id de la red desde un archivo al lado, fuera del repo, R-02).
+ 3. El semaforo (16 §5.4), el Doctor v1 y los casos del §5.5; E4: sin la note, la PC avisa y juega solo con la ultima lista.
+Cierra V2: python tienda\banco_noche.py en verde en las dos maquinas + los sabotajes del §5.5 en rojo + Male entra
+desde la PC con un doble clic (captura de Fran).
+Motor: Opus, esfuerzo alto, sin fan-out (Fran: sin agentes). Lo largo en segundo plano.
+TOPE DE FRAN: semanal <= 45 % (hoy 29 %); mirar get_usage antes de cada tramo caro. Contexto: cortar al ~50 %.
+Maquinas: la Casa apagada; ZeroTier 1.16.1 en la note (red privada OK, 10.147.20.2), la PC directo por la red de casa.
+Lo publicado de Fran: mundo-apretundo.json A8870D8AF7..., mundo-conejito.json 1645E500F1... (SHA-1 antes y despues).
+```
+
+## Antes (2026-12-05): V1 — el retome original de V2 (los pasos 2 y 3 siguen valiendo; el 1 ya está hecho)
 
 ## Lo último (2026-12-05): V1 hecha — el banco de la noche y la lista de rojos; sigue V2
 

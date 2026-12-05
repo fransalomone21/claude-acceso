@@ -46,7 +46,9 @@ mundos 1.21.4 quedan como están.
 `docs/10-requisitos.md` v0.4 (línea base, sí de Fran del 2026-11-30: «me gusta el concepto, mandale y hacelo»);
 concepto: `docs/13-concepto-sistema.md`; plan de fabricación y dónde está cada cosa: `docs/14-mapa.md`.
 
-**Qué la cierra, exactamente:** la fila 3.
+**Qué la cierra, exactamente:** Fran, sin la sesión, crea un mundo desde Minecraft.exe, le suma un mod, lo publica
+probado, y él y Male entran (note y PC) con un doble clic cada uno; los sabotajes de las cuatro barreras dan rojo; una
+máquina invitada se instala y entra.
 
 **Cómo se certifica:** (a) un script compara el SHA-1 de cada jar de las dos instancias contra el pack
 (en rojo: un jar de más o de menos, nombrado); (b) los sabotajes de L1-06 y L1-10 corren y salen en rojo
