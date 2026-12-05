@@ -18,8 +18,9 @@ NO declarar investigar. Antes de tocar la PC o un server: .\cascada.ps1 -Sistema
 Fase 3 (NASA Phase C). V2 = anda siempre. Hecho y NO rehacer: la red (docs/18-red-v2.md), el rojo a)
 (probar_opciones.py) y el b) (probar_nombre.py: 'malita:3' entra; los comandos a un jugador van con el nombre entre
 comillas). El Doctor valida nombres contra la regla del server: <=16 caracteres, ninguno <=32 ni >=127.
+Y el c): tarea 'mc-casa' al iniciar sesion (tienda\casa-al-iniciar.ps1 -Instalar/-Desinstalar/-Probar/-Sabotaje;
+probado: la Casa a los 3 s; sabotaje rojo). La Casa queda prendida.
 Orden:
- c) la Casa arranca sola con la note (tarea al iniciar sesion, desinstalable con un comando).
  d) la PC al dia: SHA-1 del Minecraft.exe de la PC contra /api/programa con la Casa prendida.
  e) firewall de java y python tambien en perfil Privado.
  Despues: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.

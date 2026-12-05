@@ -19,6 +19,13 @@ y `tp "malita:3" …` anda: **en los comandos que apuntan a un jugador, el nombr
 ninguno ≤ 32 ni ≥ 127 (no `[A-Za-z0-9_]`). **Falta, de Fran o Male (R-01):** en el Prism de la PC, cuenta sin conexión
 «malita:3» en lugar de «Malita :3». Lo publicado de Fran igual (`A8870D8AF7…`).
 
+**2026-12-05 — V2, tramo 2c: la Casa arranca sola con la note (rojo 3 de V1).** Tarea `mc-casa` del Programador de
+tareas (al iniciar sesión de Fran, `pythonw` + `tienda/casa_sola.pyw`, sin ventana, también con batería, reintenta 3
+veces); se saca con `tienda\casa-al-iniciar.ps1 -Desinstalar`. Medido: con la Casa apagada, `-Probar` corre la tarea
+por el Programador y **:8765 contesta a los 3 s** (la sirve `pythonw.exe`); `-Sabotaje` (tarea aparte con el lanzador
+roto) **rojo** «no contestó en 60 s», resultado 0x2, y se sacó. El disparador al iniciar sesión es por inspección: el
+efecto real lo ve el banco de la noche. **La Casa quedó prendida.**
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el
