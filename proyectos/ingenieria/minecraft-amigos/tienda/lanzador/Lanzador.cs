@@ -56,6 +56,8 @@ class Lanzador : Form
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
         // --semaforo: los chequeos sin ventana (el banco y el SSH a la PC los corren sin abrir nada delante de nadie)
         if (Array.IndexOf(args, "--semaforo") >= 0) { Environment.Exit(new Lanzador(true).SemaforoATexto()); return; }
+        int ad = Array.IndexOf(args, "--al-dia");
+        if (ad >= 0 && args.Length > ad + 2) { Environment.Exit(new Lanzador(true).AlDiaATexto(args[ad + 1], args[ad + 2])); return; }
         Application.EnableVisualStyles(); Application.Run(new Lanzador());
     }
 
@@ -72,6 +74,20 @@ class Lanzador : Form
         try { File.WriteAllLines(Path.Combine(Path.GetDirectoryName(exe), "semaforo.txt"), l.ToArray(), new UTF8Encoding(false)); } catch { }
         foreach (string s in l) if (s.StartsWith("ROJO")) return 1;
         return 0;
+    }
+
+    // --al-dia <mundo> <carpeta .minecraft>: la puesta al dia de JUGAR, sin ventana, sobre una carpeta dada (pruebas del
+    // §5.5: en frio, jar a medias). Escribe al-dia.txt al lado del exe y sale 0 (al dia) o 1.
+    int AlDiaATexto(string id, string mc)
+    {
+        string r;
+        Stopwatch t = Stopwatch.StartNew();
+        if (enNote) { if (Escucha("127.0.0.1", PUERTO_CASA)) casa = "127.0.0.1"; }
+        else foreach (string ip in Candidatas()) if (Escucha(ip, PUERTO_CASA)) { casa = ip; break; }
+        try { r = casa == null ? "no encuentro la Casa" : PonerAlDia(id, mc); } catch (Exception e) { r = e.Message; }
+        string linea = (r == null ? "OK" : "ERROR " + r) + " | " + t.Elapsed.TotalSeconds.ToString("0.0") + " s | " + ultimoMsg;
+        try { File.WriteAllText(Path.Combine(Path.GetDirectoryName(exe), "al-dia.txt"), linea, new UTF8Encoding(false)); } catch { }
+        return r == null ? 0 : 1;
     }
 
     List<string> Semaforo()
@@ -752,7 +768,8 @@ class Lanzador : Form
         bAvanzado.Enabled = true;
     }
     void UI(MethodInvoker f) { try { if (InvokeRequired) BeginInvoke(f); else f(); } catch { } }
-    void Msg(string t) { UI(delegate { lMsg.Text = t; }); }
+    string ultimoMsg = "";
+    void Msg(string t) { ultimoMsg = t; UI(delegate { lMsg.Text = t; }); }
     void Rotulo(Control p, string t, int y) { Label l = new Label(); l.Text = t; l.SetBounds(20, y + 3, 110, 24); p.Controls.Add(l); }
     void Combo(Control p, ComboBox c, int y) { c.SetBounds(130, y, 370, 28); c.DropDownStyle = ComboBoxStyle.DropDownList; p.Controls.Add(c); }
     void BorrarViejos()

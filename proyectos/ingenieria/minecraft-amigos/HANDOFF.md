@@ -45,8 +45,8 @@ muestra si el server no prende; probar_doctor.py 3 de 3; publicado E656C7AE62). 
 programa no vigila el juego despues de abrirlo). Sigue: los casos 16 §5.5 que faltan, cada uno con su saboteador.
 Orden (red, kit, semaforo y Doctor HECHOS; lo que queda de V2):
  1. Casos 16 §5.5 que faltan, cada uno con su saboteador (cubiertos: Casa apagada, nombre con espacio, server que no
-    arranca, IP de casa aprendida): ZeroTier caido -> entra por casa-red.txt; jar corrupto en la instancia -> se
-    vuelve a bajar por SHA-1; juego abierto al poner al dia; lanzador.ini roto o con un mundo que no existe; Prism o
+    arranca, IP de casa aprendida, y con probar_aldia.py --al-dia: en frio, jar a medias, en caliente 0,3 s; programa
+    publicado 67C6CEF900): ZeroTier caido -> entra por casa-red.txt; juego abierto al poner al dia; lanzador.ini roto o con un mundo que no existe; Prism o
     Java ausentes y disco lleno; dos programas abiertos; nombres con enie y tildes (la regla ya esta en el semaforo);
     200 selecciones al azar sin excepcion; el contrato Casa <-> programa con un esquema. Lo mas barato primero; lo
     del programa se prueba con 'Minecraft.exe --semaforo' compilado aparte (probar_semaforo.py), sin ventanas.

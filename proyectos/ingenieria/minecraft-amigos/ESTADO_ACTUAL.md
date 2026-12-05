@@ -80,6 +80,13 @@ prende, el programa muestra «El server no prendió: el mod X: motivo». `python
 **Sin hacer:** que el programa llame al Doctor cuando revienta el **cliente**: hoy no vigila el juego después de
 abrirlo. El Doctor ya lo nombra si se le pasa el `debug.log` (`python tienda/doctor.py <debug.log> --mods <mods>`).
 
+**2026-12-05 — V2, casos de §5.5: la puesta al día (publicado `67C6CEF900…`).** `Minecraft.exe --al-dia <mundo>
+<carpeta>` hace sin ventana la puesta al día de JUGAR sobre una carpeta dada, sin tocar instancias de Fran.
+`python tienda/probar_aldia.py conejito`: **3 de 3**:
+- **en frío** bajó 98 de 98 con SHA-1 igual, en 13 s;
+- **un jar cortado a la mitad** se volvió a bajar con su SHA-1 (0,9 s);
+- **en caliente**, al día en **0,3 s** (L1-26 pide ≤ 15 s: medido en la note).
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el
