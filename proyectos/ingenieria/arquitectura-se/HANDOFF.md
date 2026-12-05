@@ -1,5 +1,26 @@
 # HANDOFF — reforma de la arquitectura con ingeniería de sistemas
 
+> **2026-12-05 (sesión lateral `c3f391c4`, pedida desde la de Minecraft) — HECHO: los rojos del arranque separados en
+> reales y del medidor; de 8 rojos y 2 sin medir quedan 4, todos reales y ajenos a esta sesión** (ESTADO, arriba).
+> **QUEDAN EN ROJO, con su causa:** (1) **triage de lecciones**: #70, #230, #297 (repetida hoy: un mutante armado con
+> `Get-Content -Raw` sin `-Encoding`), #346, #348 (exige `meta`: es de Fran), #416, #418 y #452; cada una pide un arreglo
+> de nivel herramienta o regla, que es diseño y no registro. Para #297 el candidato es una clave del hook al paso que
+> avise `Get-Content`/`Set-Content` sin `-Encoding` en PowerShell: toca `perfil-global/hooks/` y espera (abajo);
+> (2) **Drive** (`verificar-drive.ps1`, 2 bloques): 7 archivos personales sueltos en la raíz de Mi unidad, 7 objetos
+> públicos por link en la carpeta del grupo del TP final de IISE y un acceso compartido sin declarar: **son de Fran**
+> (mover o declarar); (3) **certificación de las fases**: los PDP de pc-casa-control y sparking-musica sin llenar y el
+> de minecraft-amigos con «la fila 3.» como cierre (un puntero de 10 caracteres; el medidor pide 25 de criterio propio a
+> propósito): de esas sesiones, nota dejada en la carpeta compartida de la sesión de Minecraft; (4) **listo para la
+> nube**: 5 archivos sin commitear de otras sesiones (el PDF de apunte-iise, el vigía de BLACK, dos de
+> minecraft-amigos). **Sin correr a propósito:** la capa lenta, `probar-hooks.ps1` y otro `install.ps1`: la sesión
+> mc-v1-banco trabaja en vivo y los hooks se aplican a las dos (el `install.ps1` de hoy corrió antes de ese aviso); el
+> arranque dice «saboteadores NUNCA se corrieron» (el sello no tiene la capa lenta). **SIGUE:** (1) cuando la otra
+> termine, `.\chequeo-completo.ps1 -SoloSaboteadores`: el caso 13 de `probar-medir-inyeccion.ps1` caía por el núcleo
+> viejo y tendría que dar verde (sin verificar); (2) las ocho lecciones, de a una por sesión de método; (3) evidencia
+> nueva para DA-089 y DA-142 (rojos del arranque que se acumulan y dejan de discriminar): de los 8 de hoy, 3 eran del
+> medidor y no del mundo, y nadie los había abierto. **Para el que siga:** en PS 5.1 el mensaje de commit con comillas
+> va por archivo (`git commit -F`); un `Get-Content` sin `-Encoding` sobre un `.py` UTF-8 lo rompe (#297).
+
 > **2026-11-21 (sesión `5fae7e60`) — HECHO: DA-145 y DA-146 arreglados** (ESTADO, arriba; diseño y V en
 > [`docs/da145-sistemas-ajenos.md`](docs/da145-sistemas-ajenos.md)). **SIGUE:** (1) validarlos con 3 sesiones auditadas:
 > la primera natural es **sparking-musica fase 0** (su HANDOFF dice por dónde empezar): tiene que escribir

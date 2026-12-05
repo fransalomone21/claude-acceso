@@ -3,6 +3,16 @@
 La fase en curso y qué la cierra: `PDP.md` §4 (dueño; la compuerta la inyecta al leer el proyecto). El orden de lo que
 sigue: [`docs/lluvia-de-ideas-2026-10-12.md`](docs/lluvia-de-ideas-2026-10-12.md) §6 (dueño). Acá no se copian (T20).
 
+**2026-12-05 (sesión lateral `c3f391c4`) — LOS ROJOS DEL ARRANQUE, REVISADOS: DE 8 ROJOS Y 2 SIN MEDIR QUEDAN 4, TODOS
+REALES.** Tres eran del medidor y no del mundo: `medir-inyeccion.py` daba «al-paso sin muestras» por la entrada que sólo
+corre en la nube (el gate `command -v X && exit 0` de T7) y ahora la informa `[info]` (saboteador casos 20, 20b y 20c,
+mutante del gate visto); el manifiesto de `install.ps1` contaba el `__pycache__` de herramientas como «instalado
+DISTINTO» en cada corrida y ahora lista por `git ls-files`; `problemas.py` rechazaba `corregido (2026-11-21)`, la forma
+que su propia plantilla describe (autotest 10/10, `4518f32`). Reales y arreglados: el núcleo viejo (`install.ps1`), la
+pasada de T18 (10 retiradas, 6 vueltas; quedan 40 vencidas), malena traída, la memoria espejada (perfil `e50a168`).
+`chequeo-completo -SoloMedidores`: 15 OK y 4 rojos (lecciones, Drive, fases de otros proyectos, lo sin commitear de otras
+sesiones); su causa, en el HANDOFF. Lección 297 repetida. La capa lenta, sin correr: otra sesión trabajaba en vivo.
+
 **2026-11-21 (sesión `5fae7e60`) — DA-145 Y DA-146 ARREGLADOS (falta validarlos con 3 sesiones auditadas): la puerta
 frena el primer cambio sobre un sistema ajeno sin búsqueda externa, predicción y respaldo.** Requisitos antes
 (N-14, N-15, L0-14/15, L1-35/36 y 15 L2 en [`docs/10-requisitos.md`](docs/10-requisitos.md) §17; 0 VIOLA). La pregunta
