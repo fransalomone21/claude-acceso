@@ -1,6 +1,17 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-11-30 (noche, S4a: ventana arreglada y motor de puntajes)
+**Última actualización:** 2026-12-05 (plan v2: el producto cuestionado y la verificación de la noche de juego)
+
+**2026-12-05 — plan v2, nada fabricado.** Pedido de Fran: que jugar no falle (conexión, IPs, mods, shaders,
+rendimiento), personalizar el cliente de cada jugador, base amplia, asistente de mundos, todo verificado y en sesiones.
+Plan: `docs/16-producto-v2.md` (orden nuevo: V1 banco de la noche → V2 anda siempre → V3 rendimiento y shaders → S4b →
+S7 Mi estilo → S8 base amplia → S9 asistente → S5 → S6).
+
+| Qué | Medido |
+|---|---|
+| La Casa (:8765) | apagada al abrir la sesión: la PC no podía jugar ni actualizarse |
+| Minecraft.exe | note `CE7D87AF…` = publicado; PC `3EBEE386…` (una atrás; se iguala solo con la Casa prendida) |
+| Modrinth (1.21.1 NeoForge / Iris) | 23 200 mods (2 739 sólo cliente), 1 048 shaders, 21 013 resource packs; Simple Voice Chat, Distant Horizons, Sophisticated Backpacks, Ars Nouveau, Small Ships, Epic Fight, EMI, AppleSkin con versión y fuera del catálogo; sin versión: Origins, Presence Footsteps, Zoomify; Twilight Forest no existe en Modrinth |
 
 **Fase 3, sesión S4a — ventana sin cortes, mundo nuevo que entra solo y el motor de los indicadores: HECHA; la S4 sigue
 (combos nuevos, página y calibración).** Cortada en un punto limpio por el tope semanal de Fran (80 %; quedó en 77 %).

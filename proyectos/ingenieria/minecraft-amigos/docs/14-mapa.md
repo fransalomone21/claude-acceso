@@ -12,6 +12,8 @@ Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-siste
 | Pregunta | Dónde (repo = `proyectos/ingenieria/minecraft-amigos/`) |
 |---|---|
 | ¿Qué tiene que cumplir el sistema? | `docs/10-requisitos.md` (IDs N-, R-, L0-, L1-) |
+| ¿Qué sigue, en qué orden y cómo se verifica que jugar no falle? | `docs/16-producto-v2.md` (2026-12-05: el producto cuestionado, las tres capas Mundo · Mi estilo · Máquina, el banco de la noche, el semáforo, el Doctor; **§6 manda sobre el orden del §4 de acá**) |
+| ¿Cómo se ven los indicadores? | `docs/15-indicadores-diseno.md` y la maqueta `docs/maqueta-indicadores.html` |
 | ¿Cómo es una noche de juego, qué piezas hay y por qué? | `docs/13-concepto-sistema.md` §1-§2 (ConOps y arquitectura), §3 (decisiones) |
 | ¿Qué mods hay en el catálogo, con qué versión y SHA-1? | `tienda/datos/catalogo.json` (generado por `tienda/catalogar.py`; no se edita a mano). `--ultimas` sube versiones en lote (~13 s); `--salida <archivo>` escribe aparte para comparar |
 | ¿Cómo se habla con Modrinth? | `tienda/modrinth.py`: en lote (`ultimas_por_hash`, `versiones_por_hash`, `proyectos`), lo demás `en_paralelo` a ≤ 280 pedidos/min; `tienda/red.py` pone IPv4 primero (la red de casa no saca IPv6: 1-42 s por pedido) |
@@ -87,6 +89,10 @@ el de prueba 25598 y el de control 25599), en `server-<id>`, con su lista en `pu
 | Server de prueba | `P["puerto_prueba"]` en `tienda/perfil.py` (25598) | `MinecraftServer\tienda\prueba` |
 
 ## 4. El orden de fabricación (una sesión por fila, de a una: cada una arranca cuando la anterior cerró en verde)
+
+**Desde el 2026-12-05 el orden lo da `docs/16-producto-v2.md` §6**: V1 (banco de la noche) → V2 (anda siempre) → V3
+(rendimiento y shaders por máquina) → S4b → S7 (Mi estilo) → S8 (base amplia) → S9 (asistente) → S5 → S6. Las filas de
+abajo quedan como historia y detalle de S1-S6.
 
 | Sesión | Qué fabrica | Requisitos | Archivos | Cierra con |
 |---|---|---|---|---|

@@ -1,9 +1,43 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-11-30 (S4a) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3b fabricadas, S4 a medias
-(motor hecho); S3 espera la captura de Fran.
+**Escrito el:** 2026-12-05 (plan v2) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3b fabricadas, S4a hecha;
+el orden de lo que sigue cambió: `docs/16-producto-v2.md` §6.
 
-## Lo último (2026-11-30, noche): S4a hecha — sigue S4b
+## Lo último (2026-12-05): el producto cuestionado y el plan de verificación — sigue V1
+
+Fran: «lo más importante es que yo no tenga problemas y pierda tiempo en fallas a la hora de jugar … conexión, IPs, mods,
+shaders, mal rendimiento … verificá y validá con planes y ejecutá … organizate en sesiones». Medido: la Casa (:8765)
+estaba **apagada** y el exe de la PC una versión atrás (`3EBEE386…` contra `CE7D87AF…` publicado): la PC no podía jugar ni
+actualizarse. El plan entero (tres capas Mundo · Mi estilo · Máquina, banco de la noche, semáforo, Doctor, base amplia
+medida en Modrinth, sesiones V1 → V2 → V3 → S4b → S7 → S8 → S9 → S5 → S6): `docs/16-producto-v2.md`. Nada fabricado.
+
+Retome de V1:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno,investigar; leer lo que pida. Y antes de tocar la PC o un
+server: .\cascada.ps1 -Sistema juegos-pc -SinBusqueda "<motivo>" -Prediccion "<que>" -Respaldo "<copia | no-cambia>".
+Leer: docs/16-producto-v2.md entero (§5.3 es el banco), docs/14-mapa.md §1-§3, tienda/cliente.py y armar.py probar()
+(la prueba de cliente y el tick con spark que el banco reusa), tienda/mundos.py (prender/apagar), y el proyecto
+pc-casa-control (SSH ~\.ssh\pc-cable a Fran@10.147.20.3; teclas, capturas).
+Fase: 3 (NASA Phase C). V1 = el banco de la noche, MEDIR ANTES DE ARREGLAR (caracterizar en frio):
+ 1. Spike de FPS (10 min): PresentMon por ETW en la PC y en la note (pide admin?) o un mod de cliente que registre FPS.
+    Prediccion escrita antes. Si ninguno anda: "sin medir" con motivo.
+ 2. tienda/banco_noche.py segun §5.3: precondicion propia (prende la Casa; SHA-1 de lo publicado de Fran antes y despues),
+    red desde la PC (Casa y cada puerto vivo por red de casa y por ZeroTier; regla de firewall del java de cada server),
+    programa (SHA-1 del exe de cada maquina contra /api/programa; Prism, Java, cuenta), mundo de PRUEBA (copia, nunca
+    los de Fran) con los dos clientes a la vez (note y PC), TPS/tick con spark 2 min con los dos adentro, FPS, errores de
+    Iris y "Caught exception" en cada debug.log; informe en MinecraftServer\tienda\banco\<fecha>.md/.json con verde,
+    rojo con causa, o sin medir con motivo.
+ 3. Saboteadores (rojo por su motivo, estado devuelto): Casa apagada, puerto sin regla de firewall (en el de prueba),
+    jar corrupto en la instancia de prueba, shader que pide otro cargador, cuenta faltante.
+ 4. Primera corrida en frio sobre lo de hoy SIN ARREGLAR NADA; los rojos son la lista de V2. Anotar en ESTADO.
+Cierra V1: el informe corrido en note y PC a la vez + saboteadores en rojo + lo publicado de Fran igual por SHA-1.
+Motor: Opus, esfuerzo alto, sin fan-out (cada paso decide el siguiente). Lo largo en segundo plano.
+TOPE DE FRAN: semanal <= 80 % (hoy 8 %). Contexto: cortar y dejar retome de V2 al ~50 %.
+Ojo: la Casa estaba apagada el 2026-12-05; el exe de la PC se iguala solo cuando la Casa responde.
+```
+
+## Antes (2026-11-30, noche): S4a hecha — S4b queda para después de V1-V3
 
 Ventana del Minecraft.exe sin cortes (captura mirada), mundo nuevo que entra solo al server (82 s), autoactualización
 que ya no deja el programa viejo abierto, y el motor de los indicadores (`tienda/aspectos.py` + `datos/aspectos.json`,
