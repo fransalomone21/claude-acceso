@@ -25,6 +25,10 @@ se verifica con el primer doble clic de Male (SHA-1 del exe de la PC = /api/prog
 tienda\firewall-privado.ps1 (mide ROJO hoy; -Sabotaje BIEN en sus dos mitades); falta que Fran corra -Arreglar (UAC).
 Pendiente de Fran, no frena: C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos\tienda\firewall-privado.ps1 -Arreglar
 (decir que si al aviso de Windows), la cuenta 'malita:3' en el Prism de la PC, la captura de Male.
+RED (medido en este tramo, docs/18 §5): 'MSI' resuelve desde la PC SOLO a la IP de ZeroTier (mDNS/LLMNR/NetBIOS por
+ZeroTier; el DNS del router no lo conoce): no sirve de respaldo de la red de casa. Rediseno: la Casa publica sus IPv4
+de casa en /api/programa y Minecraft.exe (CASAS en Lanzador.cs, hoy {"10.147.20.2","192.168.1.2"}) recuerda la ultima
+en lanzador.ini; orden ZeroTier -> MSI -> ultima IP de casa. Compilar, publicar y medir que la PC la aprenda.
 Orden:
  Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),

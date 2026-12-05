@@ -63,3 +63,21 @@ reinstalar a todos), Hamachi (legado).
 
 Sin medir (para V2, paso 3): que la PC resuelva `MSI` y llegue a `:8765` por ese nombre; cuántos dispositivos tiene
 autorizados la red (lo ve Fran en my.zerotier.com: el repo no guarda los miembros, R-02).
+
+## 5. Medido en V2, tramo 2 (2026-12-05, desde la PC por SSH): `MSI` no sirve de respaldo
+
+| Qué | Resultado |
+|---|---|
+| `MSI` y `MSI.local` | resuelven y llegan a `:8765` (236 ms y 64 ms), pero **a la dirección de ZeroTier** (`10.147.20.x`) |
+| por camino | mDNS/LLMNR: ZeroTier (y un IPv6 de enlace); NetBIOS: ZeroTier; DNS del router: «el nombre no existe» |
+| control | `NOEXISTE-CONTROL`: nada en 1,4 s |
+| interfaces de la PC | ZeroTier y Ethernet `192.168.1.x` |
+
+**Lo que cambia (confirmado para el estado de hoy):** el nombre llega por la misma red que se quiere respaldar. Si
+ZeroTier se cae, nadie contesta `MSI` por la red de casa: el router no lo conoce, y la note no responde por el Wi-Fi.
+Probable: el Wi-Fi de la note está en perfil Público, y Windows sólo habilita LLMNR y NetBIOS en Privado. Así, §3.1
+no anda como estaba escrito. Respaldo que sigue sin IP fija y sin tocar el router: **la Casa publica sus IPv4 de
+la red de casa** (en `/api/programa`) y **el programa recuerda la última** cada vez que la alcanza. Orden: ZeroTier →
+`MSI` → la última IP de casa conocida. Un cambio de DHCP con ZeroTier caído queda sin cubrir: es el único hueco, y lo
+avisa el semáforo. Alternativa que pide a Fran: marcar el Wi-Fi de casa como red Privada en la note (con el firewall
+del rojo 5 ya arreglado). Así `MSI` contestaría por la red de casa (hipótesis, sin medir).
