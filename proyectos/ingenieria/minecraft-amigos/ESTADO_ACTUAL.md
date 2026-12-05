@@ -87,6 +87,10 @@ abrirlo. El Doctor ya lo nombra si se le pasa el `debug.log` (`python tienda/doc
 - **un jar cortado a la mitad** se volvió a bajar con su SHA-1 (0,9 s);
 - **en caliente**, al día en **0,3 s** (L1-26 pide ≤ 15 s: medido en la note).
 
+`python tienda/probar_azar.py`: **200 selecciones al azar** por las barreras 1 y 2: 200 «ok», **0 excepciones**, 32 s.
+Los dos controles de rechazo dan su motivo con nombre: Cosmicore + Galosphere da «choque conocido» y Tough As Nails «la
+lista de castigos». Lo publicado de Fran quedó igual.
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el
