@@ -991,9 +991,12 @@ def autotest() -> int:
           "clases": {"ingenieria"}}
     lc = lecturas_por_clase(g, cat, st, RAIZ)
     rutas = {x["ruta"] for x in lc.get("proyecto:ingenieria", [])}
+    # El tronco de la clase ingenieria es el libro (DA-104, 2026-11-13: las fuentes de requisitos pasaron a
+    # 'al_escribir'). Hasta el 2026-12-05 este caso pedia 'reglas.md' del GtWR en el tronco y daba MAL desde ese dia.
     caso("D: sobre el catalogo real, la clase del proyecto trae el libro y el documento del tema; la de ingenieria, el "
          "tronco", "perfil-global/pilares/nucleo-ise.md" in rutas and any("t19-arbol" in x for x in rutas)
-         and any("reglas.md" in x["ruta"] for x in lc.get("ingenieria", [])), sorted(lc), ver=True)
+         and any(x["ruta"].endswith("nucleo-ise.md") for x in lc.get("ingenieria", [])),
+         (sorted(lc), [x["ruta"] for x in lc.get("ingenieria", [])]), ver=True)
     caso("D: la ruta de perfil-global es la misma en la nube (al lado del arbol) que en la PC (adentro)",
          clave_ruta("/home/user/perfil-global/pilares/x.md", Path("/home/user/claude-acceso")) == "perfil-global/pilares/x.md"
          and clave_ruta(RAIZ / "perfil-global" / "pilares" / "x.md", RAIZ) == "perfil-global/pilares/x.md")

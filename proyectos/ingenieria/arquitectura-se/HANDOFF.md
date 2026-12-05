@@ -1,5 +1,26 @@
 # HANDOFF — reforma de la arquitectura con ingeniería de sistemas
 
+> **2026-12-05, segunda tanda (misma lateral `c3f391c4`, con la ventana libre) — HECHO: la capa lenta corrió entera
+> por primera vez desde octubre.** Se cortaba siempre en el saboteador de traer-perfil: `chequeo-completo.ps1` tiene
+> `ErrorActionPreference = 'Stop'` y un aviso de git por stderr lo mataba (lección 291 repetida), así que el sello de la
+> capa lenta nunca se escribía y el arranque decía «NUNCA se corrieron». Arreglado (`9372145`): ahora corre los ~45 y
+> escribe el sello (hoy: EN ROJO, con fecha). **Destapó cuatro saboteadores podridos con el dato vivo adentro**
+> (lección 326 repetida, subida a flujo): `auditar-sesion --autotest` D (pedía el tronco de antes de DA-104) y
+> `probar-chequeo-lecciones` (exigía el registro en verde): arreglados acá y en el perfil; **`probar-settings.py`
+> (casos 1 y 6) y `fase_activa.py --autotest` (BLACK en Pre-A) viven en `.claude/` y una lateral no los puede editar**
+> (DA-159, nuevo): el cambio exacto, probado sobre copia (viejo rojo, nuevo verde, sabotaje visto), está en la nota
+> `arreglos-claude-dir-saboteadores.md` de la carpeta compartida de la sesión de Minecraft. Lección 297 subida a
+> herramienta: clave `encoding` del hook al paso (perfil `433b692`, saboteador 24/24 con 3 mutantes nuevos). Pasada
+> de T18 (vuelve la viñeta del heredoc, salen 10). **QUEDAN EN ROJO:** (1) **saboteadores**: frenos (sólo
+> `probar-settings`: 51 de 52 en verde, los frenos armados) y `fase_activa` hasta aplicar la nota; Drive (el Drive
+> real está en rojo, es de Fran); **simulacro de la nube y `estado-nube --probar`**: el control de DA-099 marca que
+> apunte-iise «pierde» Georgia, Times y Consolas en la nube, que son **respaldos** de una lista cuya primera fuente
+> (Libertinus, DejaVu) viene con el compilador: `probable` falso positivo del detector, que vive en
+> `.claude/nube/estado-nube.py` (tampoco editable desde una lateral); (2) **medidores**: 7 lecciones de diseño (#70,
+> #230, #346, #348 es de Fran por `meta`, #416, #418, #452), Drive, fases de otros proyectos, lo sin commitear ajeno.
+> **SIGUE:** la sesión dueña aplica la nota y corre `.\probar-hooks.ps1`; después, mirar si el detector de fuentes de
+> DA-099 tiene que leer sólo la primera familia disponible de cada lista.
+
 > **2026-12-05 (sesión lateral `c3f391c4`, pedida desde la de Minecraft) — HECHO: los rojos del arranque separados en
 > reales y del medidor; de 8 rojos y 2 sin medir quedan 4, todos reales y ajenos a esta sesión** (ESTADO, arriba).
 > **QUEDAN EN ROJO, con su causa:** (1) **triage de lecciones**: #70, #230, #297 (repetida hoy: un mutante armado con

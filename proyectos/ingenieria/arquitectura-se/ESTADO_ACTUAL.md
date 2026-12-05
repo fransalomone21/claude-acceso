@@ -3,6 +3,13 @@
 La fase en curso y qué la cierra: `PDP.md` §4 (dueño; la compuerta la inyecta al leer el proyecto). El orden de lo que
 sigue: [`docs/lluvia-de-ideas-2026-10-12.md`](docs/lluvia-de-ideas-2026-10-12.md) §6 (dueño). Acá no se copian (T20).
 
+**2026-12-05 (misma lateral, segunda tanda) — LA CAPA LENTA CORRE ENTERA OTRA VEZ.** Se cortaba en el saboteador de
+traer-perfil (un aviso de git por stderr con `ErrorActionPreference = 'Stop'`): desde octubre no terminaba ni escribía
+su sello. Arreglado (`9372145`); la corrida completa destapó cuatro saboteadores con el dato vivo adentro, dos
+arreglados (auditoría, triage) y dos en `.claude/` con el cambio probado y escrito para la sesión dueña (DA-159: una
+lateral no puede editar `.claude/`). Lección 297 a herramienta (clave `encoding` del hook al paso), 291 y 326
+repetidas y subidas, pasada de T18. Lo que queda en rojo y por qué: HANDOFF, arriba.
+
 **2026-12-05 (sesión lateral `c3f391c4`) — LOS ROJOS DEL ARRANQUE, REVISADOS: DE 8 ROJOS Y 2 SIN MEDIR QUEDAN 4, TODOS
 REALES.** Tres eran del medidor y no del mundo: `medir-inyeccion.py` daba «al-paso sin muestras» por la entrada que sólo
 corre en la nube (el gate `command -v X && exit 0` de T7) y ahora la informa `[info]` (saboteador casos 20, 20b y 20c,
