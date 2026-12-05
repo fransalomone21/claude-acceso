@@ -35,6 +35,11 @@ pisos del §5.2 medidos y cumplidos (PC >= 60 FPS y note >= 45 FPS de mediana, d
 piso corregido con el si de Fran; L1-14 verificado. Arranca midiendo (el banco ya mide FPS: docs/17-banco-v1.md), no
 diseñando: prediccion escrita, medicion, y recien ahi los perfiles.
 Maquinas: la Casa reiniciada una vez en este tramo (por la tarea mc-casa, sin servers prendidos); en la PC nada tocado.
+AUDITORIA (.claude\auditorias\2026-12-05-2774b222.md): P7 ROJO en ad40698 y 5d566f2 (el Doctor del cliente): trazan a
+docs/16 §5.5, no a un L1, porque el Doctor y el semaforo NO tienen requisito en 10-requisitos.md v0.4. No se reescribe
+lo pusheado: la sesion que pase docs/16 §7 a la v0.5 (con los libros y el si de Fran, antes de S7) tiene que sumar los L1
+del Doctor (nombrar el mod del server y del cliente) y del semaforo (tope 5 s), y desde ahi cada commit los cita.
+P11 ROJO por archivos ajenos sin commitear (apunte-iise, black): no son de este proyecto.
 ```
 
 ## Lo último (2026-12-05): V2 tramo 2 — rojos a) y b) cerrados; c), d), e) siguen
