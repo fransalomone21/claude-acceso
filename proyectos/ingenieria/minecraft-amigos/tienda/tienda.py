@@ -185,6 +185,14 @@ class H(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path.startswith("/api/server/") or self.path.startswith("/api/mundos/"):
             return self._mundo_accion()
+        if self.path.startswith("/api/doctor/"):   # el juego de una maquina revento: el programa manda su log (doctor.py)
+            import doctor
+            n = min(int(self.headers.get("Content-Length", 0)), 2_000_000)
+            texto = self.rfile.read(n).decode("utf-8", "replace")
+            try:
+                return self._json(doctor.de_cliente(self.path.split("?")[0].split("/")[3], texto))
+            except Exception as e:
+                return self._json({"diagnostico": [], "resumen": f"el Doctor no pudo leer el mundo: {e}"}, 404)
         if not self.path.startswith("/api/armar"):
             return self._json({"error": "no existe"}, 404)
         n = int(self.headers.get("Content-Length", 0))

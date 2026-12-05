@@ -7,8 +7,10 @@ Del mas seguro al menos:
   3. 'Mixin apply for mod X failed' y 'Suspected Mod(s): ... (X)' del informe del cuelgue
   4. una excepcion ('Caught exception during event', ClassCastException...): los mods de los marcos 'modid@version'
      del stack y, con la carpeta de mods, los jars que traen los paquetes que nombra (asi sale aunque el log no lo diga)
-Uso: python tienda/doctor.py <log> [--mods <carpeta de jars>]  |  la Casa: GET /api/doctor/<mundo>
+Uso: python tienda/doctor.py <log> [--mods <carpeta de jars>]  |  la Casa: GET /api/doctor/<mundo> (el server) y
+POST /api/doctor/<mundo> con el texto del log del juego que revento (el cliente; lo manda Minecraft.exe)
 """
+import json
 import os
 import re
 import sys
@@ -56,7 +58,7 @@ def diagnosticar(texto, mods=None):
     exc = e.group(1).strip()[:200]
     for modid in re.findall(r"\bat [\w\-]+/([a-z0-9_\-]+)@", tramo):
         sumar(modid, f"aparece en el error: {exc}")
-    if mods and os.path.isdir(mods):
+    if mods and (isinstance(mods, (list, tuple)) or os.path.isdir(mods)):
         paquetes = []
         for p in CLASE.findall(tramo):
             if not p.startswith(NO_MOD) and p not in paquetes:
@@ -66,15 +68,19 @@ def diagnosticar(texto, mods=None):
     return r
 
 
-def _jars_con(carpeta, paquetes):
-    """{jar: [paquetes que trae]}; un paquete se busca tambien por sus prefijos de 3 partes (el raiz del mod)."""
+def _jars_con(fuente, paquetes):
+    """{jar: [paquetes que trae]}; un paquete se busca tambien por sus prefijos de 3 partes (el raiz del mod).
+    fuente: una carpeta de jars, o la lista de rutas de los jars (los del pack de un mundo)."""
     rutas = {p: {p.replace(".", "/") + "/", ".".join(p.split(".")[:3]).replace(".", "/") + "/"} for p in paquetes}
+    jars = list(fuente) if isinstance(fuente, (list, tuple)) else [os.path.join(fuente, f) for f in sorted(os.listdir(fuente))]
     out = {}
-    for f in sorted(os.listdir(carpeta)):
+    for ruta in jars:
+        f = os.path.basename(ruta)
         if not f.endswith(".jar"):
             continue
         try:
-            nombres = zipfile.ZipFile(os.path.join(carpeta, f)).namelist()
+            with zipfile.ZipFile(ruta) as z:
+                nombres = z.namelist()
         except (OSError, zipfile.BadZipFile):
             continue
         for p, prefijos in rutas.items():
@@ -101,6 +107,27 @@ def de_mundo(mid):
         ult = sorted((os.path.join(cr, f) for f in os.listdir(cr)), key=os.path.getmtime)[-1:]
         texto += "\n" + "\n".join(leer(f) for f in ult)
     dx = diagnosticar(texto, os.path.join(d, "mods"))
+    return {"mundo": mid, "diagnostico": [{"mod": a, "motivo": b} for a, b in dx],
+            "resumen": (f"el mod {dx[0][0]}: {dx[0][1]}" if dx else "no encuentro un mod en el log: mandalo a la sesion")}
+
+
+def de_cliente(mid, texto):
+    """Para la Casa (POST /api/doctor/<mundo>): el juego de una maquina revento; el programa manda la cola de su
+    debug.log y el crash report nuevo, y se busca el mod entre los jars del pack de ESE mundo (no en todo el cache)."""
+    import armar as A
+    if not re.fullmatch(r"[a-z0-9-]+", mid or ""):
+        raise ValueError(f"mundo invalido: {mid!r}")
+    with open(os.path.join(A.PUBLICADO, f"mundo-{mid}.json"), encoding="utf-8") as f:
+        pack = json.load(f)
+    jars = []
+    for e in pack.get("mods", []):
+        if e.get("tipo", "mod") != "mod":
+            continue
+        for d in (A.CACHE, os.path.join(A.PUBLICADO, "archivos")):
+            if os.path.exists(os.path.join(d, e["archivo"])):
+                jars.append(os.path.join(d, e["archivo"]))
+                break
+    dx = diagnosticar(texto[-400000:], jars)
     return {"mundo": mid, "diagnostico": [{"mod": a, "motivo": b} for a, b in dx],
             "resumen": (f"el mod {dx[0][0]}: {dx[0][1]}" if dx else "no encuentro un mod en el log: mandalo a la sesion")}
 
