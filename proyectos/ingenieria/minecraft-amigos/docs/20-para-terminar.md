@@ -7,7 +7,7 @@ compatibilidad y el exe. Sin fases en fila: incrementos cortos, cada uno medido 
 
 | # | Incremento | Se da por hecho cuando | Estado |
 |---|---|---|---|
-| 1 | Los 3 bichos de la segunda tanda publicados (`terror-zombis`, `terror-obsessed`, `terror-flores`) y la PC entra | las dos pruebas ARRANCÓ, publicado, `APRETIN1 joined the game` y el juego cerrado | en curso |
+| 1 | Los 3 bichos de la segunda tanda publicados (`terror-zombis`, `terror-obsessed`, `terror-flores`) y la PC entra | las dos pruebas ARRANCÓ, publicado, `APRETIN1 joined the game` y el juego cerrado | **hecho** 17:11 (respaldo `20261205-170317`) |
 | 2 | `crear-instancia.ps1` sin el comando previo viejo (`sincronizar.ps1 ... pack/lista.json`) | una instancia nueva no trae `PreLaunchCommand` y abrir Prism directo no deshace el mundo | pendiente |
 | 3 | El defecto del comando previo registrado (`defectos.py`) | queda en el registro con su urgencia | pendiente |
 | 4 | Banco final de V2 **sin FPS** | `python tienda\banco_noche.py` verde en la note y en la PC, y sus saboteadores en rojo | pendiente |

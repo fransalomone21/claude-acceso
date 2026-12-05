@@ -5,16 +5,15 @@ abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre t
 
 ## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado, la PC al día y **Joaqui ADENTRO**
 
-**SEGUNDA TANDA DE TERROR (pedido de Fran 17:10) — cartas hechas, SIN PUBLICAR (commit `6050077`):** `terror-zombis`
-(rottencreatures), `terror-obsessed`, `terror-flores` (flower-mimics, sólo server), ya dentro del combo `todo`; tabla y
-descartados (weeping-angels te manda a una dimensión al azar: no) en `docs/19-terror-apretundo.md`. `verificar_cartas.py`
-verde (101). **Falta, EN ESTE ORDEN, cuando Apretundo se quede SIN jugadores** (hoy hay `APRETIN1` y `Projekt_M`; el server
-vivo gasta ~8 GB y la note tiene ~9 libres: no correr las pruebas con gente adentro, lo laguea): 1) `python tienda\probar_sin_publicar.py
-cartas:terror-zombis,terror-obsessed,terror-flores`; 2) `python tienda\probar_sin_publicar.py combo:todo`; 3) apagar el
-server (`POST /api/server/apretundo/apagar` a la Casa); 4) `python tienda\armar.py --mundo apretundo --combo todo` (respalda
-el mundo solo); 5) prenderlo (`POST /api/server/apretundo/prender`); 6) la PC: cerrar el juego de Joaqui SOLO si él ya salió,
-`Minecraft.exe --al-dia apretundo "<instancia>\.minecraft"` por SSH (dos pasadas no hacen falta ya) y reabrir con
-`python tienda\abrir_en_pc.py` (tarea interactiva, minimizado; ya está en el repo). Verificar `APRETIN1 joined the game`.
+**SEGUNDA TANDA DE TERROR — PUBLICADA Y PROBADA (2026-12-05, 17:03-17:11; L1-05, L1-38, L1-49):** `terror-zombis`
+(rottencreatures), `terror-obsessed`, `terror-flores` (flower-mimics, sólo server), dentro del combo `todo`; tabla y
+descartados (weeping-angels te manda a una dimensión al azar: no) en `docs/19-terror-apretundo.md`. Medido: las 3 cartas
+solas arrancan (29 s, tick 0,8 ms); Apretundo entero, 251 mods: server 148 s (tick 2,1 ms, 95 % 13,2 ms) y cliente 132 s sin
+`Caught exception`; publicado con respaldo `respaldos\apretundo\20261205-170317`; PC al día (211 a 214 mods) y
+`APRETIN1 joined the game` 17:10:48 desde la PC (juego cerrado después; las compus quedan libres hasta terminar el proyecto).
+Dos cosas que morder: (a) el pedido «prender» de la Casa bloquea más de 30 s mientras el server arranca: no darlo por caído;
+(b) `abrir_en_pc.py` no abre otro si ya hay un `javaw`, y un juego que quedó en «conexión perdida» cuenta como abierto: cerrar
+`javaw` y `prismlauncher` antes (lo hizo el script `cadena2.py` del scratchpad; falta llevarlo al repo si se repite).
 
 **FPS medidos con Joaqui jugando (16:32, PresentMon pasivo sobre javaw, 60 s, 6933 cuadros, Apretundo 247 mods + terror):
 mediana 118,4 FPS (8,45 ms), 1 % peor 67,8 FPS (14,75 ms). Predicción escrita antes: >= 60 y >= 30: CUMPLE el piso de la PC
