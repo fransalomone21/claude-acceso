@@ -14,7 +14,8 @@ loro: comprarse la llave fija»).
 `herramienta` (la cadena que lo produce) · `método` (el sistema de trabajo de
 todas las sesiones; también va a `defectos.py` y la fila nombra su DA).
 **Estado:** `abierto` (para una sesión de correcciones técnicas) ·
-`corregido` (con la evidencia) · `descartado` (con el motivo).
+`corregido` (con la evidencia) · `descartado` (con el motivo). En la celda va la palabra; una
+nota corta, entre paréntesis después: `corregido (2026-11-21)`.
 
 La cabecera de la tabla es la interfaz con `problemas.py`: no se le cambian
 las cuatro primeras columnas.

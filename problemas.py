@@ -58,11 +58,19 @@ def leer(ruta):
         c = celdas(l)
         if len(c) < 4 or set(c[0]) <= set("-: "):
             continue  # la fila de guiones
-        id_, clase, estado, problema = c[0], c[1].lower(), c[2].lower().strip("*` "), c[3]
+        id_, clase, problema = c[0], c[1].lower(), c[3]
+        # El estado es la palabra; una nota corta puede ir DESPUES entre
+        # parentesis ("corregido (2026-11-21)"): la plantilla dice "corregido
+        # (con la evidencia)" y asi se lee. Cualquier otra forma sigue siendo
+        # invalida, y una invalida se lista como abierta (no se da por cerrada).
+        crudo = c[2].lower().replace("*", "").replace("`", "").strip()
+        m = re.match(r"^(\w+)\s*(\(.*\))?$", crudo)
+        estado = m.group(1) if m else crudo
         if clase not in CLASES:
             errores.append("%s:%d %s: clase '%s' (vale %s)" % (ruta, n, id_, c[1], "|".join(sorted(CLASES - {"método"}))))
         if estado not in ESTADOS:
-            errores.append("%s:%d %s: estado '%s' (vale %s)" % (ruta, n, id_, c[2], "|".join(sorted(ESTADOS))))
+            errores.append("%s:%d %s: estado '%s' (vale %s, y una nota opcional entre parentesis despues)"
+                           % (ruta, n, id_, c[2], "|".join(sorted(ESTADOS))))
         filas.append((id_, clase, estado, problema))
     return filas, errores
 
@@ -155,6 +163,22 @@ def autotest():
         caso("verificar en ROJO con un estado invalido, nombrando la fila", rc == 1 and "S9" in out and "resuelto" in out)
         rc, out = correr(aviso, "demo", d)
         caso("el estado invalido se lista como abierto", "S9 [forma]" in out and "[!] PROBLEMAS.md" in out)
+        # la nota entre parentesis despues del estado (la forma de sparking-musica)
+        io.open(os.path.join(p, "PROBLEMAS.md"), "w", encoding="utf-8").write(
+            "# Problemas\n\n" + cab +
+            "| P1 | contenido | abierto (arreglo instalado, falta oir) | voces | Fran | pak |\n"
+            "| P3 | metodo | corregido (2026-11-21) | no se oia | DA-150 | oir.py |\n"
+            "| P4 | forma | **descartado** (sin lector) | x | - | - |\n")
+        rc, out = correr(verificar, d)
+        caso("CONTROL: estado con nota entre parentesis pasa verificar", rc == 0)
+        rc, out = correr(aviso, "demo", d)
+        caso("con nota: el abierto se lista y el corregido no", "P1 [contenido]" in out and "P3" not in out
+             and "P4" not in out and "1 de 3" in out)
+        io.open(os.path.join(p, "PROBLEMAS.md"), "a", encoding="utf-8").write(
+            "| S8 | forma | resuelto (ayer) | algo | x | y |\n| S7 | forma | corregido y probado | algo | x | y |\n")
+        rc, out = correr(verificar, d)
+        caso("una palabra invalida con nota, o texto suelto despues, sigue en ROJO",
+             rc == 1 and "S8" in out and "S7" in out)
         # sabotaje: la cabecera fuera de formato deja la tabla invisible -> rojo, no verde por vacio
         io.open(os.path.join(p, "PROBLEMAS.md"), "w", encoding="utf-8").write("| # | Clase | Problema |\n|---|---|---|\n| S1 | forma | x |\n")
         rc, out = correr(verificar, d)
