@@ -265,7 +265,9 @@ def _cuidador():
 
 if __name__ == "__main__":
     puerto = int(sys.argv[1]) if len(sys.argv) > 1 else PUERTO
-    if VERSION == "1.21.1" and "--sin-cuidador" not in sys.argv:   # la 1.21.4 (Vegeta) esta congelada: no tiene mundos vivos
+    # el apagado solo queda APAGADO (Fran, 2026-12-05: «saca ese timeout, sino no se puede dejar el server abierto lo que
+    # quiera»); el exe avisa al abrir que servers estan prendidos. Se prende a mano con --cuidador.
+    if VERSION == "1.21.1" and "--cuidador" in sys.argv:
         threading.Thread(target=_cuidador, daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
     ThreadingHTTPServer(("0.0.0.0", puerto), H).serve_forever()

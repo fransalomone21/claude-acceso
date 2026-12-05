@@ -421,7 +421,24 @@ class Lanzador : Form
             if (Actualizarme()) return;
             Cargar(true);
             UI(delegate { CargarCombos(); reloj.Start(); });
-            foreach (string s in Semaforo()) if (s.StartsWith("ROJO")) { Registro("semaforo: " + s); Msg(s.Substring(6)); break; }
+            string rojo = null;
+            foreach (string s in Semaforo()) if (s.StartsWith("ROJO")) { Registro("semaforo: " + s); rojo = s.Substring(6); break; }
+            // Fran, 2026-12-05: al abrir, que servers estan prendidos (para saber que cerrar o que no abrir otro)
+            List<string> prendidos = new List<string>();
+            try
+            {
+                foreach (object o in (object[])Json(Get(Url("/api/mundos"), 8000))["mundos"])
+                {
+                    Dictionary<string, object> m = (Dictionary<string, object>)o;
+                    if (!B(m, "prendido")) continue;
+                    List<string> js = new List<string>();
+                    if (m.ContainsKey("jugadores") && m["jugadores"] is object[]) foreach (object j in (object[])m["jugadores"]) js.Add(j.ToString());
+                    prendidos.Add(S(m, "nombre") + (js.Count > 0 ? " (adentro: " + string.Join(", ", js.ToArray()) + ")" : " (nadie adentro)"));
+                }
+            }
+            catch { }
+            string abiertos = prendidos.Count == 0 ? "No hay servers prendidos." : "Servers prendidos: " + string.Join("; ", prendidos.ToArray()) + ". Si no los usas, apagalos en Avanzado.";
+            Msg(rojo != null ? rojo + "\n" + abiertos : abiertos);
         }
         catch (Exception e) { Msg("Error: " + e.Message); }
     }
