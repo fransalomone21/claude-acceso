@@ -117,7 +117,10 @@ def puerto_libre(ms):
     return p
 
 
-def nuevo(nombre, combo, ms, ram_gb=8, concepto=""):
+ICONOS = ("gatito", "conejitos", "vegeta")   # los logos de tienda/iconos (van adentro del exe y en Prism como mc-<icono>)
+
+
+def nuevo(nombre, combo, ms, ram_gb=8, concepto="", icono=None):
     """L1-51: la entrada de un mundo nuevo (no se registra hasta que se publica probado)."""
     base = _slug(nombre)
     mid, i = base, 2
@@ -125,7 +128,7 @@ def nuevo(nombre, combo, ms, ram_gb=8, concepto=""):
         mid, i = f"{base}-{i}", i + 1
     return {"id": mid, "nombre": nombre, "combo": combo, "concepto": concepto, "version": "1.21.1-neoforge",
             "puerto": puerto_libre(ms), "carpeta": f"server-{mid}", "nivel": f"mundo-{mid}", "ram_gb": ram_gb,
-            "estado": "vivo", "instancia": None, "legado": []}
+            "estado": "vivo", "instancia": None, "legado": [], "icono": icono if icono in ICONOS else None}
 
 
 def registrar(m):
@@ -141,26 +144,64 @@ def actualizar(m):
 
 # --- respaldo y volver al de ayer (L1-38) ---
 
-def respaldar(m, log=print):
-    """Antes de cambiar los mods: la lista vigente y una copia del mundo. Con el server prendido la copia del mundo se
-    hace igual (el server guarda solo cada 5 min) y queda marcada 'en caliente'."""
+DIARIOS_QUE_QUEDAN = 7   # E2: los respaldos diarios que se guardan por mundo
+
+
+def respaldar(m, log=print, tipo="cambio"):
+    """Antes de cambiar los mods (tipo 'cambio'): la lista vigente y una copia del mundo. Con el server prendido la copia
+    se hace igual y queda marcada 'en caliente'. El diario (E2) va a 'diario-<fecha>' y no entra a 'volver al de ayer'."""
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    dst = os.path.join(RESPALDOS, m["id"], stamp)
+    dst = os.path.join(RESPALDOS, m["id"], ("diario-" if tipo == "diario" else "") + stamp)
     os.makedirs(dst, exist_ok=True)
     if os.path.exists(lista_de(m["id"])):
         shutil.copy2(lista_de(m["id"]), os.path.join(dst, "lista.json"))
     nivel = os.path.join(carpeta(m), m["nivel"])
     if os.path.isdir(nivel):
-        shutil.copytree(nivel, os.path.join(dst, "mundo"))
+        # session.lock lo tiene tomado el server prendido: no se copia (no es parte del mundo)
+        shutil.copytree(nivel, os.path.join(dst, "mundo"), ignore=shutil.ignore_patterns("session.lock"))
     caliente = escucha(m["puerto"])
-    json.dump({"mundo": m["id"], "fecha": stamp, "en_caliente": caliente}, open(os.path.join(dst, "respaldo.json"), "w"))
-    log(f"respaldo de {m['nombre']}: {dst}" + (" (server prendido: en caliente)" if caliente else ""))
+    json.dump({"mundo": m["id"], "fecha": stamp, "en_caliente": caliente, "tipo": tipo},
+              open(os.path.join(dst, "respaldo.json"), "w"))
+    log(f"respaldo {tipo} de {m['nombre']}: {dst}" + (" (server prendido: en caliente)" if caliente else ""))
     return dst
 
 
 def respaldos(mid):
+    """Los de antes de cada cambio de mods (los que usa 'volver al de ayer'), del mas viejo al mas nuevo."""
     d = os.path.join(RESPALDOS, mid)
-    return sorted(os.path.join(d, x) for x in os.listdir(d)) if os.path.isdir(d) else []
+    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith("diario-")) if os.path.isdir(d) else []
+
+
+def diarios(mid):
+    d = os.path.join(RESPALDOS, mid)
+    return sorted(os.path.join(d, x) for x in os.listdir(d) if x.startswith("diario-")) if os.path.isdir(d) else []
+
+
+def ultimo_respaldo(mid):
+    """'2026-12-05 18:20' del respaldo mas nuevo (de cualquier tipo), o None. Lo muestra el semaforo del programa."""
+    fechas = [os.path.basename(r).replace("diario-", "") for r in respaldos(mid) + diarios(mid)]
+    fechas = [f for f in fechas if re.fullmatch(r"\d{8}-\d{6}", f)]
+    if not fechas:
+        return None
+    f = max(fechas)
+    return f"{f[:4]}-{f[4:6]}-{f[6:8]} {f[9:11]}:{f[11:13]}"
+
+
+def respaldo_diario(m, log=print):
+    """E2: con el server prendido, guarda en el momento (save-off, save-all flush), copia y vuelve a save-on; deja los
+    ultimos DIARIOS_QUE_QUEDAN. Si no puede escribir en la consola, copia igual (en caliente)."""
+    pudo = consola(m["id"], "save-off") and consola(m["id"], "save-all flush")
+    if pudo:
+        time.sleep(15)   # save-all flush escribe todos los chunks antes de devolver; 15 s alcanza con mundos de cientos de MB
+    try:
+        dst = respaldar(m, log, tipo="diario")
+    finally:
+        if pudo:
+            consola(m["id"], "save-on")
+    for viejo in diarios(m["id"])[:-DIARIOS_QUE_QUEDAN]:
+        shutil.rmtree(viejo, ignore_errors=True)
+        log(f"respaldo diario viejo de {m['nombre']} borrado: {os.path.basename(viejo)} (quedan {DIARIOS_QUE_QUEDAN})")
+    return dst
 
 
 def volver(mid, log=print):
@@ -253,7 +294,8 @@ def estado():
     for m in leer():
         prendido = escucha(m["puerto"])
         out.append(dict(m, prendido=prendido, jugadores=jugadores(m) if prendido else [],
-                        lista=os.path.exists(lista_de(m["id"])), respaldos=len(respaldos(m["id"]))))
+                        lista=os.path.exists(lista_de(m["id"])), respaldos=len(respaldos(m["id"])),
+                        ultimo_respaldo=ultimo_respaldo(m["id"])))
     return {"mundos": out, "libre_gb": round(libre_gb(), 1), "margen_gb": MARGEN_GB}
 
 
@@ -297,6 +339,28 @@ def _pid_del_puerto(puerto):
                         f"(Get-NetTCPConnection -LocalPort {puerto} -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess"],
                        capture_output=True, text=True, errors="replace")
     return int(r.stdout.strip()) if r.stdout.strip().isdigit() else None
+
+
+def consola(mid, texto):
+    """Escribe una linea en la consola del server del mundo (los de la tienda no tienen RCON): por su entrada si lo prendio
+    esta Casa, o pegandose a su ventana (escribir-en-consola.ps1). True si la escribio."""
+    m = uno(mid)
+    if not escucha(m["puerto"]):
+        return False
+    p = _procesos.get(mid)
+    if p and p.poll() is None:
+        try:
+            p.stdin.write(texto + "\n"); p.stdin.flush()
+            return True
+        except OSError:
+            return False
+    pid = _pid_del_puerto(m["puerto"])
+    if not pid:
+        return False
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "escribir-en-consola.ps1")
+    r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid),
+                        "-Texto", texto], capture_output=True, text=True, errors="replace")
+    return r.returncode == 0
 
 
 def apagar(mid, log=print, tope=120):

@@ -2,6 +2,8 @@
 
 **Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
 
+**2026-12-05 noche — el exe terminado, a medias (tope semanal).** Diseñado y la parte Python programada (operar.py, cuidador, respaldo diario, choques por carta): compila, sin probar en vivo; falta la página, el exe, los combos con concepto y la compatibilidad investigada. Detalle: `HANDOFF.md`. Apretundo y Vegeta listos para jugar.
+
 **2026-12-05 — El exe es el único dueño de la puesta al día (plan, incremento 1).** Abrir Prism directo ya no deshace el mundo:
 el comando previo de Prism llama a `Minecraft.exe --previo <mundo>` (la línea la arma sólo `--linea-previo`; la instancia la deja
 `--preparar`; el semáforo cura una línea vieja con copia). `probar_previo.py` 8 de 8, Prism real corrió el comando en la note y en

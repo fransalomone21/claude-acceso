@@ -25,6 +25,30 @@ acá, sin tocar más `tienda/` ni el exe. **Medido a las 18:20:**
   `...\tienda\apartados\banco-noche-20261205-180905`; el exe viejo de la note, en
   `C:\Users\frans\MinecraftServer\lanzador\Minecraft.exe.old-20261205-174748` (el instalado es el publicado, SHA-1 `AF0C98FD…`).
 
+## 2026-12-05 noche: el exe terminado, A MEDIAS (cortado por el tope semanal de Fran, 87 %)
+
+**Manda sobre lo de abajo.** Diseño: `docs/20-plan-hasta-terminar.md`, «El exe terminado» (commit `808a352`). Hecho y
+commiteado, compila y `import` anda (`mundos.estado()` y `tienda.catalogo()` corren); **nada probado en vivo**:
+- `armar.py`: `pruebas()` aparte, `antes_de_publicar`, `reglas_de_choque()` (lee `datos/incompatibles.json` si existe).
+- `mundos.py`: `consola()` (say/save-all por la entrada o la ventana), respaldo `diario-<fecha>` (quedan 7, fuera de
+  «volver al de ayer»), `ultimo_respaldo` en `/api/mundos`, `icono` en mundos nuevos.
+- `operar.py` NUEVO: `publicar` (barreras, sin prueba si el pack no cambió, una prueba, culpable, aviso+apagar,
+  prender, PC por SSH), `crear`, `cuidar` (apagado a los 20 min vacío + diario), CLI `publicar|abrir|estado`.
+- `tienda.py`: `/api/armar` corre `operar`; hilo cuidador; `/api/catalogo` con `receta` por combo y `choca`/`no_va` por carta.
+
+**OJO:** la Casa que corre ahora es la vieja (en memoria). Si se reinicia, toma este código sin probar. Si algo falla
+al publicar desde la página, el arreglo rápido es `git revert` de este commit.
+
+**Falta (en orden):** 1) la página (`web/index.html`: cartas que chocan deshabilitadas con motivo, «Confirmar y
+publicar»; el parche por heredoc falló en PowerShell: usar Write/Edit); 2) el exe: «Mi estilo», «Mundo nuevo» con
+receta e ícono, último respaldo en el semáforo (`Lanzador.cs`, `contrato.json`), compilar y publicar; 3) combos con
+`concepto` en `curado.json` (Mega pack, Full Minecrafty, Difícil, Tranqui para Male, de §7 del concepto); 4)
+`compat.py` (Modrinth en lote por SHA-1, CurseForge por huella, jars, clásicos) -> `datos/incompatibles.json` y
+`docs/21-compatibilidad.md`; 5) aviso a Fran con qué abrir.
+
+**Medido al cortar:** Apretundo PRENDIDO en :25568, último respaldo 2026-12-05 17:03, la Casa contesta; Vegeta
+congelado y apagado, con `start.bat`, `world\level.dat` e instancia «Nuevo 1.21.4»: JUGAR lo prende.
+
 ## Plan hasta terminar: el incremento 1 está HECHO (2026-12-05, 17:30; L1-03, L1-04, L1-26, L1-50)
 
 El plan es `docs/20-plan-hasta-terminar.md` (lo diseñó Opus; la sesión de Sonnet lo ejecuta tal cual). **Incremento 1: el exe

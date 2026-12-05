@@ -148,6 +148,19 @@ def al_cache_todos(es, log, hilos=6):
 
 
 CHOQUES = os.path.join(AQUI, "datos", "choques.json")
+# las incompatibilidades investigadas (Modrinth, CurseForge, los jars y los conflictos clasicos): las genera compat.py
+INCOMPATIBLES = os.path.join(AQUI, "datos", "incompatibles.json")
+
+
+def reglas_de_choque():
+    """choques.json (a mano, con evidencia de una falla) + incompatibles.json (generado por compat.py), en un formato."""
+    rs = list(json.load(open(CHOQUES, encoding="utf-8"))["choques"])
+    if os.path.exists(INCOMPATIBLES):
+        for r in json.load(open(INCOMPATIBLES, encoding="utf-8")).get("reglas", []):
+            rs.append({"mods": r["mods"], "minecraft": r.get("minecraft", MC), "bloquea": r.get("bloquea", True),
+                       "tipo": r.get("fuente", "investigado"), "motivo": r["motivo"], "fecha": r.get("fecha", ""),
+                       "evidencia": r.get("evidencia", "")})
+    return rs
 
 
 def cartas_de(cur, cartas=(), combo=None):
@@ -158,7 +171,7 @@ def cartas_de(cur, cartas=(), combo=None):
 def choques_de(cat, slugs, cartas, combo):
     """Barrera 2 (L1-22): la lista de choques conocidos. Devuelve (los que bloquean, avisos), cada uno con su motivo."""
     bloquea, avisos = [], []
-    for c in json.load(open(CHOQUES, encoding="utf-8"))["choques"]:
+    for c in reglas_de_choque():
         if c.get("minecraft") not in (None, MC):
             continue
         if "mods" in c:
@@ -515,9 +528,26 @@ def preparar_fabric(origen=None, log=print):
     log(f"fabric listo en {FABRIC}: {props.strip()}")
 
 
+def pruebas(es, log, cliente=True, tick=True, datapack=None):
+    """Barreras 3 y 4 a la vez (L1-02): el server de prueba (con el presupuesto de tick, L1-37) y el cliente (L1-24).
+    Devuelve la lista de motivos (vacia = bien). La usan armar y operar.py (las cartas nuevas sueltas)."""
+    res = {}
+    def _server():
+        res["server"] = probar(es, log, tick=tick, datapack=datapack)
+    def _cliente():
+        import cliente as C
+        res["cliente"] = C.probar(es, CACHE, log) if cliente else (True, "")
+    hilos = [threading.Thread(target=_server), threading.Thread(target=_cliente)]
+    for h in hilos:
+        h.start()
+    for h in hilos:
+        h.join()
+    return [res[k][1] or f"la prueba de {k} fallo sin motivo" for k in ("server", "cliente") if not res.get(k, (False,))[0]]
+
+
 def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, log=print, solo_resolver=False,
           saltear_choques=False, sin_curado_deps=False, sin_proveedor=(), hasta=None, cliente=True, tick=True, datapack=None, saltear_jars=False,
-          mundo=None, nuevo=None, reemplazar=False):
+          mundo=None, nuevo=None, reemplazar=False, antes_de_publicar=None):
     """Todo el camino. Devuelve dict con ok, motivo, segundos.
     mundo=<id> (S2, L1-49): arma y prueba SOLO ese mundo (su combo y sus cartas, o las cartas nuevas que se den),
     respalda antes de publicar (L1-38) y publica en su mundo-<id>.json. nuevo={'nombre', 'combo', 'ram_gb'?} (L1-51):
@@ -535,7 +565,8 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
         import mundos as M
         try:
             if nuevo:
-                m_obj = M.nuevo(nuevo["nombre"], nuevo.get("combo") or combo, M.leer(), nuevo.get("ram_gb", 8), nuevo.get("concepto", ""))
+                m_obj = M.nuevo(nuevo["nombre"], nuevo.get("combo") or combo, M.leer(), nuevo.get("ram_gb", 8),
+                                nuevo.get("concepto", ""), nuevo.get("icono"))
                 combo = m_obj["combo"]
             else:
                 m_obj = M.uno(mundo)
@@ -589,23 +620,13 @@ def armar(cartas=(), combo=None, nombre=None, slugs_extra=(), saltear_dep=None, 
     if hasta == "jars":
         return fin(True, mods=len(es), sumados=sumados, es=es)
     lado_por_jar(es, log)
-    # barreras 3 y 4 a la vez (L1-02): el server de prueba (con el presupuesto de tick, L1-37) y el cliente (L1-24)
-    res = {}
-    def _server():
-        res["server"] = probar(es, log, tick=tick, datapack=datapack)
-    def _cliente():
-        import cliente as C
-        res["cliente"] = C.probar(es, CACHE, log) if cliente else (True, "")
-    hilos = [threading.Thread(target=_server), threading.Thread(target=_cliente)]
-    for h in hilos:
-        h.start()
-    for h in hilos:
-        h.join()
-    malos = [res[k][1] or f"la prueba de {k} fallo sin motivo" for k in ("server", "cliente") if not res.get(k, (False,))[0]]
+    malos = pruebas(es, log, cliente=cliente, tick=tick, datapack=datapack)
     if malos:
         log(f"NO SE PUBLICA: {' | '.join(malos)}")
-        return fin(False, " | ".join(malos))
+        return fin(False, " | ".join(malos), fallo="pruebas")
     log(f"pruebas de server y de cliente: bien, {time.time() - t0:.0f} s desde la confirmacion")
+    if antes_de_publicar:   # operar.py: avisa a los de adentro y apaga el server, asi el respaldo es con el mundo quieto
+        antes_de_publicar()
     sh = next((x.get("shader") for x in cur["combos"] if x["id"] == combo), None) if combo else None
     shader = cat["versiones"][sh]["archivo"] if sh in cat["versiones"] else None
     if m_obj:

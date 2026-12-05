@@ -36,8 +36,46 @@ def memoria_gb(es):
     return max(4, math.ceil(2.5 + len(es) * 0.0155 + mb * 0.004))
 
 
+def choques_por_carta(cur):
+    """Las reglas que bloquean (choques.json + incompatibles.json), llevadas a cartas: {carta: [{carta, motivo}]} para que
+    la pagina no deje sumar una carta que choca con el carrito, y {carta: motivo} de las que no van solas (L1-22, L1-23)."""
+    de_mod = {}
+    for c in cur["cartas"]:
+        for s in c["mods"]:
+            de_mod.setdefault(s, []).append(c["id"])
+    choca, sola = {}, {}
+    for r in A.reglas_de_choque():
+        if not r.get("bloquea") or r.get("minecraft") not in (None, A.MC):
+            continue
+        grupos = [de_mod.get(s, []) for s in r["mods"]] if "mods" in r else [[x] for x in r["cartas"]]
+        if len(grupos) == 1:
+            for x in grupos[0]:
+                sola[x] = r["motivo"]
+            continue
+        for i, a in enumerate(grupos):
+            for b in grupos[i + 1:]:
+                for x in a:
+                    for y in b:
+                        if x != y:
+                            choca.setdefault(x, []).append({"carta": y, "motivo": r["motivo"]})
+                            choca.setdefault(y, []).append({"carta": x, "motivo": r["motivo"]})
+    return choca, sola
+
+
+def receta(c):
+    """E5 (L1-28): el concepto de un combo en una linea: que es, que no tiene y su balance."""
+    k = c.get("concepto") or {}
+    partes = [k.get("es") or c["desc"]]
+    if k.get("no_tiene"):
+        partes.append("No tiene: " + k["no_tiene"])
+    if k.get("balance"):
+        partes.append("Balance: " + k["balance"])
+    return ". ".join(p.rstrip(".") for p in partes) + "."
+
+
 def catalogo():
     cat, cur = A.cargar()
+    choca, sola = choques_por_carta(cur)
     cartas = []
     for c in cur["cartas"]:
         ps = [cat["proyectos"][m] for m in c["mods"]]
@@ -49,12 +87,13 @@ def catalogo():
         cartas.append({"id": c["id"], "nombre": c["nombre"], "familia": c["familia"], "sub": c.get("sub"), "desc": c["desc"],
                        "fotos": fotos[:3],
                        "icono": next((p["icono"] for p in ps if p.get("icono")), None), "mods": len(c["mods"]),
-                       "mb": round(mb, 1), "peso": "liviano" if mb < 10 else ("medio" if mb < 40 else "pesado")})
+                       "mb": round(mb, 1), "peso": "liviano" if mb < 10 else ("medio" if mb < 40 else "pesado"),
+                       "choca": choca.get(c["id"], []), "no_va": sola.get(c["id"])})
     combos = []
     for c in cur["combos"]:
         n, slugs, todo = A.resolver(cat, cur, combo=c["id"])
         es = A.entradas(cat, slugs, todo)
-        combos.append({"id": c["id"], "nombre": c["nombre"], "desc": c["desc"], "cartas": c["cartas"],
+        combos.append({"id": c["id"], "nombre": c["nombre"], "desc": c["desc"], "cartas": c["cartas"], "receta": receta(c),
                        "recomendada": bool(c.get("recomendada")), "todo_bmc5": bool(c.get("todo_bmc5")),
                        "mods_total": len(es), "memoria_gb": memoria_gb(es)})
     pub = os.path.join(A.PUBLICADO, "lista.json")
@@ -98,11 +137,14 @@ def _trabajo(pedido):
     def log(m):
         with _lock:
             _estado["log"].append(m)
+    import operar as O   # E0: la pagina, el exe y la consola usan el mismo camino
     try:
-        nuevo = {"nombre": pedido["nombre"], "combo": pedido.get("combo"), "ram_gb": pedido.get("ram_gb", 8),
-                 "concepto": pedido.get("concepto", "")} if pedido.get("nuevo") else None
-        r = A.armar(cartas=pedido.get("cartas", []), combo=pedido.get("combo"), nombre=None if nuevo else pedido.get("nombre"),
-                    log=log, mundo=pedido.get("mundo"), nuevo=nuevo, reemplazar=bool(pedido.get("reemplazar")))
+        if pedido.get("nuevo"):
+            r = O.crear(pedido["nombre"], pedido.get("combo"), pedido.get("cartas", []), pedido.get("icono"),
+                        pedido.get("ram_gb", 8), log=log)
+        else:
+            r = O.publicar(pedido["mundo"], cartas=pedido.get("cartas"), reemplazar=bool(pedido.get("reemplazar")),
+                           sumar=pedido.get("sumar", []), sacar=pedido.get("sacar", []), log=log, pc=pedido.get("pc", True))
     except Exception as e:   # cualquier rotura del armado es un no-publicado, nunca un publicado a medias
         log(f"ERROR: {e}")
         r = {"ok": False, "motivo": str(e)}
@@ -208,7 +250,20 @@ class H(SimpleHTTPRequestHandler):
         return self._json({"ok": True}, 202)
 
 
+def _cuidador():
+    """E2: cada minuto, respaldo diario de los mundos vivos prendidos y apagado de los que llevan 20 min vacios."""
+    import time, operar as O
+    while True:
+        time.sleep(60)
+        try:
+            O.cuidar(lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True), ocupado=lambda: _estado["ocupado"])
+        except Exception as e:
+            print(f"cuidador: {e}", flush=True)
+
+
 if __name__ == "__main__":
     puerto = int(sys.argv[1]) if len(sys.argv) > 1 else PUERTO
+    if VERSION == "1.21.1" and "--sin-cuidador" not in sys.argv:   # la 1.21.4 (Vegeta) esta congelada: no tiene mundos vivos
+        threading.Thread(target=_cuidador, daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
     ThreadingHTTPServer(("0.0.0.0", puerto), H).serve_forever()
