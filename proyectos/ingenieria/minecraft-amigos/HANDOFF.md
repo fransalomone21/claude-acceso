@@ -5,6 +5,10 @@ abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre t
 
 ## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado, la PC al día y **Joaqui ADENTRO**
 
+**FPS medidos con Joaqui jugando (16:32, PresentMon pasivo sobre javaw, 60 s, 6933 cuadros, Apretundo 247 mods + terror):
+mediana 118,4 FPS (8,45 ms), 1 % peor 67,8 FPS (14,75 ms). Predicción escrita antes: >= 60 y >= 30: CUMPLE el piso de la PC
+(§5.2). Es un punto de la partida (recién entrado), no el peor caso; la note (piso 45) sigue sin medir.**
+
 **CERRADO 16:30:** tras reabrir la 3.ª vez (PC libre: el banco no vio nada dibujando), el log del server tiene
 `APRETIN1 joined the game` (16:30:33) y hay una conexión establecida en :25568. Lo de abajo es cómo se llegó.
 
