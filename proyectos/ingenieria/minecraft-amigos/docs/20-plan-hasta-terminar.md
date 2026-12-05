@@ -5,6 +5,10 @@ shaders, las pruebas de rendimiento y lo visual son de él. La sesión hace func
 V3 no va. Se trabaja en incrementos cortos: cada uno deja algo que se nota al jugar, medido y publicado. Después de
 cada incremento, dos líneas a la coordinadora: qué cambió y el % semanal. Fran y Joaqui juegan cuando esto termine.
 
+> **Rehecho el 2026-12-05 a la tarde.** Fran: «quiero el ejecutbale terminado con todo lo que te pedi, haces 400
+> pruebas y no terminas mas. Disenia y contstrui planifica bien y ve testeando». Desde acá manda la sección **«El exe
+> terminado»**, más abajo. Reemplaza los incrementos 2 a 10. El incremento 1 está hecho (`8bc7256`).
+
 ## Incremento 1 — un solo dueño de la puesta al día: el exe (L1-03, L1-04, L1-26, L1-50)
 
 **El problema.** Hay dos mecanismos que igualan la instancia al pack y tienen contratos opuestos:
@@ -71,6 +75,44 @@ semáforo suma una línea:
 **Registro:** una lección con `aprender.py`, sobre cómo se trabajó: «un verificador que exige la línea exacta de un
 mecanismo lo congela; cuando aparece un segundo mecanismo para lo mismo, el verificador defiende al viejo». Grupo
 `herramientas`, triage `foldeada`.
+
+## El exe terminado (manda sobre todo lo que sigue en este archivo)
+
+**Lo que Fran pidió:** pulir Minecraft y su ejecutable. Que ande en las dos PC sin fallas de conexión, IP, mods ni
+compatibilidad. Un cliente personalizable (shaders y packs), una base amplia de mods y buena arquitectura. Lo visual y
+el rendimiento los maneja él.
+
+**Lo que el exe ya hace (no se toca, salvo un error):** elegir el mundo y el jugador, y JUGAR (el server prende desde
+cualquier máquina, se pone al día y abre conectado). También la memoria, el mundo nuevo con un combo, apagar el server
+y abrir la tienda, la carpeta y Prism. Más el semáforo, el Doctor del server y del cliente, la red sin IP, la
+autoactualización, la instancia única y la puesta al día única (incremento 1). El kit del invitado existe desde V2: se
+valida cuando Kevin traiga su note.
+
+**Cómo se prueba de ahora en más.** Cada cosa nueva se prueba una vez, de verdad: se corre en la máquina donde importa,
+en 5 minutos o menos, y se mira el efecto. Sin saboteadores, salvo que la pieza misma sea un freno. El banco entero
+corre **una sola vez**, al final. Si un arreglo toca algo que ya andaba, se repite sólo la prueba de esa cosa.
+
+**Lo que falta, en este orden.** Cada pieza es un commit y un aviso de dos líneas.
+
+| # | Pieza | Qué hace, para Fran | Hecha cuando (una prueba) |
+|---|---|---|---|
+| E1 | **Cerrar V2** | la cuenta de Male | Fran crea `malita_3` en Prism (note y PC) y Male entra con doble clic: se ve el «joined» |
+| E2 | **Los mundos se cuidan solos** | respaldo antes de cada publicación y uno por día con el server prendido (se guardan los últimos 7); el server se apaga solo a los 20 min vacío; el semáforo muestra la fecha del último respaldo | un respaldo nuevo en disco al publicar; un server vacío que se apaga solo (con el tiempo bajado a 1 min para probar) |
+| E3 | **Mi estilo** (cliente personalizable) | en el exe, una sección «Mi estilo»: el shader (de los que trae el pack, o ninguno) y los packs de texturas, tildando; se guarda por máquina y jugador y no toca a los demás; la puesta al día no lo pisa | en la PC se elige otro shader, se abre el juego y ese shader está puesto; en la note sigue el de antes |
+| E4 | **Voz** | Simple Voice Chat como carta prendida en Apretundo (server y cliente), con el puerto UDP | la note y la PC conectadas a la voz: lo dice el log del mod en los dos clientes |
+| E5 | **Mundos nuevos con concepto** | los cuatro combos con concepto y receta en el «Mundo nuevo» del exe; crear un mundo es elegir el combo, el nombre y un ícono, y nace con respaldo y apagado solo | se crea un mundo de prueba desde el exe y se entra |
+| E6 | **Base amplia** | el catálogo de la tienda generado desde Modrinth y CurseForge (mods, shaders, packs) para que Fran elija más; `verificar_cartas.py` en verde | el generador corre en 60 s o menos y la página muestra las cartas nuevas |
+| E7 | **Cierre** | limpieza de lo viejo (lo de `B` que ya no se usa queda señalado, no se borra); **el banco entero, una vez**; el aviso «listo para jugar» a Fran con lo que hacen él y Joaqui | banco en verde (salvo lo de Fran) y el aviso enviado |
+
+**Afuera, por el reparto:** V3 (FPS, perfiles de calidad, TPS), la calibración de rendimiento de los indicadores
+(L1-45..48) y elegir qué se ve lindo.
+
+**Cuándo frenar y preguntarle a la coordinadora:** si una pieza no cierra contra el código o necesita una decisión de
+diseño que no está acá. Lo mecánico se decide solo.
+
+---
+
+*(Lo de abajo es el plan anterior, reemplazado por la sección de arriba. Queda como historia.)*
 
 ## Incremento 2 — el banco final de V2, sin FPS
 
