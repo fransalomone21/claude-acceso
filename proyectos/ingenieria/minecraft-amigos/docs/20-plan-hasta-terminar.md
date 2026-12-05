@@ -125,7 +125,7 @@ daba por caído). Cada paso era un turno de la sesión.
 
 | # | Pieza | Qué hace, para Fran | Hecha cuando (una prueba) |
 |---|---|---|---|
-| E1 | **Cerrar V2** | la cuenta de Male | Fran crea `malita_3` en Prism (note y PC) y Male entra con doble clic: se ve el «joined» |
+| E1 | **Cerrar V2** | la cuenta de Male | Fran crea `malita_3` en Prism (note y PC) y Male entra con doble clic: se ve el «joined» — **HECHA 18:14**: la cuenta quedó `malitabonnita` (el server rechaza espacio y «:»), `malitabonnita joined the game` desde la PC, abierta con `abrir_en_pc.py --cuenta malitabonnita` |
 | E2 | **Los mundos se cuidan solos** | respaldo antes de cada publicación y uno por día con el server prendido (se guardan los últimos 7); el server se apaga solo a los 20 min vacío; el semáforo muestra la fecha del último respaldo | un respaldo nuevo en disco al publicar; un server vacío que se apaga solo (con el tiempo bajado a 1 min para probar) |
 | E3 | **Mi estilo** (cliente personalizable) | en el exe, una sección «Mi estilo»: el shader (de los que trae el pack, o ninguno) y los packs de texturas, tildando; se guarda por máquina y jugador y no toca a los demás; la puesta al día no lo pisa | en la PC se elige otro shader, se abre el juego y ese shader está puesto; en la note sigue el de antes |
 | E4 | **Voz** | Simple Voice Chat como carta prendida en Apretundo (server y cliente), con el puerto UDP | la note y la PC conectadas a la voz: lo dice el log del mod en los dos clientes |
