@@ -1,6 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (V2 en curso: paso 1, la red, hecho)
+**Última actualización:** 2026-12-05 (V2 en curso: la red decidida; rojo 2 de V1 arreglado)
+
+**2026-12-05 — V2, tramo 2a: el rojo 2 de V1 (`options.txt` roto) arreglado y probado.** `tienda/sincronizar.ps1` arma
+la línea `resourcePacks` con strings planos y aplana una línea que ya quedó rota. `python tienda/probar_opciones.py`
+corre el `sincronizar.ps1` real (PowerShell 5.1, pack por `file://`) sobre una instancia de juguete: **3 de 3** — C1 y C2
+verdes (`["vanilla","fabric","file/…"]`), S1 con el `sincronizar.ps1` de `940e17b` **rojo** «elemento no string:
+{"value": [...], "Count": 2}», la misma forma que vio V1. Minecraft.exe no tenía el bug (C# serializa la lista bien):
+el script lo usan la instancia del banco y el paquete de Kevin. Falta verlo en el banco de las dos máquinas (cierre de
+V2). Los rojos 1, 3, 4 y 5 siguen abiertos.
 
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);

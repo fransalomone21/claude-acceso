@@ -69,9 +69,18 @@ if ($nuevos.Count -and (Test-Path -LiteralPath $opciones)) {
     $lineas = [IO.File]::ReadAllLines($opciones)
     for ($i = 0; $i -lt $lineas.Count; $i++) {
         if ($lineas[$i] -like 'resourcePacks:*') {
-            $lst = @($lineas[$i].Substring(14) | ConvertFrom-Json)
-            foreach ($n in $nuevos) { if ($lst -notcontains "file/$($n.archivo)") { $lst += "file/$($n.archivo)" } }
-            $lineas[$i] = 'resourcePacks:' + (ConvertTo-Json -InputObject @($lst) -Compress)
+            # La lista es de strings y el JSON se arma a mano: en PS 5.1 ConvertFrom-Json entrega el array como UN
+            # objeto y ConvertTo-Json lo escribia {"value":[...],"Count":1}; el juego descartaba options.txt entero
+            # (rojo 2 de V1, docs/17 3b). Una linea que ya quedo rota se aplana. Lo prueba tienda/probar_opciones.py.
+            $lst = New-Object System.Collections.Generic.List[string]
+            foreach ($e in ($lineas[$i].Substring(14) | ConvertFrom-Json)) {
+                foreach ($x in @($e)) {
+                    if ($null -ne $x -and $x.PSObject.Properties['value']) { foreach ($v in @($x.value)) { [void]$lst.Add([string]$v) } }
+                    elseif ($null -ne $x) { [void]$lst.Add([string]$x) }
+                }
+            }
+            foreach ($n in $nuevos) { if (-not $lst.Contains("file/$($n.archivo)")) { [void]$lst.Add("file/$($n.archivo)") } }
+            $lineas[$i] = 'resourcePacks:[' + (($lst | ForEach-Object { '"' + ($_ -replace '\\', '\\' -replace '"', '\"') + '"' }) -join ',') + ']'
         }
     }
     [IO.File]::WriteAllLines($opciones, $lineas)

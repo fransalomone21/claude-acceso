@@ -1,9 +1,34 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (V2, tramo 1: la red) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
-paso 1 hecho.
+**Escrito el:** 2026-12-05 (V2, tramo 2a) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
+la red decidida y el rojo a) hecho.
 
-## Lo último (2026-12-05): V2 tramo 1 — la red investigada; V2 sin cerrar
+## Lo último (2026-12-05): V2 tramo 2a — rojo a) cerrado; el resto del tramo 2 sigue
+
+La puerta con `-Necesidad diseno` costó **40 % de la ventana** antes del primer cambio (con `investigar`, 45 %: DA-160).
+Con eso entra **un rojo por sesión**. Hecho: a) `sincronizar.ps1` ya no rompe `options.txt`; `python
+tienda\probar_opciones.py` da 3 de 3 (control y reparación verdes, el script de `940e17b` rojo «elemento no string»).
+Retome del tramo 2b (reemplaza al de abajo; lo de abajo sigue valiendo salvo el punto a):
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (SOLA; leer lo que pida: ~40 % de la ventana, no hay atajo).
+NO declarar investigar. Antes de tocar la PC o un server: .\cascada.ps1 -Sistema juegos-pc (prediccion y respaldo).
+Fase 3 (NASA Phase C). V2 = anda siempre. Hecho y NO rehacer: la red (docs/18-red-v2.md) y el rojo a) (probar_opciones.py).
+Orden, uno por sesion si la puerta sigue costando 40 %:
+ b) 'malita:3' (eleccion de Fran): medir por el efecto (1) el server de prueba lo deja entrar ('malita:3 joined'),
+    (2) Prism acepta la cuenta offline, (3) /op malita:3 y /tp "malita:3". Si alguna falla NO cambiarlo: proponer
+    'malita_3' en el cierre. El Doctor valida contra la regla del server (>=1.20.2: sin chars <=32 ni no-ASCII, <=16).
+ c) la Casa arranca sola con la note (tarea al iniciar sesion, desinstalable con un comando).
+ d) la PC al dia: SHA-1 del Minecraft.exe de la PC contra /api/programa con la Casa prendida.
+ e) firewall de java y python tambien en perfil Privado.
+ Despues: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
+Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
+sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
+Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 31 %). Cortar al ~50 % de contexto.
+Maquinas: nada tocado en esta sesion (ni la PC ni servers); la Casa como estaba.
+```
+
+## V2 tramo 1 — la red investigada; V2 sin cerrar
 
 La primera sesión de V2 gastó el 45 % del contexto en las lecturas que exige la puerta y cortó al llegar al ~50 %.
 Hizo el paso 1: `docs/18-red-v2.md` (ZeroTier se queda; red de casa por el nombre `MSI`; kit de invitado de ZeroTier;
