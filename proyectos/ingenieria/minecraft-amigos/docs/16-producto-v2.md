@@ -255,8 +255,16 @@ Verificado: todo pusheado. De §5.5, a las 11:53 ya estaban hechos y pusheados:
 - el contrato entre la Casa y el programa: `c716d48`;
 - el disco libre y el `lanzador.ini` roto: `007bdcd`.
 
-**Faltan** dos programas abiertos, el caso por inspección, el que está sin medir y el Doctor del cliente, en curso (92 %
-de contexto, a punto de compactar; semanal 39 %). Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
+A las 12:06 quedó **hecho todo lo que no necesita a Fran**:
+- dos programas abiertos: `2f0a6d6`;
+- el Doctor del cliente en la Casa: `ad40698`;
+- el Doctor del cliente en el programa: `5d566f2`, publicado `9596B64536`.
+
+Verificado: pusheado. **V2 no cerró.** Espera lo de Fran (el firewall en Privado, `malita:3` en el Prism de la PC, el
+doble clic de Male) y el banco final.
+
+**Hilo en pausa (semanal 41 %, 2026-12-05 12:06):** no se abre V3. Su brief está en `HANDOFF.md`, «BRIEF DE V3».
+El despertador está puesto para el 2026-12-11 01:07, después del reinicio semanal | Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
 doble clic de Male |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
