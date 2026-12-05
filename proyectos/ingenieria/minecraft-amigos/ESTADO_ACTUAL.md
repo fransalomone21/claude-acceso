@@ -40,7 +40,9 @@ red de casa (`docs/18-red-v2.md` §5). Ahora `/api/programa` publica `red_casa` 
 `192.168.1.x`). `Minecraft.exe` busca la Casa por ZeroTier → `MSI` → las IP de `casa-red.txt` (las guarda al
 alcanzar la Casa; nada de IP fija en el código). Compilado y **publicado: `7F64A23E8C…`** (antes `CE7D87AF41…`); las dos
 máquinas lo toman al abrir. **Sin medir:** que la PC aprenda la IP (aparece `casa-red.txt` al lado de su exe, al primer
-doble clic de Male) y que con ZeroTier caído entre por ella.
+doble clic de Male) y que con ZeroTier caído entre por ella. **Kit del invitado:** `paquete\invitado-red.ps1` instala
+ZeroTier con winget, se une a la red (el id sale de `red-zerotier.txt` al lado, ignorado por git: R-02) y espera la
+autorización de Fran; `-Medir` da rojo sin el id y verde con él (probado en la note); sin probar en una máquina invitada.
 
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);

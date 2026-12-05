@@ -31,6 +31,9 @@ de casa en /api/programa y Minecraft.exe (CASAS en Lanzador.cs, hoy {"10.147.20.
 en casa-red.txt; orden ZeroTier -> MSI -> ultima IP de casa. HECHO y publicado (programa 7F64A23E8C; tienda.py
 publica red_casa). SIN MEDIR: tras el primer doble clic en la PC, casa-red.txt al lado de C:\Games\_scripts\Minecraft.exe
 con 192.168.1.x y el SHA-1 del exe = /api/programa (eso cierra tambien d)); con ZeroTier caido, que entre por esa IP.
+KIT DEL INVITADO hecho: paquete\invitado-red.ps1 (winget ZeroTier + join con permiso + espera la autorizacion de Fran;
+-Medir sin permisos: rojo sin red-zerotier.txt, verde con el). red-zerotier.txt ignorado en .gitignore (R-02). Sin
+probar en una maquina invitada (no hay una a mano): eso cierra la fase 3, no V2.
 Orden:
  Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),

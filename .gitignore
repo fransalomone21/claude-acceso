@@ -78,3 +78,6 @@ proyectos/documentos/trabajo-final-iise/
 
 # minecraft-amigos: el programa compilado no se versiona (lo arma tienda/lanzador/compilar.ps1; docs/14-mapa.md)
 proyectos/ingenieria/minecraft-amigos/tienda/lanzador/Minecraft.exe
+
+# minecraft-amigos: el id de la red de ZeroTier no entra al repo (R-02)
+red-zerotier.txt
