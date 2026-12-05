@@ -1,33 +1,36 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (V2, tramo 2a) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
-la red decidida y el rojo a) hecho.
+**Escrito el:** 2026-12-05 (V2, tramo 2b) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
+la red decidida y los rojos a) y b) hechos.
 
-## Lo último (2026-12-05): V2 tramo 2a — rojo a) cerrado; el resto del tramo 2 sigue
+## Lo último (2026-12-05): V2 tramo 2 — rojos a) y b) cerrados; c), d), e) siguen
 
 La puerta con `-Necesidad diseno` costó **40 % de la ventana** antes del primer cambio (con `investigar`, 45 %: DA-160).
-Con eso entra **un rojo por sesión**. Hecho: a) `sincronizar.ps1` ya no rompe `options.txt`; `python
-tienda\probar_opciones.py` da 3 de 3 (control y reparación verdes, el script de `940e17b` rojo «elemento no string»).
-Retome del tramo 2b (reemplaza al de abajo; lo de abajo sigue valiendo salvo el punto a):
+Hecho: a) `sincronizar.ps1` ya no rompe `options.txt` (`tienda\probar_opciones.py` 3 de 3). b) «malita:3» anda
+(`tienda\probar_nombre.py malita:3`: joined en un NeoForge descartable; `op` sin comillas, `tp` sólo con comillas;
+controles «Malita :3» rechazado y «malita_3» adentro). **Pendiente de Fran o Male (R-01), no frena:** en el Prism de la
+PC, cuenta sin conexión «malita:3» en lugar de «Malita :3». Retome (reemplaza al de abajo; lo de abajo sigue valiendo
+salvo a y b):
 
 ```
 Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (SOLA; leer lo que pida: ~40 % de la ventana, no hay atajo).
 NO declarar investigar. Antes de tocar la PC o un server: .\cascada.ps1 -Sistema juegos-pc (prediccion y respaldo).
-Fase 3 (NASA Phase C). V2 = anda siempre. Hecho y NO rehacer: la red (docs/18-red-v2.md) y el rojo a) (probar_opciones.py).
-Orden, uno por sesion si la puerta sigue costando 40 %:
- b) 'malita:3' (eleccion de Fran): medir por el efecto (1) el server de prueba lo deja entrar ('malita:3 joined'),
-    (2) Prism acepta la cuenta offline, (3) /op malita:3 y /tp "malita:3". Si alguna falla NO cambiarlo: proponer
-    'malita_3' en el cierre. El Doctor valida contra la regla del server (>=1.20.2: sin chars <=32 ni no-ASCII, <=16).
+Fase 3 (NASA Phase C). V2 = anda siempre. Hecho y NO rehacer: la red (docs/18-red-v2.md), el rojo a)
+(probar_opciones.py) y el b) (probar_nombre.py: 'malita:3' entra; los comandos a un jugador van con el nombre entre
+comillas). El Doctor valida nombres contra la regla del server: <=16 caracteres, ninguno <=32 ni >=127.
+Orden:
  c) la Casa arranca sola con la note (tarea al iniciar sesion, desinstalable con un comando).
  d) la PC al dia: SHA-1 del Minecraft.exe de la PC contra /api/programa con la Casa prendida.
  e) firewall de java y python tambien en perfil Privado.
  Despues: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
 sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
-Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 31 %). Cortar al ~50 % de contexto.
+Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 32 %): cortar SOLO por eso (la
+coordinadora, 2026-12-05: no cortar al 50 % de contexto; la compactacion salta al 93 %). Antes de cada cosa larga, el
+repo asegurado: cada arreglo cerrado con commit y push, y este retome al dia.
 El hilo sigue solo (Fran, 2026-12-05): no pedirle un clic ni esperarlo. Lo que necesite a Fran (la captura de Male,
-decidir 'malita_3' si b) falla) se anota aca y no frena: seguir con lo proximo. Al cortar: retome entero en este
-HANDOFF, commit por ruta, push y terminar el turno (la coordinadora limpia el contexto y lo manda como mensaje).
+la cuenta 'malita:3' en el Prism de la PC) se anota aca y no frena: seguir con lo proximo. Al cortar: retome entero en
+este HANDOFF, commit por ruta, push y terminar el turno.
 Si V2 cierra entera, este mismo retome lleva el brief de V3 (rendimiento y shaders, docs/16-producto-v2.md §6).
 Maquinas: nada tocado en esta sesion (ni la PC ni servers); la Casa como estaba.
 ```

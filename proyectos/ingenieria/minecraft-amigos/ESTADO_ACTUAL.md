@@ -8,7 +8,16 @@ corre el `sincronizar.ps1` real (PowerShell 5.1, pack por `file://`) sobre una i
 verdes (`["vanilla","fabric","file/…"]`), S1 con el `sincronizar.ps1` de `940e17b` **rojo** «elemento no string:
 {"value": [...], "Count": 2}», la misma forma que vio V1. Minecraft.exe no tenía el bug (C# serializa la lista bien):
 el script lo usan la instancia del banco y el paquete de Kevin. Falta verlo en el banco de las dos máquinas (cierre de
-V2). Los rojos 1, 3, 4 y 5 siguen abiertos.
+V2). Los rojos 3, 4 y 5 siguen abiertos.
+
+**2026-12-05 — V2, tramo 2b: el nombre de Male, «malita:3», anda (rojo 1 de V1, medido).** `python tienda/probar_nombre.py
+malita:3` levanta un NeoForge 21.1.267 descartable (sin mods, 21 s) y entra con un cliente mínimo: **«malita:3 joined the
+game»** (confirmado); `op malita:3` anda sin comillas; `tp malita:3 …` sin comillas da «Incorrect argument for command»
+y `tp "malita:3" …` anda: **en los comandos que apuntan a un jugador, el nombre va entre comillas**. Controles: «Malita
+:3» rechazado «Invalid characters in username» (lo de V1) y «malita_3» adentro. Prism ya aceptó y lanzó una cuenta con
+«:» (la «Malita :3» de V1): el server la cortó por el espacio. La regla que vale para el Doctor: hasta 16 caracteres,
+ninguno ≤ 32 ni ≥ 127 (no `[A-Za-z0-9_]`). **Falta, de Fran o Male (R-01):** en el Prism de la PC, cuenta sin conexión
+«malita:3» en lugar de «Malita :3». Lo publicado de Fran igual (`A8870D8AF7…`).
 
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
