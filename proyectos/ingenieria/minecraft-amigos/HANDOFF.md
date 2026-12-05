@@ -1,9 +1,45 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (plan v2) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: S1-S3b fabricadas, S4a hecha;
-el orden de lo que sigue cambió: `docs/16-producto-v2.md` §6.
+**Escrito el:** 2026-12-05 (V1, el banco de la noche) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V1 hecha,
+sigue V2 (`docs/16-producto-v2.md` §6).
 
-## Lo último (2026-12-05): el producto cuestionado y el plan de verificación — sigue V1
+## Lo último (2026-12-05): V1 hecha — el banco de la noche y la lista de rojos; sigue V2
+
+`tienda/banco_noche.py` (lado PC: `tienda/banco_pc.ps1`) mide en frío una noche de juego y no arregla nada; cinco
+corridas y los cinco saboteadores (informes en `C:\Users\frans\MinecraftServer\tienda\banco\`). Los rojos son la lista
+de V2 y están en `ESTADO_ACTUAL.md` arriba. Lo publicado de Fran quedó igual por SHA-1 en todas.
+
+Retome de V2:
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad investigar,diseno; leer lo que pida. Antes de tocar la PC o un
+server: .\cascada.ps1 -Sistema juegos-pc ... (prediccion y respaldo), como en V1.
+Leer: ESTADO_ACTUAL.md arriba (los rojos de V1), docs/16-producto-v2.md §5.5, §6 (fila V2) y §8 (decisiones de Fran),
+docs/17-banco-v1.md (el instrumento y los dos spikes) y el ultimo informe del banco (MinecraftServer\tienda\banco\).
+Fase: 3 (NASA Phase C). V2 = anda siempre.
+ 1. PRIMERO, investigar la red (Fran, §8): ZeroTier contra Tailscale, NetBird, Radmin VPN, playit.gg, e4mc y otras para
+    ESTE uso: server en modo sin conexion (cuentas offline), Kevin desde su casa, invitados sin instalar casi nada,
+    latencia. Linea de base medida en V1 (note<->PC): ZeroTier ping 2 ms, TCP al server 3,3 ms de mediana; red de casa
+    ping 2 ms, TCP 2,5 ms; 0 perdidos. Busqueda a fondo con fuente por fila (memoria investigar-a-fondo), tabla,
+    recomendacion escrita; despues instalar la elegida en note y PC y dejar lista la de los invitados. Sin la note se
+    juega solo: no hay espejo de la Casa en la PC. Hasta entonces, ZeroTier; la red de casa de respaldo.
+ 2. Arreglar los rojos de V1, cada uno con su saboteador en rojo (lista en ESTADO): sincronizar.ps1 rompe options.txt
+    al sumar un pack de texturas; nombre de cuenta invalido ('Malita :3' rechazado por el server); la Casa que arranca
+    sola; el programa de la PC al dia; el firewall de java y python solo en perfil Publico.
+ 3. El semaforo, el Doctor v1 (que avise el nombre invalido ANTES de jugar) y los casos del §5.5.
+Cierra V2: python tienda\banco_noche.py en verde en las dos maquinas + los sabotajes del §5.5 en rojo + Male entra
+desde la PC con un doble clic (captura de Fran).
+Motor: Opus, esfuerzo alto, sin fan-out (Fran: sin agentes, la investigacion tambien inline). Lo largo en segundo plano.
+TOPE DE FRAN: semanal <= 45 % (pidio no pasar del 50 %); mirar get_usage antes de cada tramo caro.
+Maquinas: la Casa apagada (como estaba); PresentMon 2.6.1 (winget) en note y PC; las instancias de prueba 'Banco noche'
+fuera de Prism en MinecraftServer\banco-instancia\ de cada maquina; los mundos de prueba en tienda\apartados\banco-noche-*.
+No rehacer: el banco (--sin-clientes, --forzar-pc, --sabotaje todos), el spike de FPS (17 §4), el de options.txt (17 §3b).
+Sin medir en V1, para V3: FPS de la PC (PresentMon por SSH no vio cuadros de javaw.exe con el juego abierto; el control
+con Isaac si anduvo), FPS de la note (falta el grupo de rendimiento: cosa de Fran) y TPS con DOS jugadores (pide una
+cuenta valida en la PC).
+```
+
+## Antes (2026-12-05): el producto cuestionado y el plan de verificación — V1 hecha arriba
 
 Fran: «lo más importante es que yo no tenga problemas y pierda tiempo en fallas a la hora de jugar … conexión, IPs, mods,
 shaders, mal rendimiento … verificá y validá con planes y ejecutá … organizate en sesiones». Medido: la Casa (:8765)
@@ -11,7 +47,7 @@ estaba **apagada** y el exe de la PC una versión atrás (`3EBEE386…` contra `
 actualizarse. El plan entero (tres capas Mundo · Mi estilo · Máquina, banco de la noche, semáforo, Doctor, base amplia
 medida en Modrinth, sesiones V1 → V2 → V3 → S4b → S7 → S8 → S9 → S5 → S6): `docs/16-producto-v2.md`. Nada fabricado.
 
-Retome de V1:
+Retome de V1 (ya hecho; queda como historia):
 
 ```
 Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno,investigar; leer lo que pida. Y antes de tocar la PC o un

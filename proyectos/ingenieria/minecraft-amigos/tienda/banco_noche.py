@@ -966,7 +966,10 @@ def _mc_de_prueba(lista):
 
 
 def sab_jar():
+    # la lista con la que se sincroniza la instancia de prueba: la de Apretundo con spark solo del lado del server
+    # (como en crear_mundo); con la de Apretundo tal cual el control salia rojo por spark (2026-12-05)
     lista = json.load(open(M.lista_de(ORIGEN), encoding="utf-8"))
+    lista["mods"] = [dict(e, lado="server") if e["slug"] == "spark" else e for e in lista["mods"]]
     mc = _mc_de_prueba(lista)
     e1 = correr("jar", f"control: la instancia de prueba ({mc})", "L1-03", lambda: jars_iguales(mc, lista))
     v = next(e for e in lista["mods"] if e["lado"] != "server" and e.get("tipo", "mod") == "mod")

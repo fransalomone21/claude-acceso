@@ -1,6 +1,34 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (plan v2: el producto cuestionado y la verificación de la noche de juego)
+**Última actualización:** 2026-12-05 (V1: el banco de la noche, hecho; sigue V2)
+
+**2026-12-05 — V1 HECHA: el banco de la noche mide en frío (no arregla).** `tienda/banco_noche.py` + `tienda/banco_pc.ps1`
+(`docs/17-banco-v1.md`; informes en `C:\Users\frans\MinecraftServer\tienda\banco\`). Corrido con los clientes de la note
+y de la PC a la vez (corrida de las 06:38); los cinco saboteadores (Casa, firewall, jar, shader, cuenta) **andan**:
+control verde, sabotaje rojo por su motivo, estado devuelto. Lo publicado de Fran igual por SHA-1 en todas las corridas
+(`mundo-apretundo.json` `A8870D8AF7…`, `mundo-conejito.json` `1645E500F1…`, `mundos.json`).
+
+**Los rojos de V1 = la lista de V2:**
+
+| # | Rojo | Medido | Requisito |
+|---|---|---|---|
+| 1 | **La cuenta de la PC no puede entrar** | el cliente de la PC cargó (92 s) y fue al server por ZeroTier; el server lo cortó: «Invalid characters in username» — «Malita :3» lleva espacio y «:». Confirmado | L1-13, R-01 |
+| 2 | **`sincronizar.ps1` rompe `options.txt` en toda instancia nueva que reciba un pack de texturas** | escribe `resourcePacks:[{"value":["fabric"],"Count":1},…]` (PowerShell 5.1); el juego descarta el archivo entero («Failed to load options»): opciones de fábrica, pantalla de bienvenida que tapa el ingreso directo al mundo, se pierde lo del jugador. Pasó en note y PC (17 §3b). Confirmado | L1-03, L1-26 |
+| 3 | La Casa apagada al empezar la noche | en las cinco corridas (01:47 a 06:38) | L1-36, L0-10 |
+| 4 | El programa de la PC una versión atrás | PC `3EBEE38685…`, publicado `CE7D87AF41…` (se iguala solo con la Casa prendida) | L1-36 |
+| 5 | Firewall de la note solo en perfil Público (aviso) | las reglas de `java.exe` (delta) y `python.exe` (3.11) son *Public*; hoy ZeroTier y la red de casa son Públicas y **entra todo** desde la PC, pero si Windows marca la red de casa como Privada, deja de entrar | L1-12 |
+
+**Verde:** desde la PC entran la Casa y el mundo de prueba por ZeroTier y por la red de casa (control en un puerto sin
+nadie: NO); instancias de note y PC iguales a la lista por SHA-1 (208 archivos); los 5 shaders piden Iris y la lista
+lo trae; la note entra sola al mundo (110 s); sin «Caught exception» ni errores de Iris en el `debug.log` de las dos;
+el server con un jugador: 18,1-20 TPS y tick mediano 1,9-21,2 ms según la corrida (tope 30).
+
+**Línea de base de la red (para V2), note↔PC:** ZeroTier ping 2 ms, TCP al server 3,3 ms de mediana (máx. 9,9);
+red de casa ping 2 ms, TCP 2,5 ms (máx. 3,4); 0 de 20 perdidos en las dos.
+
+**Sin medir, con motivo (para V3):** FPS de la PC (PresentMon por SSH no vio cuadros de `javaw.exe` con el juego
+abierto; el control con Isaac sí anduvo), FPS de la note (no es administradora: falta sumar la cuenta al grupo
+*Usuarios del registro de rendimiento*, cosa de Fran), TPS con **dos** jugadores (el de la PC no puede entrar: rojo 1).
 
 **2026-12-05 — plan v2, nada fabricado.** Pedido de Fran: que jugar no falle (conexión, IPs, mods, shaders,
 rendimiento), personalizar el cliente de cada jugador, base amplia, asistente de mundos, todo verificado y en sesiones.

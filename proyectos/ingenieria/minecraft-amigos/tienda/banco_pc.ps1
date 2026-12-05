@@ -96,15 +96,15 @@ switch ($Modo) {
         # en la Casa y el SHA-1 de cada archivo); semilla por enlace duro desde la instancia de jugar, sin tocarla
         $t0 = Get-Date
         if (-not (Test-Path $inst) -and (Test-Path $guardada)) { Move-Item $guardada $inst }
-        $mc = Join-Path $inst '.minecraft'
-        foreach ($sub in 'mods', 'shaderpacks', 'resourcepacks', 'config') { New-Item -ItemType Directory -Force (Join-Path $mc $sub) | Out-Null }
+        $dotmc = Join-Path $inst '.minecraft'
+        foreach ($sub in 'mods', 'shaderpacks', 'resourcepacks', 'config') { New-Item -ItemType Directory -Force (Join-Path $dotmc $sub) | Out-Null }
         $sem = Join-Path $prismDir "instances\$Semilla\.minecraft"
         $sembrados = 0
         foreach ($sub in 'mods', 'shaderpacks', 'resourcepacks') {
             $src = Join-Path $sem $sub
             if (-not (Test-Path $src)) { continue }
             foreach ($f in Get-ChildItem -LiteralPath $src -File) {
-                $dst = Join-Path (Join-Path $mc $sub) $f.Name
+                $dst = Join-Path (Join-Path $dotmc $sub) $f.Name
                 if (Test-Path -LiteralPath $dst) { continue }
                 try { New-Item -ItemType HardLink -Path $dst -Target $f.FullName -ErrorAction Stop | Out-Null } catch { Copy-Item -LiteralPath $f.FullName $dst }
                 $sembrados++
@@ -131,14 +131,14 @@ switch ($Modo) {
             $i = -1; for ($j = 0; $j -lt $lineas.Count; $j++) { if ($lineas[$j] -like "${k}:*") { $i = $j; break } }
             if ($i -ge 0) { $lineas[$i] = "${k}:$($forzar[$k])" } else { [void]$lineas.Add("${k}:$($forzar[$k])") }
         }
-        [IO.File]::WriteAllLines((Join-Path $mc 'options.txt'), [string[]]$lineas)
-        Remove-Item (Join-Path $mc 'tienda-texturas-prendidas.txt') -ErrorAction SilentlyContinue   # sincronizar de instancia nueva
-        $sal = & (Join-Path $PSScriptRoot 'sincronizar.ps1') -Pack $Pack -Mods (Join-Path $mc 'mods') 2>&1 | ForEach-Object { "$_" }
+        [IO.File]::WriteAllLines((Join-Path $dotmc 'options.txt'), [string[]]$lineas)
+        Remove-Item (Join-Path $dotmc 'tienda-texturas-prendidas.txt') -ErrorAction SilentlyContinue   # sincronizar de instancia nueva
+        $sal = & (Join-Path $PSScriptRoot 'sincronizar.ps1') -Pack $Pack -Mods (Join-Path $dotmc 'mods') 2>&1 | ForEach-Object { "$_" }
         $rc = $LASTEXITCODE
         # options.txt legible por el juego (docs/17 3b): las listas tienen que ser de strings; si no, se anota la linea
         # rota y se repara SOLO esta copia de prueba (el JSON se arma a mano: ConvertTo-Json es lo que la rompe)
         $rota = $null
-        $ls = [IO.File]::ReadAllLines((Join-Path $mc 'options.txt'))
+        $ls = [IO.File]::ReadAllLines((Join-Path $dotmc 'options.txt'))
         for ($i = 0; $i -lt $ls.Count; $i++) {
             if ($ls[$i] -match '^(resourcePacks|incompatibleResourcePacks):(.*)$') {
                 $k = $matches[1]; $v = $matches[2]   # antes de otro -match: pisa $matches
@@ -149,14 +149,14 @@ switch ($Modo) {
                 $ls[$i] = "${k}:[" + (($plano | ForEach-Object { '"' + $_ + '"' }) -join ',') + ']'
             }
         }
-        if ($rota) { [IO.File]::WriteAllLines((Join-Path $mc 'options.txt'), $ls) }
+        if ($rota) { [IO.File]::WriteAllLines((Join-Path $dotmc 'options.txt'), $ls) }
         Salir @{ ok = ($rc -eq 0); rc = $rc; salida = ($sal -join ' | '); sembrados = $sembrados; segundos = [int]((Get-Date) - $t0).TotalSeconds; memoria_mb = $Memoria; opciones_rota = $rota
-            mods = @(Get-ChildItem (Join-Path $mc 'mods') -File).Count }
+            mods = @(Get-ChildItem (Join-Path $dotmc 'mods') -File).Count }
     }
     'abrir' {
         # Prism y el juego tienen que nacer en el escritorio de la PC (sesion 1), no en la del SSH: una tarea interactiva
         # de una sola vez, que se borra apenas arranca
-        $prismAntes = [bool](Get-Process prismlauncher -ErrorAction SilentlyContinue)
+        $prismYa = [bool](Get-Process prismlauncher -ErrorAction SilentlyContinue)
         $lg = Join-Path $inst '.minecraft\logs'
         foreach ($f in 'latest.log', 'debug.log') { Remove-Item (Join-Path $lg $f) -ErrorAction SilentlyContinue }
         $s = Join-Path $PSScriptRoot 'banco-abrir.ps1'
@@ -164,13 +164,15 @@ switch ($Modo) {
         [IO.File]::WriteAllText($s, "Start-Process -FilePath '$prismExe' -ArgumentList '$($args_.Replace("'", "''"))'")
         $tn = 'banco-noche-abrir'
         $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""$s"""
-        $p = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
+        # el usuario solo, sin dominio: por SSH "$env:USERDOMAIN\..." no mapea a un SID (medido 2026-12-05); la forma
+        # que ya anda en la PC es la de juegos-casa/scripts/en-pantalla-pc.ps1
+        $p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
         Register-ScheduledTask -TaskName $tn -Action $a -Principal $p -Force | Out-Null
-        $desde = Get-Date
+        $arranque = Get-Date   # no $desde: es el parametro -Desde ([string]; PowerShell no distingue mayusculas)
         Start-ScheduledTask -TaskName $tn
         Start-Sleep 4
         Unregister-ScheduledTask -TaskName $tn -Confirm:$false
-        Salir @{ desde = $desde.ToString('o'); prism_antes = $prismAntes }
+        Salir @{ desde = $arranque.ToString('o'); prism_antes = $prismYa }
     }
     'fps' {
         if (-not $pm) { Salir @{ ok = $false; motivo = 'no esta PresentMon en la PC' } }
@@ -185,18 +187,18 @@ switch ($Modo) {
             fps_mediana = [math]::Round(1000 / $med, 1); fps_1pct_bajo = [math]::Round(1000 / $p99, 1) }
     }
     'logs' {
-        $mc = Join-Path $inst '.minecraft'
-        $dbg = @(Get-Content (Join-Path $mc 'logs\debug.log') -ErrorAction SilentlyContinue)
+        $dotmc = Join-Path $inst '.minecraft'
+        $dbg = @(Get-Content (Join-Path $dotmc 'logs\debug.log') -ErrorAction SilentlyContinue)
         $falla = @($dbg | Where-Object { $_ -like '*Caught exception during event*' })
         $iris = @($dbg | Where-Object { $_ -match '/ERROR\]' -and $_ -match '(?i)iris|shader' })
         $took = @($dbg | Select-String 'Game took ([\d.]+) seconds' | Select-Object -Last 1 | ForEach-Object { $_.Matches[0].Groups[1].Value })
         $crash = @()
-        if ($Desde) { $crash = @(Get-ChildItem (Join-Path $mc 'crash-reports') -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt [datetime]$Desde } | ForEach-Object Name) }
-        $ip = Join-Path $mc 'config\iris.properties'
+        if ($Desde) { $crash = @(Get-ChildItem (Join-Path $dotmc 'crash-reports') -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt [datetime]$Desde } | ForEach-Object Name) }
+        $ip = Join-Path $dotmc 'config\iris.properties'
         Salir @{ debug = ($dbg.Count -gt 0); lineas = $dbg.Count; falla = $falla.Count; falla_1 = $(if ($falla) { $falla[0].Substring(0, [math]::Min(240, $falla[0].Length)) } else { '' })
             iris = $iris.Count; iris_1 = @($iris | Select-Object -First 2 | ForEach-Object { $_.Substring(0, [math]::Min(240, $_.Length)) })
             cargo_s = $(if ($took) { [double]$took[0] } else { $null }); crash = $crash
-            shader = @(Get-Content $ip -ErrorAction SilentlyContinue) }
+            shader = @(Get-Content $ip -ErrorAction SilentlyContinue | ForEach-Object { "$_" }) }
     }
     'cerrar' {
         $d = [datetime]$Desde
