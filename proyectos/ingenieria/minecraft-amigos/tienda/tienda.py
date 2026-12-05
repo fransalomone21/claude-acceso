@@ -146,6 +146,12 @@ class H(SimpleHTTPRequestHandler):
                 return self._json({"error": str(e)}, 500)
         if self.path.startswith("/api/programa"):
             return self._json(programa())
+        if self.path.startswith("/api/doctor/"):   # el Doctor v1: el mod que trabo el server de un mundo (doctor.py)
+            import doctor
+            try:
+                return self._json(doctor.de_mundo(self.path.split("?")[0].split("/")[3]))
+            except Exception as e:
+                return self._json({"diagnostico": [], "resumen": f"el Doctor no pudo leer el mundo: {e}"}, 404)
         if self.path.split("?")[0] == "/programa/Minecraft.exe":
             if not os.path.exists(PROGRAMA):
                 return self._json({"error": "no hay programa compilado"}, 404)

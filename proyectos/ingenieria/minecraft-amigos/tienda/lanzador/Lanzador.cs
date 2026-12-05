@@ -467,7 +467,14 @@ class Lanzador : Form
             Registro("al dia " + id + " " + alDia.ToString("0.0") + " s");
             if (server.IsAlive) Msg("Al dia en " + alDia.ToString("0") + " s. Esperando el server (tarda 1 a 3 minutos)...");
             server.Join();
-            if (errorServer != null) { Registro("server " + id + " no prendio: " + errorServer); Msg("El server no prendio: " + errorServer); return; }
+            if (errorServer != null)
+            {
+                // el Doctor v1 (doctor.py en la Casa): el mod que lo trabo, en una linea
+                string dx = null;
+                try { dx = S(Json(Get(Url("/api/doctor/" + Uri.EscapeDataString(id)), 60000)), "resumen"); } catch { }
+                Registro("server " + id + " no prendio: " + errorServer + (dx != null ? " | doctor: " + dx : ""));
+                Msg("El server no prendio" + (dx != null ? ": " + dx : ": " + errorServer)); return;
+            }
             Msg("Abriendo " + S(m, "nombre") + " como " + quien + "... (al dia en " + alDia.ToString("0") + " s)");
             string ip = enNote ? "127.0.0.1" : casa;
             Process.Start(Prism(), "--launch \"" + Path.GetFileName(inst) + "\" --server " + ip + ":" + I(m, "puerto", 0) + " --profile \"" + quien + "\"");

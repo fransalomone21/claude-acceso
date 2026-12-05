@@ -65,6 +65,21 @@ Arreglado en el camino: `/api/mundos` tardaba **5,1 s** porque en Windows un pue
 rechazar y `mundos.escucha` esperaba 1 s por mundo apagado. Con 0,2 s para la misma máquina: **1,1 s**. Lo publicado de
 Fran igual (`A8870D8AF7…`, `1645E500F1…`).
 
+**2026-12-05 — V2, el Doctor v1: HECHO y publicado (programa `E656C7AE62…`).** `tienda/doctor.py` nombra el mod de un
+log que falló:
+- carga de NeoForge, dependencia que falta, mixin y los sospechosos del informe del cuelgue;
+- si no, los marcos `modid@` del error y los jars que traen los paquetes que nombra.
+
+Para no acusar por advertencias, en un log sano sólo mira desde una marca de falla real. La Casa lo sirve en
+`GET /api/doctor/<mundo>` (conejito sano: «no encuentro un mod», 0,1 s; mundo que no existe: 404). Cuando un server no
+prende, el programa muestra «El server no prendió: el mod X: motivo». `python tienda/probar_doctor.py`: **3 de 3**:
+- Cataclysm sin LionfishAPI → `cataclysm`;
+- la línea real del choque Cosmicore + Galosphere → sólo `cosmicore-1.0.0.jar` (15 s sobre los 544 jars del cache);
+- un log sano → nada.
+
+**Sin hacer:** que el programa llame al Doctor cuando revienta el **cliente**: hoy no vigila el juego después de
+abrirlo. El Doctor ya lo nombra si se le pasa el `debug.log` (`python tienda/doctor.py <debug.log> --mods <mods>`).
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el

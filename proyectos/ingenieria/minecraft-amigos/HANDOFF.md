@@ -40,7 +40,9 @@ chequeo corre arriba de JUGAR y muestra la primera linea roja. Chequeos (16 §5.
 programa al dia, Prism y Java, nombre de la cuenta con la regla del server (<=16, ninguno <=32 ni >=127: el caso
 'Malita :3'), memoria libre, puerto del mundo elegido. HECHO y publicado (EB640E6ADF): probar_semaforo.py 4 de 4
 (note control/nombre/Casa apagada; PC por SSH sin ventanas: ZeroTier y casa-red.txt aprendido). /api/mundos de 5,1 s a
-1,1 s (mundos.escucha: 0,2 s en local). Sigue: Doctor v1 y los casos 16 §5.5 con saboteadores.
+1,1 s (mundos.escucha: 0,2 s en local). DOCTOR v1 HECHO (tienda\doctor.py, GET /api/doctor/<mundo>, el programa lo
+muestra si el server no prende; probar_doctor.py 3 de 3; publicado E656C7AE62). Falta: el cliente que revienta (el
+programa no vigila el juego despues de abrirlo). Sigue: los casos 16 §5.5 que faltan, cada uno con su saboteador.
 Orden:
  Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
