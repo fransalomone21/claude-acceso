@@ -26,6 +26,14 @@ por el Programador y **:8765 contesta a los 3 s** (la sirve `pythonw.exe`); `-Sa
 roto) **rojo** «no contestó en 60 s», resultado 0x2, y se sacó. El disparador al iniciar sesión es por inspección: el
 efecto real lo ve el banco de la noche. **La Casa quedó prendida.**
 
+**2026-12-05 — V2, tramo 2d-e.** **d) la PC:** medido por SSH, `Minecraft.exe` de la PC `3EBEE38685…` contra publicado
+`CE7D87AF41…`, cerrado, y la PC llega a la Casa (200). No es un defecto aparte: L1-36 iguala el programa **al abrirse**, y
+quedaba atrás porque la Casa estaba apagada (eso lo arregla c). Se verifica con el primer doble clic de Male (después,
+SHA-1 igual). No se abrió nada en la PC: había una sesión activa. **e) firewall:** las reglas de entrada de java (delta),
+python y pythonw (3.11) son sólo del perfil Público. `tienda\firewall-privado.ps1` mide **ROJO** en los tres; su
+`-Sabotaje` da rojo sin Privado y verde con Privado. La sesión no es administradora: **falta que Fran corra
+`-Arreglar`** (pide el permiso de Windows) y que la medición quede verde.
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el

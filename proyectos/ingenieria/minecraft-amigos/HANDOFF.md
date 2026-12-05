@@ -20,10 +20,13 @@ Fase 3 (NASA Phase C). V2 = anda siempre. Hecho y NO rehacer: la red (docs/18-re
 comillas). El Doctor valida nombres contra la regla del server: <=16 caracteres, ninguno <=32 ni >=127.
 Y el c): tarea 'mc-casa' al iniciar sesion (tienda\casa-al-iniciar.ps1 -Instalar/-Desinstalar/-Probar/-Sabotaje;
 probado: la Casa a los 3 s; sabotaje rojo). La Casa queda prendida.
+d) no lleva codigo: el programa de la PC se iguala al abrirse (L1-36) y estaba atras porque la Casa estaba apagada;
+se verifica con el primer doble clic de Male (SHA-1 del exe de la PC = /api/programa despues). e) fabricado:
+tienda\firewall-privado.ps1 (mide ROJO hoy; -Sabotaje BIEN en sus dos mitades); falta que Fran corra -Arreglar (UAC).
+Pendiente de Fran, no frena: C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos\tienda\firewall-privado.ps1 -Arreglar
+(decir que si al aviso de Windows), la cuenta 'malita:3' en el Prism de la PC, la captura de Male.
 Orden:
- d) la PC al dia: SHA-1 del Minecraft.exe de la PC contra /api/programa con la Casa prendida.
- e) firewall de java y python tambien en perfil Privado.
- Despues: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
+ Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
 sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
 Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 32 %): cortar SOLO por eso (la
