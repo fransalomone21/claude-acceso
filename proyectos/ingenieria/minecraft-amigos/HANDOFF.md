@@ -48,7 +48,7 @@ Orden (red, kit, semaforo y Doctor HECHOS; lo que queda de V2):
     arranca, IP de casa aprendida, y con probar_aldia.py --al-dia: en frio, jar a medias, en caliente 0,3 s; programa
     publicado 67C6CEF900): ZeroTier caido -> entra por casa-red.txt; juego abierto al poner al dia; lanzador.ini roto o con un mundo que no existe; Prism o
     Java ausentes y disco lleno; dos programas abiertos; nombres con enie y tildes (la regla ya esta en el semaforo);
-    (HECHO: 200 al azar sin excepcion, probar_azar.py); el contrato Casa <-> programa con un esquema. Lo mas barato primero; lo
+    (HECHO: 200 al azar sin excepcion, probar_azar.py); (HECHO: el contrato, probar_contrato.py 4 de 4). Lo mas barato primero; lo
     del programa se prueba con 'Minecraft.exe --semaforo' compilado aparte (probar_semaforo.py), sin ventanas.
  2. El Doctor para el cliente que revienta (hoy solo el server).
  3. El banco: python tienda\banco_noche.py en las dos maquinas, despues de lo de Fran (firewall -Arreglar, la cuenta

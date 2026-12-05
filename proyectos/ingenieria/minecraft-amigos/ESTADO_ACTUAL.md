@@ -91,6 +91,12 @@ abrirlo. El Doctor ya lo nombra si se le pasa el `debug.log` (`python tienda/doc
 Los dos controles de rechazo dan su motivo con nombre: Cosmicore + Galosphere da «choque conocido» y Tough As Nails «la
 lista de castigos». Lo publicado de Fran quedó igual.
 
+**El contrato Casa ↔ programa** está en `tienda/datos/contrato.json`. `python tienda/probar_contrato.py`: **4 de 4**:
+- K1: los 38 campos que lee el programa están en el contrato;
+- K2: la Casa viva manda los campos de las 5 respuestas;
+- S1: con «puerto» renombrado en `/api/mundos`, rojo nombrando el campo;
+- S2: con el programa leyendo un campo nuevo, rojo nombrando el campo.
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el

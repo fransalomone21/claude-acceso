@@ -1,0 +1,10 @@
+{
+ "_que_es": "El contrato Casa <-> programa (docs/16 §5.5): los campos que Minecraft.exe lee de cada respuesta de la Casa. Lo valida tienda/probar_contrato.py contra Lanzador.cs (lo que lee el programa) y contra la Casa viva (lo que manda).",
+ "/api/mundos": {"raiz": ["mundos"], "cada mundos": ["id", "nombre", "estado", "puerto", "prendido", "instancia", "ram_gb", "version", "concepto", "jugadores"]},
+ "/api/programa": {"raiz": ["sha1", "red_casa"]},
+ "/pack/mundo-{id}.json": {"raiz": ["nombre", "mods"], "cada mods": ["archivo", "sha1", "url", "lado"]},
+ "/api/catalogo": {"raiz": ["combos"], "cada combos": ["id", "nombre"]},
+ "/api/doctor/{id}": {"raiz": ["resumen", "diagnostico"]},
+ "_opcionales": ["shader_defecto", "tipo", "ok", "motivo", "mundo", "resultado", "log"],
+ "_fuera_de_la_casa": ["profile", "accounts", "JoinServerOnLaunch", "MaxMemAlloc", "MinMemAlloc", "OverrideCommands", "OverrideMemory", "PreLaunchCommand", "mod", "resourcepack", "shader", "combo", "nuevo"]
+}
