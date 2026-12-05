@@ -206,6 +206,36 @@ guardado en la Casa, la calidad por máquina desde lo medido, el banco con dos c
 tope de tiempo, el Doctor, los pisos de FPS por máquina, el catálogo generado con su tope y la receta de mundo. Los
 números con [TBR] de este documento se cierran con las medidas de V1 y V3.
 
+## 9. El hilo de sesiones (cómo sigue esto solo)
+
+Fran, 2026-12-05: «dejame la notebook lista para que sigas con otras sesiones manejándote con los reinicios de 5 horas
+hasta que termines de hacer el proyecto de minecraft, quiero que vayas continuando en un solo hilo, abriendo nuevas
+sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
+
+- **Coordinadora:** la sesión «Minecraft launcher pulido y automatizado» (`local_096023aa…`). Abre **una sesión de
+  trabajo por vez**, en el orden del §6. La siguiente arranca recién cuando la anterior cerró y la coordinadora verificó
+  su cierre contra el disco (commits pusheados, `ESTADO_ACTUAL.md`, el criterio de su fila), no contra lo que la sesión
+  dice de sí misma.
+- **Cada sesión:** contexto nuevo; su brief es el retome que dejó la anterior en `HANDOFF.md`; misma carpeta y rama;
+  commit sólo por ruta; corta al ~50 % de contexto dejando el retome de la siguiente.
+- **Límite de 5 h:** antes de abrir una sesión, la coordinadora mira el uso. Con la ventana en 85 % o más no abre nada y
+  pone un despertador de una sola vez (CronCreate) a la hora del reinicio más 7 min. Una sesión cortada por el límite se
+  retoma mandándole «seguí»; no se abre otra en su lugar.
+- **Semanal:** el tope de Fran es 80 %. Al 75 % el hilo se pausa, con el retome escrito y un despertador al reinicio
+  semanal.
+- **Lo que necesita a Fran** (capturas, la notebook de Kevin) no frena el hilo: queda anotado en «Lo tuyo» y sigue la
+  próxima sesión que no lo necesite. S6 espera sus pruebas.
+- **El método entre sesiones:** cambios a la puerta, los hooks o `install.ps1` (la sesión de los 8 rojos) se aplican sólo
+  **entre** dos sesiones de Minecraft, nunca con una trabajando.
+- **La notebook:** enchufada, con la tapa abierta y la app de Claude abierta. Cambio hecho el 2026-12-05: enchufada ya no
+  se duerme ni hiberna sola (antes: dormir a los 300 min, hibernar a los 15 min). Para volver como estaba:
+  `powercfg /change standby-timeout-ac 300` y `powercfg /change hibernate-timeout-ac 15`.
+
+| Sesión | Id | Estado |
+|---|---|---|
+| V1 — el banco de la noche | `local_81f5712f…` (mc-v1-banco) | trabajando (2026-12-05) |
+| V2 en adelante | — | las abre la coordinadora, de a una |
+
 ## 8. Decisiones de Fran (encuesta del 2026-12-05)
 
 | Pregunta | Respuesta de Fran | Qué cambia |
