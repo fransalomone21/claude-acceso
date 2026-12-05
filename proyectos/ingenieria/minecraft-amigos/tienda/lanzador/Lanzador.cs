@@ -50,12 +50,106 @@ class Lanzador : Form
     volatile bool ocupado;
     int altoBase;
 
-    [STAThread] static void Main()
+    [STAThread] static void Main(string[] args)
     {
         // el .NET Framework de Windows arranca sin TLS 1.2 y Modrinth lo exige: sin esto no baja ningun mod (medido 2026-11-30)
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        // --semaforo: los chequeos sin ventana (el banco y el SSH a la PC los corren sin abrir nada delante de nadie)
+        if (Array.IndexOf(args, "--semaforo") >= 0) { Environment.Exit(new Lanzador(true).SemaforoATexto()); return; }
         Application.EnableVisualStyles(); Application.Run(new Lanzador());
     }
+
+    Lanzador(bool sinVentana)
+    {
+        exe = Application.ExecutablePath;
+        ajustes = Path.Combine(Path.GetDirectoryName(exe), "lanzador.ini");
+    }
+
+    // ================= el semaforo (docs/16 §5.4): lo rapido antes de jugar, cada linea VERDE / AVISO / ROJO y que hacer
+    int SemaforoATexto()
+    {
+        List<string> l = Semaforo();
+        try { File.WriteAllLines(Path.Combine(Path.GetDirectoryName(exe), "semaforo.txt"), l.ToArray(), new UTF8Encoding(false)); } catch { }
+        foreach (string s in l) if (s.StartsWith("ROJO")) return 1;
+        return 0;
+    }
+
+    List<string> Semaforo()
+    {
+        List<string> l = new List<string>();
+        Stopwatch t = Stopwatch.StartNew();
+        string[] aj = Leer();
+        // 1. la Casa, y por que red (en el semaforo no se prende: se dice)
+        if (casa == null)
+        {
+            if (enNote) { if (Escucha("127.0.0.1", PUERTO_CASA)) casa = "127.0.0.1"; }
+            else foreach (string ip in Candidatas()) if (Escucha(ip, PUERTO_CASA)) { casa = ip; break; }
+        }
+        if (casa == null)
+            l.Add(enNote ? "ROJO: la Casa no esta prendida. Abri Minecraft: la prende sola."
+                         : "ROJO: no encuentro la notebook. Prendela (la Casa arranca sola al iniciar sesion) y mira que ZeroTier este conectado.");
+        else l.Add("VERDE: la Casa contesta " + PorQueRed(casa));
+        // 2. el programa al dia (y de paso aprende las IP de la red de casa)
+        Dictionary<string, object> v = null;
+        if (casa != null) { try { v = Json(Get(Url("/api/programa"), 3000)); } catch { } }
+        if (v != null) GuardarRedCasa(v);
+        if (v != null && v.ContainsKey("sha1") && v["sha1"] != null)
+            l.Add(Sha1(exe) == v["sha1"].ToString().ToUpperInvariant() ? "VERDE: el programa esta al dia"
+                  : "AVISO: hay una version nueva del programa: se pone al dia sola al abrirlo.");
+        // 3. Prism y Java 21
+        string java = Path.Combine(prismDir, @"java\java-runtime-delta\bin\javaw.exe");
+        if (!File.Exists(Prism())) l.Add("ROJO: falta Prism Launcher en esta maquina: instalalo y volve a abrir Minecraft.");
+        else if (!File.Exists(java)) l.Add("ROJO: falta el Java 21 de Prism: abri Prism una vez (Ajustes, Java, Descargar) y volve.");
+        else l.Add("VERDE: Prism y Java 21 estan");
+        // 4. la cuenta, con la regla del server (probar_nombre.py), no con la de Mojang
+        List<string> cuentas = Cuentas();
+        string quien = aj[1].Length > 0 ? aj[1] : (cuentas.Count > 0 ? cuentas[0] : "");
+        if (quien.Length == 0) l.Add("ROJO: no hay cuenta sin conexion en Prism: agregala en Prism (Cuentas) con tu nombre.");
+        else
+        {
+            string mal = NombreInvalido(quien);
+            l.Add(mal == null ? "VERDE: el server acepta la cuenta '" + quien + "'"
+                  : "ROJO: el server no deja entrar a '" + quien + "': " + mal + ". En Prism (Cuentas) usa otro nombre: hasta 16 caracteres, sin espacios ni tildes.");
+        }
+        // 5. la memoria libre
+        double libre = MemoriaLibreGB();
+        l.Add(libre >= 3 ? "VERDE: " + libre.ToString("0.0") + " GB de memoria libre"
+              : "ROJO: solo " + libre.ToString("0.0") + " GB de memoria libre: cerra programas antes de jugar.");
+        // 6. el puerto del mundo elegido, si esta prendido
+        if (casa != null && aj[0].Length > 0)
+        {
+            Dictionary<string, object> m = null;
+            try { foreach (object o in (object[])Json(Get(Url("/api/mundos"), 3000))["mundos"]) { Dictionary<string, object> x = (Dictionary<string, object>)o; if (S(x, "id") == aj[0]) m = x; } } catch { }
+            if (m == null) l.Add("AVISO: el mundo de la ultima vez ('" + aj[0] + "') ya no esta: elegi otro.");
+            else if (!B(m, "prendido")) l.Add("VERDE: " + S(m, "nombre") + " apagado: JUGAR lo prende");
+            else if (Escucha(enNote ? "127.0.0.1" : casa, I(m, "puerto", 0))) l.Add("VERDE: el server de " + S(m, "nombre") + " contesta");
+            else l.Add("ROJO: el server de " + S(m, "nombre") + " esta prendido y no llego a su puerto: en la note, corre tienda\\firewall-privado.ps1.");
+        }
+        l.Add("tiempo: " + t.Elapsed.TotalSeconds.ToString("0.0") + " s");
+        return l;
+    }
+
+    static string PorQueRed(string h)
+    {
+        if (h == "127.0.0.1") return "(es esta maquina)";
+        if (h.StartsWith("10.147.")) return "por ZeroTier";
+        if (h == "MSI") return "por el nombre MSI";
+        return "por la red de casa (" + h + ")";
+    }
+
+    // La regla del server 1.21.1, medida con probar_nombre.py: hasta 16 caracteres, ninguno <= 32 ni >= 127
+    static string NombreInvalido(string n)
+    {
+        if (n.Length > 16) return "tiene mas de 16 caracteres";
+        foreach (char c in n)
+        {
+            if (c <= ' ') return "tiene un espacio";
+            if (c >= (char)127) return "tiene '" + c + "' (tildes, enie y emojis no van)";
+        }
+        return null;
+    }
+
+    static double MemoriaLibreGB() { MEMORYSTATUSEX m = new MEMORYSTATUSEX(); return GlobalMemoryStatusEx(m) ? m.ullAvailPhys / 1073741824.0 : 8; }
 
     Lanzador()
     {
@@ -153,6 +247,7 @@ class Lanzador : Form
             if (Actualizarme()) return;
             Cargar(true);
             UI(delegate { CargarCombos(); reloj.Start(); });
+            foreach (string s in Semaforo()) if (s.StartsWith("ROJO")) { Registro("semaforo: " + s); Msg(s.Substring(6)); break; }
         }
         catch (Exception e) { Msg("Error: " + e.Message); }
     }
@@ -337,6 +432,8 @@ class Lanzador : Form
         if (m == null || casa == null) return;
         if (cQuien.SelectedItem == null) { Msg("Elegi quien juega (si no hay nadie, agregalo en Prism > Cuentas)."); return; }
         string quien = cQuien.Text; int gb = RamElegida();
+        string nombreMal = NombreInvalido(quien);   // el caso 'Malita :3' de V1: se dice antes, no lo corta el server
+        if (nombreMal != null) { Msg("El server no deja entrar a '" + quien + "': " + nombreMal + ". Elegi otra cuenta o cambiala en Prism."); return; }
         Guardar();
         if (Process.GetProcessesByName("javaw").Length > 0 &&
             MessageBox.Show("Ya hay un Minecraft abierto en esta maquina. Cerrarlo y abrir el nuevo?", "Minecraft", MessageBoxButtons.YesNo) != DialogResult.Yes) return;

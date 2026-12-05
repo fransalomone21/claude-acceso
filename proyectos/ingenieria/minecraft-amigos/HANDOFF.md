@@ -38,7 +38,9 @@ SEMAFORO (decidido en este tramo): un modo sin ventana 'Minecraft.exe --semaforo
 del exe y sale con codigo (0 verde, 1 rojo), para que el banco y el SSH a la PC lo corran sin abrir ventanas; el mismo
 chequeo corre arriba de JUGAR y muestra la primera linea roja. Chequeos (16 §5.4, tope 5 s): Casa y por que red,
 programa al dia, Prism y Java, nombre de la cuenta con la regla del server (<=16, ninguno <=32 ni >=127: el caso
-'Malita :3'), memoria libre, puerto del mundo elegido. Despues: Doctor v1 y los casos 16 §5.5 con saboteadores.
+'Malita :3'), memoria libre, puerto del mundo elegido. HECHO y publicado (EB640E6ADF): probar_semaforo.py 4 de 4
+(note control/nombre/Casa apagada; PC por SSH sin ventanas: ZeroTier y casa-red.txt aprendido). /api/mundos de 5,1 s a
+1,1 s (mundos.escucha: 0,2 s en local). Sigue: Doctor v1 y los casos 16 §5.5 con saboteadores.
 Orden:
  Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),

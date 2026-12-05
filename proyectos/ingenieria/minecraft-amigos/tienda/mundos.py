@@ -98,8 +98,12 @@ def _slug(nombre):
 
 
 def escucha(puerto, host="127.0.0.1"):
+    # En Windows un puerto local CERRADO no se rechaza al toque: el connect reintenta y tarda ~2 s (medido el 2026-12-05:
+    # 2,05 s). Con tope de 1 s, /api/mundos tardaba 1 s por mundo apagado (5,1 s con 5 mundos) y el programa lo pide
+    # cada 5 s. Uno abierto en la misma maquina acepta en milisegundos: 0,2 s alcanza.
+    tope = 0.2 if host in ("127.0.0.1", "localhost") else 1
     try:
-        socket.create_connection((host, puerto), timeout=1).close()
+        socket.create_connection((host, puerto), timeout=tope).close()
         return True
     except OSError:
         return False

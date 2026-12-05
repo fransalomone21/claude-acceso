@@ -44,6 +44,27 @@ doble clic de Male) y que con ZeroTier caído entre por ella. **Kit del invitado
 ZeroTier con winget, se une a la red (el id sale de `red-zerotier.txt` al lado, ignorado por git: R-02) y espera la
 autorización de Fran; `-Medir` da rojo sin el id y verde con él (probado en la note); sin probar en una máquina invitada.
 
+**2026-12-05 — V2, el semáforo: HECHO y publicado (`EB640E6ADF…`).** `Minecraft.exe --semaforo` corre sin ventana los
+chequeos de 16 §5.4 y los deja en `semaforo.txt`:
+- la Casa y por qué red;
+- el programa al día;
+- Prism y Java 21;
+- la cuenta con la regla del server;
+- la memoria libre;
+- el puerto del mundo elegido.
+
+Al abrir, el programa muestra el primer rojo. Y JUGAR no arranca con un nombre que el server rechaza: el caso «Malita
+:3» se dice antes. `python tienda/probar_semaforo.py`: **4 de 4**:
+- note control sin rojos, 1,6 s;
+- «Malita :3» rojo «tiene un espacio»;
+- con la Casa apagada, rojo (después la tarea la volvió a prender);
+- **la PC por SSH**, sin ventanas: llega por ZeroTier y **aprendió `casa-red.txt` = `192.168.1.x`** (lo de la red,
+  medido).
+
+Arreglado en el camino: `/api/mundos` tardaba **5,1 s** porque en Windows un puerto local cerrado tarda 2,05 s en
+rechazar y `mundos.escucha` esperaba 1 s por mundo apagado. Con 0,2 s para la misma máquina: **1,1 s**. Lo publicado de
+Fran igual (`A8870D8AF7…`, `1645E500F1…`).
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el
