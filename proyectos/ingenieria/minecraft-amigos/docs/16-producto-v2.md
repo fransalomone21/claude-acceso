@@ -241,7 +241,18 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 |---|---|---|
 | V1 — el banco de la noche | `local_81f5712f…` (mc-v1-banco) | **cerrada** 2026-12-05 (`59117af`, verificada contra el disco) |
 | V2 tramo 1 — la red | `local_b24eb06e…` (minecraft-v2-anda-siempr) | **hecho** 2026-12-05: ZeroTier se queda (`docs/18-red-v2.md`, `10065be`, `042f8b0`; verificado: pusheado y el archivo existe). Cortó al ~50 % de contexto: la puerta se comió ~45 % (DA-160) |
-| V2 tramo 2 — los rojos de V1 | `local_a9f05dab…` (minecraft-v2-tramo-2-arr) | 2a **hecho**: `sincronizar.ps1` ya no rompe `options.txt`, con su sabotaje en rojo (`be16796`; verificado: pusheado). 2b **en curso** en la misma sesión (48 % de contexto), sin cortar al 50 % |
+| V2 tramo 2 — los rojos de V1 | `local_a9f05dab…` (minecraft-v2-tramo-2-arr) | 2a **hecho**: `sincronizar.ps1` ya no rompe `options.txt`, con su sabotaje en rojo (`be16796`; verificado: pusheado). 2b-2e **hechos** antes de las 11:47 del 2026-12-05. Los cinco rojos de V1 están cerrados:
+- la Casa arranca sola: `5874a5c`;
+- la PC se pone al día al abrir y el firewall queda medido: `697d4d7`;
+- la red busca ZeroTier, después `MSI` y después la última IP de casa: `1959bd0`;
+- el kit del invitado: `84c60c3`;
+- el semáforo: `3228054`;
+- el Doctor v1: `1cbdefa`;
+- la puesta al día sin ventana: `8332fde`.
+
+Verificado: todo pusheado. **Faltan** los casos de §5.5 que quedan y el Doctor del cliente, en curso (87 % de contexto,
+semanal 38 %). Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
+doble clic de Male |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
 por el aviso de otra sesión; sólo en un turno con palabras de Fran. La primera respuesta fue dejar cada sesión nueva
