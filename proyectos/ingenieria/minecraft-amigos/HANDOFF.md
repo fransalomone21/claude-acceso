@@ -20,7 +20,12 @@ Fase: 3 (NASA Phase C). V2 = anda siempre. NO rehacer la investigacion de la red
        (leccion del proyecto 'PowerShell 5.1 ... ConvertTo-Json'); saboteador: instancia nueva + pack de texturas,
        el juego no dice 'Failed to load options'.
     b) cuenta 'Malita :3' rechazada: el programa/Doctor avisa ANTES de jugar si el nombre no cumple [A-Za-z0-9_]{3,16};
-       el nombre valido de Male lo elige Fran (anotado en Lo tuyo, no frena).
+       Fran ya eligio el de Male: 'malita:3' (2026-12-05). Probable, sin medir: el server (>=1.20.2) rechaza solo
+       caracteres <=32 o no ASCII y mas de 16, asi que el ':' pasaria (cayo el espacio). MEDIR por el efecto, los tres:
+       (1) el server de prueba lo deja entrar ('malita:3 joined'); (2) Prism acepta la cuenta offline con ese nombre;
+       (3) los comandos lo encuentran: /op malita:3 y /tp "malita:3" (el ':' corta un nombre sin comillas en los
+       selectores: probable que /tp pida comillas). Si alguna falla, NO cambiarlo: frenar y proponerle a Fran
+       'malita_3' en el cierre. El Doctor valida contra la regla del server, no contra [A-Za-z0-9_].
     c) la Casa arranca sola con la note (tarea al iniciar sesion, desinstalable con un comando).
     d) la PC al dia (se iguala sola con la Casa prendida: medir SHA-1 del exe contra /api/programa).
     e) firewall de java y python tambien en perfil Privado (o por puerto/programa en todos los perfiles).
