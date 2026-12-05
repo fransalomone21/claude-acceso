@@ -43,8 +43,16 @@ programa al dia, Prism y Java, nombre de la cuenta con la regla del server (<=16
 1,1 s (mundos.escucha: 0,2 s en local). DOCTOR v1 HECHO (tienda\doctor.py, GET /api/doctor/<mundo>, el programa lo
 muestra si el server no prende; probar_doctor.py 3 de 3; publicado E656C7AE62). Falta: el cliente que revienta (el
 programa no vigila el juego despues de abrirlo). Sigue: los casos 16 §5.5 que faltan, cada uno con su saboteador.
-Orden:
- Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
+Orden (red, kit, semaforo y Doctor HECHOS; lo que queda de V2):
+ 1. Casos 16 §5.5 que faltan, cada uno con su saboteador (cubiertos: Casa apagada, nombre con espacio, server que no
+    arranca, IP de casa aprendida): ZeroTier caido -> entra por casa-red.txt; jar corrupto en la instancia -> se
+    vuelve a bajar por SHA-1; juego abierto al poner al dia; lanzador.ini roto o con un mundo que no existe; Prism o
+    Java ausentes y disco lleno; dos programas abiertos; nombres con enie y tildes (la regla ya esta en el semaforo);
+    200 selecciones al azar sin excepcion; el contrato Casa <-> programa con un esquema. Lo mas barato primero; lo
+    del programa se prueba con 'Minecraft.exe --semaforo' compilado aparte (probar_semaforo.py), sin ventanas.
+ 2. El Doctor para el cliente que revienta (hoy solo el server).
+ 3. El banco: python tienda\banco_noche.py en las dos maquinas, despues de lo de Fran (firewall -Arreglar, la cuenta
+    'malita:3', el doble clic de Male); el chequeo del programa de la PC da verde recien despues de ese doble clic.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
 sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
 Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 32 %): cortar SOLO por eso (la
