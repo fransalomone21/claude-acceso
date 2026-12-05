@@ -190,13 +190,13 @@ def ultimo_respaldo(mid):
 def respaldo_diario(m, log=print):
     """E2: con el server prendido, guarda en el momento (save-off, save-all flush), copia y vuelve a save-on; deja los
     ultimos DIARIOS_QUE_QUEDAN. Si no puede escribir en la consola, copia igual (en caliente)."""
-    pudo = consola(m["id"], "save-off") and consola(m["id"], "save-all flush")
-    if pudo:
-        time.sleep(15)   # save-all flush escribe todos los chunks antes de devolver; 15 s alcanza con mundos de cientos de MB
+    pudo = consola(m["id"], "save-off")
     try:
+        if pudo and consola(m["id"], "save-all flush"):
+            time.sleep(15)   # save-all flush escribe todos los chunks antes de devolver; 15 s alcanza con mundos de cientos de MB
         dst = respaldar(m, log, tipo="diario")
     finally:
-        if pudo:
+        if pudo:   # si se apago el autoguardado, vuelve SIEMPRE
             consola(m["id"], "save-on")
     for viejo in diarios(m["id"])[:-DIARIOS_QUE_QUEDAN]:
         shutil.rmtree(viejo, ignore_errors=True)

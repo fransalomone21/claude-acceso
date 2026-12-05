@@ -252,22 +252,27 @@ $t = Get-Content -LiteralPath (Join-Path (Split-Path $exe) 'al-dia.txt') -Encodi
 # ============================== el cuidador (E2): corre en un hilo de la Casa ==============================
 
 APAGAR_VACIO_MIN = float(os.environ.get("CASA_APAGAR_VACIO_MIN", "20"))
+# el respaldo diario (save-off / save-all / copia / save-on) queda apagado hasta probarlo con un server de verdad
+RESPALDO_DIARIO = os.environ.get("CASA_RESPALDO_DIARIO") == "1"
 _vacio_desde = {}
 
 
 def cuidar(log=print, ocupado=lambda: False):
-    """Una vuelta (la Casa la llama cada minuto): respaldo diario de los vivos prendidos y apagado de los vacios."""
+    """Una vuelta (la Casa la llama cada minuto). Apagado solo: TODO server prendido del registro (Apretundo, conejito y
+    tambien Vegeta) que lleva APAGAR_VACIO_MIN sin nadie se apaga guardando; si alguien entra, la cuenta vuelve a cero.
+    Los minutos cuentan desde que la Casa lo ve vacio: recien prendido, los jugadores tienen ese tiempo para entrar.
+    Respaldo diario de los vivos prendidos, solo con CASA_RESPALDO_DIARIO=1."""
     import mundos as M
     if ocupado():   # publicando: no se apaga ni se respalda por debajo
         return
     hoy = time.strftime("%Y%m%d")
     for m in M.leer():
         mid = m["id"]
-        if m["estado"] != "vivo" or not M.escucha(m["puerto"]):
+        if not M.escucha(m["puerto"]):
             _vacio_desde.pop(mid, None)
             continue
         try:
-            if not any(os.path.basename(d).startswith("diario-" + hoy) for d in M.diarios(mid)):
+            if RESPALDO_DIARIO and m["estado"] == "vivo" and not any(os.path.basename(d).startswith("diario-" + hoy) for d in M.diarios(mid)):
                 M.respaldo_diario(m, log)
             if M.jugadores(m):
                 _vacio_desde.pop(mid, None)

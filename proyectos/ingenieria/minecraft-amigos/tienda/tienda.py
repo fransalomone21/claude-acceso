@@ -253,6 +253,8 @@ class H(SimpleHTTPRequestHandler):
 def _cuidador():
     """E2: cada minuto, respaldo diario de los mundos vivos prendidos y apagado de los que llevan 20 min vacios."""
     import time, operar as O
+    print(time.strftime("%Y-%m-%d %H:%M:%S ") + f"cuidador: apaga cada server a los {O.APAGAR_VACIO_MIN:g} min sin nadie"
+          + ("; respaldo diario prendido" if O.RESPALDO_DIARIO else ""), flush=True)
     while True:
         time.sleep(60)
         try:
