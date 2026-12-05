@@ -3,6 +3,35 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
+## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado y la PC al día; Joaqui TODAVÍA NO está adentro
+
+**Estado real al cortar (medido):** el server de Apretundo está PRENDIDO en la note (:25568, 247 mods) y la instancia de la
+PC está al día (211 mods, `instance.cfg` arreglada). El juego se abrió dos veces en la PC: la 1.ª (16:15) lo rechazó el
+server por el comando previo viejo (abajo, arreglado); la 2.ª (16:21) **se cerró sola a los 150 ms de empezar a cargar
+(`Stopping!` a las 16:23:07, sin excepción ni crash report: alguien cerró la ventana, probable: Joaqui, que juega al Isaac).
+No lo reabrí una 3.ª vez para no pelear con él. Para entrar: doble clic en `Minecraft` (Escritorio\Juegos\Minecraft) ->
+Apretundo -> APRETIN1 -> JUGAR (el programa prende el server si está apagado y pone al día; ya está todo listo).
+Si se quiere reabrir en segundo plano: `scratchpad\pcfix.py` (sólo el paso 4) o la tarea interactiva de `banco_pc.ps1 abrir`.
+
+- **Publicado** (`armar.py --mundo apretundo --combo todo`, 224 s): Apretundo con **247 mods**, los 8 de terror adentro
+  (server-side-horror + Deimos, haunted-sounds [jar `misplacedambience`], midnight-nightmares, spooky-doors, the-knocker,
+  whispering-spirits, face-of-horror, the-boiled-one-reimagined). Pruebas: cartas solas ARRANCÓ (32 s), `combo:todo`
+  ARRANCÓ (155 s, tick 2,0 ms), cliente cargó en 139 s sin `Caught exception`. Respaldos del mundo:
+  `MinecraftServer\tienda\respaldos\apretundo\20261205-151823` y `...152815`. Búsqueda, tabla y descartados: `docs/19-terror-apretundo.md`.
+- **Punto 2 (la PC abre el server de la note)**: ya estaba hecho — `Jugar()` pide a la Casa `POST /api/server/<id>/prender`
+  (L1-49..52); no hizo falta código. Medido: la Casa lo prendió en 124 s sin que nadie jugara en la note.
+- **La PC** (`C:\Games\_scripts\Minecraft.exe` se actualizó solo a 9596B64536 al primer `--al-dia`: en la primera pasada
+  sólo se actualiza y sale; hacen falta dos). Instancia «Tienda 1.21.1»: 211 mods, cuenta APRETIN1, abierta en segundo
+  plano por una tarea interactiva de una vez (`Prism --launch ... --server <ZeroTier de la note>:25568`), sin ventana encima.
+- **Defecto hallado (nivel: flujo)**: la instancia de la PC conservaba el `PreLaunchCommand` viejo
+  (`sincronizar.ps1 -Pack .../pack/lista.json`, el pack genérico): al abrir con Prism directo borró los 8 jars de terror
+  (volvió a 203 mods) y el server rechazó a Joaqui con «channel missing on the client side» (the_knocker, face_of_horror).
+  Arreglo: la `instance.cfg` quedó como la deja `PrepararInstancia` (sin comando previo, `OverrideCommands=false`;
+  respaldo `instance.cfg.bak-joaqui-20261205`). Quien abra Prism directo (banco, scripts) sobre una instancia vieja
+  repite esto: **el banco_pc y los `mc-abrir-*` tienen que pasar por la misma preparación que el programa**. Pendiente de registrar en `defectos.py`.
+- **Sin medir**: FPS de la PC con los mods de terror (meta 60+; los dos más pesados pesan <5 MB), y que Joaqui no note nada.
+  El banco de la noche lo mide cuando la PC esté libre.
+
 ## Retome final de V2 (2026-12-05): lo de Fran, el banco, y despues V3
 
 ```
