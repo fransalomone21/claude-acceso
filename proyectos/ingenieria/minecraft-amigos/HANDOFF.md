@@ -25,6 +25,10 @@ Orden, uno por sesion si la puerta sigue costando 40 %:
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
 sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
 Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal <= 45 % (hoy 31 %). Cortar al ~50 % de contexto.
+El hilo sigue solo (Fran, 2026-12-05): no pedirle un clic ni esperarlo. Lo que necesite a Fran (la captura de Male,
+decidir 'malita_3' si b) falla) se anota aca y no frena: seguir con lo proximo. Al cortar: retome entero en este
+HANDOFF, commit por ruta, push y terminar el turno (la coordinadora limpia el contexto y lo manda como mensaje).
+Si V2 cierra entera, este mismo retome lleva el brief de V3 (rendimiento y shaders, docs/16-producto-v2.md §6).
 Maquinas: nada tocado en esta sesion (ni la PC ni servers); la Casa como estaba.
 ```
 
