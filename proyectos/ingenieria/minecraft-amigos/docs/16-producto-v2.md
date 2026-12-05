@@ -241,12 +241,28 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 |---|---|---|
 | V1 — el banco de la noche | `local_81f5712f…` (mc-v1-banco) | **cerrada** 2026-12-05 (`59117af`, verificada contra el disco) |
 | V2 tramo 1 — la red | `local_b24eb06e…` (minecraft-v2-anda-siempr) | **hecho** 2026-12-05: ZeroTier se queda (`docs/18-red-v2.md`, `10065be`, `042f8b0`; verificado: pusheado y el archivo existe). Cortó al ~50 % de contexto: la puerta se comió ~45 % (DA-160) |
-| V2 tramo 2 — los rojos de V1 | tarjeta `task_c96f6cc1` (mc-v2-tramo2) | propuesta: la arranca Fran con un clic; con `-Necesidad diseno` sola |
+| V2 tramo 2 — los rojos de V1 | `local_a9f05dab…` (minecraft-v2-tramo-2-arr) | **en curso** desde 2026-12-05 ~09:50; con `-Necesidad diseno` sola |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
-por el aviso de otra sesión; sólo en un turno con palabras de Fran. Por eso cada sesión nueva queda como tarjeta (un clic
-de Fran, o que él diga «abrí la siguiente» acá). Seguir la fase siguiente en la sesión vieja no conviene: arrastra
-~400 mil tokens de contexto en cada turno y quema el tope semanal.
+por el aviso de otra sesión; sólo en un turno con palabras de Fran. La primera respuesta fue dejar cada sesión nueva
+como tarjeta, esperando su clic. **Eso estaba mal** (Fran, 2026-12-05: «te pedí que dejes todo terminado, no que te hayas
+frenado a la noche y que te sigas frenando; largá vos solo las sesiones»). La tarjeta frenó el hilo toda la noche.
+
+**Encadenar sin clic.** Cuando una sesión de trabajo termina su turno, la coordinadora hace esto, en este orden:
+
+1. Verifica el cierre contra el disco.
+2. Si en el mismo turno hay palabras de Fran, abre la siguiente sesión con `start_session`.
+3. Si no las hay (un despertador o el aviso de otra sesión), **reusa la sesión que terminó**:
+   - le limpia el contexto con `clear_session`, que es un `/clear`: la conversación vieja se puede recuperar con
+     «Resume previous session»;
+   - le manda el retome de la siguiente como mensaje (`SendMessage`);
+   - si `clear_session` es rechazado (Remote Control activo, aprobación), le manda el retome igual, sin limpiar. Cuesta
+     más por turno, pero el hilo no se frena;
+   - si la sesión tiene la ventana casi llena, le pide primero que compacte.
+
+**Nunca** se deja una sesión esperando un clic de Fran. Grado: *probable*. No está medido que `clear_session` y
+`SendMessage` anden en un turno automático; la primera prueba real es al cerrar el tramo 2. Si fallan las dos, el
+despertador siguiente lo reintenta, y en el primer turno con palabras de Fran se abre con `start_session`.
 
 ## 8. Decisiones de Fran (encuesta del 2026-12-05)
 
