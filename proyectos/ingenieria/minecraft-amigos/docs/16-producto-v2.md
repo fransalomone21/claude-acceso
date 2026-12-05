@@ -229,6 +229,10 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
   próxima sesión que no lo necesite. S6 espera sus pruebas.
 - **El método entre sesiones:** cambios a la puerta, los hooks o `install.ps1` (la sesión de los 8 rojos) se aplican sólo
   **entre** dos sesiones de Minecraft, nunca con una trabajando.
+- **La coordinadora no abre nada** (Fran, 2026-12-05: «ojo con abrir cosas y que eso afecte a las sesiones anidadas»):
+  con una sesión de trabajo andando, sólo lee (uso, git, estado de las sesiones, procesos); no lanza programas, ventanas,
+  servers ni clientes, no prende ni apaga la Casa y no corre pruebas. Tampoco se archiva ni se detiene: las sesiones de
+  trabajo cuelgan de ella.
 - **La notebook:** enchufada, con la tapa abierta y la app de Claude abierta. Cambio hecho el 2026-12-05: enchufada ya no
   se duerme ni hiberna sola (antes: dormir a los 300 min, hibernar a los 15 min). Para volver como estaba:
   `powercfg /change standby-timeout-ac 300` y `powercfg /change hibernate-timeout-ac 15`.
