@@ -50,7 +50,18 @@ Orden (red, kit, semaforo y Doctor HECHOS; lo que queda de V2):
     Java ausentes y disco lleno; dos programas abiertos; nombres con enie y tildes (la regla ya esta en el semaforo);
     (HECHO: 200 al azar sin excepcion, probar_azar.py); (HECHO: el contrato, probar_contrato.py 4 de 4). Lo mas barato primero; lo
     del programa se prueba con 'Minecraft.exe --semaforo' compilado aparte (probar_semaforo.py), sin ventanas.
- 2. El Doctor para el cliente que revienta (hoy solo el server).
+    Lo que queda de los casos, con su diseno decidido: (a) lanzador.ini roto o con un mundo que no existe: sumar S3/S4
+    a probar_semaforo.py (el semaforo ya da AVISO 'ya no esta'; S4 con basura binaria: escribe semaforo.txt sin
+    reventar); (b) disco lleno: chequeo nuevo en Semaforo() del disco de prismDir (>= 3 GB libres, si no ROJO), por
+    inspeccion; (c) dos programas abiertos: Mutex con nombre en Main (solo GUI) y el segundo trae al frente al primero;
+    prueba con el primero minimizado desde una copia compilada aparte (parpadea una ventana en la note ~2 s); (d) juego
+    abierto al poner al dia: ya lo hace Jugar() (pregunta y cierra javaw y Prism antes de tocar la instancia): por
+    inspeccion; (e) ZeroTier caido: pide bajar ZeroTier en la PC, queda sin medir y dicho.
+ 2. El Doctor para el cliente que revienta, decidido: POST /api/doctor/<mundo> con el texto (cola de debug.log +
+    el crash report nuevo) -> doctor.diagnosticar(texto, jars del cache que estan en /pack/mundo-<id>.json) (adaptar
+    _jars_con para recibir una lista de rutas); en Lanzador.cs, despues de Process.Start(Prism...), un hilo vigila la
+    instancia 10 min: crash-reports nuevo o 'Caught exception during event' nuevo en debug.log -> POST y Msg con el mod.
+    Prueba: el POST con el tramo real de Cosmicore (como D2 de probar_doctor.py) cruzando HTTP; el hilo, por inspeccion.
  3. El banco: python tienda\banco_noche.py en las dos maquinas, despues de lo de Fran (firewall -Arreglar, la cuenta
     'malita:3', el doble clic de Male); el chequeo del programa de la PC da verde recien despues de ese doble clic.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),
