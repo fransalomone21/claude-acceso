@@ -26,6 +26,7 @@ andando para jugar con el hermano.
 | **usar o tocar la tienda** (qué hace cada script, sumar un mod) | `tienda/LEEME.md` |
 | **buscar cualquier cosa** (qué archivo, qué puerto, qué endpoint, qué sesión fabrica qué) — **empezar acá** | `docs/14-mapa.md` |
 | **qué sigue y en qué orden; que jugar no falle** (conexión, mods, shaders, rendimiento: el banco de la noche, el semáforo, el Doctor, Mi estilo) | `docs/16-producto-v2.md` (§6 es el orden de las sesiones) |
+| **correr o tocar el banco de la noche** (qué toca, cómo mide los FPS, el spike) | `docs/17-banco-v1.md` y el último informe en `C:\Users\frans\MinecraftServer\tienda\banco\` |
 | cómo se ven los indicadores de un combo | `docs/15-indicadores-diseno.md` |
 | **repensar o fabricar el sistema entero** (un solo programa, la Casa como fuente, compatibilidad en cuatro barreras, máquinas invitadas, combos con concepto) | `docs/13-concepto-sistema.md` (el concepto y la arquitectura, borrador hasta el sí de Fran) y `docs/12-investigacion-sistema.md` (lo medido y lo de afuera, con fuente) |
 | el comando previo de Prism y por qué se escapan las comillas | `docs/comando-previo-prism.md` |
