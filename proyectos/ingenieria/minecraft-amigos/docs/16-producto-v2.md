@@ -206,10 +206,11 @@ guardado en la Casa, la calidad por máquina desde lo medido, el banco con dos c
 tope de tiempo, el Doctor, los pisos de FPS por máquina, el catálogo generado con su tope y la receta de mundo. Los
 números con [TBR] de este documento se cierran con las medidas de V1 y V3.
 
-## 8. Lo que es de Fran
+## 8. Decisiones de Fran (encuesta del 2026-12-05)
 
-1. **Cuando la notebook no está en casa, ¿la PC tiene que poder ser la Casa?** Sí = la PC guarda un espejo de la Casa y
-   prende los servers ella (más trabajo, y los mundos viven en dos lados). No = sin la note se juega solo.
-2. **¿Abrimos CurseForge** (Twilight Forest y otros grandes que no están en Modrinth)? Pide una cuenta y una clave gratis
-   que creás vos; sin eso el catálogo queda con Modrinth.
-3. **Una vez:** reservar en el router la IP de la notebook (así la red de casa no la cambia). Lo confirma V1 si hace falta.
+| Pregunta | Respuesta de Fran | Qué cambia |
+|---|---|---|
+| Sin la notebook en casa, ¿qué pasa en la PC? | «Se juega solo» | E4: el programa de la PC avisa que la Casa no está y abre un jugador con la última lista guardada; **no** hay espejo de la Casa en la PC (V2) |
+| ¿Sumamos CurseForge (Twilight Forest y otros)? | «Sí, creo la cuenta» | Fran crea la cuenta y la clave de la API; la clave vive **fuera del repo**, en `C:\Users\frans\MinecraftServer\tienda\curseforge-clave.txt` (una línea), como la de RCON. Entra en S8; riesgo: los mods con `allowModDistribution=false` no se bajan por la API (se marcan y quedan afuera o a mano, con motivo) |
+| La IP de la note cambia en la red de casa | «siempre zero, o si hay alguna página mejor que ZeroTier, investigalo y recomendámela e instalala y dejá todo preparado» | primer paso de **V2**: comparar ZeroTier con las alternativas (Tailscale, NetBird, Radmin VPN, playit.gg, e4mc y otras) para este uso —cuentas sin conexión, Kevin desde su casa, invitados, latencia—, con fuentes, recomendación escrita, instalar la elegida en note y PC y dejar lista la de los invitados. Hasta entonces el programa usa siempre ZeroTier y la red de casa sólo de respaldo. V1 mide la latencia por cada red como línea de base |
+| Lindo o fluido | «Fluido primero» | los pisos del §5.2 dejan de ser propuesta: **PC ≥ 60 FPS y note ≥ 45 FPS de mediana**; si un shader no llega, la calidad baja o el shader se apaga solo (V3) |
