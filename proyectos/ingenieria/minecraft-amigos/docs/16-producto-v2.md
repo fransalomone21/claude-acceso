@@ -250,8 +250,13 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 - el Doctor v1: `1cbdefa`;
 - la puesta al día sin ventana: `8332fde`.
 
-Verificado: todo pusheado. **Faltan** los casos de §5.5 que quedan y el Doctor del cliente, en curso (87 % de contexto,
-semanal 38 %). Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
+Verificado: todo pusheado. De §5.5, a las 11:53 ya estaban hechos y pusheados:
+- las 200 selecciones al azar: `5ed9124`;
+- el contrato entre la Casa y el programa: `c716d48`;
+- el disco libre y el `lanzador.ini` roto: `007bdcd`.
+
+**Faltan** dos programas abiertos, el caso por inspección, el que está sin medir y el Doctor del cliente, en curso (92 %
+de contexto, a punto de compactar; semanal 39 %). Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
 doble clic de Male |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
