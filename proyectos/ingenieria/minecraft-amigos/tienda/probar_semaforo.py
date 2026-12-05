@@ -75,6 +75,10 @@ def main():
         r.append(caso("C1 note, control", rc, ls, 0, ["VERDE: la Casa contesta (es esta maquina)", "VERDE: el server acepta la cuenta 'fran'"], seg))
         rc, ls, _ = correr(exe, [vivo, "Malita :3", "normal"])
         r.append(caso("S1 note, nombre con espacio", rc, ls, 1, ["ROJO: el server no deja entrar a 'Malita :3': tiene un espacio"]))
+        rc, ls, _ = correr(exe, ["no-existe", "fran", "normal"])
+        r.append(caso("S3 note, lanzador.ini con un mundo que no existe", rc, ls, 0, ["AVISO: el mundo de la ultima vez ('no-existe') ya no esta"]))
+        rc, ls, _ = correr(exe, ["\x00\x01basura\xff", "", "", "mas"])
+        r.append(caso("S4 note, lanzador.ini con basura", rc, ls, rc, ["VERDE: la Casa contesta", "GB libres en el disco"]))
         pid = B.M._pid_del_puerto(8765)
         try:
             if pid:

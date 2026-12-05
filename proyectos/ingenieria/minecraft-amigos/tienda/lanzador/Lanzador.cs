@@ -131,6 +131,14 @@ class Lanzador : Form
         double libre = MemoriaLibreGB();
         l.Add(libre >= 3 ? "VERDE: " + libre.ToString("0.0") + " GB de memoria libre"
               : "ROJO: solo " + libre.ToString("0.0") + " GB de memoria libre: cerra programas antes de jugar.");
+        // 5b. el disco donde viven las instancias (un mundo nuevo trae hasta 1,2 GB de mods)
+        try
+        {
+            double disco = new DriveInfo(Path.GetPathRoot(prismDir)).AvailableFreeSpace / 1073741824.0;
+            l.Add(disco >= 3 ? "VERDE: " + disco.ToString("0") + " GB libres en el disco"
+                  : "ROJO: solo " + disco.ToString("0.0") + " GB libres en el disco: libera espacio antes de jugar.");
+        }
+        catch { }
         // 6. el puerto del mundo elegido, si esta prendido
         if (casa != null && aj[0].Length > 0)
         {
