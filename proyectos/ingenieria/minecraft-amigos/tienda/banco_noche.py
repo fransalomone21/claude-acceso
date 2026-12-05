@@ -33,7 +33,7 @@ NOMBRE_INST, SEMILLA = "Banco noche", "Tienda 1.21.1"   # SEMILLA: la instancia 
 EXE_NOTE = os.path.join(CASA_DIR, "MinecraftServer", "lanzador", "Minecraft.exe")
 INST_NOTE = os.path.join(C.PRISM_DIR, "instances", NOMBRE_INST)
 GUARDADA_NOTE = os.path.join(CASA_DIR, "MinecraftServer", "banco-instancia", NOMBRE_INST)
-CUENTA_NOTE, CUENTA_PC = "fran", "Malita :3"
+CUENTA_NOTE, CUENTA_PC = "fran", "malitabonnita"   # la cuenta de Male: Prism no acepta «Malita :3» (solo letras, numeros y _); ella eligio este (2026-12-05)
 FPS_PISO = {"pc": 60, "note": 45}           # decision de Fran (16-producto-v2 8, «fluido primero»): mediana, redondeada
 TPS_PISO = 18.0                             # L1-14
 JUNTOS_S = 120
@@ -776,20 +776,25 @@ def corrida(o, ctx):
     if entraron:
         log(f"{len(entraron)} adentro: {JUNTOS_S} s juntos")
         time.sleep(max(0, JUNTOS_S - 40))
-        fn = {}
-        hilo = threading.Thread(target=fps_note, args=(30, fn))
-        hilo.start()
-        fp = {}
-        if ctx.get("pc_abrir"):
-            try:
-                fp = pc("fps", tope=120, Segundos=30)
-            except Exception as ex:
-                fp = {"ok": False, "motivo": f"revento: {ex}"}
-        hilo.join(90)
-        time.sleep(5)   # 80 + 30 + 5: los dos adentro unos 120 s antes de preguntarle a spark por el ultimo minuto
-        correr("fps", "PC (mediana con los dos adentro)", "16 5.2", lambda: veredicto_fps(fp, FPS_PISO["pc"]) if ctx.get("pc_abrir")
-               else ("sin medir", "el cliente de la PC no se abrio"))
-        correr("fps", "note (mediana con los dos adentro)", "16 5.2", lambda: veredicto_fps(fn, FPS_PISO["note"]))
+        if o.sin_fps:
+            # los FPS los mide Fran (2026-12-05): el banco no los toca; los dos siguen adentro el mismo tiempo para el TPS
+            time.sleep(35)
+            anotar("fps", "FPS de la PC y de la note", "sin medir", "el rendimiento lo mide Fran (el banco corrio con --sin-fps)", "16 5.2")
+        else:
+            fn = {}
+            hilo = threading.Thread(target=fps_note, args=(30, fn))
+            hilo.start()
+            fp = {}
+            if ctx.get("pc_abrir"):
+                try:
+                    fp = pc("fps", tope=120, Segundos=30)
+                except Exception as ex:
+                    fp = {"ok": False, "motivo": f"revento: {ex}"}
+            hilo.join(90)
+            time.sleep(5)   # 80 + 30 + 5: los dos adentro unos 120 s antes de preguntarle a spark por el ultimo minuto
+            correr("fps", "PC (mediana con los dos adentro)", "16 5.2", lambda: veredicto_fps(fp, FPS_PISO["pc"]) if ctx.get("pc_abrir")
+                   else ("sin medir", "el cliente de la PC no se abrio"))
+            correr("fps", "note (mediana con los dos adentro)", "16 5.2", lambda: veredicto_fps(fn, FPS_PISO["note"]))
         quien = " y ".join(entraron)
         try:
             tps, tick = spark_tps(m)
@@ -1016,6 +1021,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sin-clientes", action="store_true")
     ap.add_argument("--forzar-pc", action="store_true")
+    ap.add_argument("--sin-fps", action="store_true", help="no mide los FPS (los mide Fran, 2026-12-05); el resto corre igual")
     ap.add_argument("--sabotaje", choices=list(SABOTEADORES) + ["todos"])
     o = ap.parse_args()
     os.makedirs(BANCO, exist_ok=True)

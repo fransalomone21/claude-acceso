@@ -16,7 +16,12 @@ param(
     [string]$FabricLoader = "0.20.1",   # el de la tienda 1.21.4 (perfil.py); el mundo con Agus sigue en 0.19.3
     [int]$MemoriaMB = 0
 )
-if (-not $Exe) { $Exe = Join-Path $PSScriptRoot "lanzador\Minecraft.exe" }   # no en param(): $PSScriptRoot vale vacio ahi con -File (PS 5.1)
+# no en param(): $PSScriptRoot vale vacio ahi con -File (PS 5.1). El exe que corre la gente es el del acceso del escritorio
+# (la linea del comando previo lleva la ruta de ESE exe); el de lanzador\ es el que se compila y se publica.
+if (-not $Exe) {
+    $lnk = Join-Path $env:USERPROFILE "Desktop\Juegos\Minecraft\Minecraft.lnk"
+    $Exe = if (Test-Path -LiteralPath $lnk) { (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath } else { Join-Path $PSScriptRoot "lanzador\Minecraft.exe" }
+}
 if ($Version -eq "1.21.1") {
     if (-not $Mundo) { "falta -Mundo: el id del mundo en la Casa (apretundo, conejito...)"; exit 1 }
     if (-not (Test-Path -LiteralPath $Exe)) { "no encuentro Minecraft.exe en $Exe (-Exe <ruta>)"; exit 1 }

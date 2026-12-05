@@ -9,7 +9,12 @@ param(
     [string]$Exe = ""
 )
 # el valor por defecto va aca y no en param(): $PSScriptRoot vale vacio en los valores por defecto con -File (PS 5.1)
-if (-not $Exe) { $Exe = Join-Path $PSScriptRoot "lanzador\Minecraft.exe" }
+# el exe que corre la gente en esta maquina es el del acceso del escritorio (la linea lleva la ruta de ESE exe); el de
+# lanzador\ es el que se compila y se publica, y en la note no es el mismo archivo
+if (-not $Exe) {
+    $lnk = Join-Path $env:USERPROFILE "Desktop\Juegos\Minecraft\Minecraft.lnk"
+    $Exe = if (Test-Path -LiteralPath $lnk) { (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath } else { Join-Path $PSScriptRoot "lanzador\Minecraft.exe" }
+}
 try {
     $wc = New-Object Net.WebClient
     $lista = [Text.Encoding]::UTF8.GetString($wc.DownloadData($Pack)) | ConvertFrom-Json

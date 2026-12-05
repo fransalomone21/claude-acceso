@@ -21,6 +21,16 @@ con el sincronizador. Exe publicado en la Casa (SHA-1 `AF0C98FD…`) y copiado a
 final sin FPS.** `banco_noche.py` y `banco_pc.ps1` todavía prueban la instancia por `sincronizar.ps1` (clase B de la tabla del
 plan): revisar en el 2 que prueben el camino real, el exe.
 
+**Banco sin FPS: corrido una vez y CORTADO por orden de Fran (18:00); el banco entero vuelve recién en E7.** `banco_noche.py`
+ganó `--sin-fps` (los FPS son de Fran: quedan «sin medir»). La primera vuelta dio 32 verde, 2 rojo, 3 sin medir; los dos rojos
+se entendieron y se arreglaron: el exe instalado en la note era viejo (se cambió por el publicado) y la cuenta de Male: el server
+rechaza espacio y «:», así que Fran la registró como **`malitabonnita`** en las dos (`CUENTA_PC` del banco). Cómo se corre en E7:
+Apretundo apagado, `python tienda\banco_noche.py --sin-fps` desde `tienda\`, y prender Apretundo de nuevo (el pedido bloquea más
+de 30 s). **Trampa medida al cortarlo:** si se mata el proceso del banco, su server de prueba (:25571) queda con la entrada
+huérfana y ni la Casa ni la consola le hacen llegar el `stop`: se cierra por su PID (`taskkill /F`; es el mundo de prueba) y
+recién ahí se aparta y la Casa deja prender Apretundo (antes da 409 por memoria). Apretundo prendido otra vez a las 18:11.
+**Lo que sigue es el plan rehecho: `docs/20-plan-hasta-terminar.md`, «El exe terminado» (E1-E7).**
+
 ## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado, la PC al día y **Joaqui ADENTRO**
 
 **SEGUNDA TANDA DE TERROR — PUBLICADA Y PROBADA (2026-12-05, 17:03-17:11; L1-05, L1-38, L1-49):** `terror-zombis`
