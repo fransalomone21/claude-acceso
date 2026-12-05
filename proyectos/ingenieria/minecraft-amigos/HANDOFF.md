@@ -3,6 +3,28 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
+## Estado real al pasarle el exe a la sesión nueva de Opus (2026-12-05, 18:20)
+
+Fran: el exe (E0 en adelante) lo diseña y lo construye **una sesión NUEVA en Opus**. La sesión que ejecutaba el plan cortó
+acá, sin tocar más `tienda/` ni el exe. **Medido a las 18:20:**
+
+- **Prendido:** la Casa (`tienda.py`, :8765, pythonw PID 28812) y **Apretundo** (:25568, java PID 33084, prendido por la
+  Casa a las 18:11, sin nadie adentro). Conejito apagado. Ningún server de prueba vivo.
+- **Prism abierto** en la note (PID 21900) y en la PC, sin juego corriendo en ninguna (cero `javaw`).
+- **E1 HECHA (760b598):** la cuenta de Male es **`malitabonnita`** en las dos (el server rechaza espacio y «:»);
+  `malitabonnita joined the game` 18:14:24 desde la PC, abierta con `python tienda\abrir_en_pc.py --cuenta malitabonnita`.
+- **E0 NO empezó:** `tienda/operar.py` no existe; el diseño sigue en `docs/20-plan-hasta-terminar.md` («E0 va primero»).
+  Lo que la sesión nueva tiene que saber al escribirlo, medido hoy: el server que prende un proceso queda atado a la
+  entrada de ESE proceso (`mundos._procesos`); si ese proceso muere, ni la Casa ni la consola le hacen llegar el `stop` y hay
+  que matarlo por PID. Por eso, prender y apagar desde la línea de comandos conviene pedírselo a la Casa
+  (`POST /api/server/<id>/prender|apagar`, que bloquea hasta que escucha, hasta 5 min), no llamar a `mundos.prender` en otro
+  proceso. Apretundo tiene `enable-rcon=false` (el aviso por RCON de E0 pide prenderlo o avisar por otro lado).
+- **Nada a medias.** Todo commiteado y en el remoto.
+- **Respaldos:** los de cada mundo en `C:\Users\frans\MinecraftServer\tienda\respaldos\<mundo>\<fecha>\` (Apretundo: el
+  último `20261205-170317`, antes de la segunda tanda de terror); el mundo de prueba del banco, apartado en
+  `...\tienda\apartados\banco-noche-20261205-180905`; el exe viejo de la note, en
+  `C:\Users\frans\MinecraftServer\lanzador\Minecraft.exe.old-20261205-174748` (el instalado es el publicado, SHA-1 `AF0C98FD…`).
+
 ## Plan hasta terminar: el incremento 1 está HECHO (2026-12-05, 17:30; L1-03, L1-04, L1-26, L1-50)
 
 El plan es `docs/20-plan-hasta-terminar.md` (lo diseñó Opus; la sesión de Sonnet lo ejecuta tal cual). **Incremento 1: el exe
