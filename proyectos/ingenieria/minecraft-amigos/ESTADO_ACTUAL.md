@@ -3,9 +3,9 @@
 **Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
 
 **2026-12-05 — Terror para Joaqui.** Apretundo publicado con 8 mods de terror (247 mods; pruebas en verde; respaldos
-`20261205-151823` y `-152815`), la instancia de la PC al día (211 mods) y el server prendido en la note. Joaqui todavía no
-entró: la 1.ª apertura la rechazó el server (comando previo viejo en la instancia, arreglado), la 2.ª se cerró sola al
-cargar (ventana cerrada, sin crash). Detalle y cómo entrar: `HANDOFF.md`; la búsqueda: `docs/19-terror-apretundo.md`. FPS sin medir.
+`20261205-151823` y `-152815`), la instancia de la PC al día (211 mods) y el server prendido en la note. Joaqui **entró**
+(`APRETIN1 joined the game`, 16:30:33, a la 3.ª apertura): la 1.ª la rechazó el server (comando previo viejo en la
+instancia, arreglado), la 2.ª se cerró sola al cargar (ventana cerrada, sin crash). Detalle y cómo entrar: `HANDOFF.md`; la búsqueda: `docs/19-terror-apretundo.md`. FPS sin medir.
 
 **2026-12-05 — V2: el Doctor del cliente.** Si el juego revienta en los primeros 10 minutos, `Minecraft.exe` lo ve
 (crash report nuevo, o una marca de falla en el debug.log de esa partida con el juego cerrado; el debug.log viejo no

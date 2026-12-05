@@ -3,9 +3,12 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
-## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado y la PC al día; Joaqui TODAVÍA NO está adentro
+## Joaqui: mods de terror en Apretundo (2026-12-05, 16:35) — publicado, la PC al día y **Joaqui ADENTRO**
 
-**Estado real al cortar (medido):** el server de Apretundo está PRENDIDO en la note (:25568, 247 mods) y la instancia de la
+**CERRADO 16:30:** tras reabrir la 3.ª vez (PC libre: el banco no vio nada dibujando), el log del server tiene
+`APRETIN1 joined the game` (16:30:33) y hay una conexión establecida en :25568. Lo de abajo es cómo se llegó.
+
+**Estado al cortar el primer intento (medido):** el server de Apretundo está PRENDIDO en la note (:25568, 247 mods) y la instancia de la
 PC está al día (211 mods, `instance.cfg` arreglada). El juego se abrió dos veces en la PC: la 1.ª (16:15) lo rechazó el
 server por el comando previo viejo (abajo, arreglado); la 2.ª (16:21) **se cerró sola a los 150 ms de empezar a cargar
 (`Stopping!` a las 16:23:07, sin excepción ni crash report: alguien cerró la ventana, probable: Joaqui, que juega al Isaac).
