@@ -104,9 +104,9 @@ abajo quedan como historia y detalle de S1-S6.
 | **S5 — invitados** | spike AutoModpack (240 mods, sin internet, dos mundos en una instancia), instalador, `.mrpack` por mundo | L1-04, L1-32, L1-34 | `tienda/instalador/` | una máquina invitada instalada y adentro, con el cronómetro |
 | **S6 — limpieza y validación** | se aparta lo del §5 del concepto; prueba sin internet; Fran crea un mundo y suma un mod solo | L0-10, L0-11, L1-33, L1-35 | — | la fila 3 del `PDP.md` |
 
-**Presupuesto (Fran, 2026-11-30):** «como mucho podemos llegar al 80 por ciento de uso semanal, mientras avanza
-tranquilo». Cada sesión mira `get_usage` antes de un tramo caro; con el semanal en 75 % asegura el repo, deja el retome y
-corta. Las sesiones van de a una, sin apuro.
+**Presupuesto (Fran, 2026-12-05):** «no pases de 50 porciento semanal» (antes, 2026-11-30: 80 %). Cada sesión mira
+`get_usage` antes de un tramo caro; con el semanal en 45 % asegura el repo, deja el retome y corta; la coordinadora no
+abre sesiones nuevas desde el 40 % (`docs/16-producto-v2.md` §9). Las sesiones van de a una, sin apuro.
 
 Cada sesión: lee este mapa y `HANDOFF.md`, declara `.\cascada.ps1 minecraft-amigos -Necesidad diseno` (y
 `-Sistema juegos-pc` si toca la PC o los servers), cita en cada commit los IDs que cumple, corta y deja retome al

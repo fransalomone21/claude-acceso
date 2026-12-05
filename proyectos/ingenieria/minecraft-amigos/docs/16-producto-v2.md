@@ -221,7 +221,9 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 - **Límite de 5 h:** antes de abrir una sesión, la coordinadora mira el uso. Con la ventana en 85 % o más no abre nada y
   pone un despertador de una sola vez (CronCreate) a la hora del reinicio más 7 min. Una sesión cortada por el límite se
   retoma mandándole «seguí»; no se abre otra en su lugar.
-- **Semanal:** el tope de Fran es 80 %. Al 75 % el hilo se pausa, con el retome escrito y un despertador al reinicio
+- **Semanal:** el tope de Fran es **50 %** (2026-12-05: «no pases de 50 porciento semanal»; antes era 80 %). La
+  coordinadora no abre una sesión nueva con el semanal en 40 % o más (una sesión puede gastar varios puntos), y cada
+  sesión de trabajo corta con su retome escrito al llegar a 45 %. Ahí el hilo se pausa, con un despertador al reinicio
   semanal.
 - **Lo que necesita a Fran** (capturas, la notebook de Kevin) no frena el hilo: queda anotado en «Lo tuyo» y sigue la
   próxima sesión que no lo necesite. S6 espera sus pruebas.
