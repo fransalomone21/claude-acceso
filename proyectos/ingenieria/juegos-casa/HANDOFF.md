@@ -3,6 +3,17 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-05 (Isaac de la PC sigue sin guardar progreso → mods apagados)
+
+- **Hecho**: `EnableMods=0` en el `options.ini` de Isaac de la PC, respaldo de las partidas y el ini (MD5 6/6) en
+  `C:\Games\_deshacer\isaac-mods-off-2026-12-05`. Causa probable: partida nueva + mods = run en solo lectura (el
+  log dice «ReadOnly to True» al empezar cada run, aunque le gane a Mamá); detalle en `docs/isaac-guardado.md`.
+- **Falta**: después de que Joaqui juegue una run, medir por SSH que el log no diga «ReadOnly to True» y que el
+  chunk 1 de `persistentgamedata1.dat` tenga más de 2 bytes distintos de cero. Cuando le gane a Mamá sin mods,
+  volver a `EnableMods=1`. Si sigue en solo lectura sin mods, la causa es otra (el emulador del repack).
+- La partida de junio (44 logros, `save_backups\20260628.rep+persistentgamedata1.dat`) se podría poner como
+  `persistentgamedata1.dat`: no se hizo, es decisión de Fran de quién es esa partida.
+
 ## 2026-12-03 tarde (Fireboy y Watergirl lento → Ruffle)
 
 - **Hecho**: FBWG 1-4 iban lentos en Flashpoint y en Chrome; con Ruffle (`C:\Games\Ruffle`, swf en

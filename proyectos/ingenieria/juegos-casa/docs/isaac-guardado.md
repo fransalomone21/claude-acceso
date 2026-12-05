@@ -30,3 +30,40 @@ Causa probable: Steam Cloud prendido con un emulador que no persiste la nube. Ar
 `SteamCloud=0` en ese `options.ini` (respaldo con MD5 antes), y la copia de hoy de `save_backups` puesta como
 `rep+persistentgamedata1.dat` para recuperar lo que se pueda. Se confirma cuando el log diga «Saving ... local» (o
 aparezca el `.dat` en la carpeta) y la partida siga ahí después de cerrar y abrir.
+
+# Segunda causa: los mods (2026-12-05)
+
+Fran: «mi hermano jugó varias y no se le guarda el progreso».
+
+## Medido en la PC
+
+- `SteamCloud=0` anda: el log dice «SteamCloud is either not available or disabled» y «Loading Repentance
+  PersistentGameData from disk: ...\persistentgamedata1.dat». Con la nube apagada el juego usa
+  `persistentgamedata1-3.dat` (sin `rep+`) y los reescribe (el MD5 del 1 cambia: 29/11, 2/12, 4/12).
+- Pero están vacíos: en el bloque de logros (chunk 1, 642 bytes) hay 2 bytes distintos de cero en el actual,
+  3 en el `rep+` del 29/11 y 44 en la partida de junio (`save_backups\20260628.rep+persistentgamedata1.dat`).
+- `EnableMods=1` con 5 mods cargados (Mod Config Menu, EID, Planetarium Chance, POG y Specialist for good items).
+- En la run del 4/12 el log dice «Setting PersistentGameData ReadOnly to True» al empezar (línea 427), le gana a
+  Mamá (línea ~1815: «Mom clear time», cutscene 3) y recién al terminar «ReadOnly to False». Toda la run corrió
+  con los datos en solo lectura.
+
+## Fuentes
+
+- Regla del juego (foros, sin declaración oficial; las fuentes no coinciden en si vale igual en Repentance): con
+  mods prendidos los logros quedan bloqueados hasta que esa partida le haya ganado a Mamá una vez; es por partida.
+  [Steam, hilo 1](https://steamcommunity.com/app/250900/discussions/0/3032599880801920374),
+  [hilo 2](https://steamcommunity.com/app/250900/discussions/0/3363649883732160335),
+  [cyberpost](https://cyberpost.co/do-isaac-mods-disable-unlocks/).
+- Ninguna fuente explica el «ReadOnly to True»: en los logs que subieron otros sólo aparece «False».
+
+## Conclusion
+
+Causa **probable** (regla de foro + el log la acompaña): partida nueva + mods prendidos = run en solo lectura, y
+como ganarle a Mamá también pasa en solo lectura, nunca se destraba. Segunda explicación viva: que el emulador
+del repack ponga la partida en solo lectura por otra razón; la mata la prueba de abajo.
+
+Arreglo hecho el 2026-12-05: `EnableMods=0` en el `options.ini` de la PC, con respaldo de todo (6 archivos, MD5
+iguales) en `C:\Games\_deshacer\isaac-mods-off-2026-12-05`. Se confirma cuando, después de una run de Joaqui, el
+log NO diga «ReadOnly to True» al empezar y el chunk 1 de `persistentgamedata1.dat` tenga más de 2 bytes distintos
+de cero. Cuando esa partida le gane a Mamá sin mods, se vuelven a prender (`EnableMods=1`). Se deshace copiando el
+`options.ini` del respaldo. En la notebook los mods estaban apagados al 29/11 (no medido hoy).
