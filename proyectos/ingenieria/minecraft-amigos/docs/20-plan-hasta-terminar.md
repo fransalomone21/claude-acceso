@@ -78,66 +78,84 @@ mecanismo lo congela; cuando aparece un segundo mecanismo para lo mismo, el veri
 
 ## El exe terminado (manda sobre todo lo que sigue en este archivo)
 
-**Lo que Fran pidió:** pulir Minecraft y su ejecutable. Que ande en las dos PC sin fallas de conexión, IP, mods ni
-compatibilidad. Un cliente personalizable (shaders y packs), una base amplia de mods y buena arquitectura. Lo visual y
-el rendimiento los maneja él.
+**Rehecho por Opus el 2026-12-05 a la noche, en frío** (Fran: «programa el exe y después lo que sí va a tardar quizás es
+comprobar la compatibilidad de los mods, para eso investigá»; «cuando lo hayas programado todo en frío, me decís y lo
+abro»). Se lee el código, se diseña, se programa y se compila. No se abre Minecraft ni se corren bancos: Fran abre y
+prueba. Lo único que se chequea es que compile y la lógica pura que corre en segundos sin el juego. Sin voz (Fran: «eso
+del chat de voz no sé qué es»): E4 sale. E6 (base amplia) queda para después: no estaba en el pedido de hoy.
 
-**Lo que el exe ya hace (no se toca, salvo un error):** elegir el mundo y el jugador, y JUGAR (el server prende desde
-cualquier máquina, se pone al día y abre conectado). También la memoria, el mundo nuevo con un combo, apagar el server
-y abrir la tienda, la carpeta y Prism. Más el semáforo, el Doctor del server y del cliente, la red sin IP, la
-autoactualización, la instancia única y la puesta al día única (incremento 1). El kit del invitado existe desde V2: se
-valida cuando Kevin traiga su note.
+**Lo que ya hace y no se toca:** elegir mundo y jugador y JUGAR, memoria, mundo nuevo, apagar, tienda, carpeta, Prism,
+semáforo, Doctor, red sin IP, autoactualización, instancia única y la puesta al día única (`--previo`, `8bc7256`).
 
-**Cómo se prueba de ahora en más.** Cada cosa nueva se prueba una vez, de verdad: se corre en la máquina donde importa,
-en 5 minutos o menos, y se mira el efecto. Sin saboteadores, salvo que la pieza misma sea un freno. El banco entero
-corre **una sola vez**, al final. Si un arreglo toca algo que ya andaba, se repite sólo la prueba de esa cosa.
+### La decisión que ordena todo: la Casa es el único que opera
 
-**E0 va primero: un solo programa para la operación que se repite.** Fran, 2026-12-05: «es diseniar un buen programa
-de python o lo que sea y que funcione siempre y se use siempre el mismo, mas si vamos a realizar 400 veces la misma
-operacion».
+Cambiar mods, prender, apagar, respaldar y crear mundos corre **adentro del proceso de la Casa** (`tienda.py`). Es el
+único que tiene la entrada de los servers que prendió (por ahí se escribe `stop`, `say` y `save-all`: los servers de la
+tienda no tienen RCON). La página, el exe y la consola sólo **piden** y miran el avance en `/api/estado`. Así hay una
+sola implementación, y cortar al que pide no corta el trabajo.
 
-Lo medido en los 3 mobs: cambiar mods costó tres corridas de pruebas sobre lo mismo (`probar_sin_publicar` de las cartas
-solas, `probar_sin_publicar` del combo y las barreras de `armar.py`). A eso se sumaron el server prendido y apagado a
-mano, la PC puesta al día a mano, monitores y reintentos (el `prender` de la Casa bloquea más de 30 s y el script lo
-daba por caído). Cada paso era un turno de la sesión.
+### E0 — `tienda/operar.py`, la operación que se repite (L1-02, L1-05, L1-06, L1-38, L1-49, L0-10)
 
-- **`tienda/operar.py publicar <mundo>`**: la única forma de cambiar los mods de un mundo. Hace todo de una vez:
-  1. Respaldo del mundo.
-  2. **Una sola prueba**: las barreras de `armar.py`. Si fallan, recién ahí corre sola la prueba de las cartas
-     nuevas sueltas, para nombrar la culpable, y se detiene con un mensaje claro. Si el pack no cambió contra lo
-     publicado, no prueba nada.
-  3. Aviso por RCON si hay gente adentro y apagar el server.
-  4. Publicar y prender el server, esperando «Done» hasta 5 minutos sin darlo por caído.
-  5. Poner al día la PC en silencio por SSH, con el exe.
-  6. Una línea de resumen y un log.
-  - **Sale 0 o 1. Se corta y se retoma: correrlo dos veces no rompe nada.**
-- **El botón «Publicar» de la página de la tienda llama a la misma función.** Fran y Joaqui cambiando cartas, y la
-  sesión, usan el mismo camino.
-- **`operar.py abrir <mundo> --pc|--note [--cuenta X]`**: abre el juego en segundo plano.
-- **`operar.py estado`**: una pantalla con los servers, quién está adentro, el último respaldo, la versión del exe en
-  cada máquina y si la PC contesta.
-- `probar_sin_publicar.py` queda sólo como herramienta de diagnóstico. No es parte de la rutina.
-- **Hecho cuando**: sumar o sacar una carta en Apretundo es **un** comando (o un botón) que termina solo en 10
-  minutos o menos, con la PC al día. Se cronometra una vez.
-- El respaldo «al publicar» de E2 queda incluido acá. E2 se queda con el diario y el apagado solo.
+`operar.publicar(mundo, cartas | sumar | sacar)`, en la Casa:
+1. **¿Cambió?** Resuelve la selección y pasa las barreras 1 y 2 (`armar(..., hasta="jars")`: dependencias, choques,
+   lo que declara cada jar). Si los SHA-1 son los de lo publicado, **no prueba nada**: sólo anota las cartas.
+2. **Una prueba:** `armar` con las barreras 3 y 4 (server y cliente a la vez). Si falla, el Doctor lee el log del
+   server de prueba y, si no nombra a nadie, prueba **las cartas nuevas sueltas** (hasta 4) para nombrar la culpable.
+3. **Antes de publicar** (`armar(antes_de_publicar=...)`): si hay gente adentro, `say` por la consola del server y 30 s;
+   después apagar. Así el respaldo se hace con el mundo quieto.
+4. Respaldo, publicar (lo de `armar`) y **prender esperando hasta 5 min** (en la misma Casa: no hay pedido HTTP que
+   se dé por caído).
+5. **La PC al día por SSH**, con el exe: `Minecraft.exe --al-dia <mundo> <.minecraft>`; si la PC tiene el juego
+   abierto o no tiene la instancia, se dice y se sigue (el comando previo la pone al día al abrir).
+6. Una línea de resumen y un log en `MinecraftServer\tienda\operar\`.
 
-**Lo que falta, en este orden.** Cada pieza es un commit y un aviso de dos líneas.
+Idempotente: correrlo dos veces con lo mismo no prueba ni apaga nada. La página («Confirmar y publicar») y el exe
+(«Crear mundo») llaman al mismo `/api/armar`, que ahora corre `operar`. Por consola: `python operar.py publicar
+<mundo> [--sumar a,b] [--sacar c] [--sin-pc]` (prende la Casa si hace falta, pide y sigue el avance; Ctrl+C sólo deja
+de mirar), `operar.py abrir <mundo> --pc|--note [--cuenta X]` y `operar.py estado`. `probar_sin_publicar.py` queda
+como diagnóstico.
 
-| # | Pieza | Qué hace, para Fran | Hecha cuando (una prueba) |
-|---|---|---|---|
-| E1 | **Cerrar V2** | la cuenta de Male | Fran crea `malita_3` en Prism (note y PC) y Male entra con doble clic: se ve el «joined» — **HECHA 18:14**: la cuenta quedó `malitabonnita` (el server rechaza espacio y «:»), `malitabonnita joined the game` desde la PC, abierta con `abrir_en_pc.py --cuenta malitabonnita` |
-| E2 | **Los mundos se cuidan solos** | respaldo antes de cada publicación y uno por día con el server prendido (se guardan los últimos 7); el server se apaga solo a los 20 min vacío; el semáforo muestra la fecha del último respaldo | un respaldo nuevo en disco al publicar; un server vacío que se apaga solo (con el tiempo bajado a 1 min para probar) |
-| E3 | **Mi estilo** (cliente personalizable) | en el exe, una sección «Mi estilo»: el shader (de los que trae el pack, o ninguno) y los packs de texturas, tildando; se guarda por máquina y jugador y no toca a los demás; la puesta al día no lo pisa | en la PC se elige otro shader, se abre el juego y ese shader está puesto; en la note sigue el de antes |
-| E4 | **Voz** | Simple Voice Chat como carta prendida en Apretundo (server y cliente), con el puerto UDP | la note y la PC conectadas a la voz: lo dice el log del mod en los dos clientes |
-| E5 | **Mundos nuevos con concepto** | los cuatro combos con concepto y receta en el «Mundo nuevo» del exe; crear un mundo es elegir el combo, el nombre y un ícono, y nace con respaldo y apagado solo | se crea un mundo de prueba desde el exe y se entra |
-| E6 | **Base amplia** | el catálogo de la tienda generado desde Modrinth y CurseForge (mods, shaders, packs) para que Fran elija más; `verificar_cartas.py` en verde | el generador corre en 60 s o menos y la página muestra las cartas nuevas |
-| E7 | **Cierre** | limpieza de lo viejo (lo de `B` que ya no se usa queda señalado, no se borra); **el banco entero, una vez**; el aviso «listo para jugar» a Fran con lo que hacen él y Joaqui | banco en verde (salvo lo de Fran) y el aviso enviado |
+### E2 — los mundos se cuidan solos (L1-38, L1-52)
 
-**Afuera, por el reparto:** V3 (FPS, perfiles de calidad, TPS), la calibración de rendimiento de los indicadores
-(L1-45..48) y elegir qué se ve lindo.
+Un cuidador en la Casa, cada minuto, para los mundos **vivos** (los congelados como Vegeta no se tocan):
+- **apagado solo:** un server prendido sin nadie adentro (`joined`/`left` del log) durante 20 min se apaga
+  (`CASA_APAGAR_VACIO_MIN` lo baja para probar);
+- **respaldo diario:** si el server está prendido y no tiene el respaldo de hoy: `save-off`, `save-all flush`, copia,
+  `save-on`. Van a `respaldos\<id>\diario-<fecha>` y se guardan los últimos 7. «Volver al de ayer» sigue usando sólo
+  los respaldos de antes de un cambio de mods.
+- `/api/mundos` suma `ultimo_respaldo`; el semáforo lo muestra para el mundo elegido.
 
-**Cuándo frenar y preguntarle a la coordinadora:** si una pieza no cierra contra el código o necesita una decisión de
-diseño que no está acá. Lo mecánico se decide solo.
+### E3 — Mi estilo (cliente personalizable; L0-20, N-18)
+
+Botón «Mi estilo» en Avanzado: una ventanita con el shader (los del pack del mundo, o «Ninguno») y los packs de
+texturas tildables. Se guarda en `estilo.txt` al lado del exe, **por mundo y por jugador** (no toca a nadie más). Se
+aplica después de cada puesta al día (JUGAR con el jugador elegido; el comando previo de Prism con el último jugador de
+esa máquina): `config\iris.properties` (shader) y la línea `resourcePacks` de `options.txt` (los packs del mundo que
+no tildó salen; los demás de la lista quedan). Sin estilo guardado, todo como hoy: la puesta al día no lo pisa.
+
+### E5 — mundos nuevos con concepto (L0-14, L1-28, L1-51)
+
+Los cuatro combos del concepto (`13-concepto-sistema.md` §7: Mega pack, Full Minecrafty, Difícil, Tranqui para Male)
+entran a `curado.json` con su **receta**: qué es, qué no tiene y su balance, armados con cartas que ya existen. En
+«Mundo nuevo» del exe: nombre, combo (abajo se lee su receta) e ícono (gatito, conejitos, Vegeta). El mundo nace
+probado, con su primer respaldo y con el apagado solo del cuidador; el ícono va al registro y a Prism.
+
+### Compatibilidad, por investigación (L0-13, L1-22, L1-23)
+
+`tienda/compat.py` junta las incompatibilidades conocidas de **todo el catálogo**, sin arrancar nada:
+- Modrinth: las dependencias `incompatible` de cada versión (un pedido en lote por SHA-1);
+- CurseForge: las relaciones «Incompatible» de cada archivo, por huella (murmur2) de los jars del cache; la clave vive
+  fuera del repo y no se imprime;
+- lo que declara cada jar (`incompatible` en `mods.toml`, `breaks` en Fabric);
+- los conflictos clásicos con su fuente (dos cargadores de shaders, Sodium con Embeddium, etc.).
+
+Lo vuelca en `datos/incompatibles.json` (generado). `armar` lo usa como barrera 2 junto con `choques.json`, y la página
+lo usa para **no dejar** sumar una carta que choca con el carrito, con el motivo en la carta. La tabla con la fuente de
+cada fila: `docs/21-compatibilidad.md`.
+
+### Hecho cuando (lo prueba Fran)
+
+Compilado, publicado por la Casa (las dos máquinas lo bajan al abrir) y el aviso a Fran con qué abrir y qué mirar.
 
 ---
 
