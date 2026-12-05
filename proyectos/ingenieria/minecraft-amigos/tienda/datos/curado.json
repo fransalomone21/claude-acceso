@@ -305,6 +305,30 @@
    "slug": "lets-do-herbalbrews"
   },
   {
+   "slug": "server-side-horror"
+  },
+  {
+   "slug": "haunted-sounds"
+  },
+  {
+   "slug": "midnight-nightmares"
+  },
+  {
+   "slug": "spooky-doors"
+  },
+  {
+   "slug": "the-knocker"
+  },
+  {
+   "slug": "whispering-spirits"
+  },
+  {
+   "slug": "face-of-horror"
+  },
+  {
+   "slug": "the-boiled-one-reimagined"
+  },
+  {
    "slug": "lets-do-meadow"
   },
   {
@@ -401,7 +425,8 @@
   "minerales": "Minerales y equipo",
   "mecanismos": "Mecanismos y ayudas",
   "mundo": "Biomas y paisaje",
-  "vida": "Comida, granja y casa"
+  "vida": "Comida, granja y casa",
+  "terror": "Terror y sustos"
  },
  "cartas": [
   {
@@ -1439,6 +1464,32 @@
     "fresh-animations"
    ],
    "desc": "Los bichos de siempre se mueven con animaciones nuevas (parpadean, giran la cabeza, caminan mejor) sin cambiar cómo se ven. Es un pack de texturas: viene prendido."
+  },
+  {
+   "id": "terror-ambiente",
+   "nombre": "Terror: el miedo de fondo",
+   "familia": "terror",
+   "sub": "ambiente",
+   "mods": [
+    "server-side-horror",
+    "haunted-sounds",
+    "midnight-nightmares",
+    "spooky-doors"
+   ],
+   "desc": "Sustos y clima de película de miedo sin sangre: ruidos raros que parecen venir de al lado, cosas que pasan mientras dormís y puertas que chirrían como en un juego de terror. Casi no pesan: no cambian cómo se ve ni cómo se juega, sólo cómo se siente."
+  },
+  {
+   "id": "terror-criaturas",
+   "nombre": "Terror: lo que te sigue",
+   "familia": "terror",
+   "sub": "criaturas",
+   "mods": [
+    "the-knocker",
+    "whispering-spirits",
+    "face-of-horror",
+    "the-boiled-one-reimagined"
+   ],
+   "desc": "Cuatro presencias que aparecen de noche o en las cuevas: el Knocker, que te sigue y golpea cuando dormís, espíritus que susurran, una cara que te mira desde la sombra y el Hervido. Dan miedo por lo que sugieren; no hay gore explícito."
   }
  ],
  "combos": [
@@ -1655,7 +1706,9 @@
     "sonido",
     "particulas",
     "shaders",
-    "animaciones"
+    "animaciones",
+    "terror-ambiente",
+    "terror-criaturas"
    ],
    "fuera": {
     "tabernas": "Dungeons and Taverns entero rehace fortalezas, templos de jungla y monumentos, que ya rehace YUNG: dos fortalezas compiten y el ojo de ender puede llevar a la que no es",
@@ -1718,6 +1771,10 @@
    "cocina": "Cocina y granja",
    "casa": "Casa y decoración",
    "diversion": "Para divertirse"
+  },
+  "terror": {
+   "ambiente": "El miedo de fondo",
+   "criaturas": "Lo que te sigue"
   }
  }
 }

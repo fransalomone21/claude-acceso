@@ -2122,7 +2122,7 @@
    "icono": "https://cdn.modrinth.com/data/XaDC71GB/bc3425bcb318176adc7da99b6eec48787eed98d3.png",
    "cliente": "unsupported",
    "servidor": "required",
-   "lado": "server",
+   "lado": "both",
    "categorias": [
     "library",
     "utility",
@@ -3276,7 +3276,7 @@
    "icono": "https://cdn.modrinth.com/data/g8NOG5OR/03f38102401f9d01e835b19ccebe516854b03fc4.png",
    "cliente": "unsupported",
    "servidor": "required",
-   "lado": "server",
+   "lado": "both",
    "categorias": [
     "library",
     "worldgen"
@@ -5624,7 +5624,7 @@
    "icono": "https://cdn.modrinth.com/data/iGEl6Crx/3e39acc5f90937448161367728e9670f51d1e969_96.webp",
    "cliente": "unsupported",
    "servidor": "required",
-   "lado": "server",
+   "lado": "both",
    "categorias": [
     "library",
     "worldgen"
@@ -7824,6 +7824,192 @@
    ],
    "tipo": "mod",
    "descargas": 22304477,
+   "origen": "dependencia"
+  },
+  "server-side-horror": {
+   "id": "RJ4U0qmn",
+   "titulo": "Server-Side Horror",
+   "desc_en": "Fully Configurable Ambient Horror Mod",
+   "icono": "https://cdn.modrinth.com/data/RJ4U0qmn/402548702f5a72e9c026aafce283252f5db62c38_96.webp",
+   "galeria": [
+    "https://i.imgur.com/XOYcsim.png",
+    "https://i.imgur.com/7ZLdvIu.png",
+    "https://media.forgecdn.net/attachments/2109/358/graceperiod-webp.webp"
+   ],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "cursed",
+    "game-mechanics",
+    "social"
+   ],
+   "tipo": "mod",
+   "descargas": 308853,
+   "origen": "extra"
+  },
+  "haunted-sounds": {
+   "id": "oSs3mp4q",
+   "titulo": "Haunted Sounds",
+   "desc_en": "A door creaks. A chest lid shifts. Somewhere close, always matching what's actually around you — nothing caused it.",
+   "icono": "https://cdn.modrinth.com/data/oSs3mp4q/e7bfef41c18d53317ad0ca824eb2c3072ea094a0_96.webp",
+   "galeria": [],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "game-mechanics"
+   ],
+   "tipo": "mod",
+   "descargas": 16571,
+   "origen": "extra"
+  },
+  "midnight-nightmares": {
+   "id": "1sbqFSzs",
+   "titulo": "Midnight Nightmares",
+   "desc_en": "Bring dread to every bed in your horror modpack",
+   "icono": "https://cdn.modrinth.com/data/1sbqFSzs/e7f5f610f98ee0794f2089cf813d0082804259d6.gif",
+   "galeria": [
+    "https://cdn.modrinth.com/data/1sbqFSzs/images/bc1aadb7bfac39009fb56b5eafbc59c5eaf9dfdb_350.webp",
+    "https://cdn.modrinth.com/data/1sbqFSzs/images/cb55564db9a2522ab76eb86a8b472fcee8640911_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "decoration",
+    "social"
+   ],
+   "tipo": "mod",
+   "descargas": 149708,
+   "origen": "extra"
+  },
+  "spooky-doors": {
+   "id": "j5axkwld",
+   "titulo": "Spooky Doors",
+   "desc_en": "Doors, but they're scary like in Horror Games. Now supports all doors!",
+   "icono": "https://cdn.modrinth.com/data/j5axkwld/f33b625d735325c3065ed0070c617e9705c4df6d_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/j5axkwld/images/9666dc707742051efe3b2d7793f63dc07994bfe4_350.webp",
+    "https://mods.twelveiterations.com/img/features-header.png",
+    "https://media.forgecdn.net/attachments/999/690/spookybanner.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "decoration",
+    "game-mechanics"
+   ],
+   "tipo": "mod",
+   "descargas": 230069,
+   "origen": "extra"
+  },
+  "the-knocker": {
+   "id": "hTju2zcV",
+   "titulo": "The Knocker",
+   "desc_en": "This mod adds an unpredictable human like stalker which follows every of your steps and may visit you while sleeping...",
+   "icono": "https://cdn.modrinth.com/data/hTju2zcV/085706f10cfb615e1a22cc4833e80d8fbb6b2a63_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/hTju2zcV/images/fc0128c68f683409c0aae888ca7e0c30401ceccd_350.webp",
+    "https://cdn.modrinth.com/data/cached_images/b4d134c13be5c38e90820569398ca9c692afd3e0.png",
+    "https://cdn.modrinth.com/data/cached_images/4a66f299a52f6bfde5c1942e51233b6a81f4c982_0.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs",
+    "cursed"
+   ],
+   "tipo": "mod",
+   "descargas": 2766355,
+   "origen": "extra"
+  },
+  "whispering-spirits": {
+   "id": "EVn5o9hS",
+   "titulo": "Whispering Spirits",
+   "desc_en": "Adds atmospheric spirits for a horror-theme",
+   "icono": "https://cdn.modrinth.com/data/EVn5o9hS/a67333e989275776c215719bf68d07c18a0279bb_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/EVn5o9hS/images/366b385e91d7018a118785176698541a20d04d7b_350.webp",
+    "https://cdn.modrinth.com/data/EVn5o9hS/images/73c0fa11c500862273bfd5e35e1b6b34eb2c6883_350.webp",
+    "https://cdn.modrinth.com/data/EVn5o9hS/images/9bac6aa79e04281ef59f0cb8058e649a6bb989f0_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 1039024,
+   "origen": "extra"
+  },
+  "face-of-horror": {
+   "id": "LWhRxaou",
+   "titulo": "Face of Horror",
+   "desc_en": "You never know who's watching you from the shadows...",
+   "icono": "https://cdn.modrinth.com/data/LWhRxaou/41f05d0c976f0bb615d1505b5aabfa888b78d25f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/cached_images/c8420f4cc80806f35e4d369585c09403a854387d_0.webp",
+    "https://cdn.modrinth.com/data/cached_images/9325f5859c56ec1c6d646a823fd5fc798a29cf02.png",
+    "https://cdn.modrinth.com/data/cached_images/830899c64fa79e072ab9f31226f70d7ea4fe7800.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs",
+    "cursed",
+    "magic"
+   ],
+   "tipo": "mod",
+   "descargas": 190006,
+   "origen": "extra"
+  },
+  "the-boiled-one-reimagined": {
+   "id": "R66x3b6s",
+   "titulo": "The Boiled One: Reimagined",
+   "desc_en": "Horror mod that add \"The Boiled One\" created by Doctor Nowhere",
+   "icono": "https://cdn.modrinth.com/data/R66x3b6s/5fb5de4b61aaca5524fe0fd8d04929254aa7af8c_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/R66x3b6s/images/e45ea17a9a44f1fa86dee44d386a00785fecacb4_350.webp",
+    "https://cdn.modrinth.com/data/R66x3b6s/images/c8b7dd089fbac2d75cb6138aa98c3e49613290a8_350.webp",
+    "https://cdn.modrinth.com/data/R66x3b6s/images/261f1b28ae56646080ef1781f26664cd2319d25a_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 664823,
+   "origen": "extra"
+  },
+  "deimos": {
+   "id": "WQaxNzFg",
+   "titulo": "Deimos",
+   "desc_en": "Configuration and data generation library",
+   "icono": "https://cdn.modrinth.com/data/WQaxNzFg/f54a7b23ca8b8a846ac0aa1e6e67b6d410dd7ba5_96.webp",
+   "galeria": [
+    "https://i.imgur.com/sFx7o7p.png",
+    "https://media.forgecdn.net/avatars/thumbnails/1821/680/64/64/639150887771985409.png",
+    "https://media.forgecdn.net/avatars/thumbnails/369/955/64/64/637539954760044673.png"
+   ],
+   "cliente": "optional",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "library"
+   ],
+   "tipo": "mod",
+   "descargas": 2024580,
    "origen": "dependencia"
   }
  },
@@ -12008,6 +12194,102 @@
    "sha1": "c06ebac32fb438a1efc705a9d367c425cc86fa18",
    "sha512": "463127834c3c0e6f4a849849640be66e5ba666bd9e00121dbd390dc368b55efc9bfd2155ba58817cc88ce0138687970e3ef2ab84273566890b15b4b4a70c6199",
    "bytes": 151764,
+   "deps": []
+  },
+  "server-side-horror": {
+   "version_id": "wrxSyXa5",
+   "version": "1.21.1-neoforge-5.3",
+   "archivo": "serversidehorror-1.21.1-neoforge-5.3.jar",
+   "url": "https://cdn.modrinth.com/data/RJ4U0qmn/versions/wrxSyXa5/serversidehorror-1.21.1-neoforge-5.3.jar",
+   "sha1": "688d7d448db3d4440058544b147be0592913299a",
+   "sha512": "bb52f99eb24465e16757d1a35f9957b7a376f0a36ba691c29cbaf2a6058e5ab4707327c2a53ac32ea6201009f03cb6b9060bf5b4c376711414d138fab66d490f",
+   "bytes": 398290,
+   "deps": [
+    "deimos"
+   ]
+  },
+  "haunted-sounds": {
+   "version_id": "46tOsdI1",
+   "version": "1.0.1",
+   "archivo": "misplacedambience-1.0.1.jar",
+   "url": "https://cdn.modrinth.com/data/oSs3mp4q/versions/46tOsdI1/misplacedambience-1.0.1.jar",
+   "sha1": "8f4c84f915c299013296607e4360d47c9d5e8e26",
+   "sha512": "d6f0e5a1b2283c1eee02fb80fa3caab9401edd5e7af988ddeab1b13581b7fc5a0f09434a7455201b4cf2d941fac38ea5f5336c0841f6f563825303ae6d9f1884",
+   "bytes": 22523,
+   "deps": []
+  },
+  "midnight-nightmares": {
+   "version_id": "zERXb2w9",
+   "version": "1.1+neoforge.1.21.1",
+   "archivo": "mnightmares-1.1+neoforge.1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/1sbqFSzs/versions/zERXb2w9/mnightmares-1.1%2Bneoforge.1.21.1.jar",
+   "sha1": "207e4b1fa3adc231143daefdfe50c1facbdaef63",
+   "sha512": "e79f83607c928aa9f5095037e876f1d6d55b01a276b9f53197d3c5cb0c0b6a7011447cd6179cdae670c019edff4f3d13d9622a6a841c686273d2ce4bff937de1",
+   "bytes": 118174,
+   "deps": []
+  },
+  "spooky-doors": {
+   "version_id": "5D0R1tMH",
+   "version": "21.1.15+neoforge-1.21.1",
+   "archivo": "spookydoors-neoforge-1.21.1-21.1.15.jar",
+   "url": "https://cdn.modrinth.com/data/j5axkwld/versions/5D0R1tMH/spookydoors-neoforge-1.21.1-21.1.15.jar",
+   "sha1": "b2eafee31ee88f9bebbcc4145838f2c7373d49d4",
+   "sha512": "0c434b52eb6c6d33a5591aed31a3345f01ece97011a0e5d550effbecdd43b87bedab1da08209361cd88cb7e6ac2aa2ee6cd911bc2c4b20160ae78899c76d6554",
+   "bytes": 147375,
+   "deps": [
+    "balm"
+   ]
+  },
+  "the-knocker": {
+   "version_id": "JnhR7dWq",
+   "version": "1.5.2",
+   "archivo": "the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/hTju2zcV/versions/JnhR7dWq/the_knocker-1.5.2-neoforge-1.21.1.jar",
+   "sha1": "96ebf978760c7e6f7f7bf2152f6079925621c3fc",
+   "sha512": "074df56e2158a39e9c5e1ae91f5809e50495ec8864e74b0f15a834b82c0bcf294da4b689f8fa1f5378a92c85ad5d3bead52aa30359c17a12c26b77ad806252bd",
+   "bytes": 993804,
+   "deps": []
+  },
+  "whispering-spirits": {
+   "version_id": "TVANdRak",
+   "version": "1.4.0",
+   "archivo": "WhisperingSpirits-neoforge-1.21.1-v1.4.0.jar",
+   "url": "https://cdn.modrinth.com/data/EVn5o9hS/versions/TVANdRak/WhisperingSpirits-neoforge-1.21.1-v1.4.0.jar",
+   "sha1": "224279a35996ab8eeefbdf2f5f9c34c4ac718c20",
+   "sha512": "93223e731fb4c69e694922dbda633016db72e7c057dfc4a49313649b6e63e0ef909cef1fdb0c1471da4806aae18cf8a939cc695c79cd3b824cb36fba552de15e",
+   "bytes": 1928017,
+   "deps": []
+  },
+  "face-of-horror": {
+   "version_id": "ixaquLbA",
+   "version": "3.3",
+   "archivo": "face_of_horror-3.3-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/LWhRxaou/versions/ixaquLbA/face_of_horror-3.3-neoforge-1.21.1.jar",
+   "sha1": "898e52ada927bea0fc073187b5828f4d6866657f",
+   "sha512": "25aef3dc0e6ebeb81939f8cbef4ae31113508a8d1fa9ed1142073f5b040cbbee70c93299597675a171211ccad6d4dd4960e1c416d7ef5f62cd24c4333753a73e",
+   "bytes": 4525063,
+   "deps": []
+  },
+  "the-boiled-one-reimagined": {
+   "version_id": "jm9FcOEx",
+   "version": "1.0.12",
+   "archivo": "boiled_reimagined-1.0.12-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/R66x3b6s/versions/jm9FcOEx/boiled_reimagined-1.0.12-neoforge-1.21.1.jar",
+   "sha1": "a505d3d6b9d3552b86213c0c225c20d7828ef09f",
+   "sha512": "8e8fc3973a7e21e072b2551c42e8820abf4b3998d7fe951eb01571e82cc04167fac46cbe22cba493ca6e72b9bcaff8003dacf9cfedd6b4012dba99d8eb2ef949",
+   "bytes": 4930343,
+   "deps": [
+    "geckolib"
+   ]
+  },
+  "deimos": {
+   "version_id": "HZWf6D78",
+   "version": "1.21.1-neoforge-2.9",
+   "archivo": "deimos-1.21.1-neoforge-2.9.jar",
+   "url": "https://cdn.modrinth.com/data/WQaxNzFg/versions/HZWf6D78/deimos-1.21.1-neoforge-2.9.jar",
+   "sha1": "f66d1056e4ae841e58a9e2a8c439f4d4aaeed18c",
+   "sha512": "5008054fe21199b7f6e9c65d91b31760e82968f5e2b5b4d12abfaedc75931363177bd7e3726a93c13ac14c432ea66b5c6a315fc9735e8cbc0aafdad3a76094ad",
+   "bytes": 49650,
    "deps": []
   }
  },
