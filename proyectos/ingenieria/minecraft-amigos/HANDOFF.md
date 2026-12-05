@@ -28,7 +28,9 @@ Pendiente de Fran, no frena: C:\Users\frans\Desktop\claude-acceso\proyectos\inge
 RED (medido en este tramo, docs/18 §5): 'MSI' resuelve desde la PC SOLO a la IP de ZeroTier (mDNS/LLMNR/NetBIOS por
 ZeroTier; el DNS del router no lo conoce): no sirve de respaldo de la red de casa. Rediseno: la Casa publica sus IPv4
 de casa en /api/programa y Minecraft.exe (CASAS en Lanzador.cs, hoy {"10.147.20.2","192.168.1.2"}) recuerda la ultima
-en lanzador.ini; orden ZeroTier -> MSI -> ultima IP de casa. Compilar, publicar y medir que la PC la aprenda.
+en casa-red.txt; orden ZeroTier -> MSI -> ultima IP de casa. HECHO y publicado (programa 7F64A23E8C; tienda.py
+publica red_casa). SIN MEDIR: tras el primer doble clic en la PC, casa-red.txt al lado de C:\Games\_scripts\Minecraft.exe
+con 192.168.1.x y el SHA-1 del exe = /api/programa (eso cierra tambien d)); con ZeroTier caido, que entre por esa IP.
 Orden:
  Ahora: red (ZeroTier, despues 'MSI', nunca IP fija; kit paquete/invitado-red.ps1), semaforo, Doctor v1, casos 16 §5.5.
 Cierra V2: python tienda\banco_noche.py verde en las dos maquinas (incluye 'options.txt legible' con el arreglo de a)),

@@ -78,7 +78,20 @@ def programa():
         return {"sha1": None}
     import hashlib
     b = open(PROGRAMA, "rb").read()
-    return {"sha1": hashlib.sha1(b).hexdigest().upper(), "bytes": len(b), "url": "/programa/Minecraft.exe"}
+    return {"sha1": hashlib.sha1(b).hexdigest().upper(), "bytes": len(b), "url": "/programa/Minecraft.exe",
+            "red_casa": ips_casa()}
+
+
+def ips_casa():
+    """Las IPv4 de la note en la red de casa (sin ZeroTier, loopback ni enlace local), las 192.168. primero. El programa
+    las recuerda y las prueba cuando ZeroTier no anda: el nombre MSI sólo se resuelve por ZeroTier (docs/18 §5)."""
+    import socket
+    try:
+        ips = {a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)}
+    except OSError:
+        return []
+    ips = [i for i in ips if not i.startswith(("127.", "169.254.", "10.147.20."))]
+    return sorted(ips, key=lambda i: (not i.startswith("192.168."), i))[:3]
 
 
 def _trabajo(pedido):

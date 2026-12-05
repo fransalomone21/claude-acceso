@@ -34,6 +34,14 @@ python y pythonw (3.11) son sólo del perfil Público. `tienda\firewall-privado.
 `-Sabotaje` da rojo sin Privado y verde con Privado. La sesión no es administradora: **falta que Fran corra
 `-Arreglar`** (pide el permiso de Windows) y que la medición quede verde.
 
+**2026-12-05 — V2, la red: el respaldo de la red de casa rediseñado y publicado.** Medido desde la PC: `MSI` se resuelve
+**sólo a la IP de ZeroTier** (mDNS/LLMNR/NetBIOS por ZeroTier; el DNS del router no lo conoce), así que no respalda la
+red de casa (`docs/18-red-v2.md` §5). Ahora `/api/programa` publica `red_casa` (las IPv4 de casa de la note; hoy una,
+`192.168.1.x`). `Minecraft.exe` busca la Casa por ZeroTier → `MSI` → las IP de `casa-red.txt` (las guarda al
+alcanzar la Casa; nada de IP fija en el código). Compilado y **publicado: `7F64A23E8C…`** (antes `CE7D87AF41…`); las dos
+máquinas lo toman al abrir. **Sin medir:** que la PC aprenda la IP (aparece `casa-red.txt` al lado de su exe, al primer
+doble clic de Male) y que con ZeroTier caído entre por ella.
+
 **2026-12-05 — V2, paso 1: la red se queda en ZeroTier** (`docs/18-red-v2.md`, con fuente por fila). Es la única que
 cumple los tres mandatorios (server sin conexión no expuesto a internet, server dedicado, Kevin sin reinstalar);
 medido en la note: la PC va directo por la red de casa, sin relevo. Cambia alrededor: la red de casa de respaldo por el

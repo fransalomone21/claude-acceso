@@ -27,8 +27,9 @@ class Lanzador : Form
     const string SERVERS = @"C:\Users\frans\MinecraftServer";
     const string REPO = @"C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos";
     const int PUERTO_CASA = 8765;
-    // la note por ZeroTier (fija) y por la red de casa (DHCP: el 2026-11-30 era .7, no .2; queda de respaldo)
-    static readonly string[] CASAS = { "10.147.20.2", "192.168.1.2" };
+    // la note por ZeroTier (fija) y por su nombre; la red de casa es DHCP (el 2026-11-30 era .7, no .2) y MSI sólo se
+    // resuelve por ZeroTier (docs/18 §5): de respaldo van las IP de casa que la Casa publicó la última vez (casa-red.txt)
+    static readonly string[] CASAS = { "10.147.20.2", "MSI" };
     const int WINDOWS_GB = 3;   // lo que se le deja a Windows al calcular la memoria (idea 6 del concepto)
     const string NEOFORGE = "21.1.267";
 
@@ -168,8 +169,28 @@ class Lanzador : Form
             for (int i = 0; i < 30; i++) { Thread.Sleep(500); if (Escucha("127.0.0.1", PUERTO_CASA)) return "127.0.0.1"; }
             return null;
         }
-        foreach (string ip in CASAS) if (Escucha(ip, PUERTO_CASA)) return ip;
+        foreach (string ip in Candidatas()) if (Escucha(ip, PUERTO_CASA)) { Registro("Casa en " + ip); return ip; }
         return null;
+    }
+
+    string RedCasa() { return Path.Combine(Path.GetDirectoryName(exe), "casa-red.txt"); }
+
+    // ZeroTier, el nombre de la note y las IP de la red de casa que publicó la Casa la última vez que la alcancé
+    List<string> Candidatas()
+    {
+        List<string> l = new List<string>(CASAS);
+        try { foreach (string s in File.ReadAllLines(RedCasa())) { string t = s.Trim(); if (t.Length > 0 && !l.Contains(t)) l.Add(t); } } catch { }
+        return l;
+    }
+
+    void GuardarRedCasa(Dictionary<string, object> v)
+    {
+        if (enNote || !v.ContainsKey("red_casa") || v["red_casa"] is string) return;
+        System.Collections.IEnumerable ips = v["red_casa"] as System.Collections.IEnumerable;
+        if (ips == null) return;
+        List<string> l = new List<string>();
+        foreach (object o in ips) if (o != null) l.Add(o.ToString());
+        if (l.Count > 0) try { File.WriteAllLines(RedCasa(), l.ToArray()); } catch { }
     }
 
     string Url(string p) { return "http://" + casa + ":" + PUERTO_CASA + p; }
@@ -179,7 +200,9 @@ class Lanzador : Form
     {
         Dictionary<string, object> v;
         try { v = Json(Get(Url("/api/programa"), 5000)); } catch { return false; }   // Casa vieja sin /api/programa: sigo
-        if (v == null || !v.ContainsKey("sha1") || v["sha1"] == null) return false;
+        if (v == null) return false;
+        GuardarRedCasa(v);
+        if (!v.ContainsKey("sha1") || v["sha1"] == null) return false;
         string quiero = v["sha1"].ToString().ToUpperInvariant();
         if (Sha1(exe) == quiero) return false;
         Msg("Hay una version nueva del programa: actualizando...");
