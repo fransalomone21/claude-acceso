@@ -268,6 +268,29 @@ el perfil Privado a las reglas de entrada de java, python y pythonw. La medició
 una), `-Sabotaje` dio ROJO por el motivo correcto y el control dio VERDE. Quedan la cuenta `malita:3` y el doble clic
 de Male.
 
+**Pedido de Fran para Joaqui: el mundo de terror (2026-12-05, 15:08).** Textual: «joaqui quiere mods de terror, debe
+quedar en la pc listo para que el pueda abir el servidor con la pc usando el exe y eligiendo apretundo, si el server
+vive en la note, que la pc lo abra aunque aca no entre el minecraft, asi el puede jugar cuando yo no estoy. Despues
+hago lo de male.»
+Y a los minutos, también textual: «prioriza agregarle a apretundo algunos mods de terror que no rompan el juego y para
+cuando el limitee se restablezca y allas hecho lo que te pedi, le abras rapido a joaqui en la pc para que pueda jugar
+apretundo con esos mods que elijas vos, no me hagas preguntas y controla la pc si necesitas asi no dependes de que este
+yo.» «Apretundo» es el mundo (combo «Todo», server :25568 en la note), no «apretando».
+- **Orden:**
+  1. Unos mods de terror que no rompan Apretundo. Los elige la sesión: búsqueda a fondo, con tabla y fuente; 1.21.1
+     NeoForge; sustos y ambiente; fluido (la PC a 60 FPS o más). Se publican con las dos pruebas.
+  2. Desde el programa de la PC, Apretundo abre su server en la note si está apagado, aunque nadie juegue en la note.
+  3. Cuando el límite se renueve y esté todo hecho: la sesión deja Apretundo abierto en la PC para Joaqui. Controla
+     la PC por SSH; no depende de Fran. Mientras tanto Joaqui juega al Isaac en la PC (Fran: «vos abrí el minecraft en
+     segundo plano cuando lo hayas hecho»): en la PC, nada de ventanas encima ni pruebas pesadas mientras juega. Las
+     pruebas se corren en la note; en la PC sólo se copian archivos en silencio. Al final, Minecraft se abre en segundo
+     plano, sin robarle el foco al Isaac.
+- **Validación (la cierra):** Joaqui, en la PC, juega Apretundo con los mods de terror sin escribir nada, con la note
+  en casa y prendida, la esté usando Fran o no. Sin la note se juega solo; eso no cambia.
+- **Sin preguntas a Fran** (lo pidió). Un mod de gore explícito no entra.
+- **Encargo:** a la sesión `local_a9f05dab`, que ya conoce el programa y la Casa, antes del banco final de V2.
+  **Tope:** el semanal en 49 % (el de Fran es 50 %). Si no alcanza, sigue el jueves 11 después del reinicio, antes de V3.
+
 **Hilo en pausa (semanal 41 %, 2026-12-05 12:06):** no se abre V3. Su brief está en `HANDOFF.md`, «BRIEF DE V3».
 El despertador está puesto para el 2026-12-11 01:07, después del reinicio semanal | Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
 doble clic de Male |
