@@ -36,6 +36,11 @@ Si se quiere reabrir en segundo plano: `scratchpad\pcfix.py` (sólo el paso 4) o
   Arreglo: la `instance.cfg` quedó como la deja `PrepararInstancia` (sin comando previo, `OverrideCommands=false`;
   respaldo `instance.cfg.bak-joaqui-20261205`). Quien abra Prism directo (banco, scripts) sobre una instancia vieja
   repite esto: **el banco_pc y los `mc-abrir-*` tienen que pasar por la misma preparación que el programa**. Pendiente de registrar en `defectos.py`.
+  **La note tenía el mismo comando previo** en «Tienda 1.21.1» (17:00, medido): quien abriera Prism directo ahí perdía los
+  mods de terror. Quedó arreglada igual (respaldo `instance.cfg.bak-comando-previo-20261205`). Falta: que
+  `crear-instancia.ps1` deje de poner ese comando (hoy lo vuelve a poner en una instancia nueva).
+  **Decisión de Fran (2026-12-05): «olvidate de pruebas de rendimiento»** — V3 (FPS, shaders por máquina, TPS) y las
+  mediciones de FPS quedan afuera; no se retoma sin que él lo pida.
 - **Sin medir**: FPS de la PC con los mods de terror (meta 60+; los dos más pesados pesan <5 MB), y que Joaqui no note nada.
   El banco de la noche lo mide cuando la PC esté libre.
 
