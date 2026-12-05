@@ -92,6 +92,35 @@ valida cuando Kevin traiga su note.
 en 5 minutos o menos, y se mira el efecto. Sin saboteadores, salvo que la pieza misma sea un freno. El banco entero
 corre **una sola vez**, al final. Si un arreglo toca algo que ya andaba, se repite sólo la prueba de esa cosa.
 
+**E0 va primero: un solo programa para la operación que se repite.** Fran, 2026-12-05: «es diseniar un buen programa
+de python o lo que sea y que funcione siempre y se use siempre el mismo, mas si vamos a realizar 400 veces la misma
+operacion».
+
+Lo medido en los 3 mobs: cambiar mods costó tres corridas de pruebas sobre lo mismo (`probar_sin_publicar` de las cartas
+solas, `probar_sin_publicar` del combo y las barreras de `armar.py`). A eso se sumaron el server prendido y apagado a
+mano, la PC puesta al día a mano, monitores y reintentos (el `prender` de la Casa bloquea más de 30 s y el script lo
+daba por caído). Cada paso era un turno de la sesión.
+
+- **`tienda/operar.py publicar <mundo>`**: la única forma de cambiar los mods de un mundo. Hace todo de una vez:
+  1. Respaldo del mundo.
+  2. **Una sola prueba**: las barreras de `armar.py`. Si fallan, recién ahí corre sola la prueba de las cartas
+     nuevas sueltas, para nombrar la culpable, y se detiene con un mensaje claro. Si el pack no cambió contra lo
+     publicado, no prueba nada.
+  3. Aviso por RCON si hay gente adentro y apagar el server.
+  4. Publicar y prender el server, esperando «Done» hasta 5 minutos sin darlo por caído.
+  5. Poner al día la PC en silencio por SSH, con el exe.
+  6. Una línea de resumen y un log.
+  - **Sale 0 o 1. Se corta y se retoma: correrlo dos veces no rompe nada.**
+- **El botón «Publicar» de la página de la tienda llama a la misma función.** Fran y Joaqui cambiando cartas, y la
+  sesión, usan el mismo camino.
+- **`operar.py abrir <mundo> --pc|--note [--cuenta X]`**: abre el juego en segundo plano.
+- **`operar.py estado`**: una pantalla con los servers, quién está adentro, el último respaldo, la versión del exe en
+  cada máquina y si la PC contesta.
+- `probar_sin_publicar.py` queda sólo como herramienta de diagnóstico. No es parte de la rutina.
+- **Hecho cuando**: sumar o sacar una carta en Apretundo es **un** comando (o un botón) que termina solo en 10
+  minutos o menos, con la PC al día. Se cronometra una vez.
+- El respaldo «al publicar» de E2 queda incluido acá. E2 se queda con el diario y el apagado solo.
+
 **Lo que falta, en este orden.** Cada pieza es un commit y un aviso de dos líneas.
 
 | # | Pieza | Qué hace, para Fran | Hecha cuando (una prueba) |
