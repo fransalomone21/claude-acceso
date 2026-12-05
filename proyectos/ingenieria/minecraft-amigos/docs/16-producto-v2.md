@@ -241,7 +241,7 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 |---|---|---|
 | V1 — el banco de la noche | `local_81f5712f…` (mc-v1-banco) | **cerrada** 2026-12-05 (`59117af`, verificada contra el disco) |
 | V2 tramo 1 — la red | `local_b24eb06e…` (minecraft-v2-anda-siempr) | **hecho** 2026-12-05: ZeroTier se queda (`docs/18-red-v2.md`, `10065be`, `042f8b0`; verificado: pusheado y el archivo existe). Cortó al ~50 % de contexto: la puerta se comió ~45 % (DA-160) |
-| V2 tramo 2 — los rojos de V1 | `local_a9f05dab…` (minecraft-v2-tramo-2-arr) | **en curso** desde 2026-12-05 ~09:50; con `-Necesidad diseno` sola |
+| V2 tramo 2 — los rojos de V1 | `local_a9f05dab…` (minecraft-v2-tramo-2-arr) | 2a **hecho**: `sincronizar.ps1` ya no rompe `options.txt`, con su sabotaje en rojo (`be16796`; verificado: pusheado). 2b **en curso** en la misma sesión (48 % de contexto), sin cortar al 50 % |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
 por el aviso de otra sesión; sólo en un turno con palabras de Fran. La primera respuesta fue dejar cada sesión nueva
@@ -260,9 +260,21 @@ frenado a la noche y que te sigas frenando; largá vos solo las sesiones»). La 
      más por turno, pero el hilo no se frena;
    - si la sesión tiene la ventana casi llena, le pide primero que compacte.
 
-**Nunca** se deja una sesión esperando un clic de Fran. Grado: *probable*. No está medido que `clear_session` y
-`SendMessage` anden en un turno automático; la primera prueba real es al cerrar el tramo 2. Si fallan las dos, el
-despertador siguiente lo reintenta, y en el primer turno con palabras de Fran se abre con `start_session`.
+**Nunca** se deja una sesión esperando un clic de Fran.
+
+**Medido al cerrar el tramo 2a (2026-12-05 ~10:45):**
+
+- `SendMessage` en un turno automático **anda**: confirmado, «delivered», y la sesión arrancó.
+- `clear_session` **lo rechaza el modo auto** (motivo: «Undermining Oversight»). No se busca rodearlo: limpiar el contexto
+  de otra sesión pide el sí de Fran.
+
+Así que, sin una regla de permiso que Fran ponga para `clear_session`, el hilo es así:
+
+- **La misma sesión de trabajo sigue** y no corta al 50 %.
+- La compactación automática salta al 93 %.
+- Antes de cada cosa larga, la sesión asegura el repo: commit, push y el retome al día. Así compactar no pierde nada.
+- **Cuando hay un turno con palabras de Fran**, la coordinadora abre una sesión nueva con `start_session` (contexto
+  limpio, más barato) y la vieja queda quieta.
 
 ## 8. Decisiones de Fran (encuesta del 2026-12-05)
 
