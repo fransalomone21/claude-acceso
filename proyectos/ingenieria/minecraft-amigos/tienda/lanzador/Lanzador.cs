@@ -58,7 +58,24 @@ class Lanzador : Form
         if (Array.IndexOf(args, "--semaforo") >= 0) { Environment.Exit(new Lanzador(true).SemaforoATexto()); return; }
         int ad = Array.IndexOf(args, "--al-dia");
         if (ad >= 0 && args.Length > ad + 2) { Environment.Exit(new Lanzador(true).AlDiaATexto(args[ad + 1], args[ad + 2])); return; }
-        Application.EnableVisualStyles(); Application.Run(new Lanzador());
+        // uno solo por maquina (docs/16 §5.5): dos a la vez ponian al dia la misma instancia; el segundo trae al primero
+        bool primero;
+        using (Mutex mx = new Mutex(true, "MinecraftCasa-Lanzador", out primero))
+        {
+            if (!primero && Array.IndexOf(args, "--actualizado") >= 0)
+                try { primero = mx.WaitOne(10000); } catch (AbandonedMutexException) { primero = true; }
+            if (!primero) { TraerAlFrente(); return; }
+            Application.EnableVisualStyles(); Application.Run(new Lanzador());
+        }
+    }
+
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int n);
+    static void TraerAlFrente()
+    {
+        Process yo = Process.GetCurrentProcess();
+        foreach (Process p in Process.GetProcessesByName(yo.ProcessName))
+            if (p.Id != yo.Id && p.MainWindowHandle != IntPtr.Zero) { ShowWindow(p.MainWindowHandle, 9); SetForegroundWindow(p.MainWindowHandle); return; }
     }
 
     Lanzador(bool sinVentana)
@@ -334,7 +351,7 @@ class Lanzador : Form
             // Windows deja renombrar un .exe abierto, no pisarlo; nombre unico por si un .viejo sigue tomado
             File.Move(exe, exe + ".viejo-" + DateTime.Now.Ticks);
             File.Move(nuevo, exe);
-            Process.Start(exe);
+            Process.Start(exe, "--actualizado");   // el nuevo espera a que este suelte el mutex (Main)
             Environment.Exit(0);   // Close() dejaba vivo este proceso (hilos de fondo) y trababa la actualizacion siguiente
             return true;
         }

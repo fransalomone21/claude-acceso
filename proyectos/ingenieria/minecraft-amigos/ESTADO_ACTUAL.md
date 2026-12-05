@@ -1,6 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (V2 en curso: la red decidida; rojo 2 de V1 arreglado)
+**Última actualización:** 2026-12-05 (V2 en curso: casos de 16 §5.5 cerrados salvo ZeroTier caído; falta el Doctor del cliente y lo de Fran)
+
+**2026-12-05 — V2, 16 §5.5: dos programas abiertos, juego abierto, ZeroTier caído.** (c) `Minecraft.exe` toma un Mutex
+con nombre al abrir la ventana: un segundo doble clic trae al frente al primero y sale (al ponerse al día, el nuevo
+espera hasta 10 s a que el viejo suelte). `python tienda/probar_unico.py` 3 de 3: U1 el segundo sale y el primero sigue,
+U2 control (uno solo queda abierto), U3 el Mutex tomado por otro proceso hace salir al programa. Publicado
+**2A19CF437E**. (d) juego abierto al poner al día: verificado **por inspección**: `Jugar()` pregunta y cierra javaw y
+Prism antes de tocar la instancia. (e) ZeroTier caído en la PC: **sin medir** (pide bajar ZeroTier en la PC); el camino
+está hecho (casa-red.txt) y se mide con el primer doble clic de Male.
 
 **2026-12-05 — V2, tramo 2a: el rojo 2 de V1 (`options.txt` roto) arreglado y probado.** `tienda/sincronizar.ps1` arma
 la línea `resourcePacks` con strings planos y aplana una línea que ya quedó rota. `python tienda/probar_opciones.py`
