@@ -14,7 +14,7 @@ cartas:terror-zombis,terror-obsessed,terror-flores`; 2) `python tienda\probar_si
 server (`POST /api/server/apretundo/apagar` a la Casa); 4) `python tienda\armar.py --mundo apretundo --combo todo` (respalda
 el mundo solo); 5) prenderlo (`POST /api/server/apretundo/prender`); 6) la PC: cerrar el juego de Joaqui SOLO si él ya salió,
 `Minecraft.exe --al-dia apretundo "<instancia>\.minecraft"` por SSH (dos pasadas no hacen falta ya) y reabrir con
-`scratchpad\pcabrir.py` (tarea interactiva, minimizado). Verificar `APRETIN1 joined the game`.
+`python tienda\abrir_en_pc.py` (tarea interactiva, minimizado; ya está en el repo). Verificar `APRETIN1 joined the game`.
 
 **FPS medidos con Joaqui jugando (16:32, PresentMon pasivo sobre javaw, 60 s, 6933 cuadros, Apretundo 247 mods + terror):
 mediana 118,4 FPS (8,45 ms), 1 % peor 67,8 FPS (14,75 ms). Predicción escrita antes: >= 60 y >= 30: CUMPLE el piso de la PC
