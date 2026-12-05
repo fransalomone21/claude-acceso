@@ -9,10 +9,13 @@
   `C:\Games\_deshacer\isaac-mods-off-2026-12-05`. Causa probable: partida nueva + mods = run en solo lectura (el
   log dice «ReadOnly to True» al empezar cada run, aunque le gane a Mamá); detalle en `docs/isaac-guardado.md`.
 - **Falta**: después de que Joaqui juegue una run, medir por SSH que el log no diga «ReadOnly to True» y que el
-  chunk 1 de `persistentgamedata1.dat` tenga más de 2 bytes distintos de cero. Cuando le gane a Mamá sin mods,
-  volver a `EnableMods=1`. Si sigue en solo lectura sin mods, la causa es otra (el emulador del repack).
-- La partida de junio (44 logros, `save_backups\20260628.rep+persistentgamedata1.dat`) se podría poner como
-  `persistentgamedata1.dat`: no se hizo, es decisión de Fran de quién es esa partida.
+  chunk 1 de `persistentgamedata1.dat` tenga por lo menos los 44 bytes de junio y suba. Cuando haya andado una
+  run, probar `EnableMods=1` (la de junio ya habría pasado a Mamá) y medir igual. Si sigue en solo lectura sin
+  mods, la causa es otra (el emulador del repack).
+- **Hecho (12:28, Fran: «sí, poné la de junio»)**: Isaac cerrado, slot 1 de antes respaldado (MD5 4/4) en
+  `C:\Games\_deshacer\isaac-junio-2026-12-05`, la partida de junio puesta como `persistentgamedata1.dat` (MD5
+  `0A03029F...` igual al origen) y el juego reabierto en la sesión de Fran (tarea `ps-pc`). Sin medir que el juego
+  la acepte: la carga sale en el log recién al pasar la portada.
 
 ## 2026-12-03 tarde (Fireboy y Watergirl lento → Ruffle)
 

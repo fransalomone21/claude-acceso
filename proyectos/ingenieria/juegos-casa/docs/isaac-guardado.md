@@ -67,3 +67,16 @@ iguales) en `C:\Games\_deshacer\isaac-mods-off-2026-12-05`. Se confirma cuando, 
 log NO diga «ReadOnly to True» al empezar y el chunk 1 de `persistentgamedata1.dat` tenga más de 2 bytes distintos
 de cero. Cuando esa partida le gane a Mamá sin mods, se vuelven a prender (`EnableMods=1`). Se deshace copiando el
 `options.ini` del respaldo. En la notebook los mods estaban apagados al 29/11 (no medido hoy).
+
+## La partida de junio en el slot 1 (2026-12-05, Fran: «sí, poné la de junio»)
+
+- Isaac estaba abierto (desde las 11:32): se cerró a pedido de Fran («cerrá lo que esté abierto y abrí lo nuevo»).
+- Respaldo antes de pisar: `C:\Games\_deshacer\isaac-junio-2026-12-05` (`persistentgamedata1-3.dat` y `options.ini`,
+  MD5 iguales; el slot 1 de antes era `32629CDE...`, 4 676 bytes).
+- `save_backups\20260628.rep+persistentgamedata1.dat` (44 logros, mismo encabezado `ISAACNGSAVE09R`) copiado como
+  `persistentgamedata1.dat`: MD5 `0A03029F267490BC6B869F4C804D3C3F`, igual al de origen.
+- Reabierto en la sesión de Fran por la tarea `ps-pc` (12:28). El log, a la portada: «SteamCloud ... disabled»; los
+  `content/` de los mods se listan pero no corre ningún `main.lua` de mod (`EnableMods=0` vigente). La línea de carga
+  de la partida no sale hasta pasar la portada: **sin medir que el juego la acepte**.
+- Se confirma cuando el slot 1 muestre el progreso de junio y, después de una run, el `.dat` siga con por lo menos
+  44 bytes distintos de cero en el bloque de logros. Se deshace copiando el `persistentgamedata1.dat` del respaldo.
