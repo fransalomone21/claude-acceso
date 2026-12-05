@@ -240,7 +240,7 @@ sesiones vos mismo». Y antes: «ojo con sesiones en paralelo y que se pisen».
 | Sesión | Id | Estado |
 |---|---|---|
 | V1 — el banco de la noche | `local_81f5712f…` (mc-v1-banco) | **cerrada** 2026-12-05 (`59117af`, verificada contra el disco) |
-| V2 — anda siempre | tarjeta `task_b0db95c1` | propuesta: la arranca Fran con un clic |
+| V2 — anda siempre | `local_b24eb06e…` (minecraft-v2-anda-siempr) | **en curso** desde 2026-12-05 09:35, abierta en un turno de Fran (semanal 29 %) |
 
 **Límite medido de la app (2026-12-05):** una sesión no puede **abrir** otra en un turno disparado por un despertador o
 por el aviso de otra sesión; sólo en un turno con palabras de Fran. Por eso cada sesión nueva queda como tarjeta (un clic
