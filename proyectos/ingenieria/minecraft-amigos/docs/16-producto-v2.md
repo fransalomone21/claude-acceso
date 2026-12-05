@@ -263,6 +263,11 @@ A las 12:06 quedó **hecho todo lo que no necesita a Fran**:
 Verificado: pusheado. **V2 no cerró.** Espera lo de Fran (el firewall en Privado, `malita:3` en el Prism de la PC, el
 doble clic de Male) y el banco final.
 
+**El firewall en Privado, hecho (2026-12-05, con el sí de Fran y su UAC):** `firewall-privado.ps1 -Arreglar` sumó
+el perfil Privado a las reglas de entrada de java, python y pythonw. La medición dio VERDE en las tres (2 reglas cada
+una), `-Sabotaje` dio ROJO por el motivo correcto y el control dio VERDE. Quedan la cuenta `malita:3` y el doble clic
+de Male.
+
 **Hilo en pausa (semanal 41 %, 2026-12-05 12:06):** no se abre V3. Su brief está en `HANDOFF.md`, «BRIEF DE V3».
 El despertador está puesto para el 2026-12-11 01:07, después del reinicio semanal | Después, el banco final, que espera lo de Fran: el firewall en Privado, la cuenta `malita:3` en la PC y el
 doble clic de Male |
