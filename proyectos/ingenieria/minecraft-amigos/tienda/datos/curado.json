@@ -329,6 +329,15 @@
    "slug": "the-boiled-one-reimagined"
   },
   {
+   "slug": "rottencreatures"
+  },
+  {
+   "slug": "obsessed"
+  },
+  {
+   "slug": "flower-mimics"
+  },
+  {
    "slug": "lets-do-meadow"
   },
   {
@@ -1490,6 +1499,36 @@
     "the-boiled-one-reimagined"
    ],
    "desc": "Cuatro presencias que aparecen de noche o en las cuevas: el Knocker, que te sigue y golpea cuando dormís, espíritus que susurran, una cara que te mira desde la sombra y el Hervido. Dan miedo por lo que sugieren; no hay gore explícito."
+  },
+  {
+   "id": "terror-zombis",
+   "nombre": "Terror: zombis nuevos (Rotten Creatures)",
+   "familia": "terror",
+   "sub": "bichos",
+   "mods": [
+    "rottencreatures"
+   ],
+   "desc": "Zombis de muchas clases, cada uno con su manera de pelear. Son de los que se enfrentan con espada y escudo o se esquivan corriendo. Sólo suma bichos: no pone bloques ni estructuras, así que se puede sacar sin tocar el mundo."
+  },
+  {
+   "id": "terror-obsessed",
+   "nombre": "Terror: el Obsesionado (The Obsessed)",
+   "familia": "terror",
+   "sub": "bichos",
+   "mods": [
+    "obsessed"
+   ],
+   "desc": "Un bicho que te acecha con una fijación enfermiza y vuelve más agresivo cada vez que te encuentra. Se pelea o se escapa. Sólo suma bichos (usa GeckoLib, que el pack ya trae): se puede sacar sin tocar el mundo."
+  },
+  {
+   "id": "terror-flores",
+   "nombre": "Terror: flores imitadoras (Flower Mimics)",
+   "familia": "terror",
+   "sub": "bichos",
+   "mods": [
+    "flower-mimics"
+   ],
+   "desc": "De noche, caminando, alguna flor puede convertirse en un monstruo con nombre propio y cae un rayo. Si lo matás suelta cosas extra. Es un mod liviano de un solo bicho; sólo se instala en el server y se puede sacar sin tocar el mundo."
   }
  ],
  "combos": [
@@ -1708,7 +1747,10 @@
     "shaders",
     "animaciones",
     "terror-ambiente",
-    "terror-criaturas"
+    "terror-criaturas",
+    "terror-zombis",
+    "terror-obsessed",
+    "terror-flores"
    ],
    "fuera": {
     "tabernas": "Dungeons and Taverns entero rehace fortalezas, templos de jungla y monumentos, que ya rehace YUNG: dos fortalezas compiten y el ojo de ender puede llevar a la que no es",
@@ -1774,7 +1816,8 @@
   },
   "terror": {
    "ambiente": "El miedo de fondo",
-   "criaturas": "Lo que te sigue"
+   "criaturas": "Lo que te sigue",
+   "bichos": "Bichos hostiles: se pelean o se escapa"
   }
  }
 }

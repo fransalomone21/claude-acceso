@@ -8011,6 +8011,94 @@
    "tipo": "mod",
    "descargas": 2024580,
    "origen": "dependencia"
+  },
+  "rottencreatures": {
+   "id": "5Zusp48B",
+   "titulo": "Rotten Creatures",
+   "desc_en": "Rotten Creatures is a mod that aims to add a lot of awesome new zombie mobs to Minecraft!",
+   "icono": "https://cdn.modrinth.com/data/5Zusp48B/4b6971933c7ba3e20720533531e3f0c26b085005_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/5Zusp48B/images/e04a92e4ccfee2906cc2f359b63a7f14e7150c76_350.webp",
+    "https://cdn.modrinth.com/data/5Zusp48B/images/e04a92e4ccfee2906cc2f359b63a7f14e7150c76_350.webp",
+    "https://cdn.modrinth.com/data/5Zusp48B/images/b16934f414d22f33225d15c1c95e4fe77d39eee8_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 4075706,
+   "origen": "extra"
+  },
+  "obsessed": {
+   "id": "e2UrUTKG",
+   "titulo": "The Obsessed - Advanced Psychological Horror, Arachnid Stalker",
+   "desc_en": "It stalks you with deranged fascination, each encounter driving its nightmarish obsession further…",
+   "icono": "https://cdn.modrinth.com/data/e2UrUTKG/75ae75b799cff98398f96674c6fa8cb81b5ccd7b.gif",
+   "galeria": [
+    "https://cdn.modrinth.com/data/e2UrUTKG/images/61ea7cf814148e1347a4ceb0e9d124cdfc9c55b1_350.webp",
+    "https://cdn.modrinth.com/data/cached_images/5c91616e5b07164add10079b6dfaa36ac328e006.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "game-mechanics",
+    "mobs",
+    "adventure",
+    "worldgen"
+   ],
+   "tipo": "mod",
+   "descargas": 1298654,
+   "origen": "extra"
+  },
+  "flower-mimics": {
+   "id": "1r5vvCad",
+   "titulo": "Flower Mimics",
+   "desc_en": "👻 SpookyJam 2023: Be careful around flowers at night.. they might transform into monsters!",
+   "icono": "https://cdn.modrinth.com/data/1r5vvCad/e3f1b4c0dda6b63bd95873ce752dc83029493baf.gif",
+   "galeria": [
+    "https://cdn.serilum.com/projects/flower-mimics/a.png",
+    "https://cdn.serilum.com/projects/flower-mimics/b.png",
+    "https://cdn.serilum.com/projects/flower-mimics/c.webp"
+   ],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "adventure",
+    "magic",
+    "mobs",
+    "cursed",
+    "game-mechanics"
+   ],
+   "tipo": "mod",
+   "descargas": 241762,
+   "origen": "extra"
+  },
+  "platform": {
+   "id": "i6fiqm5y",
+   "titulo": "Platform",
+   "desc_en": "Cross-platform library mod based on Architectury to access both Forge and Fabric APIs",
+   "icono": "https://cdn.modrinth.com/data/i6fiqm5y/845fd627768b2d473416066a024c2c86bb3d9942_96.webp",
+   "galeria": [
+    "https://i.imgur.com/6H8YGoX.png",
+    "https://i.imgur.com/6H8YGoX.png",
+    "https://i.imgur.com/6H8YGoX.png"
+   ],
+   "cliente": "optional",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "library",
+    "utility"
+   ],
+   "tipo": "mod",
+   "descargas": 10525647,
+   "origen": "dependencia"
   }
  },
  "versiones": {
@@ -12290,6 +12378,52 @@
    "sha1": "f66d1056e4ae841e58a9e2a8c439f4d4aaeed18c",
    "sha512": "5008054fe21199b7f6e9c65d91b31760e82968f5e2b5b4d12abfaedc75931363177bd7e3726a93c13ac14c432ea66b5c6a315fc9735e8cbc0aafdad3a76094ad",
    "bytes": 49650,
+   "deps": []
+  },
+  "rottencreatures": {
+   "version_id": "EkvVbxeM",
+   "version": "1.21.1-1.1.2",
+   "archivo": "rottencreatures-neoforge-1.21.1-1.1.2.jar",
+   "url": "https://cdn.modrinth.com/data/5Zusp48B/versions/EkvVbxeM/rottencreatures-neoforge-1.21.1-1.1.2.jar",
+   "sha1": "c44de2c17018ffb8141ee68caaa4a71d979b96b2",
+   "sha512": "67aa0473b06c2e43e5114f7275a0ee83d94ead60fc21d0d06afae68f7c97d03190462a8a0b8ec76e2422a072d51e9c453bc9eb17b02de49b9fe79ec780e946d1",
+   "bytes": 2608616,
+   "deps": [
+    "platform"
+   ]
+  },
+  "obsessed": {
+   "version_id": "rsG7Bv6I",
+   "version": "1.5.2g",
+   "archivo": "the_obsessed-1.5.2g-neoforge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/e2UrUTKG/versions/rsG7Bv6I/the_obsessed-1.5.2g-neoforge-1.21.1.jar",
+   "sha1": "2cdca7171db3842054d8e75b48324aa20967d187",
+   "sha512": "f72176f1cca7b7e3531662d8e444f6c081531c0a2e3e4c01aeeabcce7ece7b271a43247edb86cd94cb244ddea86e55d902a58e8a87c0cf3678a3c9d119ffce73",
+   "bytes": 3518944,
+   "deps": [
+    "geckolib"
+   ]
+  },
+  "flower-mimics": {
+   "version_id": "UtJME0Hl",
+   "version": "1.21.1-2.5-fabric+forge+neo",
+   "archivo": "flowermimics-1.21.1-2.5.jar",
+   "url": "https://cdn.modrinth.com/data/1r5vvCad/versions/UtJME0Hl/flowermimics-1.21.1-2.5.jar",
+   "sha1": "e1ccb0a256d807febaafcd97de7e53e5bfb3ef3f",
+   "sha512": "65ba6d66ea261fac12294c71181f7ebb65e43a5783e085f5573e0a6ac3db84556e3f408869bbe7139e826760345f739862beba3e2c11f0f97dcf60181ee04dd5",
+   "bytes": 90882,
+   "deps": [
+    "collective"
+   ]
+  },
+  "platform": {
+   "version_id": "rh4p4ixM",
+   "version": "1.4.2",
+   "archivo": "Platform-neoforge-1.21.1-1.4.2.jar",
+   "url": "https://cdn.modrinth.com/data/i6fiqm5y/versions/rh4p4ixM/Platform-neoforge-1.21.1-1.4.2.jar",
+   "sha1": "38947983b65b08bffdcbbc347949a7bc5c6426e1",
+   "sha512": "24f9640cc830ffc9b921f89187aaa2ee41aeb9949b36a9ab11b94313c9f4eebb94e5aa7ee3089237f677d3c72aa860bb2bf332c900030c8f7dd5bbcc25ece73a",
+   "bytes": 550771,
    "deps": []
   }
  },

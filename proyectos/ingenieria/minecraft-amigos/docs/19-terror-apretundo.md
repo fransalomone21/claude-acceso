@@ -48,3 +48,24 @@ Apretundo en la PC. Sustos y ambiente, sin gore explícito, 1.21.1 NeoForge, flu
    Los dos mods con más archivo pesan menos de 5 MB cada uno y no traen shaders ni mundo nuevo.
 
 Respaldo del mundo antes de tocar: `MinecraftServer\tienda\respaldos\apretundo\20261205-151823` (la lista y el mundo).
+
+## Segunda tanda: bichos hostiles manejables (pedido de Fran, 2026-12-05)
+
+Textual: «fijate de agregar mas mods de terror que tengan mobs hostiles pero que sean manejables, nada absurdo, asi vamos
+sacando y poniendo con joaqui». Cada mod va en **su propia carta** (familia «Terror y sustos», sub «Bichos hostiles») para
+prenderlo y apagarlo. Fuente: Modrinth (API, 1.21.1 + NeoForge, 16 consultas: slenderman, siren head, scp, weeping
+angel, skinwalker, wendigo, ghost, werewolf, zombie variants, undead mobs, creepy mobs, monster mobs, scary mobs,
+phantom, demon, nightmare creatures) y la página de cada candidato; CurseForge no sumó nada que Modrinth no tenga.
+
+| Mod | Descargas | Peso | Qué agrega | Veredicto |
+|---|---|---|---|---|
+| rottencreatures | 4,08 M | 2,5 MB | zombis de muchas clases (pide Platform) | **entra** (`terror-zombis`): sólo bichos, se sacan sin tocar el mundo |
+| obsessed | 1,30 M | 3,4 MB | un acechador que se vuelve más agresivo con cada encuentro (GeckoLib, que el pack ya trae) | **entra** (`terror-obsessed`): sólo bichos; si molesta, se apaga |
+| flower-mimics | 242 K | 88 KB | de noche una flor se vuelve monstruo con nombre y cae un rayo; sólo en el server | **entra** (`terror-flores`): un solo bicho, liviano |
+| weeping-angels | 1,67 M | 2,9 MB | el ángel que te toca te manda a un lugar al azar de una dimensión al azar, incluidas las de otros mods | **no**: con Aether, Undergarden, Nullscape y el espacio te puede dejar sin aire o varado (absurdo) |
+| the-skinwalker-hunt | 25 K | 0,9 MB | un bicho que copia a otros y caza al jugador | **no**: su página dice que rompe bloques |
+| zoniex | 94 K | 0,9 MB | no muertos con mecánicas propias | **no**: trae jefe y sangre |
+| cave-dweller-reevolved | 62 K | 2 MB | el Cave Dweller | **no**: pide dos dependencias más y se parece al Knocker (ya está) |
+| zombie-variants, luminous-monsters | 374 K / 126 K | — | más variantes de zombi | **no**: con Rotten Creatures y el «Luminous» del pack, zombis de más |
+
+Ninguno de los tres agrega bloques ni estructuras (según sus páginas): se pueden sacar sin romper el mundo.
