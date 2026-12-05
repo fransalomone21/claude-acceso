@@ -1,7 +1,41 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (V2, tramo 2b) · **Fase al cerrar:** 3 (Minecraft Casa), abierta: V2 en curso,
-la red decidida y los rojos a) y b) hechos.
+**Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
+abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
+
+## Retome final de V2 (2026-12-05): lo de Fran, el banco, y despues V3
+
+```
+Paso 0: .\cascada.ps1 minecraft-amigos -Necesidad diseno (SOLA; leer lo que pida). Antes de tocar la PC o un server:
+.\cascada.ps1 -Sistema juegos-pc (prediccion y respaldo).
+Fase 3 (NASA Phase C/D). V2 = anda siempre. Cierra V2: python tienda\banco_noche.py verde en las dos maquinas,
+los sabotajes en rojo, Male entra desde la PC con un doble clic (captura de Fran).
+HECHO Y PROBADO (no rehacer; cada uno con su script en tienda\LEEME.md): rojos a-e de V1 (probar_opciones, probar_nombre
+'malita:3', tarea mc-casa, firewall-privado.ps1 fabricado); la red (docs/18 §5: ZeroTier -> MSI -> la ultima IP de casa
+en casa-red.txt); kit del invitado (paquete\invitado-red.ps1); semaforo (probar_semaforo 6/6); Doctor del server
+(GET /api/doctor) y del cliente (POST /api/doctor + el vigia de 10 min en Minecraft.exe: probar_doctor 6/6,
+probar_vigia 4/4 con mutante en rojo); puesta al dia (probar_aldia 3/3); 200 al azar (probar_azar); contrato
+(probar_contrato 4/4); dos programas abiertos (probar_unico 3/3); juego abierto al poner al dia (por inspeccion: Jugar()
+pregunta y cierra javaw y Prism). SIN MEDIR: ZeroTier caido en la PC (entra por casa-red.txt): pide bajar ZeroTier alla.
+Programa publicado 9596B64536 (la Casa en :8765 por la tarea mc-casa, con el codigo de doctor.py nuevo).
+LO DE FRAN (no frena a la sesion; sin esto el banco no da verde):
+ 1. C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\minecraft-amigos\tienda\firewall-privado.ps1 -Arreglar
+    (decir que si al aviso de Windows). Se mide con: firewall-privado.ps1 sin argumentos -> verde.
+ 2. En el Prism de la PC, la cuenta sin conexion 'malita:3' en lugar de 'Malita :3'.
+ 3. Male: doble clic en Minecraft de la PC y entrar a un mundo; captura. Despues se mide por SSH: el SHA-1 de
+    C:\Games\_scripts\Minecraft.exe = /api/programa, y casa-red.txt al lado con 192.168.1.x.
+EL BANCO FINAL (despues de 1-3): python tienda\banco_noche.py (las dos maquinas a la vez); tiene que dar verde entero,
+incluido 'options.txt legible'. Un rojo -> su causa, se arregla con su prueba, y se vuelve a correr. Con el banco verde
+y la captura de Male, V2 cierra: ESTADO, HANDOFF, PDP (fila de V2), commit y push.
+Motor: Opus, esfuerzo alto, sin fan-out. Tope de Fran: semanal 45 % (hoy 41 %).
+BRIEF DE V3 (NO empezar hasta que V2 cierre; docs/16 §6 y §5.2): 'rendimiento y shaders por maquina'. Fabrica: perfiles
+de calidad desde lo medido (cada maquina el suyo), cada shader curado probado en cada maquina (carga sin error de Iris
+en el log y llega al piso de FPS; lo que no pasa no se ofrece en esa maquina), TPS con dos jugadores. Cierra con: los
+pisos del §5.2 medidos y cumplidos (PC >= 60 FPS y note >= 45 FPS de mediana, decision de Fran 'fluido primero'), o el
+piso corregido con el si de Fran; L1-14 verificado. Arranca midiendo (el banco ya mide FPS: docs/17-banco-v1.md), no
+diseñando: prediccion escrita, medicion, y recien ahi los perfiles.
+Maquinas: la Casa reiniciada una vez en este tramo (por la tarea mc-casa, sin servers prendidos); en la PC nada tocado.
+```
 
 ## Lo último (2026-12-05): V2 tramo 2 — rojos a) y b) cerrados; c), d), e) siguen
 

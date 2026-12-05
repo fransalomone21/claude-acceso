@@ -1,6 +1,13 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (V2 en curso: casos de 16 §5.5 cerrados salvo ZeroTier caído; falta el Doctor del cliente y lo de Fran)
+**Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
+
+**2026-12-05 — V2: el Doctor del cliente.** Si el juego revienta en los primeros 10 minutos, `Minecraft.exe` lo ve
+(crash report nuevo, o una marca de falla en el debug.log de esa partida con el juego cerrado; el debug.log viejo no
+cuenta), le manda el log a la Casa (`POST /api/doctor/<mundo>`, que busca el mod entre los jars del pack de ese mundo) y
+muestra el mod en un cartel. `probar_doctor.py` 6 de 6 (D4-D6 por HTTP; 3 de 6 en rojo contra la Casa vieja),
+`probar_vigia.py` 4 de 4 (con el mutante que lee el debug.log viejo, V2 y V4 en rojo), `probar_contrato.py` 4 de 4.
+Programa publicado **9596B64536**. Con esto, todo V2 que no necesita a Fran está hecho; falta lo suyo y el banco final.
 
 **2026-12-05 — V2, 16 §5.5: dos programas abiertos, juego abierto, ZeroTier caído.** (c) `Minecraft.exe` toma un Mutex
 con nombre al abrir la ventana: un segundo doble clic trae al frente al primero y sale (al ponerse al día, el nuevo

@@ -58,6 +58,8 @@ class Lanzador : Form
         if (Array.IndexOf(args, "--semaforo") >= 0) { Environment.Exit(new Lanzador(true).SemaforoATexto()); return; }
         int ad = Array.IndexOf(args, "--al-dia");
         if (ad >= 0 && args.Length > ad + 2) { Environment.Exit(new Lanzador(true).AlDiaATexto(args[ad + 1], args[ad + 2])); return; }
+        int vg = Array.IndexOf(args, "--vigia");
+        if (vg >= 0 && args.Length > vg + 3) { Environment.Exit(new Lanzador(true).VigiaATexto(args[vg + 1], args[vg + 2], int.Parse(args[vg + 3]))); return; }
         // uno solo por maquina (docs/16 §5.5): dos a la vez ponian al dia la misma instancia; el segundo trae al primero
         bool primero;
         using (Mutex mx = new Mutex(true, "MinecraftCasa-Lanzador", out primero))
@@ -519,7 +521,97 @@ class Lanzador : Form
             Msg("Abriendo " + S(m, "nombre") + " como " + quien + "... (al dia en " + alDia.ToString("0") + " s)");
             string ip = enNote ? "127.0.0.1" : casa;
             Process.Start(Prism(), "--launch \"" + Path.GetFileName(inst) + "\" --server " + ip + ":" + I(m, "puerto", 0) + " --profile \"" + quien + "\"");
+            string mc = Path.Combine(inst, ".minecraft");
+            Thread vigia = new Thread(delegate ()
+            {
+                string dx = null;
+                try { dx = VigilarJuego(id, mc, 600, 5000); } catch (Exception e) { Registro("vigia " + id + ": " + e.Message); }
+                if (dx == null) return;
+                Msg("El juego se cerro con un error: " + dx);
+                UI(delegate { WindowState = FormWindowState.Normal; Activate(); MessageBox.Show(this, "El juego se cerro con un error.\n\n" + dx, "Minecraft"); });
+            });
+            vigia.IsBackground = true; vigia.Start();
         });
+    }
+
+    // El Doctor del cliente (16 §5.5): mira la instancia 'seg' segundos despues de abrir el juego. Si revienta (crash
+    // report nuevo, o una marca de falla en el debug.log de esta partida y el juego cerrado), la Casa nombra el mod
+    // (POST /api/doctor/<mundo>) y se devuelve su resumen; null si no revento. Minecraft rota el debug.log al arrancar:
+    // el viejo (de otra partida) no se lee, se espera a que cambie su primera linea.
+    static readonly string[] MARCAS = { "Caught exception during event", "---- Minecraft Crash Report ----", "Game crashed",
+                                        "/FATAL]", "Mixin apply for mod", "-- Mod loading issue for:" };
+    string VigilarJuego(string id, string mc, int seg, int pausa)
+    {
+        string dbg = Path.Combine(mc, @"logs\debug.log"), crs = Path.Combine(mc, "crash-reports");
+        DateTime desde = DateTime.Now;
+        string cabeza0 = Cabeza(dbg);
+        bool nuevo = cabeza0 == null;
+        long pos = 0; StringBuilder cola = new StringBuilder(); int avisos = 0;
+        Stopwatch reloj = Stopwatch.StartNew();
+        while (reloj.Elapsed.TotalSeconds < seg)
+        {
+            Thread.Sleep(pausa);
+            string crash = null;
+            if (Directory.Exists(crs))
+                foreach (string f in Directory.GetFiles(crs, "*.txt")) if (File.GetLastWriteTime(f) > desde) { crash = f; break; }
+            if (!nuevo) { string c = Cabeza(dbg); if (c != null && c != cabeza0) nuevo = true; }
+            bool marca = false;
+            if (nuevo)
+            {
+                string t = LeerDesde(dbg, ref pos);
+                string borde = cola.Length > 300 ? cola.ToString(cola.Length - 300, 300) : cola.ToString();
+                cola.Append(t); if (cola.Length > 400000) cola.Remove(0, cola.Length - 400000);
+                foreach (string mk in MARCAS) if ((borde + t).Contains(mk)) marca = true;
+            }
+            if (crash == null && !marca) continue;
+            // que termine de escribir el stack; si sigue abierto 20 s despues y no hay crash report, no revento
+            for (int i = 0; i < 4 && crash == null && Process.GetProcessesByName("javaw").Length > 0; i++) Thread.Sleep(5000);
+            bool cerrado = crash != null || Process.GetProcessesByName("javaw").Length == 0;
+            if (nuevo) cola.Append(LeerDesde(dbg, ref pos));
+            string texto = cola.ToString() + (crash != null ? "\n" + LeerCompartido(crash) : "");
+            string dx; int code;
+            try { dx = S(Json(Post(Url("/api/doctor/" + Uri.EscapeDataString(id)), texto, 60000, out code)), "resumen") ?? ("la Casa contesto " + code); }
+            catch (Exception e) { dx = "la Casa no contesto al Doctor: " + e.Message; }
+            Registro("juego " + id + (cerrado ? " revento" : " tuvo un error y sigue abierto") + " | doctor: " + dx);
+            if (cerrado) return dx;
+            if (++avisos >= 3) return null;
+        }
+        return null;
+    }
+
+    static string Cabeza(string f)
+    {
+        try { using (FileStream s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) { byte[] b = new byte[200]; int n = s.Read(b, 0, b.Length); return Encoding.UTF8.GetString(b, 0, n); } }
+        catch { return null; }
+    }
+
+    static string LeerDesde(string f, ref long pos)
+    {
+        try
+        {
+            using (FileStream s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            {
+                if (s.Length < pos) pos = 0;
+                s.Seek(pos, SeekOrigin.Begin);
+                using (StreamReader r = new StreamReader(s, Encoding.UTF8)) { string t = r.ReadToEnd(); pos = s.Length; return t; }
+            }
+        }
+        catch { return ""; }
+    }
+
+    static string LeerCompartido(string f)
+    {
+        long p = 0; return LeerDesde(f, ref p);
+    }
+
+    // --vigia <mundo> <carpeta .minecraft> <segundos>: el vigia sin ventana, para probarlo (probar_vigia.py)
+    int VigiaATexto(string id, string mc, int seg)
+    {
+        if (enNote) { if (Escucha("127.0.0.1", PUERTO_CASA)) casa = "127.0.0.1"; }
+        else foreach (string ip in Candidatas()) if (Escucha(ip, PUERTO_CASA)) { casa = ip; break; }
+        string dx = VigilarJuego(id, mc, seg, 1000);
+        File.WriteAllText(Path.Combine(Path.GetDirectoryName(exe), "vigia.txt"), dx == null ? "NADA" : "REVENTO | " + dx, new UTF8Encoding(false));
+        return 0;
     }
 
     bool EstaPrendido(string id)
