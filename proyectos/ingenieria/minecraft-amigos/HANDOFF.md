@@ -3,6 +3,27 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## El atraso de los servers (2026-12-06 13:45): Apretundo ARREGLADO, Vegeta medido y SIN arreglar
+
+Pedido de Fran: «en apretundo yo estaba como mas de 10 segundos atrasado ... investiga bien la causa». Detalle y
+números en `ESTADO_ACTUAL.md` (bloque 13:45). Para retomar Vegeta:
+- **Con Fran tranquilo** («la proxima, hace tranquilo ahora»): no se abre nada hasta que él diga.
+- **Las pruebas con jugadores van en pacífico** (`difficulty peaceful` antes, la de antes después) y con una cuenta de
+  prueba. El 2026-12-06 murió el caballo de Agus en Vegeta por dejar sus personajes parados durante la prueba.
+  ¿Se puede devolver? `tienda\respaldos\` no tiene Vegeta: buscar otro respaldo y preguntarle a Fran antes de tocar el mundo.
+- **Cómo se midió:** `jcmd <pid del java> JFR.start name=x settings=profile duration=180s filename=...`. El reparto por mod
+  y por fase lo hacen dos scripts que quedaron fuera del repo (`jfr_por_mod.py`, `jfr_metodo.py`, scratchpad de la
+  sesión del 2026-12-06): conviene pasarlos a `herramientas/`.
+- **Vegeta:** 96 % del hilo del server en «otro» (fuera de entidades y chunks). Lo próximo es mirar esas muestras con
+  `jfr_metodo.py`, sin jugadores reales.
+- **Hecho en Vegeta:** distancia de visión del server 32 → 16 (respaldo `server.properties.antes-2026-12-06`).
+  `sihywtcamd` sólo estaba en el server y ya salió. CorgiLib estable ya estaba en todos lados.
+- **Apretundo:** la pregeneración (Chunky, radio 2000) quedó al 17 %. Retoma con `operar.py pregenerar apretundo --radio
+  2000` con nadie adentro. Sirve al explorar lejos, no para el atraso quieto.
+- **Para aliviar más** (sin aplicar): AI Improvements y ServerCore tienen versión para NeoForge 1.21.1. Para
+  diagnosticar: Observable.
+- **Ojo con TaskStop sobre `operar.py pregenerar`:** mata el java sin guardar. Para cortar, apagar el server por la Casa.
+
 ## Kit para la notebook de Agus (2026-12-05 23:10): ARMADO y servido; sin probar en su máquina
 
 Fran: «cuando venga agus ... pueda poner el mismo exe y transferir todo lo de minecraft así juega mi hermano tmb con

@@ -1,6 +1,21 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-06 12:50 (el «atraso» de Apretundo: es el server generando terreno, no la red)
+**Última actualización:** 2026-12-06 13:45 (Apretundo sin trabas; Vegeta medido, sin arreglar)
+
+**2026-12-06 13:45 — El atraso: CAUSA REAL y Apretundo ARREGLADO (L1-14, L1-37). Corrige el bloque de abajo:**
+generar terreno traba (el cuelgue de 60 s es real), pero Fran sufría el atraso **quieto**. Con JFR (`jcmd JFR.start`,
+reparto por mod: script en el HANDOFF), 3 min con fran adentro: entidades 72 % del hilo del server; **Glare de Friends
+and Foes 18 %**, Whispering Spirits 6 %, Wither Reincarnated 5 %, hámsters 3 %; la red del server 10 % (las
+correcciones de posición: el «vuelvo a un punto cada 1-2 s»). Hecho: `operar.py publicar apretundo --sacar hamsters,
+terror-ambiente,terror-criaturas,terror-zombis,terror-obsessed,terror-flores` (236 mods, pruebas en verde, respaldo
+`respaldos\apretundo\20261206-131408`), `enableGlareSpawn: false` en `server\config\friendsandfoes.json` (respaldo
+`.antes-2026-12-06`) y `kill @e[type=friendsandfoes:glare]`: **31 Glares** junto a los jugadores (no desaparecen
+solos). **Medido después, 10 min con APRETIN1 y fran adentro: 0 «Can't keep up», 20 TPS, tick mediano 19,6 ms
+(máx. 96).** Confirmado (intervine y vi el efecto); qué pesó más entre los Glares y el terror, sin separar.
+**Vegeta, medido 13:35-13:40 con deadshot1234 y fran:** 7 trabas, la peor 15,8 s; JFR: 96 % «otro» (no entidades),
+Galosphere 6 %, Wild Wilder 4,6 %, Friends and Foes 3 %. Sin arreglar: falta mirar qué es ese «otro». **Costo:** los
+dos personajes quedaron parados en la aldea de Vegeta y los saqueadores mataron aldeanos y el caballo de Agus. Desde
+ahora las pruebas con jugadores van en pacífico.
 
 **2026-12-06 — El atraso de 10 s de Fran en Apretundo (L1-14, L1-37): causa CONFIRMADA, arreglo en curso.**
 - **No es la red.** 60 pings PC→note: red de casa 3 ms de media (máx. 25), ZeroTier 6 ms (máx. 48), 0 perdidos. La
