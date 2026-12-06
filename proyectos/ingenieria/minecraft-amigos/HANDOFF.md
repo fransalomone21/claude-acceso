@@ -3,6 +3,12 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-06 17:05: enemigos nuevos en Apretundo y Conejito (detalle en `ESTADO_ACTUAL.md`)
+
+Cartas `bosses-rise`, `born-in-chaos` y `mitologia` publicadas en los dos mundos, 0 trabas medidas en cada uno. Falta que
+Fran juegue y diga si cumplen su criterio; si alguna no le gusta: `python tienda/operar.py publicar <mundo> --sacar <carta>`.
+Vegeta no se tocó (es de la sesión «Vegeta: combate, jefes y terror bien hecho»). Todo cerrado salvo la Casa.
+
 ## 2026-12-06 15:20: los tres mundos sin trabas (Vegeta y Conejito, en `ESTADO_ACTUAL.md`)
 
 Lo que queda: la pregeneración de Apretundo (17 %, sólo para explorar lejos) y que Fran juegue y diga. Si vuelve un

@@ -377,6 +377,15 @@
    "slug": "undead-unleashed"
   },
   {
+   "slug": "bossesrise"
+  },
+  {
+   "slug": "borninchaos"
+  },
+  {
+   "slug": "mobs-of-mythology"
+  },
+  {
    "slug": "when-dungeons-arise-seven-seas"
   },
   {
@@ -1414,6 +1423,36 @@
     "undead-unleashed"
    ],
    "desc": "No muertos de fantasía con habilidades propias y un par de jefes en ruinas: un escalón más duro que los de siempre, para cuando ya tienen hierro."
+  },
+  {
+   "id": "bosses-rise",
+   "nombre": "Bosses'Rise",
+   "familia": "jefes",
+   "sub": "jefes",
+   "mods": [
+    "bossesrise"
+   ],
+   "desc": "Cinco jefes al estilo Souls (el dragón infernal, el caballero del inframundo, el yeti, el kraken…), cada uno en su arena: peleas por fases que se ganan leyendo los ataques, y equipo propio de botín. Están quietos en su guarida: se pelea si uno entra."
+  },
+  {
+   "id": "born-in-chaos",
+   "nombre": "Born in Chaos",
+   "familia": "jefes",
+   "sub": "enemigos",
+   "mods": [
+    "borninchaos"
+   ],
+   "desc": "Enemigos de fantasía oscura para la noche y las cuevas, cada uno con su manera de pelear (hay que cambiar de táctica), un jefe, y armas y armaduras nuevas. Dan miedo por cómo pelean, no por sustos."
+  },
+  {
+   "id": "mitologia",
+   "nombre": "Mobs of Mythology",
+   "familia": "jefes",
+   "sub": "enemigos",
+   "mods": [
+    "mobs-of-mythology"
+   ],
+   "desc": "Criaturas de la mitología repartidas por los biomas: unas te atacan, otras sólo si las buscás. Peleas con animaciones cuidadas y botín propio."
   },
   {
    "id": "barcos-islas",

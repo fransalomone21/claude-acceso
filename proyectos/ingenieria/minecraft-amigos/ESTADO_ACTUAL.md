@@ -1,6 +1,19 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-06 15:20 (los tres mundos sin trabas, medido)
+**Última actualización:** 2026-12-06 17:05 (enemigos nuevos en Apretundo y Conejito, sin trabas)
+
+**2026-12-06 17:05 — Enemigos de otros tipos en Apretundo y Conejito (L0-03, L1-14, L1-37).** Pedido de Fran: «agrega
+enemigos de otros tipos pero con el criterio que te pedi» (combate realista, jefes opcionales con botín, poder escapar,
+nada de sustos ni del bicho que mata de un golpe a través de las paredes). Tres cartas nuevas en `tienda/datos/curado.json`
+(familia jefes, cada una se apaga sola): **`bosses-rise`** (Bosses'Rise 2.1.2: cinco jefes Souls en su arena, botín propio;
+se pelea si uno entra), **`born-in-chaos`** (Born in Chaos 1.7.6: enemigos de fantasía oscura con táctica propia, un jefe,
+armas), **`mitologia`** (Mobs of Mythology 3.1.0, trae SmartBrainLib). Descartados: ArPhEx (terror de fobias, beta: el
+riesgo de repetir los sustos), Champions (port no oficial «en pruebas limitadas»), Zombie Awareness (zombis que te rastrean
+a través de todo). `verificar_cartas.py`: 104 cartas VERDE. Publicado por la tienda: **Apretundo 241 mods** (tick de prueba
+mediana 4,4 ms, respaldo `respaldos\apretundo\20261206-161409`) y **Conejito 114 mods** (0,4 ms). **Medido con
+`medir_mundo.py`, fran solo, creativo, 10 min: Conejito 0 trabas, Apretundo 0 trabas.** Confirmado. De paso: la sacada de
+hámsters de Conejito que había lanzado la sesión anterior quedó publicada (17 cartas, 16:08). Al cerrar: servers, clientes y
+Prism cerrados en la note; la PC sin nada de Minecraft abierto (no se abrió nada ahí: Joaqui estudiaba); la Casa prendida.
 
 **2026-12-06 15:20 — Vegeta ARREGLADO, Conejito revisado (L1-14, L1-37).** Vegeta, con JFR leído con
 `herramientas/diagnostico/jfr_inclusivo.py`: 20 % del server en la aparición natural de bichos, 12 % en funciones de
