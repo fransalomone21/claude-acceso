@@ -1,6 +1,23 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 23:15 (kit para la notebook de Agus; mods de Vegeta en pausa)
+**Última actualización:** 2026-12-06 12:50 (el «atraso» de Apretundo: es el server generando terreno, no la red)
+
+**2026-12-06 — El atraso de 10 s de Fran en Apretundo (L1-14, L1-37): causa CONFIRMADA, arreglo en curso.**
+- **No es la red.** 60 pings PC→note: red de casa 3 ms de media (máx. 25), ZeroTier 6 ms (máx. 48), 0 perdidos. La
+  note sirve por Wi-Fi 5 GHz (señal 99 %, 300 Mb/s); la PC por cable de 1 Gb/s.
+- **No es la memoria.** Registro de GC en la prueba: 95 pausas, la mayor 84 ms.
+- **Es generar terreno nuevo.** Anoche (01:29-01:46, Fran y Agus adentro): 19 «Can't keep up», el peor 20 927 ms, uno
+  cada ~20 s mientras caminaban. Hoy, con APRETIN1 llevado a terreno sin generar, el hilo del server esperó más de
+  60 s un solo pedazo y el vigilante lo mató (`crash-2026-12-06_12.30.34-server.txt`): de 16 hilos de generación,
+  uno trabajaba y 15 estaban ociosos. Mientras el server espera, el cliente queda congelado como si fuera la red.
+- **El mundo es chico:** todo lo jugado está a menos de 1000 bloques del inicio (11 regiones, 44 MB).
+- **Arreglo:** `operar.py pregenerar apretundo --radio 2000` (Chunky, 62 500 pedazos a ~33 por segundo, ~30 min).
+- **Vegeta:** distancia de visión del server 32 → 16 (respaldo `server.properties.antes-2026-12-06`): con 32 cada
+  jugador pedía ~4200 pedazos generados y mandados por el Wi-Fi de la note. El mod que lo hacía reventar
+  (`sihywtcamd`, jar para 1.21.3) sólo estaba en el server (ya en `mods_fuera`); los clientes, el kit de Agus y
+  `agregar.txt` no lo tienen. CorgiLib 6.0.0.3 (estable) ya estaba en server, note, PC y kit.
+- **La Casa reescribe `user_jvm_args.txt`** al prender un mundo vivo (`armar.py` `preparar_server`): cualquier ajuste
+  de Java a mano se pierde. No hizo falta tocarlo (la memoria no es la causa).
 
 **2026-12-05 23:10 — Kit de máquina invitada en casa (la notebook de Agus; L0-16, L1-04): armado y servido.**
 `paquete\armar-kit-casa.ps1 -Servir` deja un zip de 581 MB (exe publicado, Java 21 de Prism, Vegeta con 149 de 149
