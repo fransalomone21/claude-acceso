@@ -21,7 +21,13 @@ la note y Faithful 32x, copiados por SSH. Cada uno elige shader y texturas en la
 
 ## Lo que sigue, en orden (Fran, 2026-12-05)
 
-1. **Shaders y packs de texturas en el exe.** Fran: «quiero que el exe tenga lo de los shader y texture packs».
+1. **HECHO y probado en la PC (2026-12-05 22:40): shaders y packs de texturas de Vegeta en el exe.**
+   - `python tienda\mundos.py --estilo vegeta` publica los 14 de la instancia de la note.
+   - El exe, al JUGAR un congelado con lista, baja solo `shaderpacks/` y `resourcepacks/` (`solo_estilo`).
+   - Probado en la PC: sacados Bliss y Faithful, el exe los volvió a bajar y mods/ quedó igual (150 y 150).
+   - Si Fran suma shaders o texturas a Vegeta en la note, se vuelve a correr `--estilo vegeta`.
+
+   Lo que se había pedido: Fran, «quiero que el exe tenga lo de los shader y texture packs».
    - Que el exe ponga en cada máquina los shaders y las texturas de cada mundo, también de los congelados.
    - Hoy `PonerAlDia` corta en `if (S(m, "estado") != "vivo") return null;`.
    - Lo barato: para un congelado, sólo `shaderpacks/` y `resourcepacks/`, nunca `mods/`. La lista la publica la Casa desde la instancia de la note.

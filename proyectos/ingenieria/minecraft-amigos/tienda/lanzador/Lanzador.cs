@@ -665,7 +665,7 @@ class Lanzador : Form
             Stopwatch reloj = Stopwatch.StartNew();
             string inst = Instancia(m);
             string error = PrepararInstancia(m, inst, gb);
-            if (error == null && S(m, "estado") == "vivo") error = PonerAlDia(id, Path.Combine(inst, ".minecraft"));
+            if (error == null && (S(m, "estado") == "vivo" || B(m, "lista"))) error = PonerAlDia(id, Path.Combine(inst, ".minecraft"));
             double alDia = reloj.Elapsed.TotalSeconds;
             if (error != null) { Registro("NO al dia " + id + ": " + error); Msg("No se pudo poner al dia: " + error); return; }
             Registro("al dia " + id + " " + alDia.ToString("0.0") + " s");
@@ -836,6 +836,9 @@ class Lanzador : Form
     string PonerAlDia(string id, string mc)
     {
         Dictionary<string, object> lista = Json(Get(Url("/pack/mundo-" + id + ".json"), 15000));
+        // un congelado (Vegeta, Fran 2026-12-05): solo shaders y texturas; mods/ ni se mira y no se prende nada (cada uno
+        // elige shader y texturas en las Opciones del juego)
+        bool soloEstilo = B(lista, "solo_estilo");
         string mods = Path.Combine(mc, "mods"), fuera = Path.Combine(mc, "mods_fuera_de_pack");
         Dictionary<string, string> carpeta = new Dictionary<string, string>();
         carpeta["mod"] = mods; carpeta["shader"] = Path.Combine(mc, "shaderpacks"); carpeta["resourcepack"] = Path.Combine(mc, "resourcepacks");
@@ -846,11 +849,11 @@ class Lanzador : Form
         {
             Dictionary<string, object> e = (Dictionary<string, object>)o;
             if (S(e, "lado") == "server") continue;
-            if ((S(e, "tipo") ?? "mod") == "mod") quiero[S(e, "archivo")] = e; else extras.Add(e);
+            if ((S(e, "tipo") ?? "mod") == "mod") { if (!soloEstilo) quiero[S(e, "archivo")] = e; } else extras.Add(e);
         }
         Cache cache = new Cache(Path.Combine(mc, "casa-sha1.txt"));
         int movidos = 0;
-        foreach (string f in Directory.GetFiles(mods))
+        if (!soloEstilo) foreach (string f in Directory.GetFiles(mods))
             if (!quiero.ContainsKey(Path.GetFileName(f)))
             {
                 Directory.CreateDirectory(fuera);
@@ -904,7 +907,7 @@ class Lanzador : Form
         }
         foreach (Thread h in hilos) h.Join();
         cache.Guardar();
-        Prender(mc, lista, extras);
+        if (!soloEstilo) Prender(mc, lista, extras);
         Registro("pack " + S(lista, "nombre") + ": " + quiero.Count + " mods, " + extras.Count + " shaders/texturas, " + bajados + " bajados, " + movidos + " apartados");
         return mal.Count > 0 ? "faltan " + mal.Count + ": " + string.Join(" | ", mal.ToArray()) : null;
     }

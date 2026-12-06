@@ -507,10 +507,39 @@ def _forzar(m, pid, log):
             f"({resp}): puede faltar lo de los últimos minutos."}
 
 
+def publicar_estilo(mid, log=print):
+    """Shaders y packs de texturas de un mundo congelado (Fran, 2026-12-05: «quiero que el exe tenga lo de los shader y
+    texture packs»): los de su instancia en la note, publicados para que el exe los ponga en cada maquina al JUGAR.
+    'solo_estilo': el exe no mira mods/ ni prende nada; cada uno elige shader y texturas en el juego. Los archivos se
+    publican por su SHA-1 (nombres con espacios y simbolos no viajan bien en una URL). python mundos.py --estilo vegeta"""
+    import hashlib
+    m = uno(mid)
+    mc = os.path.join(os.environ["APPDATA"], "PrismLauncher", "instances", m["instancia"], ".minecraft")
+    destino = os.path.join(PUBLICADO, f"estilo-{mid}")
+    os.makedirs(destino, exist_ok=True)
+    entradas = []
+    for tipo, sub in (("shader", "shaderpacks"), ("resourcepack", "resourcepacks")):
+        d = os.path.join(mc, sub)
+        for n in (sorted(os.listdir(d)) if os.path.isdir(d) else []):
+            f = os.path.join(d, n)
+            if not (os.path.isfile(f) and n.lower().endswith(".zip")):
+                continue
+            with open(f, "rb") as z:
+                sha = hashlib.sha1(z.read()).hexdigest()
+            if not os.path.exists(os.path.join(destino, sha + ".zip")):
+                shutil.copy2(f, os.path.join(destino, sha + ".zip"))
+            entradas.append({"tipo": tipo, "archivo": n, "sha1": sha, "url": f"estilo-{mid}/{sha}.zip", "lado": "client"})
+    lista = {"nombre": m["nombre"], "publicado": time.strftime("%Y-%m-%d %H:%M:%S"), "solo_estilo": True, "mods": entradas}
+    with open(lista_de(mid), "w", encoding="utf-8") as f:
+        json.dump(lista, f, indent=1)   # ASCII: el exe lee nombres con simbolos sin depender de la codificacion
+    log(f"estilo de {m['nombre']}: {len(entradas)} shaders y texturas publicados en {lista_de(mid)}")
+    return lista
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--migrar", action="store_true")
-    a.add_argument("--prender"); a.add_argument("--apagar"); a.add_argument("--volver")
+    a.add_argument("--prender"); a.add_argument("--apagar"); a.add_argument("--volver"); a.add_argument("--estilo")
     o = a.parse_args()
     try:
         if o.migrar:
@@ -530,6 +559,8 @@ if __name__ == "__main__":
             sys.exit(0 if apagar(o.apagar)["ok"] else 1)
         if o.volver:
             volver(o.volver); sys.exit(0)
+        if o.estilo:
+            publicar_estilo(o.estilo); sys.exit(0)
         for m in estado()["mundos"]:
             print(f"{m['id']:12} {m['estado']:9} :{m['puerto']}  {'PRENDIDO' if m['prendido'] else 'apagado':8} {m['nombre']}")
     except Error as e:
