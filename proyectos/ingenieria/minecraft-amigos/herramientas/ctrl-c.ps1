@@ -2,7 +2,7 @@ param([Parameter(Mandatory = $true)][int]$Proceso)
 # Ctrl+C a la consola de un proceso: el apagado de respaldo de un server de Minecraft cuyo 'stop' no llega (lo prendio
 # otra Casa y su entrada quedo atada a un proceso que ya no existe). La JVM corre el gancho de apagado de Minecraft,
 # que guarda el mundo: medido el 2026-12-05 21:45 en Apretundo (level.dat y regiones escritos al cierre). Lo llama
-# tienda/mundos.py apagar() a los 45 s sin apagarse.
+# tienda/mundos.py apagar() si a los 15 s del stop el puerto sigue abierto.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File ctrl-c.ps1 -Proceso <pid del java>
 Add-Type -Namespace Casa -Name Consola -MemberDefinition @'
 [DllImport("kernel32.dll", SetLastError = true)] public static extern bool FreeConsole();

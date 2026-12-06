@@ -151,7 +151,8 @@ def respaldar(m, log=print, tipo="cambio"):
     """Antes de cambiar los mods (tipo 'cambio'): la lista vigente y una copia del mundo. Con el server prendido la copia
     se hace igual y queda marcada 'en caliente'. El diario (E2) va a 'diario-<fecha>' y no entra a 'volver al de ayer'."""
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    dst = os.path.join(RESPALDOS, m["id"], ("diario-" if tipo == "diario" else "") + stamp)
+    # el diario y el de antes de forzar un apagado trabado no entran a 'volver al de ayer'
+    dst = os.path.join(RESPALDOS, m["id"], {"diario": "diario-", "forzado": "forzado-"}.get(tipo, "") + stamp)
     os.makedirs(dst, exist_ok=True)
     if os.path.exists(lista_de(m["id"])):
         shutil.copy2(lista_de(m["id"]), os.path.join(dst, "lista.json"))
@@ -169,7 +170,7 @@ def respaldar(m, log=print, tipo="cambio"):
 def respaldos(mid):
     """Los de antes de cada cambio de mods (los que usa 'volver al de ayer'), del mas viejo al mas nuevo."""
     d = os.path.join(RESPALDOS, mid)
-    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith("diario-")) if os.path.isdir(d) else []
+    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith(("diario-", "forzado-"))) if os.path.isdir(d) else []
 
 
 def diarios(mid):
@@ -272,7 +273,26 @@ def aviso_memoria(m, libre=None):
 
 
 _procesos = {}   # id -> Popen de los servers que prendio este proceso (se apagan escribiendo stop)
-CTRL_C_S = 45    # sin apagarse a los 45 s del stop: Ctrl+C a su consola (herramientas/ctrl-c.ps1)
+CTRL_C_S = 15    # a los 15 s del stop con el puerto abierto, el stop no llego: Ctrl+C a su consola (herramientas/ctrl-c.ps1)
+HERR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas")
+JDK = r"C:\Program Files\Java\jdk-21\bin"
+AGENTE = os.path.join(RAIZ, "jvm", "agente.jar")   # herramientas/jvm/SaveAgent.java compilado (fuera del repo)
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True) if os.name == "nt" else None
+if _k32:
+    _k32.OpenProcess.restype, _k32.OpenProcess.argtypes = ctypes.c_void_p, [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    _k32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    _k32.CloseHandle.argtypes = [ctypes.c_void_p]
+
+
+def _vivo(pid):
+    """True mientras el proceso exista (se lo mira, no se lo toca)."""
+    h = _k32.OpenProcess(0x00100000 | 0x1000, 0, pid)   # SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return ctypes.get_last_error() == 5              # 5: acceso denegado (existe); 87: ya no existe
+    try:
+        return _k32.WaitForSingleObject(h, 0) == 0x102   # WAIT_TIMEOUT: sigue corriendo
+    finally:
+        _k32.CloseHandle(h)
 
 
 def jugadores(m):
@@ -307,6 +327,19 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
     m = uno(mid)
     if escucha(m["puerto"]):
         return {"ok": True, "motivo": "ya estaba prendido"}
+    # un mundo a la vez (Fran, 2026-12-05): el que este prendido se apaga guardando si esta vacio; con gente adentro no
+    # se saca a nadie: se avisa quien esta y se apaga con su boton
+    for o in leer():
+        if o["id"] == mid or not escucha(o["puerto"]):
+            continue
+        adentro = jugadores(o)
+        if adentro:
+            return {"ok": False, "ocupado": o["id"], "motivo": f"{o['nombre']} está prendido con {', '.join(adentro)} "
+                    f"adentro: que salgan, o apagalo con «Apagar server», y después JUGAR"}
+        log(f"un mundo a la vez: apago {o['nombre']} (vacío) antes de prender {m['nombre']}")
+        r = apagar(o["id"], log)
+        if not r["ok"]:
+            return {"ok": False, "motivo": f"no pude apagar {o['nombre']} antes de prender {m['nombre']}: {r['motivo']}"}
     aviso = aviso_memoria(m, libre)
     if aviso and not forzar:
         log(f"AVISO: {aviso}")
@@ -368,38 +401,110 @@ def consola(mid, texto):
 
 
 def apagar(mid, log=print, tope=120):
-    """stop por la entrada del server (los que prendio la Casa) o escrito en su consola (los prendidos con su .bat)."""
+    """Apaga el server del mundo guardando, y da ok recien cuando el PROCESO termino: el puerto se cierra al empezar el
+    apagado, antes de guardar. 1) stop: por su entrada si lo prendio esta Casa, o escrito en su consola (los prendidos
+    con su .bat). 2) Si a los CTRL_C_S s el puerto sigue abierto, el stop no llego (la entrada quedo atada a una Casa
+    anterior, medido 2026-12-05): Ctrl+C a su consola; el gancho de apagado de Minecraft guarda igual. 3) Si al tope
+    sigue vivo, se trabo guardando (Vegeta, 29/11): _forzar (Fran, 2026-12-05: «fuerza y cierra», avisando)."""
     m = uno(mid)
     if not escucha(m["puerto"]):
         return {"ok": True, "motivo": "ya estaba apagado"}
+    pid = _pid_del_puerto(m["puerto"])
+    if not pid:
+        return {"ok": False, "motivo": f"no encuentro el proceso que escucha en :{m['puerto']}"}
+    nivel = os.path.join(carpeta(m), m["nivel"], "level.dat")
+    t0, ctrl_c = time.time(), False
     p = _procesos.get(mid)
     if p and p.poll() is None:
-        p.stdin.write("stop\n"); p.stdin.flush()
+        try:
+            p.stdin.write("stop\n"); p.stdin.flush()
+        except OSError:
+            pass
     else:
-        pid = _pid_del_puerto(m["puerto"])
-        if not pid:
-            return {"ok": False, "motivo": f"no encuentro el proceso que escucha en :{m['puerto']}"}
-        script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "escribir-en-consola.ps1")
-        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid)],
-                       capture_output=True, text=True, errors="replace")
-    t0, ctrl_c = time.time(), False
+        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERR, "escribir-en-consola.ps1"),
+                        "-Proceso", str(pid)], capture_output=True, text=True, errors="replace")
     while time.time() - t0 < tope:
-        if not escucha(m["puerto"]) and (not p or p.poll() is not None):
-            log(f"{m['nombre']} apagado ({time.time() - t0:.0f} s)")
+        if not _vivo(pid):
             _procesos.pop(mid, None)
-            return {"ok": True, "motivo": ""}
-        if not ctrl_c and time.time() - t0 > CTRL_C_S:
-            # el stop no llego (la entrada quedo atada a una Casa anterior, medido 2026-12-05): Ctrl+C a su consola;
-            # la JVM corre el gancho de apagado de Minecraft, que guarda el mundo (no es matarlo)
-            ctrl_c, pid = True, _pid_del_puerto(m["puerto"])
-            if pid:
-                script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "ctrl-c.ps1")
-                r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid)],
-                                   capture_output=True, text=True, errors="replace",
-                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-                log(f"{m['nombre']} no contesto al stop en {CTRL_C_S} s: {r.stdout.strip() or r.stderr.strip()}")
+            guardado = os.path.exists(nivel) and os.path.getmtime(nivel) >= t0 - 1
+            log(f"{m['nombre']} apagado en {time.time() - t0:.0f} s" + (" (con Ctrl+C)" if ctrl_c else "")
+                + ("" if guardado else f": OJO, no vi {nivel} escrito al cerrar"))
+            return {"ok": True, "motivo": "" if guardado else "se cerró, pero no vi el mundo escrito al cerrar"}
+        if not ctrl_c and time.time() - t0 > CTRL_C_S and escucha(m["puerto"]):
+            ctrl_c = True
+            r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERR, "ctrl-c.ps1"),
+                                "-Proceso", str(pid)], capture_output=True, text=True, errors="replace",
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            log(f"{m['nombre']} no contesto al stop en {CTRL_C_S} s: {r.stdout.strip() or r.stderr.strip()}")
         time.sleep(2)
-    return {"ok": False, "motivo": f"{m['nombre']} no se apago en {tope} s (no se mata: ver herramientas/jvm/LEEME.md)"}
+    return _forzar(m, pid, log)
+
+
+def _agente(log):
+    """El jar de herramientas/jvm/SaveAgent.java, compilado con el JDK 21 la primera vez (y cuando cambia la fuente)."""
+    fuente = os.path.join(HERR, "jvm", "SaveAgent.java")
+    if os.path.exists(AGENTE) and os.path.getmtime(AGENTE) >= os.path.getmtime(fuente):
+        return AGENTE
+    clases = os.path.join(os.path.dirname(AGENTE), "clases")
+    shutil.rmtree(clases, ignore_errors=True)
+    os.makedirs(clases)
+    subprocess.run([os.path.join(JDK, "javac.exe"), "--release", "21", "-d", clases, fuente], check=True, capture_output=True, text=True)
+    man = os.path.join(os.path.dirname(AGENTE), "man.txt")
+    with open(man, "w", encoding="ascii") as f:
+        f.write("Agent-Class: SaveAgent\n")
+    subprocess.run([os.path.join(JDK, "jar.exe"), "cfm", AGENTE, man, "-C", clases, "."], check=True, capture_output=True, text=True)
+    log(f"agente de guardado compilado: {AGENTE}")
+    return AGENTE
+
+
+def _guardar_a_la_fuerza(m, pid, log, tope=45):
+    """Le carga al java trabado el agente que encola un guardado de todos los chunks sin esperar a los que no terminaron
+    (herramientas/jvm/LEEME.md; asi se salvo Vegeta el 29/11). True si el agente dice que guardo."""
+    salida = os.path.join(os.path.dirname(AGENTE), f"guardado-{m['id']}-{time.strftime('%Y%m%d-%H%M%S')}.txt")
+    try:
+        r = subprocess.run([os.path.join(JDK, "java.exe"), os.path.join(HERR, "jvm", "Attach.java"), str(pid), _agente(log),
+                            "auto;" + salida], capture_output=True, text=True, errors="replace", timeout=60)
+        log(f"agente en {m['nombre']}: {r.stdout.strip() or r.stderr.strip()[-300:]}")
+    except Exception as e:
+        log(f"agente de guardado: {e}")
+        return False
+    t0 = time.time()
+    while time.time() - t0 < tope:
+        try:
+            with open(salida, encoding="utf-8", errors="replace") as f:
+                if "guardado en el hilo del server: true" in f.read():
+                    return True
+        except OSError:
+            pass
+        time.sleep(2)
+    return False
+
+
+def _forzar(m, pid, log):
+    """Trabado guardando al apagar: respaldo del mundo como esta en disco, guardado a la fuerza con el agente y se cierra
+    el proceso. Avisa que tuvo que forzar, y si no pudo confirmar el guardado lo dice."""
+    log(f"{m['nombre']} sigue vivo y trabado al apagar: respaldo, guardado a la fuerza y cierre")
+    try:
+        destino = respaldar(m, log, tipo="forzado")
+    except Exception as e:
+        destino = None
+        log(f"respaldo antes de forzar: fallo ({e})")
+    guardo = _guardar_a_la_fuerza(m, pid, log)
+    if guardo:
+        time.sleep(10)   # el guardado sin flush deja la escritura de los chunks al hilo de E/S: tiempo antes de cerrar
+    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, text=True, errors="replace")
+    for _ in range(15):
+        if not _vivo(pid):
+            break
+        time.sleep(1)
+    _procesos.pop(m["id"], None)
+    if _vivo(pid):
+        return {"ok": False, "motivo": f"{m['nombre']} se trabó al apagar y no lo pude cerrar (proceso {pid})"}
+    resp = f"respaldo en {destino}" if destino else "SIN respaldo"
+    if guardo:
+        return {"ok": True, "forzado": True, "motivo": f"Se trabó guardando: lo guardé a la fuerza y lo cerré ({resp})."}
+    return {"ok": False, "forzado": True, "motivo": f"Se trabó guardando y NO pude confirmar el guardado; lo cerré igual "
+            f"({resp}): puede faltar lo de los últimos minutos."}
 
 
 if __name__ == "__main__":

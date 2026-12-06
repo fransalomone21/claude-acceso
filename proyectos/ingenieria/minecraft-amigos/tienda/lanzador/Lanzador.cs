@@ -1026,7 +1026,9 @@ class Lanzador : Form
             Msg(mientras);
             int code; string cuerpo = Post(Url(ruta), "{}", 330000, out code);
             Dictionary<string, object> r = Json(cuerpo);
-            Msg(code == 200 && B(r, "ok") ? listo : "No: " + (S(r, "motivo") ?? cuerpo));
+            string motivo = S(r, "motivo");
+            // ok con motivo: lo que paso distinto (ya estaba apagado, se trabo y se forzo el guardado) se dice tal cual
+            Msg(code == 200 && B(r, "ok") ? (string.IsNullOrEmpty(motivo) ? listo : motivo) : "No: " + (motivo ?? cuerpo));
         });
     }
 

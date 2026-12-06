@@ -12,7 +12,7 @@ Set-Content man.txt "Agent-Class: SaveAgent" -Encoding ascii
 
 | Agente | Para qué | Argumento |
 |---|---|---|
-| `SaveAgent` | **Server colgado al apagar** («Saving worlds» y no sigue): guarda los chunks sin matarlo. Primero `list;<salida.txt>` (muestra los métodos `(ZZZ)Z`), después `method_3723;<salida.txt>` (= saveAllChunks en 1.21.4 Fabric). Efecto: «Saving chunks for level» en el log de cada dimensión. Recién ahí se cierra el proceso | `modo;archivo` |
+| `SaveAgent` | **Server colgado al apagar** («Saving worlds» y no sigue): guarda los chunks sin matarlo. Primero `list;<salida.txt>` (muestra los métodos `(ZZZ)Z`), después `method_3723;<salida.txt>` (= saveAllChunks en 1.21.4 Fabric). Efecto: «Saving chunks for level» en el log de cada dimensión. Recién ahí se cierra el proceso. **Desde el 2026-12-05 lo hace solo `tienda/mundos.py` al apretar «Apagar server»** (`auto`: Fabric o NeoForge; respaldo antes, cierre después; el jar se compila en `MinecraftServer\tienda\jvm\`) | `modo;archivo` (`modo` = `list`, `auto` o el nombre del método) |
 | `Mirar` | Cliente NeoForge: qué overlay y qué pantalla tiene activos | archivo de salida |
 | `Banderas` | Cliente NeoForge: `gameLoadFinished`, `noRender`, fps, dos veces | archivo de salida |
 | `Foto` | Cliente NeoForge: captura del propio juego (lo que dibuja, no lo que muestra la ventana) | archivo de salida |
