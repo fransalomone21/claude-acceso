@@ -17,6 +17,11 @@
   Opciones: (a) RunAsDate de NirSoft (no está en winget: bajarlo pide el sí de Fran); (b) que Fran cambie la
   fecha de Windows mientras juega; (c) servir un `dailyBonus.di` con fechas de 2026 (sin medir si Flashpoint
   prefiere htdocs al zip). Pantalla completa: Ctrl+F en el Flash Player.
+- **Hecho (Fran: «bajá lo que sea sin preguntar»)**: RunAsDate x64 y x86 (firma de Nir Sofer válida) en
+  `C:\Games\_herramientas\RunAsDate`; `scripts/finn-and-bones.ps1 -Evento hielo|fuego` respalda el guardado con
+  MD5, abre el juego por CLIFp y le engancha RunAsDate x86 al Flash Player (32 bits) con 25/11 o 29/11/2013.
+  **Medido**: con hielo, el mapa muestra la legendaria de hielo abierta y el nivel 12 intacto (captura 19:07).
+  Fuego sin medir (mismo camino). Dos accesos nuevos en «Arena y gladiadores» (lanzadores del catálogo).
 - **Secuelas o fan-made**: ninguna encontrada (wiki de Adventure Time, wiki de fans, una búsqueda web).
 - **PC**: seguía en uso (Flashpoint abierto allá); `friv-pc.ps1` pendiente.
 
