@@ -11,6 +11,13 @@ pregenerar|semilla|amp`, `simulation-distance` 6, apagar con Ctrl+C de respaldo,
 tocado**: Fran y Agus jugaban Vegeta (:25566); la Casa que corre es la vieja. Lo que sigue son las pruebas 1-6 de
 `docs/22-camino-b.md` §«Las pruebas», recién cuando Fran diga que Vegeta quedó libre. El exe no cambia hasta la prueba 2.
 
+**Retome (sesión nueva, Opus, esfuerzo medio, sin hijas):** `.\cascada.ps1 minecraft-amigos -Necesidad ninguna` y leer
+lo que pida; además sólo `docs/22-camino-b.md` (no releer la historia ni el plan v2). Preguntarle a Fran si Vegeta
+quedó libre; con su sí: reiniciar la Casa (toma el `operar.py` y el `tienda.py` nuevos), `python tienda\operar.py amp
+conejito`, `python tienda\operar.py semilla`, prender conejito por la Casa y mirar en su log que AutoModpack publica ~98
+archivos (prueba 1). Después la prueba 2 la hace Fran (importar `Casa.mrpack` en Prism y entrar). Ojo: la Casa vieja
+prendida hoy no tiene el Ctrl+C de respaldo; si un server no apaga, `herramientas\ctrl-c.ps1 -Proceso <pid del java>`.
+
 ## Lluvia de ideas del 2026-12-05 noche (ya respondida: camino b)
 
 Fran pidió terminar barato y sin tanta verificación. Replanteo: `docs/21-lluvia-de-ideas-2026-12-05.md`. **Espera la
