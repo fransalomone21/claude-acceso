@@ -16,6 +16,9 @@ scp -q -i $k C:\Flashpoint\CLIFp.exe C:\Flashpoint\CLIFp-C.exe "${Destino}:C:/Fl
 if ($LASTEXITCODE -ne 0) { "no se pudo copiar CLIFp a la PC"; exit 1 }
 & $enpc -Comando 'New-Item -ItemType Directory -Force C:\Games\_indice\iconos | Out-Null' | Out-Null
 scp -q -i $k (Get-ChildItem C:\Games\_indice\iconos -Filter 'fp-*.ico' | % FullName) "${Destino}:C:/Games/_indice/iconos/"
+# 1b. las herramientas de los lanzadores del catalogo (RunAsDate y finn-and-bones.ps1)
+& $enpc -Comando 'New-Item -ItemType Directory -Force C:\Games\_herramientas | Out-Null' | Out-Null
+scp -q -r -i $k C:\Games\_herramientas\RunAsDate (Join-Path $aqui finn-and-bones.ps1) "${Destino}:C:/Games/_herramientas/"
 # 2. los juegos, la lista del launcher y la medicion, en la PC
 scp -q -i $k (Join-Path $aqui era-flash.py) (Join-Path $aqui era-flash.json) "${Destino}:C:/Games/_scripts/"
 & $enpc -Comando "& '$py' -I C:\Games\_scripts\era-flash.py bajar C:\Games\_scripts\era-flash.json 2>&1 | Select-String -NotMatch 'ya estaba'; & '$py' -I C:\Games\_scripts\era-flash.py playlist C:\Games\_scripts\era-flash.json; & '$py' -I C:\Games\_scripts\era-flash.py medir C:\Games\_scripts\era-flash.json 2>&1 | Select-String '^NO|en disco'"
