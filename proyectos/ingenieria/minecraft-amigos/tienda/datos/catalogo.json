@@ -8099,6 +8099,96 @@
    "tipo": "mod",
    "descargas": 10525647,
    "origen": "dependencia"
+  },
+  "bossesrise": {
+   "id": "q2bV1Tm1",
+   "titulo": "Bosses'Rise",
+   "desc_en": "🐉 Bring Souls-like Bosses into your world",
+   "icono": "https://cdn.modrinth.com/data/q2bV1Tm1/41d0f94487ef4a65de01026a13cc0932a7daf56f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/q2bV1Tm1/images/840954c088e9cd516339daf976afec3de8d69cf3_350.webp",
+    "https://cdn.modrinth.com/data/q2bV1Tm1/images/b8a55442c5008a2079d033cd81aa10198f286a01_350.webp",
+    "https://cdn.modrinth.com/data/q2bV1Tm1/images/a19d014bb9b41dda473188669c422d869df01deb_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "mobs",
+    "worldgen",
+    "adventure",
+    "equipment"
+   ],
+   "tipo": "mod",
+   "descargas": 2745640,
+   "origen": "extra"
+  },
+  "borninchaos": {
+   "id": "1kcHy4de",
+   "titulo": "Born in Chaos",
+   "desc_en": "Adds a lot of aggressive mobs, with their unique properties that can diversify and complicate your survival. Also adds new structures, equipment, blocks and achievements.",
+   "icono": "https://cdn.modrinth.com/data/1kcHy4de/2681453b4ba4b411834b0941149dd6abbe8cb3ea_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/1kcHy4de/images/a546b7095d7a981b29d4deca841df7aaf22bcf45_350.webp",
+    "https://cdn.modrinth.com/data/1kcHy4de/images/93e7d66ad0881aa067516a8e60c805ac01c14b79_350.webp",
+    "https://cdn.modrinth.com/data/1kcHy4de/images/584bca53db3982c7e11600e5d89a7daf95aa44a7_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "equipment",
+    "mobs",
+    "worldgen",
+    "adventure",
+    "decoration",
+    "food",
+    "magic"
+   ],
+   "tipo": "mod",
+   "descargas": 1996758,
+   "origen": "extra"
+  },
+  "mobs-of-mythology": {
+   "id": "avrKhvsK",
+   "titulo": "Mobs of Mythology",
+   "desc_en": "Discover a World of Mythological Creatures in Minecraft!",
+   "icono": "https://cdn.modrinth.com/data/avrKhvsK/f357b52d26272fba2ec3211a66a98c6063e1de8f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/avrKhvsK/images/442f4ced7276c63d30e0b2e7062db436e2386ad4.png",
+    "https://cdn.modrinth.com/data/avrKhvsK/images/2dc656bc098db6b8812ff78e08f64af6ee589a83.png",
+    "https://cdn.modrinth.com/data/avrKhvsK/images/300b82b8c64fa1d6ca2df7879f75940b4b36c052.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "mobs",
+    "worldgen",
+    "equipment"
+   ],
+   "tipo": "mod",
+   "descargas": 3203067,
+   "origen": "extra"
+  },
+  "smartbrainlib": {
+   "id": "PuyPazRT",
+   "titulo": "SmartBrainLib",
+   "desc_en": "A brain library for Minecraft, making the brain system easier to use and manage",
+   "icono": "https://cdn.modrinth.com/data/PuyPazRT/a03ec1aee313af28b1b782668870c8ee058e9faf_96.webp",
+   "galeria": [],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "library",
+    "mobs",
+    "utility"
+   ],
+   "tipo": "mod",
+   "descargas": 7187154,
+   "origen": "dependencia"
   }
  },
  "versiones": {
@@ -12424,6 +12514,54 @@
    "sha1": "38947983b65b08bffdcbbc347949a7bc5c6426e1",
    "sha512": "24f9640cc830ffc9b921f89187aaa2ee41aeb9949b36a9ab11b94313c9f4eebb94e5aa7ee3089237f677d3c72aa860bb2bf332c900030c8f7dd5bbcc25ece73a",
    "bytes": 550771,
+   "deps": []
+  },
+  "bossesrise": {
+   "version_id": "lE9PF6Wp",
+   "version": "2.1.2",
+   "archivo": "block_factorys_bosses-2.1.2-neo-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/q2bV1Tm1/versions/lE9PF6Wp/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
+   "sha1": "249a5f2ba43fd341d4a2831691c154d92aa5a12d",
+   "sha512": "9a2b58bd7c15c15f089d87bdd1ac5b8cccaeab6a28518b9a10336e811334aba7e42c9cae7733a5fd7125ebce28554b0dea530cb7f86ecb85617203d948590344",
+   "bytes": 23943105,
+   "deps": [
+    "geckolib"
+   ]
+  },
+  "borninchaos": {
+   "version_id": "ttcWWp3r",
+   "version": "1.7.6",
+   "archivo": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
+   "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
+   "sha1": "73704f38ac368c03716f9cc8f537470d3b352fa2",
+   "sha512": "69310fffb1d60f27c75ece2bf2f6feb06f9b364cd772917544fad06cacf24b195f838c6fc3807ca8d5ae84675fb08db59179ced4d18de71b9b7d8ddabe4b0fe7",
+   "bytes": 11842184,
+   "deps": [
+    "geckolib"
+   ]
+  },
+  "mobs-of-mythology": {
+   "version_id": "vmrhjtJx",
+   "version": "3.1.0",
+   "archivo": "mobs_of_mythology-neoforge-1.21.1-3.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/avrKhvsK/versions/vmrhjtJx/mobs_of_mythology-neoforge-1.21.1-3.1.0.jar",
+   "sha1": "ed3c4029bd81b2be7449ee995ef06d9d425cab43",
+   "sha512": "537cd37e897db58b04f7ed12ce6b52340d7c777d09cfbe55b9efb900139e2e2dc94532dec6f67b59daebcc62ad747dfc4cb55a7fc1f139852402ca68ee6cc58b",
+   "bytes": 1104772,
+   "deps": [
+    "smartbrainlib",
+    "architectury-api",
+    "azurelib"
+   ]
+  },
+  "smartbrainlib": {
+   "version_id": "O5EpeqI3",
+   "version": "1.16.11",
+   "archivo": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+   "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/O5EpeqI3/SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+   "sha1": "0310135a01eeceefbc7f1ab017498a65f3ad6836",
+   "sha512": "bfc76f6fd8c388d01b80601ad1b826f6b3f5ec5ea915e5725af129561e6bc4a10890975e6f6d2a0348d842c13042dcf1a9d0a1574fba76bce60119bee76e2dc2",
+   "bytes": 391053,
    "deps": []
   }
  },
