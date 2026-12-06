@@ -3,6 +3,23 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-06 noche (Finn and Bones: guardado, versión y eventos)
+
+- **Guardado**: `%APPDATA%\Macromedia\Flash Player\#SharedObjects\CZ6TWAEK\i.cartoonnetwork.com\games\adventuretime\finn-and-bones\main.swf\cbjs.sol`
+  (711 bytes, nivel 12, mapa 1 completo) respaldado con MD5 igual (`ad4d826e...`) en
+  `C:\Games\_partidas\Finn and Bones\2026-12-06 nivel 12`. Fran: **no avanzarle el progreso ni perderlo**.
+- **La mejor versión es la que tiene** (Flashpoint, Flash 2013): según la wiki de fans
+  (finn-bones.fandom.com, «Game Versions») es la única con mazmorras diarias y legendarias; la HTML5 de 2018
+  perdió calidad y se cuelga al terminar las mazmorras 8 y 16 (README de daniemun/FinnAndBones-Archive).
+- **Lo trabado no son mapas**: los dos «Available on 11/25/2013» y «11/29/2013» son las **mazmorras
+  legendarias** de hielo (25-27/11/2013) y fuego (29/11-1/12/2013), de `dailyBonus.di` (SpecialEvents). El mapa 2
+  se abre con la flecha azul. Se juegan con la fecha en esos días (la wiki lo confirma; sin medir acá).
+  Opciones: (a) RunAsDate de NirSoft (no está en winget: bajarlo pide el sí de Fran); (b) que Fran cambie la
+  fecha de Windows mientras juega; (c) servir un `dailyBonus.di` con fechas de 2026 (sin medir si Flashpoint
+  prefiere htdocs al zip). Pantalla completa: Ctrl+F en el Flash Player.
+- **Secuelas o fan-made**: ninguna encontrada (wiki de Adventure Time, wiki de fans, una búsqueda web).
+- **PC**: seguía en uso (Flashpoint abierto allá); `friv-pc.ps1` pendiente.
+
 ## 2026-12-06 tarde (parecidos a Zombie Trailer Park, «Panic Attack» y Zombie Dolls: pedido de Fran)
 
 - **Hecho**: 11 juegos Flash sumados al grupo `defensa` de `scripts/era-flash.json` y bajados en la **notebook**
