@@ -1,7 +1,44 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 22:20 (coordinadora: abrir, cerrar y apagar, probados) · **Fase al cerrar:** 3 (Minecraft
-Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
+**Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
+(Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
+
+## Kit para la notebook de Agus (2026-12-05 23:10): ARMADO y servido; sin probar en su máquina
+
+Fran: «cuando venga agus ... pueda poner el mismo exe y transferir todo lo de minecraft así juega mi hermano tmb con
+nosotros ya sea en vegeta o apretundo» y «habrá que darle una red de zero, transferirle todos los archivos y yo crear
+los usuarios allí». Agus juega en su notebook y Joaqui en la PC.
+- `paquete\armar-kit-casa.ps1 [-Servir]` (en la note) arma `MinecraftServer\kit-casa\Minecraft-casa\` y su zip (581 MB):
+  el Minecraft.exe publicado (`39F8637BFF`), `casa-red.txt` (de `red_casa`), el Java 21 de Prism, la instancia de
+  Vegeta sin mundos de un jugador, mapas, capturas, logs ni caches (149 de 149 mods), `invitado-red.ps1` y
+  `red-zerotier.txt` (R-02: ignorado por git; sale de `C:\ProgramData\ZeroTier\One\networks.d`). Con `-Servir`, python
+  lo sirve en `http://192.168.1.2:8790/Minecraft-casa.zip` hasta que se reinicie la note (se apaga matando el python
+  que escucha en 8790). Si cambian los mods de Vegeta, se rearma el kit: el exe no pone mods a un congelado.
+- En la notebook de Agus: bajar el zip, descomprimir, doble clic en `INSTALAR.bat` (`instalar-casa.ps1`): Prism por
+  winget si falta, el Java, Vegeta (la que hubiera queda `.antes-<fecha>`) con el JavaPath de esa máquina, Prism con
+  Java automático (Apretundo lo crea el exe al JUGAR, sin Java propio), el exe en `%LOCALAPPDATA%\MinecraftCasa` con el
+  acceso «Minecraft Casa», y al final ZeroTier (pide administrador; Fran autoriza el dispositivo en my.zerotier.com).
+- Lo de Fran: las cuentas sin conexión en esa Prism (R-01). En Vegeta, Agus es deadshot1234; Joaqui, en la PC, con
+  otra cuenta.
+- Probado: el instalador sobre una carpeta de juguete, dos corridas (la segunda aparta la instancia vieja): 149 mods,
+  JavaPath local, Java, casa-red, el exe y el acceso. La bajada contesta en la note por la IP de casa (HEAD 200, 581 MB)
+  y python 3.11 tiene regla de entrada en Público; **desde otra máquina, sin medir**: la PC no contestó por SSH
+  (apagada, probable). Falta ver a Agus adentro en la lista de jugadores.
+
+## Pedido de mods de Vegeta: EN PAUSA (Fran, 2026-12-05 23:00: «no da el límite»)
+
+Textual: «fijate si podes encontrar mods de apretundo para aplicarlo a vegeta, y saca esos mods de terror que agregaste
+porque son horribles, sustos que no dan miedo y un bicho que te instamata ... como 3 veces a través de paredes»; «me
+interesan combates realistas, que yo sepa que hay un bicho super fuerte que de matarlo obtendré algo razonable y que
+pueda elegir yo entrar en combate o que tenga la posibilidad de escapar si me encuentra»; «saco eso de hamsters de
+apretundo y de conejito tmb»; «si hay alguno de slenderman o algún bicho que de miedo pero que esté bien hecho el mod
+que no sea infantil en concepto, aplicalo en vegeta y apretundo»; «prioriza dejar vegeta con lo que quiero».
+
+Nada hecho. El plan: candidatos de combate, jefes opcionales con botín, criaturas que se pueden esquivar y terror adulto
+(de Apretundo y de Modrinth para Fabric 1.21.4) → `pack/agregar.txt` + `armar_pack.py`; CorgiLib estable en el mismo
+cambio (sí de Fran, respaldo antes); preguntar si juegan, apagar por la Casa, respaldar, server y clientes (note, PC y
+rearmar el kit de Agus), prender y ver «Done». Después, sacar los hámsters y el terror del 2026-12-05 de Apretundo y
+Conejito por la tienda. Toca R-05 (Vegeta congelado): va como v0.5 de `docs/10-requisitos.md`, con el pedido de Fran.
 
 ## Abrir, cerrar y apagar: PROBADO en vivo (2026-12-05 22:12, `97842da`)
 

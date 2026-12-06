@@ -1,6 +1,13 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 22:20 (abrir, cerrar y apagar, probados en vivo)
+**Última actualización:** 2026-12-05 23:15 (kit para la notebook de Agus; mods de Vegeta en pausa)
+
+**2026-12-05 23:10 — Kit de máquina invitada en casa (la notebook de Agus; L0-16, L1-04): armado y servido.**
+`paquete\armar-kit-casa.ps1 -Servir` deja un zip de 581 MB (exe publicado, Java 21 de Prism, Vegeta con 149 de 149
+mods, ZeroTier) en `http://192.168.1.2:8790/Minecraft-casa.zip`; en la invitada, `INSTALAR.bat`. El instalador se probó
+sobre una carpeta de juguete; en la máquina de Agus y desde otra máquina, sin medir. El pedido de mods de Vegeta
+(combate, jefes, terror bien hecho; sacar hámsters y el terror de Apretundo y Conejito) quedó en pausa por el límite de
+Fran: textual y plan en `HANDOFF.md`.
 
 **2026-12-05 22:12 — Abrir, cerrar y apagar: PROBADO en vivo (`97842da`).**
 - Un mundo a la vez.
