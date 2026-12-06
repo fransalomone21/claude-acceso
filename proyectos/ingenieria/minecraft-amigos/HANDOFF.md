@@ -3,7 +3,13 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
-## MANDA SOBRE TODO — camino b, en frío (2026-12-05 22:30)
+## Orden de Fran (2026-12-05 22:45): primero abrir/cerrar/apagar (hecho por la otra sesión, `97842da`), después el lag de Apretundo, AL FINAL lo de otra casa
+
+El lag: `python tienda\operar.py pregenerar apretundo --radio 2000` en segundo plano, con Vegeta apagado y nadie
+jugando (un mundo a la vez). AutoModpack quedó en pausa detrás de dos banderas (`ec431cc`): `"amp"` en el mundo y la Casa
+con `CASA_AMP=1`.
+
+## Camino b, en frío (2026-12-05 22:30)
 
 Elegido el camino b (AutoModpack). Diseño y estado de cada pieza: `docs/22-camino-b.md`. Hecho en frío y commiteado
 (`1711563` y el de este HANDOFF): AutoModpack del lado server, la semilla `Casa.mrpack`, `operar.py
