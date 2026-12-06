@@ -1,6 +1,15 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
+**Última actualización:** 2026-12-05 22:20 (abrir, cerrar y apagar, probados en vivo)
+
+**2026-12-05 22:12 — Abrir, cerrar y apagar: PROBADO en vivo (`97842da`).**
+- Un mundo a la vez.
+- El apagado da ok recién con el proceso cerrado y el mundo escrito.
+- Si el stop no llega, Ctrl+C.
+- Si se traba: respaldo, guardado forzado y cierre. Esta parte está sin probar.
+
+Vegeta y Apretundo abrieron y cerraron guardando. Lo que sigue (shaders y texturas en el exe, CorgiLib, el lag, otra
+casa) está en `HANDOFF.md`.
 
 **2026-12-05 noche — LLUVIA DE IDEAS: el plan queda en pausa hasta que Fran elija camino.** Replanteo en
 `docs/21-lluvia-de-ideas-2026-12-05.md` (por qué rindió poco, medido; el lag son picos al generar terreno, probable;

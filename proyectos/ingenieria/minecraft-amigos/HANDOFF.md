@@ -1,7 +1,37 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
-abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
+**Escrito el:** 2026-12-05 22:20 (coordinadora: abrir, cerrar y apagar, probados) · **Fase al cerrar:** 3 (Minecraft
+Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
+
+## Abrir, cerrar y apagar: PROBADO en vivo (2026-12-05 22:12, `97842da`)
+
+Respuestas de Fran (22:00):
+- **Un mundo a la vez.** Prender uno apaga el otro, guardando, si está vacío. Con gente adentro, frena y dice quién está.
+- **Si al apagar el server se traba guardando, fuerza y cierra**, y avisa: respaldo `forzado-<fecha>`, agente SaveAgent en modo auto, taskkill.
+- **Sí a cambiar CorgiLib en Vegeta**, con respaldo antes. Es la causa del cuelgue del 29/11. Todavía no se hizo.
+- Agus juega en la PC como **deadshot1234**: su inventario de Vegeta va con ese nombre.
+
+Probado por la API, con la Casa nueva (reiniciada 22:08 por la tarea `mc-casa`):
+- **Prender Apretundo** apagó Vegeta, que estaba vacío y lo había prendido la Casa anterior. El stop no llegó, a los 15 s salió el Ctrl+C, y cerró en 19 s con su level.dat escrito. Apretundo prendió en 133 s.
+- **Prender Vegeta** apagó Apretundo por el stop normal en 12 s, con su level.dat escrito. Vegeta prendió en 73 s.
+- **Sin probar: el forzado.** No hubo un server trabado; el agente compila en `MinecraftServer\tienda\jvm\agente.jar`.
+
+El exe publicado `15466846E4` dice lo que pasó al apagar. La PC tiene ahora en Vegeta («Nuevo 1.21.4») los 6 shaders de
+la note y Faithful 32x, copiados por SSH. Cada uno elige shader y texturas en las Opciones del juego.
+
+## Lo que sigue, en orden (Fran, 2026-12-05)
+
+1. **Shaders y packs de texturas en el exe.** Fran: «quiero que el exe tenga lo de los shader y texture packs».
+   - Que el exe ponga en cada máquina los shaders y las texturas de cada mundo, también de los congelados.
+   - Hoy `PonerAlDia` corta en `if (S(m, "estado") != "vivo") return null;`.
+   - Lo barato: para un congelado, sólo `shaderpacks/` y `resourcepacks/`, nunca `mods/`. La lista la publica la Casa desde la instancia de la note.
+   - Elegir el shader queda en el juego («Mi estilo sin código», docs/21).
+2. CorgiLib estable en Vegeta (server y clientes), con respaldo antes.
+3. El lag de Apretundo (pregenerar), cuando Fran diga. Fran: «dejá Apretundo para otro momento».
+4. Al final, lo de otra casa: AutoModpack, en pausa detrás de dos banderas.
+
+La sesión mc-replanteo quedó quieta esperando y no se le contesta: tiene el contexto al 85 %, así que lo que sigue va en
+una sesión nueva. La auditoría de esta sesión no se corrió, por costo (Fran: abaratar).
 
 ## Orden de Fran (2026-12-05 22:45): primero abrir/cerrar/apagar (hecho por la otra sesión, `97842da`), después el lag de Apretundo, AL FINAL lo de otra casa
 
