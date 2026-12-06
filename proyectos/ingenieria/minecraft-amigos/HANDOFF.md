@@ -3,6 +3,11 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-06 15:20: los tres mundos sin trabas (Vegeta y Conejito, en `ESTADO_ACTUAL.md`)
+
+Lo que queda: la pregeneración de Apretundo (17 %, sólo para explorar lejos) y que Fran juegue y diga. Si vuelve un
+atraso: `herramientas/diagnostico/LEEME.md`, y `medir_mundo.py` para medirlo sin poner en riesgo a nadie.
+
 ## El atraso de los servers (2026-12-06 13:45): Apretundo ARREGLADO, Vegeta medido y SIN arreglar
 
 Pedido de Fran: «en apretundo yo estaba como mas de 10 segundos atrasado ... investiga bien la causa». Detalle y

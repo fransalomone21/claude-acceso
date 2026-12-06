@@ -33,7 +33,9 @@ caballo de Agus). `medir_quieto.py` ya lo hace solo.
 | `jfr_por_mod.py` | % del hilo del server por fase y por mod | `python jfr_por_mod.py <jfr.exe> <x.jfr>` |
 | `jfr_metodo.py` | qué método de un mod come el tiempo | `python jfr_metodo.py <jfr.exe> <x.jfr> com.faboslav.friendsandfoes` |
 | `tick_funcs.py` | funciones de datapack en `#minecraft:tick` y cuántos `@e` recorren | `python tick_funcs.py <carpeta mods>` |
-| `medir_quieto.py` | antes/después con jugadores quietos (Apretundo) | arriba, paso 4 |
+| `medir_mundo.py` | antes/después de **cualquier** mundo (vivo o congelado): jugadores en creativo (la carga es la real y los bichos no atacan), cuenta entidades, JFR, trabas | `python medir_mundo.py vegeta vegeta-x 10 fran,APRETIN1`; órdenes en `diagnostico\<etiqueta>.orden` |
+| `jfr_inclusivo.py` | marcos más presentes del hilo del server: sirve en Fabric (nombres `class_XXXX`), donde el reparto por fase no clasifica | `python jfr_inclusivo.py <jfr.exe> <x.jfr>`; en 1.21.4 `class_1948` = aparición de bichos, `class_2991` = funciones de datapack, `class_5574` = entidades |
+| `medir_quieto.py` | antes/después con jugadores quietos (Apretundo), en pacífico | arriba, paso 4 |
 | `prueba_lag.py` | un jugador en espectador por terreno nuevo (generación) | `python prueba_lag.py <etq> <x0> <z0> <dx> <dz> <min>`; ojo: un salto a terreno sin generar colgó el server 60 s |
 | `medir.ps1` | tráfico de la note por adaptador (Wi-Fi, ZeroTier) cada 10 s + JFR | `.\medir.ps1 -Puerto 25568 -Minutos 10` |
 | `cap-pc.ps1` | captura de pantalla de la PC y lo último del log del cliente | se pasa codificado por SSH (ver `pc-casa-control`) |

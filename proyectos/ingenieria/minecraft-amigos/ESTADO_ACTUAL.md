@@ -1,6 +1,17 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-06 13:45 (Apretundo sin trabas; Vegeta medido, sin arreglar)
+**Última actualización:** 2026-12-06 15:20 (los tres mundos sin trabas, medido)
+
+**2026-12-06 15:20 — Vegeta ARREGLADO, Conejito revisado (L1-14, L1-37).** Vegeta, con JFR leído con
+`herramientas/diagnostico/jfr_inclusivo.py`: 20 % del server en la aparición natural de bichos, 12 % en funciones de
+datapack (Deeper Dark recorre todas las entidades ~100 veces; además battle_towers, true_ending y carnivorous_plant
+tienen funciones de tick), 35 % en entidades. Hecho: `simulation-distance` 8 → 6 y Deeper Dark con jugadores fuera de
+su dimensión cada 40 ticks en vez de 10 (`world\datapacks\vegeta-optimizacion\...\tick.mcfunction`, respaldo
+`.antes-2026-12-06`); la distancia de visión ya estaba en 16. **Medido con `medir_mundo.py` (creativo, nadie ajeno):**
+1 jugador, 10 min, 0 trabas (309 entidades); **2 jugadores (fran y APRETIN1), 10 min, 0 trabas** (583 entidades).
+Antes, con 2 jugadores: 7 trabas en 5 min, la peor de 15,8 s. Confirmado; qué pesó más, sin separar.
+**Conejito** (nunca medido): 1 jugador, 10 min, 0 trabas (210 entidades); sin Glares, aparición del Glare apagada
+igual (`server-conejito\config\friendsandfoes.json`, respaldo). Los tres servers quedaron apagados y guardados.
 
 **2026-12-06 13:45 — El atraso: CAUSA REAL y Apretundo ARREGLADO (L1-14, L1-37). Corrige el bloque de abajo:**
 generar terreno traba (el cuelgue de 60 s es real), pero Fran sufría el atraso **quieto**. Con JFR (`jcmd JFR.start`,
