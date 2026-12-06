@@ -11,9 +11,9 @@ números en `ESTADO_ACTUAL.md` (bloque 13:45). Para retomar Vegeta:
 - **Las pruebas con jugadores van en pacífico** (`difficulty peaceful` antes, la de antes después) y con una cuenta de
   prueba. El 2026-12-06 murió el caballo de Agus en Vegeta por dejar sus personajes parados durante la prueba.
   ¿Se puede devolver? `tienda\respaldos\` no tiene Vegeta: buscar otro respaldo y preguntarle a Fran antes de tocar el mundo.
-- **Cómo se midió:** `jcmd <pid del java> JFR.start name=x settings=profile duration=180s filename=...`. El reparto por mod
-  y por fase lo hacen dos scripts que quedaron fuera del repo (`jfr_por_mod.py`, `jfr_metodo.py`, scratchpad de la
-  sesión del 2026-12-06): conviene pasarlos a `herramientas/`.
+- **Cómo se midió:** `jcmd <pid del java> JFR.start name=x settings=profile duration=180s filename=...`. Todo el kit
+  (reparto por mod, antes/después en pacífico) está en `herramientas/diagnostico/LEEME.md`; lo de afuera, en
+  `docs/23-kit-arma-y-repara.md`.
 - **Vegeta:** 96 % del hilo del server en «otro» (fuera de entidades y chunks). Lo próximo es mirar esas muestras con
   `jfr_metodo.py`, sin jugadores reales.
 - **Hecho en Vegeta:** distancia de visión del server 32 → 16 (respaldo `server.properties.antes-2026-12-06`).
