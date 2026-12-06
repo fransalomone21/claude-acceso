@@ -3,7 +3,15 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
-## MANDA SOBRE TODO LO DE ABAJO — lluvia de ideas del 2026-12-05 noche
+## MANDA SOBRE TODO — camino b, en frío (2026-12-05 22:30)
+
+Elegido el camino b (AutoModpack). Diseño y estado de cada pieza: `docs/22-camino-b.md`. Hecho en frío y commiteado
+(`1711563` y el de este HANDOFF): AutoModpack del lado server, la semilla `Casa.mrpack`, `operar.py
+pregenerar|semilla|amp`, `simulation-distance` 6, apagar con Ctrl+C de respaldo, `paquete/invitado.ps1`. **Nada vivo
+tocado**: Fran y Agus jugaban Vegeta (:25566); la Casa que corre es la vieja. Lo que sigue son las pruebas 1-6 de
+`docs/22-camino-b.md` §«Las pruebas», recién cuando Fran diga que Vegeta quedó libre. El exe no cambia hasta la prueba 2.
+
+## Lluvia de ideas del 2026-12-05 noche (ya respondida: camino b)
 
 Fran pidió terminar barato y sin tanta verificación. Replanteo: `docs/21-lluvia-de-ideas-2026-12-05.md`. **Espera la
 respuesta de Fran** a tres preguntas: camino a (congelar y cerrar lag + huecos), b (a + AutoModpack) o c (modpack
