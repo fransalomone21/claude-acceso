@@ -3,6 +3,16 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-06 tarde (parecidos a Zombie Trailer Park, «Panic Attack» y Zombie Dolls: pedido de Fran)
+
+- **Hecho**: 11 juegos Flash sumados al grupo `defensa` de `scripts/era-flash.json` y bajados en la **notebook**
+  (`medir`: los 11 OK; índice note con sólo los 2 rojos de siempre). El «Panic Attack» que recordaba Fran es
+  **Battle Panic** (Flipline, publicado por Ninja Kiwi como ZTP): sin secuela ni remake encontrados (una búsqueda
+  web, calibre bajo). Su «Doll Zombies» es **Zombie Dolls** (Tinybrute). Más: Stick War 2, Epic War 1-4, War
+  Droids, Rebuild 2, Zombie Situation, Zombie Defense Agency. ZTP: lo investigado en `docs/zombie-trailer-park.md`
+  sigue valiendo (el remake `ZombieBuilders` ya está en la note, sin catalogar).
+- **Falta**: la **PC** (estaban jugando Isaac): correr `scripts/friv-pc.ps1` cuando esté libre. Que Fran los pruebe.
+
 ## 2026-12-06 (rol de gladiadores, builds y tower defense: pedido de Fran)
 
 - **Hecho**: 25 juegos Flash sumados a `scripts/era-flash.json` y bajados de Flashpoint en las dos máquinas.
