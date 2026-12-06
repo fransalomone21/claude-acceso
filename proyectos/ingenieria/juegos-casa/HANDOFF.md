@@ -11,7 +11,13 @@
   web, calibre bajo). Su «Doll Zombies» es **Zombie Dolls** (Tinybrute). Más: Stick War 2, Epic War 1-4, War
   Droids, Rebuild 2, Zombie Situation, Zombie Defense Agency. ZTP: lo investigado en `docs/zombie-trailer-park.md`
   sigue valiendo (el remake `ZombieBuilders` ya está en la note, sin catalogar).
-- **Falta**: la **PC** (estaban jugando Isaac): correr `scripts/friv-pc.ps1` cuando esté libre. Que Fran los pruebe.
+- **Después** (Fran: «clasificá bien las carpetas»): `defensa` y `rol` partidos en subcarpetas (grupos
+  `defensa-ejercitos`, `defensa-torres`, `defensa-ciudad`, `rol-arena`, `rol-turnos`, `rol-accion`) y grupo nuevo
+  `minar` con **Diggy 1 y 2** (el minero que busca la trufa). +9 de rol: Hands of War 1-2, Epic Battle Fantasy 1-2,
+  Sonny 1, Elephant Quest, MARDEK 1-3. Todos en disco en la note (`medir` 1496/1508, los 12 que faltan son viejos)
+  e índice note con los 2 rojos de siempre.
+- **Falta**: la **PC** (estaban jugando Isaac): correr `scripts/friv-pc.ps1` cuando esté libre (lleva todo: juegos
+  y carpetas nuevas). Que Fran los pruebe.
 
 ## 2026-12-06 (rol de gladiadores, builds y tower defense: pedido de Fran)
 
