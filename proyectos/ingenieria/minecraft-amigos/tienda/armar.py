@@ -496,7 +496,9 @@ def sincronizar_server(log=print, propio=None, mundo=None):
         for e in d["mods"]:
             al_cache(e, log)
         preparar_server(M.carpeta(m), d["mods"], m["puerto"], m["nivel"], log, m.get("ram_gb", 8))
-        if m.get("amp"):   # camino b: el server le pasa sus mods al cliente (docs/22-camino-b.md)
+        # camino b (docs/22-camino-b.md), EN PAUSA por pedido de Fran (2026-12-05 22:45: va al final): doble bandera,
+        # el mundo con "amp": true Y la Casa prendida con CASA_AMP=1. Sin las dos, el prender no lo toca.
+        if m.get("amp") and os.environ.get("CASA_AMP") == "1":
             import automodpack
             automodpack.preparar(M.carpeta(m), d["mods"], m["nombre"], log)
         log(f"server de {m['nombre']}: '{d['nombre']}' ({d['publicado']}), mundo {m['nivel']}, :{m['puerto']}")
