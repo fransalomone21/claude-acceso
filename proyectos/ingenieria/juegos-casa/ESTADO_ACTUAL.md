@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-03 (megapack de a dos: 1.390 juegos Flash y 5 juegos de PC gratis, en las dos)
+**Última actualización:** 2026-12-06 (25 juegos Flash de rol, gladiadores y tower defense en «Friv 2010», en las dos; antes, 2026-12-03: megapack de a dos)
 
 ## Dónde estamos
 

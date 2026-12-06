@@ -3,6 +3,17 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-06 (rol de gladiadores, builds y tower defense: pedido de Fran)
+
+- **Hecho**: 25 juegos Flash sumados a `scripts/era-flash.json` y bajados de Flashpoint en las dos máquinas.
+  Grupo nuevo `rol` («Rol, gladiadores y builds»): Swords and Sandals 1-4 y Crusader (demo), Swords and Souls,
+  Finn and Bones, Epic Battle Fantasy 3-5, Arcuz 1-2, Hands of War 3, Monster Slayers. En `defensa`: GemCraft 0,
+  Labyrinth y Chasing Shadows (combinar gemas), Bloons TD 4-5, Protector (Reclaiming the Throne y 4), Hands of War
+  TD, Epic War 5, Warlords Call to Arms, Desktop Tower Defense. Note: los 25 en disco (`medir`), índice 419/419
+  accesos (2 rojos ajenos de siempre: `ZombieBuilders`, `PvZ-World-Tour`). PC: índice verde 489/489.
+- **Falta**: que Fran los pruebe (todos «sin probar»). Swords and Sandals 5 Redux y Crusader completo son pagos
+  (Steam): no se bajaron (R-05). Los ids salieron de `C:\Flashpoint\Data\flashpoint.sqlite` (biblioteca arcade).
+
 ## 2026-12-05 (Isaac de la PC sigue sin guardar progreso → mods apagados)
 
 - **Hecho**: `EnableMods=0` en el `options.ini` de Isaac de la PC, respaldo de las partidas y el ini (MD5 6/6) en
