@@ -3,6 +3,14 @@
 **Escrito el:** 2026-12-05 (V2, cierre de lo que no necesita a Fran) · **Fase al cerrar:** 3 (Minecraft Casa),
 abierta: V2 hecha salvo lo de Fran y el banco final. **Este retome manda sobre todos los de abajo.**
 
+## MANDA SOBRE TODO LO DE ABAJO — lluvia de ideas del 2026-12-05 noche
+
+Fran pidió terminar barato y sin tanta verificación. Replanteo: `docs/21-lluvia-de-ideas-2026-12-05.md`. **Espera la
+respuesta de Fran** a tres preguntas: camino a (congelar y cerrar lag + huecos), b (a + AutoModpack) o c (modpack
+curado para un mundo nuevo); si «terminado» incluye amigos de afuera; y si achica la lectura de entrada (clase D,
+DA-161). Primero en cualquier camino: el lag de Apretundo (respaldo → `simulation-distance` 6 → Chunky 1.4.23 pregenera
+con nadie adentro → Fran juega y dice). No fabricar nada del plan v2 hasta su respuesta.
+
 ## Estado real al pasarle el exe a la sesión nueva de Opus (2026-12-05, 18:20)
 
 Fran: el exe (E0 en adelante) lo diseña y lo construye **una sesión NUEVA en Opus**. La sesión que ejecutaba el plan cortó

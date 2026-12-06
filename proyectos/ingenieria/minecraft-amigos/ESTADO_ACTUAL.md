@@ -2,6 +2,11 @@
 
 **Última actualización:** 2026-12-05 (V2: todo lo que no necesita a Fran, hecho; falta lo de Fran y el banco final)
 
+**2026-12-05 noche — LLUVIA DE IDEAS: el plan queda en pausa hasta que Fran elija camino.** Replanteo en
+`docs/21-lluvia-de-ideas-2026-12-05.md` (por qué rindió poco, medido; el lag son picos al generar terreno, probable;
+alternativas a/b/c; qué se deja de hacer; «terminado» de 3 líneas). No se fabrica nada de `16-producto-v2.md` ni de
+`20-plan-hasta-terminar.md` (Mi estilo, Mundo nuevo, combos con concepto, `compat.py`) hasta su respuesta.
+
 **2026-12-05 noche — el exe terminado, a medias (tope semanal).** Diseñado y la parte Python programada (operar.py, cuidador, respaldo diario, choques por carta): compila, sin probar en vivo; falta la página, el exe, los combos con concepto y la compatibilidad investigada. Detalle: `HANDOFF.md`. Apretundo y Vegeta listos para jugar.
 
 **2026-12-05 — El exe es el único dueño de la puesta al día (plan, incremento 1).** Abrir Prism directo ya no deshace el mundo:
