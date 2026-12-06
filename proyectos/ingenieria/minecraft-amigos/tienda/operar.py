@@ -15,7 +15,7 @@ ahi van 'say', 'save-all' y 'stop': los servers de la tienda no tienen RCON). La
 
 Requisitos: L0-10, L1-02, L1-05, L1-06, L1-38, L1-49 (publicar); L1-04 (la PC al dia); L1-51 (crear).
 """
-import argparse, base64, json, os, re, socket, subprocess, sys, time, urllib.error, urllib.request
+import argparse, base64, json, os, re, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -438,8 +438,86 @@ def cli_estado(o):
     return 0
 
 
+def _de_modrinth(slug, cargador, mc):
+    """El jar mas nuevo de un proyecto de Modrinth para cargador y version, al cache con su SHA-1. Devuelve la ruta."""
+    import hashlib, armar as A
+    q = urllib.parse.urlencode({"loaders": json.dumps([cargador]), "game_versions": json.dumps([mc])})
+    req = urllib.request.Request(f"https://api.modrinth.com/v2/project/{slug}/version?{q}", headers={"User-Agent": "casa-minecraft"})
+    v = json.load(urllib.request.urlopen(req, timeout=60))[0]
+    f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+    ruta = os.path.join(A.CACHE, f["filename"])
+    if not (os.path.exists(ruta) and hashlib.sha1(open(ruta, "rb").read()).hexdigest() == f["hashes"]["sha1"]):
+        datos = urllib.request.urlopen(urllib.request.Request(f["url"], headers={"User-Agent": "casa-minecraft"}), timeout=300).read()
+        if hashlib.sha1(datos).hexdigest() != f["hashes"]["sha1"]:
+            raise SystemExit(f"{slug}: el jar bajado no tiene el SHA-1 de Modrinth")
+        open(ruta, "wb").write(datos)
+    return ruta
+
+
+def cli_pregenerar(o):
+    """El lag de los mundos grandes (docs/21 §3): el server genera terreno nuevo en su hilo y se traba 2-16 s. Con nadie
+    adentro: respaldo, el server con Chunky (solo esta vez), 'chunky radius', esperar 'Task finished' y apagar. Corre
+    horas: lanzarlo en segundo plano. El proximo prender de la Casa saca Chunky."""
+    import armar as A, mundos as M
+    m = M.uno(o.mundo)
+    if M.escucha(m["puerto"]):
+        if M.jugadores(m):
+            print(f"hay gente adentro de {m['nombre']} ({', '.join(M.jugadores(m))}): pregenerar con nadie adentro")
+            return 1
+        code, r = _http("POST", f"/api/server/{m['id']}/apagar", {}, tope=200) if _escucha(PUERTO_CASA) else (0, M.apagar(m["id"]))
+        if M.escucha(m["puerto"]):
+            print(f"no pude apagar {m['nombre']}: {r}")
+            return 1
+    chunky = _de_modrinth("chunky", A.CARGADOR, A.MC)
+    M.respaldar(m)
+    r = M.prender(m["id"], extras=[chunky])
+    if not r["ok"]:
+        print(f"no prendio: {r['motivo']}")
+        return 1
+    log = os.path.join(M.carpeta(m), "logs", "latest.log")
+    desde = os.path.getsize(log)
+    for c in ("chunky world minecraft:overworld", "chunky spawn", "chunky shape square", f"chunky radius {o.radio}", "chunky start"):
+        M.consola(m["id"], c)
+        time.sleep(1)
+    print(f"pregenerando {m['nombre']}, radio {o.radio} bloques alrededor del spawn (escribe el avance en {log})", flush=True)
+    t0, ultimo = time.time(), 0
+    while time.time() - t0 < o.horas * 3600:
+        time.sleep(30)
+        with open(log, encoding="utf-8", errors="replace") as f:
+            f.seek(desde)
+            nuevo = f.read()
+        if re.search(r"Task finished for minecraft:overworld", nuevo):
+            print(f"terminado en {(time.time() - t0) / 60:.0f} min", flush=True)
+            break
+        avance = re.findall(r"Task running for minecraft:overworld\. Processed: (\d+) chunks \(([\d.]+)%\)", nuevo)
+        if avance and time.time() - ultimo > 600:
+            print(f"{avance[-1][1]} % ({avance[-1][0]} chunks, {(time.time() - t0) / 60:.0f} min)", flush=True)
+            ultimo = time.time()
+    else:
+        print(f"no termino en {o.horas} h: queda donde llego (Chunky sigue donde quedo la proxima vez)")
+    r = M.apagar(m["id"])
+    print(f"{m['nombre']}: {'apagado' if r['ok'] else r['motivo']}")
+    return 0 if r["ok"] else 1
+
+
+def cli_semilla(o):
+    import automodpack
+    automodpack.semilla()
+    return 0
+
+
+def cli_amp(o):
+    """Prende o apaga AutoModpack en un mundo (mundos.json). Toma efecto al proximo prender de su server."""
+    import mundos as M
+    m = M.uno(o.mundo)
+    m["amp"] = not o.apagar
+    M.actualizar(m)
+    print(f"{m['nombre']}: AutoModpack {'prendido' if m['amp'] else 'apagado'} (vale desde el proximo prender del server)")
+    return 0
+
+
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description="la operacion que se repite: publicar, abrir, estado")
+    a = argparse.ArgumentParser(description="la operacion que se repite: publicar, abrir, estado, pregenerar, semilla, amp")
     s = a.add_subparsers(dest="que", required=True)
     p = s.add_parser("publicar")
     p.add_argument("mundo")
@@ -453,5 +531,14 @@ if __name__ == "__main__":
     g.add_argument("--note", action="store_true")
     b.add_argument("--cuenta")
     s.add_parser("estado")
+    g = s.add_parser("pregenerar", help="el terreno generado de antemano, con nadie adentro (horas: en segundo plano)")
+    g.add_argument("mundo")
+    g.add_argument("--radio", type=int, default=2000, help="bloques alrededor del spawn (2000 = 4 km de lado)")
+    g.add_argument("--horas", type=float, default=8)
+    s.add_parser("semilla", help="publicado/Casa.mrpack: la instancia que se pone al dia sola (camino b)")
+    p = s.add_parser("amp", help="AutoModpack en un mundo (vale desde el proximo prender)")
+    p.add_argument("mundo")
+    p.add_argument("--apagar", action="store_true")
     o = a.parse_args()
-    sys.exit({"publicar": cli_publicar, "abrir": cli_abrir, "estado": cli_estado}[o.que](o))
+    sys.exit({"publicar": cli_publicar, "abrir": cli_abrir, "estado": cli_estado, "pregenerar": cli_pregenerar,
+              "semilla": cli_semilla, "amp": cli_amp}[o.que](o))

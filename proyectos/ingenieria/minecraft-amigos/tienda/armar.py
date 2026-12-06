@@ -315,7 +315,9 @@ def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8):
     props = os.path.join(dir_, "server.properties")
     lineas = open(props, encoding="utf-8").read().splitlines() if os.path.exists(props) else []
     pon = {"server-port": str(puerto), "level-name": nivel, "online-mode": "false", "motd": f"Tienda - {nivel}",
-           "enable-rcon": "false", "max-players": "8", "spawn-protection": "0"}
+           "enable-rcon": "false", "max-players": "8", "spawn-protection": "0",
+           # el lag de Apretundo (docs/21 §3): tirones al generar terreno; simular menos chunks alivia el hilo del server
+           "simulation-distance": "6"}
     hechas = set()
     for i, l in enumerate(lineas):
         k = l.split("=", 1)[0]
@@ -494,6 +496,9 @@ def sincronizar_server(log=print, propio=None, mundo=None):
         for e in d["mods"]:
             al_cache(e, log)
         preparar_server(M.carpeta(m), d["mods"], m["puerto"], m["nivel"], log, m.get("ram_gb", 8))
+        if m.get("amp"):   # camino b: el server le pasa sus mods al cliente (docs/22-camino-b.md)
+            import automodpack
+            automodpack.preparar(M.carpeta(m), d["mods"], m["nombre"], log)
         log(f"server de {m['nombre']}: '{d['nombre']}' ({d['publicado']}), mundo {m['nivel']}, :{m['puerto']}")
         return
     d = json.load(open(os.path.join(PUBLICADO, f"combo-{propio}.json" if propio else "lista.json"), encoding="utf-8"))

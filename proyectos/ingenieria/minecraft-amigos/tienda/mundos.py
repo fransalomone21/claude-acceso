@@ -272,6 +272,7 @@ def aviso_memoria(m, libre=None):
 
 
 _procesos = {}   # id -> Popen de los servers que prendio este proceso (se apagan escribiendo stop)
+CTRL_C_S = 45    # sin apagarse a los 45 s del stop: Ctrl+C a su consola (herramientas/ctrl-c.ps1)
 
 
 def jugadores(m):
@@ -299,8 +300,9 @@ def estado():
     return {"mundos": out, "libre_gb": round(libre_gb(), 1), "margen_gb": MARGEN_GB}
 
 
-def prender(mid, log=print, libre=None, forzar=False, esperar=True):
-    """Pone al dia el server del mundo (los vivos) y lo prende sin ventana; avisa y no prende si no entra en memoria."""
+def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
+    """Pone al dia el server del mundo (los vivos) y lo prende sin ventana; avisa y no prende si no entra en memoria.
+    extras: jars que van a mods/ solo esta vez (Chunky al pregenerar); el proximo prender los saca."""
     import armar as A
     m = uno(mid)
     if escucha(m["puerto"]):
@@ -312,6 +314,8 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True):
     d = carpeta(m)
     if m["estado"] == "vivo":
         A.sincronizar_server(log, mundo=mid)
+        for j in extras:
+            shutil.copy2(j, os.path.join(d, "mods", os.path.basename(j)))
         cmd, cwd = A.comando_server(), d
     else:   # los congelados se prenden con lo suyo, sin tocarles los mods
         bat = next((os.path.join(d, b) for b in ("start.bat", "iniciar-server.bat", "run.bat") if os.path.exists(os.path.join(d, b))), None)
@@ -378,12 +382,22 @@ def apagar(mid, log=print, tope=120):
         script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "escribir-en-consola.ps1")
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid)],
                        capture_output=True, text=True, errors="replace")
-    t0 = time.time()
+    t0, ctrl_c = time.time(), False
     while time.time() - t0 < tope:
         if not escucha(m["puerto"]) and (not p or p.poll() is not None):
             log(f"{m['nombre']} apagado ({time.time() - t0:.0f} s)")
             _procesos.pop(mid, None)
             return {"ok": True, "motivo": ""}
+        if not ctrl_c and time.time() - t0 > CTRL_C_S:
+            # el stop no llego (la entrada quedo atada a una Casa anterior, medido 2026-12-05): Ctrl+C a su consola;
+            # la JVM corre el gancho de apagado de Minecraft, que guarda el mundo (no es matarlo)
+            ctrl_c, pid = True, _pid_del_puerto(m["puerto"])
+            if pid:
+                script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "ctrl-c.ps1")
+                r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Proceso", str(pid)],
+                                   capture_output=True, text=True, errors="replace",
+                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                log(f"{m['nombre']} no contesto al stop en {CTRL_C_S} s: {r.stdout.strip() or r.stderr.strip()}")
         time.sleep(2)
     return {"ok": False, "motivo": f"{m['nombre']} no se apago en {tope} s (no se mata: ver herramientas/jvm/LEEME.md)"}
 
