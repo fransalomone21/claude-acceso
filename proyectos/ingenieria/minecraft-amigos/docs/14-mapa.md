@@ -35,6 +35,8 @@ Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-siste
 | ¿Qué falló antes y cómo se arregló? | `perfil-global/aprendizaje/fichas/proyectos/minecraft-amigos.md` (lecciones, por síntoma) y `HANDOFF.md` |
 | ¿Cómo se maneja la PC desde la note? | proyecto `pc-casa-control` (SSH `~\.ssh\pc-cable` a `Fran@10.147.20.3` o 192.168.1.10) |
 | ¿El mundo Vegeta (1.21.4)? | congelado (R-05): server `C:\Users\frans\MinecraftServer\agus-1.21.4` (:25566), pack `pack/agregar.txt` + `herramientas/armar_pack.py`, instancia «Nuevo 1.21.4» |
+| ¿Un server se atrasa o se traba (lag, «vuelvo a un punto»)? | `herramientas/diagnostico/` (`LEEME.md`: red o server, JFR con `jcmd`, reparto por mod `jfr_por_mod.py`, antes/después `medir_quieto.py` en pacífico); el caso del 2026-12-06 en `ESTADO_ACTUAL.md` |
+| ¿Qué herramientas hay afuera para armar y reparar packs (perfiladores, lectores de crash, buscadores de choques, foros)? | `docs/23-kit-arma-y-repara.md` |
 | ¿Herramientas de rescate de un server colgado? | `herramientas/jvm/` (SaveAgent, Mirar, Banderas, Foto; `LEEME.md`) y `herramientas/escribir-en-consola.ps1` |
 
 ## 2. El contrato entre la Casa y el programa (lo fija S2, lo usa S3)
