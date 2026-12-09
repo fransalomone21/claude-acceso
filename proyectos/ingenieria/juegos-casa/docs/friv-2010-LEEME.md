@@ -44,6 +44,16 @@ De a dos en el mismo teclado (uno con flechas, el otro con WASD)
     los probé uno por uno. Unos diez (Bomb It 7, Basketball Legends 2020, entre otros) no están en el
     servidor de Flashpoint: tienen acceso pero no abren.
 
+Tiburones - comer y destruir
+    Miami, Sydney y New York Shark, Mad Shark, Feeding Frenzy y un Hungry Shark web (no es el de celular: los
+    Hungry Shark originales fueron de iPhone y Android, no hubo Flash).
+
+La bola de nieve y parecidos
+    Snowball 2007 y 2008 de Armor Games y otros 10 de bolas de nieve.
+
+Bartender - preparar tragos
+    The Bartender, The Right Mix 2, Perfect Mix, The Wedding y The Celebs Mix.
+
 Autos, vuelo y física
     Earn to Die 1 a 4, Learn to Fly 1, 2 y 3, Shopping Cart Hero, Crush the Castle, Robot Unicorn Attack,
     Effing Worms

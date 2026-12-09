@@ -1,6 +1,9 @@
 {
   "_que_es": "Los juegos de la carpeta 'Friv 2010' (los juegos Flash y de Facebook de 2008-2015; pedido de Fran, 2026-11-29). Cada uno es un id del catalogo publico de Flashpoint Archive; el juego se baja de Flashpoint con su sha256. Las carpetas van por TIPO DE JUEGO (Fran, 2026-11-29: 'que se entienda en tres dias'). Sin rutas (repo publico). Lo usan scripts/era-flash.py y scripts/indice.py.",
   "grupos": {
+    "bartender": "Bartender - preparar tragos",
+    "tiburon": "Tiburones - comer y destruir (Miami Shark y parecidos)",
+    "nieve": "La bola de nieve y parecidos",
     "defensa": "Tower defense y estrategia",
     "rol": "Rol, gladiadores y builds - subir de nivel y combinar poderes",
     "defensa-ejercitos": "Tower defense y estrategia\\Ejércitos - juntar oro y mandar tropas (como Zombie Trailer Park)",
@@ -1531,6 +1534,29 @@
     {"id": "574d1667-dab6-4340-8d88-4ae11f962555", "nombre": "로봇대전 - 운명의 가위바위보 -", "grupo": "dos-peleas"},
     {"id": "681284e5-3ccf-4494-9261-69d08760c257", "nombre": "밍밍 vs. 왕따", "grupo": "dos-tiros"},
     {"id": "62232470-2dad-4225-ae52-b018b216bf1b", "nombre": "죽인혈전", "grupo": "dos-peleas"},
-    {"id": "f8de12d1-7e0a-4316-a544-a6b5924bfb5e", "nombre": "해변의 배구 2", "grupo": "dos-deportes"}
+    {"id": "f8de12d1-7e0a-4316-a544-a6b5924bfb5e", "nombre": "해변의 배구 2", "grupo": "dos-deportes"},
+    {"id": "669a61a4-56de-4c0d-be7c-dadc2e438080", "nombre": "Miami Shark", "grupo": "tiburon"},
+    {"id": "5787678e-f5d7-4116-aae0-3ae8a0724054", "nombre": "Sydney Shark", "grupo": "tiburon"},
+    {"id": "d97fb792-f098-4371-8c58-860d82aae373", "nombre": "New York Shark", "grupo": "tiburon"},
+    {"id": "de2ed263-3105-e7c8-7baa-bb5b84617656", "nombre": "Mad Shark", "grupo": "tiburon"},
+    {"id": "d5b0d245-b24a-469b-ae63-c9c466076c4d", "nombre": "Feeding Frenzy", "grupo": "tiburon"},
+    {"id": "0b2b92d8-45c5-43de-94da-78a5bd3e7720", "nombre": "Hungry Shark (version web de Onduck)", "grupo": "tiburon"},
+    {"id": "6ce45a23-ad24-048d-70fc-d51441f8ded1", "nombre": "Snowball 2008 (Armor Games)", "grupo": "nieve"},
+    {"id": "0f671a95-dc6f-4f53-97bb-3f8f0315fbeb", "nombre": "Snowball 2007 (Armor Games)", "grupo": "nieve"},
+    {"id": "0a63479e-381d-4af6-859a-a5aa35b310c2", "nombre": "Snowball (Armor Games, la primera)", "grupo": "nieve"},
+    {"id": "100e6f1a-b595-4a3f-8fb8-74108f821290", "nombre": "Big Snow Ball", "grupo": "nieve"},
+    {"id": "b0ba33e0-98a6-48fe-9ed2-885c66a70ee3", "nombre": "Snow Ball", "grupo": "nieve"},
+    {"id": "66c33c04-fd2d-4de0-a6c8-83fdfdd06f18", "nombre": "Snow Ball Joe", "grupo": "nieve"},
+    {"id": "30a41c13-22ba-4f30-ae3c-5a56ce9c0396", "nombre": "Snowball (PressPlay)", "grupo": "nieve"},
+    {"id": "acff23c4-3049-43bf-8112-d5ed8564d53c", "nombre": "Snowball (Cublo)", "grupo": "nieve"},
+    {"id": "211c4ee3-1c29-473c-a57f-5cddf974dda5", "nombre": "Snowball (rkp102)", "grupo": "nieve"},
+    {"id": "21d57374-e5fe-4f12-abbf-9b40ab30fd6e", "nombre": "Snowball! (PixelJam)", "grupo": "nieve"},
+    {"id": "37e4d2b5-0e34-4747-9857-8870b8796044", "nombre": "Snowballed", "grupo": "nieve"},
+    {"id": "0b31b440-4cc7-43e2-af71-5eacf143b749", "nombre": "Snowball Traveler", "grupo": "nieve"},
+    {"id": "0c9e6c54-0d56-43c7-83f4-5e2ba3da7fbe", "nombre": "The Bartender", "grupo": "bartender"},
+    {"id": "183db330-451f-4a2e-ba71-ffed9d1222f2", "nombre": "Bartender - The Right Mix 2", "grupo": "bartender"},
+    {"id": "a0da4305-b99d-480c-a4a4-cf3980779629", "nombre": "Bartender - The Wedding", "grupo": "bartender"},
+    {"id": "5d067bbd-d55f-4ea2-9518-a729d54c1f00", "nombre": "Bartender - The Celebs Mix", "grupo": "bartender"},
+    {"id": "1d233ef4-3eaf-4862-aa10-3a7c2e92d68a", "nombre": "Bartender - Perfect Mix", "grupo": "bartender"}
   ]
 }

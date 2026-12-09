@@ -3,6 +3,12 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-09 - Friv: tiburones, bola de nieve y bartender (en la note; PC PENDIENTE)
+
+- 23 juegos nuevos en `era-flash.json` (grupos tiburon, nieve, bartender), bajados e indexados en la notebook.
+- PENDIENTE: la PC no contesto por SSH. Con la PC prendida: `scripts/friv-pc.ps1`.
+- Rojos que quedan en el indice de la note: sin catalogar PvZ-World-Tour y ZombieBuilders; 11 accesos del megapack con nombre chino/coreano no se pueden crear.
+
 ## 2026-12-06 noche (Finn and Bones: guardado, versión y eventos)
 
 - **Guardado**: `%APPDATA%\Macromedia\Flash Player\#SharedObjects\CZ6TWAEK\i.cartoonnetwork.com\games\adventuretime\finn-and-bones\main.swf\cbjs.sol`
