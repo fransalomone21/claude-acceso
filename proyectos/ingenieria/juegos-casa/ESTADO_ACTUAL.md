@@ -13,6 +13,14 @@ Collection\`; el instalador trae las 11 expansiones y los 9 packs (leído con in
 `scripts/sims3/probar-sims3.ps1` 34/34 en caja aislada, mutante en rojo. **Falta (Fran):** instalar (pide 45 GB
 libres: hay ~55), bajar los 5 NRaas (nraas.net tiene Cloudflare) y probar que arranca.
 
+**Juegos nuevos (2026-12-12), en la notebook:** auditoría con opinión en `docs/juegos-nuevos-2026-12.md` (150
+candidatos cruzados con Wikipedia/Metacritic, Steam, SteamSpy, GOG y GamesRadar; los huecos: PS1 entera, historia de
+a dos en PC, Sonic 3 sin Knuckles, y Nintendo si Fran lo suma). **Bajados y abiertos (medido):** Ring Racers 2.4,
+Sonic Robo Blast 2 2.2.15, Hedgewars 1.0.0, OpenTTD 15.3 y Mindustry v160.8 en `C:\Games`, con su suma oficial
+(SRB2 no publica: medida). Catálogo 72 juegos (+ PvZ World Tour y ZombieBuilders, que estaban sin catalogar); índice
+de la note VERDE, 0 sin catalogar. **UT2004** (gratis con permiso de Epic): instalador verificado en
+`C:\Games\_descargas\juegos-nuevos-2026-12\UT2004`, sin instalar (baja ~5 GB: va a la PC). **La PC no contestó.**
+
 ## Dónde estamos
 
 | Fase | Estado |

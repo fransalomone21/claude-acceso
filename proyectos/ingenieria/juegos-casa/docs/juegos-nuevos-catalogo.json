@@ -1,0 +1,148 @@
+{
+  "_que_es": "Entradas para scripts/catalogo.json que salen de docs/juegos-nuevos-2026-12.md (2026-12-12). 'juegos' ya están instalados en la notebook (C:\\Games) y se suman al catálogo tal cual; 'propuestos_sin_instalar' esperan la PC o el sí de Fran.",
+  "juegos": [
+    {
+      "id": "ring-racers",
+      "nombre": "Dr. Robotnik's Ring Racers",
+      "sistema": "PC",
+      "modo": ["un jugador", "pantalla dividida", "cada uno en su pantalla"],
+      "tipo": ["deportes y carreras"],
+      "version": "innovacion",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^RingRacers$"}],
+      "lanzadores": [{"exe": "ringracers\\.exe$", "si_no_hay": true}],
+      "de_a_dos": {
+        "forma": "Pantalla dividida en la misma compu (hasta 4, con joysticks), o cada uno en la suya por LAN o en línea.",
+        "pasos": [
+          "Abrir el juego y hacer el tutorial la primera vez (es difícil y lo enseña bien).",
+          "Pantalla dividida: en el menú, el modo local, y cada joystick aprieta un botón para sumarse.",
+          "Cada uno en la suya: uno crea la partida en red y el otro entra por LAN o con la IP de ZeroTier (la PC es 10.147.20.3)."
+        ],
+        "estado": "sin probar",
+        "nota": "Los nombres exactos del menú no se miraron (sólo se midió que abre)."
+      }
+    },
+    {
+      "id": "srb2",
+      "nombre": "Sonic Robo Blast 2",
+      "sistema": "PC",
+      "modo": ["un jugador", "cooperativo", "pantalla dividida"],
+      "tipo": ["accion"],
+      "version": "innovacion",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^SRB2$"}],
+      "lanzadores": [{"exe": "srb2win\\.exe$", "si_no_hay": true}],
+      "de_a_dos": {
+        "forma": "Los dos en la misma compu, en pantalla dividida (dos joysticks, o teclado y joystick).",
+        "pasos": [
+          "Abrir el juego.",
+          "En «Multiplayer», la pantalla dividida (splitscreen).",
+          "Cada uno elige su personaje (Sonic, Tails, Knuckles…) y arrancan juntos."
+        ],
+        "estado": "sin probar",
+        "nota": "Los nombres exactos del menú no se miraron (sólo se midió que abre)."
+      }
+    },
+    {
+      "id": "hedgewars",
+      "nombre": "Hedgewars (los gusanos, con erizos)",
+      "sistema": "PC",
+      "modo": ["un jugador", "dos jugadores", "cada uno en su pantalla"],
+      "tipo": ["accion", "estrategia y puzzle"],
+      "version": "original",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^Hedgewars$"}],
+      "lanzadores": [{"exe": "hedgewars\\.exe$", "si_no_hay": true}],
+      "de_a_dos": {
+        "forma": "Por turnos en la misma compu (hasta 8, se pasan el mouse), o cada uno en la suya por LAN.",
+        "pasos": [
+          "Abrir el juego.",
+          "Partida local: sumar un equipo por jugador y arrancar; se juega por turnos pasándose el mouse.",
+          "Cada uno en la suya: en el menú de red, uno crea el servidor y el otro entra por LAN o con la IP de ZeroTier."
+        ],
+        "estado": "sin probar",
+        "nota": "Los nombres exactos del menú no se miraron (sólo se midió que abre)."
+      }
+    },
+    {
+      "id": "openttd",
+      "nombre": "OpenTTD (Transport Tycoon)",
+      "sistema": "PC",
+      "modo": ["un jugador", "cooperativo", "cada uno en su pantalla"],
+      "tipo": ["construccion", "estrategia y puzzle"],
+      "version": "innovacion",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^OpenTTD$"}],
+      "lanzadores": [{"exe": "openttd\\.exe$", "si_no_hay": true}],
+      "de_a_dos": {
+        "plantilla": "red-casa",
+        "estado": "sin probar",
+        "nota": "Se puede compartir la misma empresa (cooperativo) o tener una cada uno. Trae los gráficos libres OpenGFX; la música y los sonidos libres se bajan desde «Contenido en línea» del menú."
+      }
+    },
+    {
+      "id": "mindustry",
+      "nombre": "Mindustry",
+      "sistema": "PC",
+      "modo": ["un jugador", "cooperativo", "cada uno en su pantalla"],
+      "tipo": ["estrategia y puzzle", "construccion"],
+      "version": "original",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^Mindustry$"}],
+      "lanzadores": [
+        {
+          "programa": "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\javaw.exe",
+          "args": "-jar \"C:\\Games\\Mindustry\\Mindustry.jar\"",
+          "dir": "C:\\Games\\Mindustry",
+          "nombre": "Mindustry"
+        }
+      ],
+      "de_a_dos": {
+        "plantilla": "red-casa",
+        "estado": "sin probar",
+        "nota": "Necesita Java (en la notebook está el 21). Para jugar juntos: uno abre su partida y aprieta «Abrir servidor»; el otro entra por «Unirse a juego»."
+      }
+    },
+    {
+      "id": "pvz-world-tour",
+      "nombre": "PvZ Adventures - World Tour (remake)",
+      "sistema": "PC",
+      "modo": ["un jugador"],
+      "tipo": ["estrategia y puzzle"],
+      "version": "innovacion",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^PvZ-World-Tour$"}],
+      "lanzadores": [{"exe": "PvZ World Tour\\.exe$", "si_no_hay": true}]
+    },
+    {
+      "id": "zombie-builders",
+      "nombre": "Zombie Trailer Park - Remake (editable)",
+      "sistema": "PC",
+      "modo": ["un jugador"],
+      "tipo": ["estrategia y puzzle"],
+      "version": "innovacion",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^ZombieBuilders$"}],
+      "lanzadores": [{"exe": "ZombieBuilders\\.exe$", "si_no_hay": true}]
+    }
+  ],
+  "propuestos_sin_instalar": [
+    {
+      "id": "ut2004",
+      "nombre": "Unreal Tournament 2004",
+      "sistema": "PC",
+      "modo": ["un jugador", "cada uno en su pantalla"],
+      "tipo": ["accion"],
+      "version": "original",
+      "gratis": true,
+      "detectar": [{"clase": "carpeta", "nombre": "^UT2004$"}],
+      "lanzadores": [{"exe": "UT2004\\.exe$", "si_no_hay": true}],
+      "de_a_dos": {
+        "plantilla": "red-casa",
+        "estado": "sin probar",
+        "nota": "Con bots se juega solo o de a dos contra la máquina. Instalador oficial de OldUnreal (permiso de Epic); baja el disco original (~5 GB): va a la PC y a la notebook sólo si sobra disco."
+      },
+      "_falta": "instalar: el instalador (32 MB, SHA-256 comprobado) está en C:\\Games\\_descargas\\juegos-nuevos-2026-12\\UT2004 de la notebook; correrlo en la PC con destino C:\\Games\\UT2004."
+    }
+  ]
+}

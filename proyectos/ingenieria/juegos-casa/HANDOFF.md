@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-12 - Juegos nuevos: auditoría y 5 gratis (note hecha; PC PENDIENTE)
+
+- Leer `docs/juegos-nuevos-2026-12.md` §0 (la opinión) y §10 (lo que decide Fran: Nintendo sí/no, copias de PS1,
+  el carrito). Las entradas: `docs/juegos-nuevos-catalogo.json` (ya sumadas a `scripts/catalogo.json`, salvo UT2004).
+- Hecho en la note: Ring Racers, SRB2, Hedgewars (extraído con 7-Zip: el instalador pedía UAC), OpenTTD + OpenGFX,
+  Mindustry (usa el Java 21 de Oracle). Cada uno abrió con ventana propia y se cerró. Índice note VERDE.
+- PENDIENTE (PC, cuando prenda y nadie juegue): copiar las 5 carpetas de `C:\Games` de la note a la de la PC (o
+  re-bajarlas de la fuente, sumas en el doc §8), instalar UT2004 con `UT2004.exe` (destino `C:\Games\UT2004`) y sumar
+  su entrada de `propuestos_sin_instalar`; Mindustry en la PC necesita Java; `indice.py generar --maquina pc`.
+- Ajeno, visto al generar: un Flash de Friv con nombre de más de 260 caracteres («Pushy Elephant…») da ERROR al crear
+  su acceso (el resto VERDE).
+- Herramientas del relevamiento: `scripts/relevamiento/` (`relevar.py candidatos.json salida.json`, `rewiki.py`,
+  `listas.py`); la API de reseñas de Steam redirige a la portada: se usa SteamSpy.
+
 ## 2026-12-12 - Segundo orden de Juegos (note hecha; PC PENDIENTE)
 
 - `Escritorio\Juegos` de la note: puertas numeradas (01 Juegos de PC … 09 Por tipo y modo), las tripas sin
