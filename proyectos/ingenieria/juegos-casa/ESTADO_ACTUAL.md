@@ -1,6 +1,12 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-06 (25 juegos Flash de rol, gladiadores y tower defense en «Friv 2010», en las dos; antes, 2026-12-03: megapack de a dos)
+**Última actualización:** 2026-12-12 (Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+
+**Sims 3 (2026-12-12), en la notebook:** rar verificado (CRC OK) y extraído a `C:\Games\_instaladores\Sims 3 Ultimate
+Collection\`; el instalador trae las 11 expansiones y los 9 packs (leído con innoextract, sin correrlo). Biblioteca
+`C:\Games\Sims 3 - Mods\` con 6 categorías y tres accesos (instalar, después de instalar, prender/apagar);
+`scripts/sims3/probar-sims3.ps1` 34/34 en caja aislada, mutante en rojo. **Falta (Fran):** instalar (pide 45 GB
+libres: hay ~55), bajar los 5 NRaas (nraas.net tiene Cloudflare) y probar que arranca.
 
 ## Dónde estamos
 

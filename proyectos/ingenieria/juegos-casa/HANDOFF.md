@@ -3,6 +3,19 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-12 - Los Sims 3 para Male (notebook), a un paso de jugar
+
+- Hecho: rar de ElAmigos (27 partes) verificado y extraído; ISO en `C:\Games\_instaladores\Sims 3 Ultimate
+  Collection\`. 11/11 expansiones y 9/9 packs confirmados en la lista del instalador (innoextract). Biblioteca
+  `C:\Games\Sims 3 - Mods\` (LEEME, 3 accesos, 6 categorías); fuente en `scripts/sims3/`; todo en `docs/sims3-male.md`.
+- PENDIENTE de Fran, en orden: (1) vaciar la cuarentena del Sims/TLOU si C: tiene menos de 45 GB; (2) `1 - Instalar
+  Sims 3` (idioma Español, carpeta `C:\Games\The Sims 3`); (3) en `2 - Despues de instalar`, bajar los 5 NRaas que
+  abre y volver a correrlo; (4) en el juego, Insert > Smooth Patch Precise 480 / 60 FPS > Save Settings.
+- PENDIENTE de medir con el juego instalado: que el repack cargue el ASI loader y S3SS (Insert abre el panel), que
+  el paso 3 haya encontrado el bloque NVIDIA de los `.sgr`, y `DeviceConfig.log` con `found: 1, matched: 1`.
+- Los .rar NO se tocaron (la madre los mandó a la cuarentena). Lo que se apartó: `_bajado\_descartado` (un set de
+  Sims 2).
+
 ## 2026-12-09 - Friv: tiburones, bola de nieve y bartender (en la note; PC PENDIENTE)
 
 - 23 juegos nuevos en `era-flash.json` (grupos tiburon, nieve, bartender), bajados e indexados en la notebook.

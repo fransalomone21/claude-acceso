@@ -26,6 +26,7 @@ BlueStacks (2026-11-24).
 | **Friv 2010** (los juegos Flash y de Facebook: Flashpoint, la lista, qué no se pudo) | [`docs/era-flash.md`](docs/era-flash.md) (investigación y cómo se bajan), `scripts/era-flash.json` (la lista), `scripts/era-flash.py` (`medir`, `bajar`, `playlist`, `iconos`, `sabotaje`), `scripts/friv-pc.ps1` (llevarlo a la PC), y lo que lee Fran: [`docs/friv-2010-LEEME.md`](docs/friv-2010-LEEME.md) |
 | **Zombie Trailer Park**: qué versiones existen, cómo está hecho (MochiCrypt + Monkey X), sus perillas con valores y cómo se arma una versión propia | [`docs/zombie-trailer-park.md`](docs/zombie-trailer-park.md) y los lectores de `scripts/ztp/` |
 | **Finn and Bones**: la mejor versión, las mazmorras legendarias por fecha (RunAsDate) y el guardado | [`docs/finn-and-bones.md`](docs/finn-and-bones.md) y `scripts/finn-and-bones.ps1` (copia en `C:\Games\_herramientas`) |
+| **Los Sims 3** (Ultimate Collection de la notebook, los mods de Male por categoría, instalar y prender/apagar) | [`docs/sims3-male.md`](docs/sims3-male.md) y `scripts/sims3/` (`armar-biblioteca.ps1`, `mods.ps1`, `despues-de-instalar.ps1`, `probar-sims3.ps1`); lo que lee Fran: `C:\Games\Sims 3 - Mods\LEEME.txt` |
 | problemas técnicos registrados | [`PROBLEMAS.md`](PROBLEMAS.md) |
 | el BlueStacks de la PC (Android para el hermano) | [`EMULADOR-ANDROID.md`](EMULADOR-ANDROID.md) |
 | el Minecraft | **no es de acá**: `proyectos/ingenieria/minecraft-amigos/` |
