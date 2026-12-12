@@ -105,7 +105,10 @@ def cargar_inventario(maquina):
 
 # ---------------------------------------------------------------- plan
 def nombre_ok(s):
-    return INVALIDOS.sub(" -", s).strip().rstrip(".")
+    # 2026-12-12: un Flash de Friv («Pushy Elephant…») pasaba los 260 caracteres de ruta y su acceso no se creaba.
+    # 90 alcanza para leerlo entero en el Explorador y deja ~150 para la carpeta más honda del índice.
+    s = INVALIDOS.sub(" -", s).strip().rstrip(".")
+    return s if len(s) <= 90 else s[:89].rstrip(" -.,") + "…"
 
 
 def es_de(rel, carpeta):
