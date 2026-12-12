@@ -18,7 +18,7 @@ $juegos = [ordered]@{
 }
 $zips = Get-ChildItem C:\Flashpoint\Data\Games -Filter *.zip
 $ws = New-Object -ComObject WScript.Shell
-$carp = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Juegos\Friv 2010\De a dos en el mismo teclado'
+$carp = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Juegos\06 - Friv 2010\De a dos en el mismo teclado'   # 2026-12-12: numerada
 foreach ($n in $juegos.Keys) {
   $swf = "$J\Fireboy y Watergirl $n.swf"
   if (-not (Test-Path $swf)) {

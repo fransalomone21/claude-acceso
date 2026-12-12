@@ -47,6 +47,8 @@ foreach ($f in Get-ChildItem 'C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifes
 # --- carpetas (C:\Games y las de juegos instalados del Escritorio)
 $raices = @('C:\Games', (Join-Path $juegos 'Juegos de PC'), (Join-Path $juegos 'Juegos instalados'))
 foreach ($r in $raices) {
+    # 2026-12-12: los juegos instalados del Escritorio se mudaron a C:\Games (la note ya no tiene 'Juegos de PC')
+    if (-not (Test-Path -LiteralPath $r)) { continue }
     foreach ($d in Get-ChildItem $r -Directory) {
         $exes = @(Get-ChildItem $d.FullName -Filter *.exe -Recurse -Depth 2 | Select-Object -First 40 | ForEach-Object { $_.FullName.Substring($d.FullName.Length + 1) })
         Add-Item 'carpeta' $d.Name $d.FullName @{ raiz = $r; exes = $exes }

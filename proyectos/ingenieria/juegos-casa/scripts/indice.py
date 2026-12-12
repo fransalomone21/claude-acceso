@@ -33,12 +33,20 @@ PC = "Fran@10.147.20.3"
 ALMACEN = r"C:\Games\_indice\accesos"
 PCSX2 = r"C:\Games\PCSX2-2.8.2\pcsx2-qt.exe"
 MARCA = ".indice-generado"
-# La forma del indice (Fran, 2026-11-25 al mediodia): los juegos de PC sueltos en Juegos\, una carpeta por consola,
-# Minecraft con todo lo suyo, y la clasificacion (de a dos, modo, tipo, version) junta en una sola carpeta.
-CARPETA_SISTEMA = {"Mega Drive": "Sega", "PlayStation 2": "PS2", "PlayStation 3": "PS3", "Android": "Android"}
-CLASIF = "Clasificados"
-RAICES = ["Sega", "PS2", "PS3", "Android", CLASIF]
-RAICES_VIEJAS = ["1 - Todos los juegos", "2 - De a dos", "3 - Por modo", "4 - Por tipo", "5 - Por version"]
+# La forma del indice. 2026-11-25: juegos de PC sueltos en Juegos\, una carpeta por consola, Minecraft, y la
+# clasificacion junta. 2026-12-12 (orden del Escritorio, metodo /ordenar): las PUERTAS numeradas arriba (de donde
+# se juega: PC, cada consola, Friv, Minecraft; y las dos formas de buscar: de a dos, por tipo y modo) y las TRIPAS
+# sin numero abajo (Emuladores, Juegos de emulador, Mods, Utilidades: las usan BLACK y los scripts por su ruta).
+# Nada suelto en la raiz salvo el LEEME. Los numeros son fijos: la note no tiene Android y su 05 falta a proposito,
+# para que la misma carpeta se llame igual en las dos maquinas.
+PC_CARPETA = "01 - Juegos de PC"
+CARPETA_SISTEMA = {"Mega Drive": "02 - Sega", "PlayStation 2": "03 - PS2", "PlayStation 3": "04 - PS3", "Android": "05 - Android"}
+CARPETA_DESTACADO = {"friv-2010": "06 - Friv 2010", "minecraft": "07 - Minecraft"}
+DE_A_DOS = "08 - De a dos"
+CLASIF = "09 - Por tipo y modo"
+RAICES = [PC_CARPETA, *CARPETA_SISTEMA.values(), DE_A_DOS, CLASIF]
+RAICES_VIEJAS = ["1 - Todos los juegos", "2 - De a dos", "3 - Por modo", "4 - Por tipo", "5 - Por version",
+                 "Sega", "PS2", "PS3", "Android", "Clasificados", "Friv 2010", "Minecraft"]
 ICONOS = r"C:\Games\_indice\iconos"
 MANIFIESTO = r"C:\Games\_indice\generado-raiz.txt"     # los accesos sueltos de Juegos\ que genero el indice
 EMULADORES = re.compile(r"retroarch|pcsx2|rpcs3|HD-Player", re.I)
@@ -344,29 +352,31 @@ def plan(maquina, cat, inv):
         # el acceso principal: el que se usa en la clasificacion (los dos en esta maquina, si hay)
         ref = next((l for l in locales if re.search(r"los dos en esta maquina", l["nombre"], re.I)), (locales or lanz)[0])
         ref = dict(ref, nombre=n)
+        carpeta_dest = CARPETA_DESTACADO.get(j["id"], n)     # la puerta de un destacado (Friv, Minecraft)
         if j.get("carpeta_propia") or j.get("destacado"):
-            dest_carpeta = j.get("carpeta_propia") or n
+            dest_carpeta = j.get("carpeta_propia") or carpeta_dest
             ref = {"tipo": "carpeta", "destino": os.path.join(inv["escritorio"], J, dest_carpeta), "ext": ".lnk",
                    "icono": lanz[0].get("icono") if j.get("carpeta_propia") else
                    j.get("icono_carpeta", "%LOCALAPPDATA%\\Programs\\PrismLauncher\\prismlauncher.exe"), "nombre": n}
         if j.get("destacado"):
             # Minecraft: su carpeta con todo, ordenado en subcarpetas (Servidores, Otros launchers)
             for l in ls:
-                item(os.path.join(n, l.get("sub") or "", nombre_ok(l["nombre"]) + l["ext"]), l, j["id"])
+                item(os.path.join(carpeta_dest, l.get("sub") or "", nombre_ok(l["nombre"]) + l["ext"]), l, j["id"])
             if j.get("de_a_dos"):
-                item(os.path.join(n, "Cómo jugar de a dos.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
+                item(os.path.join(carpeta_dest, "Cómo jugar de a dos.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
             if j.get("leeme"):
                 # un texto del repo copiado a la carpeta (Friv 2010: el inventario de lo que hay y lo que falta)
                 t = open(os.path.join(PROY, j["leeme"]["fuente"]), encoding="utf-8").read().replace("\n", "\r\n")
-                item(os.path.join(n, j["leeme"]["nombre"]), {"tipo": "texto", "texto": t}, j["id"])
+                item(os.path.join(carpeta_dest, j["leeme"]["nombre"]), {"tipo": "texto", "texto": t}, j["id"])
         elif j.get("carpeta_propia"):
             if carpeta:
                 item(os.path.join(carpeta, n + ".lnk"), ref, j["id"])
         elif carpeta is None:
-            # juego de PC: suelto en Juegos\ (uno por acceso; si es uno solo, con el nombre del juego)
+            # juego de PC: en su puerta «01 - Juegos de PC» (uno por acceso; si es uno solo, con el nombre del juego).
+            # Hasta el 2026-12-12 iban sueltos en la raiz de Juegos\, mezclados con las carpetas.
             for l in lanz:
                 nom = n if len(lanz) == 1 else nombre_ok(l["nombre"])
-                item(nom + l["ext"], dict(l, raiz=True), j["id"])
+                item(os.path.join(PC_CARPETA, nom + l["ext"]), l, j["id"])
         else:
             # juego de consola: en su carpeta; las formas en red, aparte
             for l in locales:
@@ -380,7 +390,7 @@ def plan(maquina, cat, inv):
         de_a_dos = bool(MODOS_DE_A_DOS & set(j["modo"]))
         if de_a_dos and j.get("de_a_dos"):
             txt, _ = texto_de_a_dos(j, cat)
-            base = os.path.join(CLASIF, "De a dos", n)
+            base = os.path.join(DE_A_DOS, n)     # 2026-12-12: la forma de buscar de las juntadas, como puerta propia
             if j.get("carpeta_propia") or j.get("destacado"):
                 item(os.path.join(base, n + ".lnk"), ref, j["id"])
             else:
@@ -397,7 +407,7 @@ def plan(maquina, cat, inv):
                 usados.add(id(a))
                 item(os.path.join(h["carpeta"], h["nombre"] + a["ext"]), {"tipo": "copiar", "src": a["src"], "ext": a["ext"]}, "herramienta")
     sin_lugar = [a for a in accesos if a["origen"] in ("almacen", "migrar") and id(a) not in usados]
-    destacadas = [nombre_ok(j["nombre"]) for j in presentes if j.get("destacado")]
+    destacadas = [CARPETA_DESTACADO.get(j["id"], nombre_ok(j["nombre"])) for j in presentes if j.get("destacado")]
     # una carpeta de consola existe solo si esa maquina tiene juegos de esa consola (la note no tiene Android)
     con_algo = {it["dest"].split("\\")[1] for it in items if it["dest"].count("\\") >= 2}
     raices = [r for r in RAICES + destacadas if r in con_algo]
@@ -492,6 +502,10 @@ foreach ($it in $plan.items) {
     $raiz = ($it.dest -split '\\')[1]
     if (($plan.raices -contains $raiz) -and -not (Test-Path (Join-Path (Join-Path $juegos $raiz) '@@MARCA@@'))) { continue }
     New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+    # 2026-12-12: WScript.Shell no guarda un .lnk cuyo nombre tiene letras fuera de Latin-1 (chino, coreano: 11 del
+    # megapack de Friv). Se guarda con un nombre ASCII y se renombra al final, que .NET si hace.
+    $real = $dst
+    if ($dst -match '[^\u0000-ÿ]') { $dst = Join-Path (Split-Path $real) ('_tmp_' + [guid]::NewGuid().ToString('N') + [IO.Path]::GetExtension($real)) }
     $omitido = $false
     try {
         switch ($it.tipo) {
@@ -520,6 +534,7 @@ foreach ($it in $plan.items) {
                 elseif ($dst -like '*.url') { $u = @(Get-Content -LiteralPath $dst | Where-Object { $_ -notmatch '^Icon(File|Index)=' }); $u += "IconFile=$ic"; $u += 'IconIndex=0'; Set-Content -LiteralPath $dst -Value $u -Encoding ascii }
             }
         }
+        if ($real -ne $dst) { Move-Item -LiteralPath $dst -Destination $real -Force; $dst = $real }
         if ($it.raiz) { $raizNueva += (Split-Path $dst -Leaf) }
         $res.creados++
     } catch { $res.errores += "$($it.dest): $($_.Exception.Message)" }
@@ -565,7 +580,9 @@ foreach ($r in @('.', @@RAICES@@)) {
     foreach ($f in $fs) {
         $rel = $f.FullName.Substring($escr.Length + 1); $out += $rel
         if ($f.Extension -eq '.lnk') {
-            $t = $ws.CreateShortcut($f.FullName).TargetPath
+            # (un nombre fuera de Latin-1 WScript no lo lee: da destino vacio. Se lee una copia con nombre ASCII)
+            if ($f.Name -match '[^\u0000-ÿ]') { $c = Join-Path $env:TEMP 'indice-leer.lnk'; Copy-Item -LiteralPath $f.FullName $c -Force; $t = $ws.CreateShortcut($c).TargetPath }
+            else { $t = $ws.CreateShortcut($f.FullName).TargetPath }
             # L1-03: el acceso apunta a algo que existe (un destino vacio tambien es roto: 2026-11-25 se colaron dos)
             if (-not $t -or -not (Test-Path -LiteralPath $t)) { $rotos += [ordered]@{ rel = $rel; destino = "$t"; unidad = $(if (-not $t) { $true } else { Test-Path (Split-Path -Qualifier $t) }) } }
         }

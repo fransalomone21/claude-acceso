@@ -3,6 +3,16 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-12 - Segundo orden de Juegos (note hecha; PC PENDIENTE)
+
+- `Escritorio\Juegos` de la note: puertas numeradas (01 Juegos de PC … 09 Por tipo y modo), las tripas sin
+  número abajo, nada suelto en la raíz. Verificado: 419/419 accesos, 0 rotos. Detalle y deshacer:
+  `docs/orden-2026-12-12.md`. El método: skill `/ordenar` (`perfil-global/ordenar/SKILL.md`).
+- Arreglado de paso: los 100 accesos de Friv con nombre chino/coreano ya se crean y se verifican.
+- PENDIENTE: `python scripts/indice.py generar --maquina pc` cuando la PC prenda y nadie juegue.
+- La sesión «Juegos nuevos» suma sus juegos al catálogo al terminar (Mindustry, OpenTTD, Ring Racers, SRB2 ya
+  bajados, hoy rojos por sin catalogar).
+
 ## 2026-12-12 - Los Sims 3 para Male (notebook), a un paso de jugar
 
 - Hecho: rar de ElAmigos (27 partes) verificado y extraído; ISO en `C:\Games\_instaladores\Sims 3 Ultimate

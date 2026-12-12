@@ -19,7 +19,7 @@ BlueStacks (2026-11-24).
 | **contra qué se diseña y se verifica** | [`docs/10-requisitos.md`](docs/10-requisitos.md) (N, R, L0, L1) |
 | la forma de jugar de a dos de un juego («la escalera») | investigación §3 |
 | **el índice** (`Escritorio\Juegos` de las dos máquinas): sumar un juego, cambiar una clasificación, rearmarlo | `scripts/catalogo.json` (la lista única, sin rutas) y `scripts/indice.py` (`plan`, `generar`, `verificar`, `sabotaje`; `--maquina note|pc|ambas`). Lo que mide cada máquina va a `inventario/` (ignorado). Que las carpetas abran en íconos grandes lo mide `scripts/medir-vista.ps1` |
-| qué se movió de los escritorios y cómo deshacerlo | [`docs/orden-escritorio-2026-11-25.md`](docs/orden-escritorio-2026-11-25.md) y las planillas de `inventario/` |
+| qué se movió de los escritorios y cómo deshacerlo | [`docs/orden-2026-12-12.md`](docs/orden-2026-12-12.md) (la forma actual: puertas numeradas) y [`docs/orden-escritorio-2026-11-25.md`](docs/orden-escritorio-2026-11-25.md), con las planillas de `inventario/`; el método para ordenar cualquier cosa es la skill `/ordenar` |
 | lo que lee Fran en `Escritorio\Juegos\LEEME.txt` | [`docs/LEEME-lo-hecho-y-lo-que-se-puede.md`](docs/LEEME-lo-hecho-y-lo-que-se-puede.md) (se copia igual a las dos, MD5) |
 | Double Dragon II en red: predicción, medición, el arreglo de la demora | [`docs/spike-double-dragon.md`](docs/spike-double-dragon.md) |
 | los clásicos de Sega en RetroArch (accesos, config de red, prueba en caliente) | `scripts/instalar-retroarch.ps1` (`-Carpeta C:\Games\_indice\accesos\Juegos\Juegos de a dos`: los accesos van al almacén del índice), `scripts/caliente-sega.ps1`, `scripts/ra-teclas.ps1` |

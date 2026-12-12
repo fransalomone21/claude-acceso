@@ -1,18 +1,27 @@
-# La carpeta Juegos: cómo está ordenada y qué hay (25 de noviembre de 2026)
+# La carpeta Juegos: cómo está ordenada y qué hay (12 de diciembre de 2026)
 
 Fran: esto es lo que ves en `Escritorio\Juegos`, igual en la note y en la PC. Lo técnico vive en el repo
 (`proyectos/ingenieria/juegos-casa/`); acá va lo que cambia para vos.
 
 ## Cómo está ordenada
 
+Arriba, numeradas, las **puertas**: de dónde se juega (01 a 07) y las dos formas de buscar (08 y 09). Abajo, sin
+número, las **tripas**: lo que necesitan los emuladores y BLACK para andar, que no se abre para jugar.
+
 | Dónde | Qué hay |
 |---|---|
-| **sueltos en Juegos** | los juegos de PC, uno por acceso, con el ícono del juego (Hades, The Last of Us, Sparking ZERO, Gang Beasts…) |
-| **Sega** | los clásicos de Mega Drive, con su carátula. Cada uno abre «los dos en esta máquina»; las formas en red (ser anfitrión / unirse) están en «Jugar en red (cada uno en su pantalla)» |
-| **PS2** · **PS3** · **Android** | los juegos de cada consola, con su carátula (PS2) o el ícono del juego (PS3). Android sólo en la PC |
-| **Minecraft** | Jugar (Prism Launcher), la Tienda de mods, **Servidores** (el de la tienda, la juntada, Better MC 5, el 1.21.4 de la PC), Otros launchers, la Biblioteca de mods (PC) y «Como jugar.txt» |
-| **Clasificados** | la clasificación de anoche, toda junta: De a dos (con el «Como jugar de a dos.txt» de cada juego), Por modo, Por tipo y Por versión |
-| BLACK, Emuladores, Utilidades, Mods, Juegos de PC / Juegos instalados, Juegos de emulador | quedaron como estaban: adentro hay juegos instalados o cosas de otros proyectos, y moverlas las rompe |
+| **01 - Juegos de PC** | los juegos de PC, uno por acceso, con el ícono del juego (The Last of Us, Sparking ZERO, Isaac, Gang Beasts…). Hasta hoy estaban sueltos en Juegos, mezclados con las carpetas |
+| **02 - Sega** | los clásicos de Mega Drive, con su carátula. Cada uno abre «los dos en esta máquina»; las formas en red (ser anfitrión / unirse) están en «Jugar en red (cada uno en su pantalla)» |
+| **03 - PS2** · **04 - PS3** · **05 - Android** | los juegos de cada consola, con su carátula (PS2) o el ícono del juego (PS3). Android sólo en la PC (en la note el 05 falta a propósito: así cada carpeta se llama igual en las dos) |
+| **06 - Friv 2010** | los Flash y los de Facebook de la época, por tema, y «De a dos en el mismo teclado» |
+| **07 - Minecraft** | Jugar (Prism Launcher), la Tienda de mods, **Servidores**, Otros launchers y «Como jugar.txt» |
+| **08 - De a dos** | una carpeta por juego de a dos, con sus accesos y «Como jugar de a dos.txt»: la de las juntadas |
+| **09 - Por tipo y modo** | todos los juegos otra vez, por modo (un jugador, cooperativo, cada uno en su pantalla…), por tipo (acción, construcción…) y por versión (original, con mods, de fans) |
+| BLACK | el proyecto de BLACK, con sus lanzadores |
+| Emuladores · Juegos de emulador · Mods · Utilidades | las tripas: BIOS, ISOs, mods y herramientas (DS4Windows, Cheat Engine). Quedan donde estaban porque BLACK y los scripts las usan por su ruta |
+
+Los dos juegos que estaban instalados adentro del Escritorio (Enter the Gungeon y Gang Beasts) se mudaron a
+`C:\Games`, con todos los demás; sus accesos siguen en 01 y 08.
 
 **Todo esto se arma solo desde la lista de juegos del repo**: si un juego nuevo se instala, la próxima vez que
 se arma aparece; si algo se borra de estas carpetas, se vuelve a poner. Lo de adentro no se toca a mano.

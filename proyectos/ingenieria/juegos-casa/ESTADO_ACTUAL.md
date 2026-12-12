@@ -2,6 +2,11 @@
 
 **Última actualización:** 2026-12-12 (Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
 
+**Orden de Juegos (2026-12-12), en la notebook:** `Escritorio\Juegos` con puertas numeradas (01 Juegos de PC,
+02 Sega, 03 PS2, 04 PS3, 05 Android sólo PC, 06 Friv 2010, 07 Minecraft, 08 De a dos, 09 Por tipo y modo) y las
+tripas sin número abajo; 419/419 accesos, 0 rotos (medido). **La PC sigue con la forma vieja** hasta regenerarla.
+`docs/orden-2026-12-12.md`.
+
 **Sims 3 (2026-12-12), en la notebook:** rar verificado (CRC OK) y extraído a `C:\Games\_instaladores\Sims 3 Ultimate
 Collection\`; el instalador trae las 11 expansiones y los 9 packs (leído con innoextract, sin correrlo). Biblioteca
 `C:\Games\Sims 3 - Mods\` con 6 categorías y tres accesos (instalar, después de instalar, prender/apagar);
