@@ -25,6 +25,9 @@
   el paso 3 haya encontrado el bloque NVIDIA de los `.sgr`, y `DeviceConfig.log` con `found: 1, matched: 1`.
 - Los .rar NO se tocaron (la madre los mandó a la cuarentena). Lo que se apartó: `_bajado\_descartado` (un set de
   Sims 2).
+- Auditoría (2026-12-12-dd345463): P7 ROJO, el commit 2ba3d27 no cita requisitos porque ninguno cubre esto (los
+  de `docs/10-requisitos.md` son del índice y del juego de a dos; respeta R-01 y R-02). Si el Sims 3 sigue
+  creciendo, falta su necesidad y su requisito (`-Necesidad nueva`). P8/P11 rojos por archivos de otras sesiones.
 
 ## 2026-12-09 - Friv: tiburones, bola de nieve y bartender (en la note; PC PENDIENTE)
 
