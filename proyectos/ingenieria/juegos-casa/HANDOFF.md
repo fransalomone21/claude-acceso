@@ -24,6 +24,9 @@
   `docs/orden-2026-12-12.md`. El método: skill `/ordenar` (`perfil-global/ordenar/SKILL.md`).
 - Arreglado de paso: los 100 accesos de Friv con nombre chino/coreano ya se crean y se verifican.
 - PENDIENTE: `python scripts/indice.py generar --maquina pc` cuando la PC prenda y nadie juegue.
+- Cuarentena del Escritorio VACIADA (sí de Fran): 60,9 GB, C: 114 GB libres, índice 462/462 después. El pack
+  de 1179 ROMs de Mega Drive se salvó (sólo 18 están en RetroArch): `C:\Games\_instaladores\ROMs Sega - pack
+  completo (1179, sin extraer)`; elegir más juegos de ahí es trabajo de la fase 2 (los espacios retro).
 - La sesión «Juegos nuevos» suma sus juegos al catálogo al terminar (Mindustry, OpenTTD, Ring Racers, SRB2 ya
   bajados, hoy rojos por sin catalogar).
 

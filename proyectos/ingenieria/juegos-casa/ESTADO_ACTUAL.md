@@ -4,8 +4,10 @@
 
 **Orden de Juegos (2026-12-12), en la notebook:** `Escritorio\Juegos` con puertas numeradas (01 Juegos de PC,
 02 Sega, 03 PS2, 04 PS3, 05 Android sólo PC, 06 Friv 2010, 07 Minecraft, 08 De a dos, 09 Por tipo y modo) y las
-tripas sin número abajo; 419/419 accesos, 0 rotos (medido). **La PC sigue con la forma vieja** hasta regenerarla.
-`docs/orden-2026-12-12.md`.
+tripas sin número abajo; 462/462 accesos, 0 rotos (medido). **La PC sigue con la forma vieja** hasta regenerarla.
+`docs/orden-2026-12-12.md`. **Cuarentena vaciada** con el sí de Fran: 60,9 GB, C: con 114 GB libres; antes se midió
+que cada juego seguía instalado (ISO de TLOU del mismo tamaño que el del zip). El pack de 1179 ROMs de Mega Drive
+(sólo 18 en RetroArch) se guardó en `C:\Games\_instaladores\ROMs Sega - pack completo (1179, sin extraer)`.
 
 **Sims 3 (2026-12-12), en la notebook:** rar verificado (CRC OK) y extraído a `C:\Games\_instaladores\Sims 3 Ultimate
 Collection\`; el instalador trae las 11 expansiones y los 9 packs (leído con innoextract, sin correrlo). Biblioteca
