@@ -43,7 +43,21 @@ LarpCity en su lista. LarpCity se usa **solo**, sin el launcher.
 
 - `C:\Games\GTA VI - LarpCity\Larp\game-dir.txt` = `C:\Games\Grand Theft Auto VI\_game` (con su `configure.ps1`).
 - `Juegos` con permiso Modificar en `C:\Games\GTA VI - LarpCity` (partidas en `Larp\data`, logs). La carpeta del
-  juego queda de sólo lectura para `Juegos`: la caché va a su `%LOCALAPPDATA%\larp\cache`.
+  juego queda de sólo lectura para `Juegos`. **Corrección (medido 10:55):** la caché NO va a `%LOCALAPPDATA%`: va a
+  `C:\Games\GTA VI - LarpCity\Larp\cache` (por eso hacía falta el permiso Modificar).
+
+## Primera corrida en `Juegos` (medido el 2026-12-14, 10:55, desde la sesión de Fran)
+
+- `larp.exe` arrancó 10:11:56 en la sesión de `Juegos` (sesión 2, quedó **desconectada**: se cambió de usuario,
+  no se cerró). Sigue vivo: 3,1 GB de RAM, GPU 3D al 24 %.
+- Caché de shaders: 66 898 archivos, 1,55 GB (pipelines 58 320 / 1,03 GB; shaders 8 571 / 0,41 GB), escrita de
+  10:11:57 a **10:40:23**; en 45 s medidos después, +0. Compilación de unos **28 min**, y terminada: `probable`
+  (la caché quieta con la GPU trabajando; la pantalla de esa sesión no se ve desde la de Fran).
+- `logs\play.log` vacío; `data\7952987A\settings.ini` escrito 10:13 (el juego llegó a sus opciones).
+- Red de `larp.exe`: 0 conexiones TCP, 0 UDP. Tareas programadas nuevas hoy: 0. Disco: 193 GB libres.
+- Sin medir (piden admin): las claves Run del usuario `Juegos` y los hallazgos de Defender. Último análisis
+  completo: 01/06; el rápido, 13/12.
+- RAM libre del equipo: 2,4 GB de 15,3 con las dos sesiones abiertas.
 - Perfil NVIDIA «Larp (shader heap)» para `larp.exe`, 2048 MiB (antes: el del driver, 512). Se saca con
   `larp.exe nv-profile --remove`.
 - Memoria virtual: administrada por Windows (5,1 GB hoy, crece sola; 204 GB libres). No se tocó.

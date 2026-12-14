@@ -9,6 +9,10 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 `C:\Games`; y **los tres GoW borrados de la PC** por SSH, cada uno con su cantidad de archivos igual a la de la note
 (PC: de 4,2 a 82,7 GB libres, para el GTA).
 
+**GTA VI (2026-12-14), en la PC:** instalado y corrido con LarpCity en el usuario `Juegos`; la primera compilación
+de sombreadores duró ~28 min (10:12-10:40) y terminó (`probable`: caché quieta en 1,55 GB con la GPU trabajando);
+larp sin conexiones de red. Falta: verlo jugable en pantalla y el análisis completo de Defender. `docs/gta-vi-larpcity.md`.
+
 **PC (2026-12-13):** blindada (Defender con nube, muestras y PUA, sin exclusiones, punto de restauración de hoy,
 medido) y Descargas ordenada de 384 a 87 cosas con el doble clic `Escritorio\_PLANO\Ordenar Descargas.cmd`
 (cuarentena por reglas, con deshacer; prueba 24/24). El GTA VI que baja Fran **no entra**: 15,3 GB de RAM (pide
