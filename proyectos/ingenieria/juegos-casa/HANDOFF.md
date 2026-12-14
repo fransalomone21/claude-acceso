@@ -38,6 +38,11 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   VODKA 0.7.x. Partidas compatibles (7952987A), carpeta propia (%APPDATA%\GimzzyLarp). Veredicto: **vale probarlo
   en paralelo** (carpeta aparte, partida copiada), recompila sombreadores la primera vez; se decide midiendo la
   misma escena con F9 en los dos. Falta el si de Fran a la descarga.
+- **El mejor y el segundo (Fran: «probar ambos»; tablero gta6pcportstatus 14/12):** 1) **VODKA 0.7.3** (instalado;
+  el de mas uso, absorbio en 0.7.1 el trabajo de Whiskey). 2) **Gimzzy 4.8**: otro linaje (CNF + Darner), ahorro de
+  RAM por defecto. Descartados para esta PC: **Whiskey** (fork de VODKA 0.7.0, +5,1 % medido, ya credited en VODKA
+  0.7.1; su repo da 404 en la API hoy), **Clancy** (fuerte en AMD/Linux), **MiniXS** (de reserva si la RAM no
+  alcanza: 4-16 GB, 80 % sin crash), **Kelvaroq** (privado; hay un troyano con su nombre).
 - **VODKA actualizado a 0.7.3** (15:45, sí de Fran): verificado por SHA-256, sin recompilar, config intacta;
   respaldos de la partida y de los archivos de 0.7.2 en `C:\Games\_respaldos\`. Doc: «VODKA 0.7.3».
 - **Ajustes en frio (15:55, plan al 92 %):** el lanzador habia quedado en series-x 2560x1440; se volvio a
