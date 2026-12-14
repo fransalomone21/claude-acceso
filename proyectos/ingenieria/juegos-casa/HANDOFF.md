@@ -112,6 +112,15 @@ siendo Battlefront II 90, TLOU II 90 y TLOU I 74, y la elección es de Fran. RAM
 Sigue: con el disco hecho y las sesiones cerradas (paso 5 de abajo), Fran corre `G:\setup.exe`; después la sesión
 compara el launcher instalado con su release de GitHub y saca SHA-256 de cada .exe/.dll (paso 4).
 
+**Hardware de la PC (medido 2026-12-14):** placa ASUS ROG STRIX B450-F GAMING II (BIOS 5602), Ryzen 7 5700G, RTX
+3090 en PCIe 3.0 x16; RAM 2×8 GB Corsair Vengeance RGB Pro DDR4-3000 (CMR16GX4M2C3000C15) en A2 y B2, 4 ranuras,
+hasta 128 GB; un solo disco, Samsung PM981 NVMe 1 TB (953 GB) en el M.2 que no le quita carriles a la placa de
+video. El M.2_2 está libre: un NVMe ahí deja la 3090 en x8 (manual de ASUS). Lo que más ocupa en C: (además del
+GTA): EA Games 90,3, TLOU II 89,7, TLOU I 74, Escritorio\00 - Personal 43,3, Sparking ZERO 43,4, PS3-ISOs 53,2
+(TLOU de PS3 33, WaW 11,2, Ghost of Sparta 9,1), PS2-ISOs 18,7, pluto_t6 13,7, caché de NVIDIA 11, hiberfil 6,1.
+Precios vistos en FullH4rd (contado, 2026-12-14): SSD 2 TB Kingston NV3 $616.280, WD SN3000 $595.970, Hiksemi
+Wave SATA $444.664; RAM 2×16 GB DDR4-3200 Corsair Vengeance LPX $678.042, RGB RS $694.530.
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
