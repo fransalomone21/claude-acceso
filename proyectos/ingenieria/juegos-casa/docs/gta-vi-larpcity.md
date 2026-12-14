@@ -178,4 +178,23 @@ portátil; desde la V238 sin WinRing0). Usa NvAPI para NVIDIA, igual que el Afte
 igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la curva. Sin bajar todavía.
 
 **El juego viejo sigue abierto** (12:37: `larp` pid 49760 en la sesión de `Juegos` desconectada, placa a 248 W y
-62 °C). Hay que cerrarlo antes de compilar y antes de la prueba del ventilador.
+62 °C). Hay que cerrarlo antes de compilar y antes de la prueba del ventilador. *(Cerrado por Fran a las 12:43.)*
+
+## Armado de VODKA, segunda parte (12:43-13:00, medido) — para revisar en frío con Opus
+
+- **Componentes** por `get-runtimes.ps1` (SHA-256 fijado): D3D12, DLSS, DLSS-RR, Streamline, SDL3, y de terceros
+  MFG-Unlocker y DLSS INT8 (Fran: «quiero todo lo que ayude»). Defender sin hallazgos. INT8 apagado
+  (`dlssInt8 = off`); el lanzador trae `useMfgUnlocker = true` y la generación de cuadros en `default` (sin medir
+  si eso la prende).
+- **Lanzador** (`launcher-config.json` junto al exe): carpeta `_game` (versión 1.0.2.1), `series-s`,
+  `prepareMode full`, `dsInput sdl`. `data\7952987A\settings.ini` copiado de LarpCity con `dlss` / `balanced` /
+  `reflex on` / `motion_blur off` / `frame_rate 30` / 2560x1440. Sin probar que VODKA los lea.
+- **Sombreadores traducidos** (modo Fast, como `Fran`): 25 752 de 25 985, 217 s. Falta la parte Full en `Juegos`.
+- **Perfil NVIDIA** de `vodka.exe` puesto (con admin): `0x001abc0f = 0x40000000`.
+- **Ventilador** (`scripts/probar-ventilador.ps1`, informe en `C:\Games\_respaldos\ventilador-2026-12-14\`):
+  estaba en **Manual 78 %** (~2120 RPM) a 36-39 °C; Auto → 0 RPM; Manual 40 → 0 RPM (no arranca desde parado);
+  Manual 100 → 3065 RPM. **La placa obedece**; quedó como estaba. Quién la puso en manual: sin saber.
+- **Registro de rendimiento** ya cuenta `vodka`. DualShock 4 presente por USB. FanControl V289 bajado (hash igual,
+  firma válida) en `C:\Games\_herramientas\FanControl`, sin ejecutar.
+- **Falta:** cómo abre VODKA el usuario `Juegos` (el `Grand Theft Auto VI.lnk` público abre
+  `AmericasLauncher.exe`), diseño del ventilador, preparar Full, jugar y leer el CSV.
