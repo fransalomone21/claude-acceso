@@ -121,6 +121,15 @@ GTA): EA Games 90,3, TLOU II 89,7, TLOU I 74, Escritorio\00 - Personal 43,3, Spa
 Precios vistos en FullH4rd (contado, 2026-12-14): SSD 2 TB Kingston NV3 $616.280, WD SN3000 $595.970, Hiksemi
 Wave SATA $444.664; RAM 2×16 GB DDR4-3200 Corsair Vengeance LPX $678.042, RGB RS $694.530.
 
+**Hecho con el sí de Fran («saca battle front y tlou 2 total despues los agregamos de nuevo»):** guardados
+respaldados antes en la PC, `C:\Games\_respaldos\pc-2026-12-14\` (bf2 23, tlou2 31 y Goldberg 4: 58 archivos,
+`md5.csv` con 0 distintos). TLOU II desinstalado con su `unins000.exe /VERYSILENT` (carpeta y entrada fuera). Battlefront
+II: el `Cleanup.exe` de EA sacó la entrada de desinstalación y se quedó trabado 5 min sin borrar nada (por SSH no
+hay ventana); la carpeta se borró a mano (451 archivos). Queda `Common Files\EAInstaller\STAR WARS Battlefront II`
+(chico). **C: de 39,1 a 219 GB libres.** Para volver a tenerlos: TLOU II desde su repack, Battlefront II desde la
+app de EA (hay que bajarlo de nuevo), y los guardados se copian de vuelta desde el respaldo. **El índice de la PC
+(forma vieja) queda con los accesos de los dos rotos** hasta regenerarlo.
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
