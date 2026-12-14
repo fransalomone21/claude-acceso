@@ -238,6 +238,8 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                                  "nombre": r.get("nombre") or j["nombre"], "ext": ".lnk"}, (p.lower(), ""))
                         break
         elif "ps3" in r:
+            if r.get("si_no_hay") and hay_acceso:
+                continue
             vistos = set()
             for d in dets:
                 if d["clase"] == "ps3" and d.get("categoria") in ("HG", "GD", "DG", "DISC") and d["id"] not in vistos \

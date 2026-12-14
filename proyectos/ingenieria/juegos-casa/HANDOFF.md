@@ -7,12 +7,26 @@
 
 - **Guardado de TLOU 2 respaldado (medido):** 28 archivos de 4 carpetas (Documentos 21 / 64 MB, Roaming\Naughty
   Dog 3, Local 1, Public\Steam\RUNE\2531310 3) en `C:\Games\_respaldos\tlou2-2026-12-13\`, `md5.csv` con 0 distintos.
-- **God of War:** copia por `scripts/traer-carpetas.ps1 -Servidor http://10.147.20.3:8134` en curso (2106 archivos,
-  78,9 GB, SHA-256 por archivo; C: tenía 105,4 GB libres). Si se corta, la misma línea retoma.
-- **RPCS3 de la note:** `games.yml` ya con BCES00510, BCES00791 y BCES01277 (respaldo `games.yml.antes-gow-2026-12-13`).
-- **TLOU 2 (89,7 GB en `C:\Games\The Last of Us Part II Remastered`):** el borrado de la carpeta quedó frenado por
-  el clasificador de permisos de la sesión; su desinstalador está en HKLM y pide admin. Falta borrarlo.
+- **PARA LA SESIÓN DE LA PC: «God of War en la note: 2106 archivos verificados, arranca».** Copia por
+  `scripts/traer-carpetas.ps1` terminada: 2106/2106 por SHA-256, exit 0, en `C:\Games\PS3-ISOs\` (GoW 3 108
+  archivos 40,2 GB; Collection 47 / 21,9 GB; Volume II 1951 / 16,8 GB; 0 `.parte`). Los tres PARAM.SFO dicen su
+  serial. **God of War III arrancó** en el RPCS3 de la note (título de la ventana: «FPS: 51.40 | Vulkan | God of
+  War® III [BCES00510]», medido a los 50 s; se cerró). Las dos Collection no se abrieron: probable, mismo camino.
+  Ya se pueden sacar de la PC (Fran dijo «trae de la pc **move**»); eso lo hace la sesión de la PC.
+- **Índice de la note VERDE** (57 juegos, 472/472 accesos, 0 sin catalogar): los tres en `04 - PS3`. Arreglo:
+  el lanzador ps3 de respaldo (`si_no_hay`) en `indice.py`, y en el catálogo `^BCES00791\b` en vez de `$` (el
+  regex se compara contra «id + nombre», el `$` no calzaba nunca y las Collection salían «sin_lanzador»).
+- **Ojo, GoW III doble en la note:** el acceso del índice abre la copia VIEJA (18,9 GB, 109 archivos, de 2020) del
+  RPCS3 0.0.37 de `Escritorio\Juegos\Emuladores` + `Juegos de emulador\BCES00510- GOD OF WAR 3`; la que se midió
+  arrancando es la nueva de `C:\Games` (40,2 GB). Sin guardado de GoW en ninguno de los dos. Si Fran dice, se
+  borra la vieja (libera ~19 GB) y el acceso pasa a la nueva.
+- **RPCS3 de la note:** `games.yml` con BCES00510, BCES00791 y BCES01277 (respaldo `games.yml.antes-gow-2026-12-13`).
+- **TLOU 2 (89,7 GB en `C:\Games\The Last of Us Part II Remastered`):** el borrado quedó para el final de la
+  sesión (lo frenó el clasificador de permisos; se repite una vez, Fran lo aprueba al despertar). Si sigue ahí,
+  falta borrarlo; queda una entrada de desinstalación huérfana en HKLM (`{42018136-...}_is1`) para limpiar con admin.
+- **C: libre:** 23,9 GB con los GoW adentro y TLOU 2 todavía.
 - El paso 0 (SSH de vuelta) **no se hizo**: pide la ventana de admin y Fran dormía.
+- Detalle chico: `traer-carpetas.ps1` termina diciendo «Abrí la carpeta 'Friv 2010'» aunque traiga otra cosa.
 
 ## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
 
