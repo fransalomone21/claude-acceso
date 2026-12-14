@@ -3,6 +3,29 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
+
+Lo pidio Fran desde la sesion de la PC (sus palabras: «borra el tlou2 vos en la notebook y guarda su progreso
+antes»; «pasa los god of war a la notebook para liberar espacio»). La PC no entra a la notebook (no hay SSH de la
+PC a la note), por eso lo hace esta sesion. El sí de Fran para borrar TLOU 2 de la note ya esta dado, con la
+condicion del respaldo de la partida.
+
+1. `git pull` en claude-acceso y `.\cascada.ps1 juegos-casa -Necesidad ninguna`. Nada mientras juegan.
+2. **TLOU Part II en la note:** medir donde esta instalado y donde guarda las partidas (buscar la carpeta de
+   guardado por el juego, no suponerla). Copiar las partidas a `C:\Games\_respaldos\tlou2-2026-12-13\` con un
+   listado MD5 de origen y copia, comparar los dos (iguales = recien ahi se sigue). Desinstalar o borrar la
+   instalacion (si hay desinstalador, ese; si es una carpeta suelta, a la papelera no entra: borrar). Medir el
+   espacio libre de C: antes y despues.
+3. **Traer los tres God of War de la PC** (unos 79 GB, por ZeroTier, dentro de la casa): con 80 GB libres o mas,
+   en PowerShell:
+   `iwr http://10.147.20.3:8134/traer.ps1 -UseBasicParsing -OutFile $env:TEMP\traer-gow.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\traer-gow.ps1`
+   Quedan en `C:\Games\PS3-ISOs\` (God of War 3, la Collection y la Collection Volume II), cada archivo verificado
+   por SHA-256. Si se corta, la misma linea retoma. La ventana del servidor en la PC tiene que estar abierta.
+4. Sumarlos al RPCS3 de la note (`games.yml`: BCES00510, BCES00791, BCES01277 apuntando a esas carpetas),
+   abrir uno para ver que arranca, y regenerar y verificar el indice (`indice.py generar/verificar --maquina note`).
+5. Avisarle a Fran «God of War en la note: N archivos verificados, arranca»: con eso la sesion de la PC los saca
+   de la PC (estan en Descargas y los corre el RPCS3 de Escritorio\Juegos\Juegos instalados) y libera ~79 GB.
+
 ## 2026-12-13 (noche, EN LA PC) - Blindaje hecho y Descargas ordenada de un clic
 
 **Ojo con el retome de abajo:** decía «sesión LOCAL en la notebook, SSH a la PC», y la sesión corrió **en la PC**
