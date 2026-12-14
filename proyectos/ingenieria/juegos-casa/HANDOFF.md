@@ -28,11 +28,16 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   1,7 GB min** (el juego 6,4-8,2 GB): la memoria sigue siendo el limite; VRAM 9,4 GB. Fran: «anda mucho mejor».
   Sin FPS medidos: el panel de VODKA quedo prendido (`perfOverlay`), F9 lo muestra. Afterburner no se usa en Juegos
   (pelearia con el control del ventilador).
-- **GIMZZY LARP revisado (18:00) y descartado por ahora:** fork de larp que se reparte **cerrado, por Discord**
-  (no hay repo propio ni sumas publicadas: lo opuesto a la transparencia que pide Fran); v4.7 apunta a bajar
-  memoria y a placas de 8 GB; sus atajos dejan reflejos de agua rotos y objetos muy oscuros (gamegpu). Alrededor
-  hay forks en GitHub (larp-winner, LVEGAS-vodka) chicos y sin medicion comparable. Facebook no se pudo leer.
-  Queda VODKA; se revisa si VODKA se estanca o si aparece una comparacion medida contra 0.7.3.
+- **GIMZZY LARP, segunda vuelta (18:30) -- CORRIGE la primera** (que lo daba «cerrado por Discord» copiando a
+  gamegpu sin medir): es GPL y publica codigo y versiones en Gitea, `git.gtahub.st/gimzzy/GimzzyLarp` (medido por
+  su API: V4.8 del 14/12 00:02Z, 224,5 MB, 13 311 descargas; V4.7 24 451). Sin SHA-256 oficial de la 4.8 (XSEmu
+  fija la 4.7: `088fe67c…2756`, otro nombre de zip). 4.7/4.8: ahorro de RAM por defecto y aviso de memoria (nuestro
+  cuello), lanzador con ventana, DualSense, arreglos NVIDIA de sombras/piel oscura y de fugas en sesiones largas;
+  4.5.2 admitia una caida grande de FPS a los minutos «no arreglada». Comunidad (elotrolado 07/12): varios lo
+  prefieren a los otros forks; otros no les arranca. Ranking BuildWatch: Gimzzy #6 93 %; nadie midio Gimzzy contra
+  VODKA 0.7.x. Partidas compatibles (7952987A), carpeta propia (%APPDATA%\GimzzyLarp). Veredicto: **vale probarlo
+  en paralelo** (carpeta aparte, partida copiada), recompila sombreadores la primera vez; se decide midiendo la
+  misma escena con F9 en los dos. Falta el si de Fran a la descarga.
 - **VODKA actualizado a 0.7.3** (15:45, sí de Fran): verificado por SHA-256, sin recompilar, config intacta;
   respaldos de la partida y de los archivos de 0.7.2 en `C:\Games\_respaldos\`. Doc: «VODKA 0.7.3».
 - **Ajustes en frio (15:55, plan al 92 %):** el lanzador habia quedado en series-x 2560x1440; se volvio a
