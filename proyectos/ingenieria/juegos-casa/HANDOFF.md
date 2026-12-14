@@ -137,6 +137,19 @@ estándar) y revisar tareas programadas, servicios y programas de inicio nuevos,
 análisis completo de Defender. El usuario `Fran` es cuenta local (no Microsoft). Visto y no tocado: la cuenta
 **Invitado** está habilitada (último inicio 30/11).
 
+**GTA VI instalado por Fran desde `Juegos` (revisión de la sesión, 2026-12-14 09:30):** `C:\Games\Grand Theft Auto
+VI\` (ElAmigos 1.0.2.1, 116 archivos, 208,8 GB; entrada `{43817FC0-...}_is1`). **`Juegos` ya no es administrador**
+(medido: sólo Usuarios). `AmericasLauncher.exe` 2.1.1 **idéntico al release oficial** de `isaac-btw/AmericasLauncher`
+(SHA-256 `893A6A8F...49753F` = el exe del zip v2.1.1, cuyo digest coincide con el que publica GitHub), y
+`Data\runners.json` también idéntico (`4B8B1013...DDAB`). El juego en `_game` es el ejecutable de Xbox
+(`game_scarlett_master.exe`, sin firma) con DLL de Microsoft con firma rota (lo esperable en un binario de consola
+descifrado). Defender sobre los 19 exe/dll: 0 hallazgos; sin tareas programadas de hoy, sin servicios nuevos, sin
+entradas de inicio nuevas (el Inicio de `Juegos` sólo tiene desktop.ini). Análisis completo de Defender lanzado
+09:33 por SSH (probable que siga corriendo: dos powershell vivos; falta leer el resultado). **Ojo, lo que sigue en
+riesgo:** el launcher baja y COMPILA el runner desde un git ajeno al elegirlo (XCL, Darner en codefloe, CGBJ,
+ReVIctory, Leila), con Git, VS Build Tools y Rust por winget: ese código no se revisó. **C: con 12,2 GB libres**:
+la ISO de 192 GB en Descargas ya se puede borrar (pide el sí de Fran; uTorrent la sigue compartiendo).
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
