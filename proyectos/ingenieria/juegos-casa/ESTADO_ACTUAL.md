@@ -11,7 +11,11 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 
 **GTA VI (2026-12-14), en la PC:** instalado y corrido con LarpCity en el usuario `Juegos`; la primera compilación
 de sombreadores duró ~28 min (10:12-10:40) y terminó (`probable`: caché quieta en 1,55 GB con la GPU trabajando);
-larp sin conexiones de red. Falta: verlo jugable en pantalla y el análisis completo de Defender. `docs/gta-vi-larpcity.md`.
+larp sin conexiones de red. Después (12:30): ~19 FPS con estela; ajustes fijos en `Larp\user.ps1` (DLSS
+Equilibrado, Reflex, sin motion blur, tope 30); registro automático de rendimiento mientras se juega
+(`C:\Games\_registros`); el Afterburner **no mueve** el ventilador de esta 3090 (medido) y no hace falta (61 °C, sin
+recortes); partidas respaldadas con MD5. Pendiente: el sí de Fran para probar VODKA 0.7.2 (más FPS y menos RAM en
+comparaciones) y medir jugando. Falta el análisis completo de Defender. `docs/gta-vi-larpcity.md`.
 
 **PC (2026-12-13):** blindada (Defender con nube, muestras y PUA, sin exclusiones, punto de restauración de hoy,
 medido) y Descargas ordenada de 384 a 87 cosas con el doble clic `Escritorio\_PLANO\Ordenar Descargas.cmd`

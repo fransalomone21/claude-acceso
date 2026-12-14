@@ -33,6 +33,29 @@
   de 4,2 a **82,7 GB libres**. Ojo: la Collection tenía un archivo oculto (sin `-Force` daba 46). **La sesión de la PC
   ya no tiene que borrar nada de los GoW.**
 
+## 2026-12-14 (12:30, EN LA PC) - GTA VI: ajustes fijos, registro de rendimiento, Vodka a decidir
+
+Todo el detalle y las fuentes: `docs/gta-vi-larpcity.md`, sección «Segunda vuelta».
+
+1. **Hecho:** `C:\Games\GTA VI - LarpCity\Larp\user.ps1` (DLSS Equilibrado, Reflex, sin motion blur, tope 30; rige al
+   próximo arranque). Tarea `Registro-rendimiento-juegos` (SYSTEM) que graba en `C:\Games\_registros\` solo con el
+   juego abierto. Partidas respaldadas en `C:\Games\_respaldos\gta6-partidas-2026-12-14-1216\` (MD5 iguales).
+2. **Lo primero de la próxima sesión:** leer el CSV del día que Fran jugó **en Juegos con su sesión cerrada**
+   (columna `en_pantalla` = `PCFRAN\Juegos`). GPU 95-100 % = placa (bajar DLSS a Rendimiento); un núcleo 90-100 % con
+   GPU baja = CPU (Vodka, o PBO/RAM más rápida); RAM libre < 1 GB con páginas/s altas = memoria (más RAM).
+3. **Si Fran dice sí a Vodka:** bajar `vodka-win64.zip` v0.7.2 de `github.com/skuza-oss/vodka` con `SHA256SUMS.txt`,
+   comparar el hash, Defender, carpeta `C:\Games\GTA VI - VODKA` (modo portátil), copiar `saves`, perfil Series S,
+   preparar sombreadores (30-60 min). LarpCity queda como estaba.
+4. **Ventilador:** el Afterburner 4.6.5 no lo controla (pedido 60 %, quedó 78 %). Si Fran igual lo quiere al 100 %:
+   FanControl (Rem0o) o la utilidad de Zotac (la placa es Zotac, subsistema 19DA); las dos son descargas a pedir.
+5. **Mando:** Fran conectó un **DualShock 4** (PS4, USB, `VID_054C PID_09CC`) y quiere los controles «como en PS5».
+   La PC tiene ViGEmBus (el de DS4Windows) y no hay DS4Windows ni Steam corriendo. Con Vodka: SDL3 en Runtimes y
+   «PlayStation input» = SDL (README de Vodka); el plan B es DS4Windows (mando de Xbox virtual). Lo que pide Fran del
+   runner, en orden: el mejor para su PC con menos fallas visuales, el más configurable y transparente para que la
+   sesión intervenga; gráficos contra rendimiento lo maneja él después.
+6. **Arranque con 7 rojos** (triage de lecciones, Drive, fases, catálogo, nube, telescopio, retiro): sin tocar en esta
+   sesión; la lección #6 repetida (actor por efecto) exige `aprender.py subir 6`.
+
 ## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
 
 Lo pidio Fran desde la sesion de la PC (sus palabras: «borra el tlou2 vos en la notebook y guarda su progreso

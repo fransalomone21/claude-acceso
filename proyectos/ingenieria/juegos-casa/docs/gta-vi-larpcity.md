@@ -63,6 +63,71 @@ LarpCity en su lista. LarpCity se usa **solo**, sin el launcher.
 - Memoria virtual: administrada por Windows (5,1 GB hoy, crece sola; 204 GB libres). No se tocó.
 - Driver NVIDIA 32.0.15.9186. El zip descargado, borrado.
 
+## Segunda vuelta (2026-12-14, 11:00-12:30): rendimiento, estela, ventilador, RAM y runners
+
+**Lo que reportó Fran:** ~19 FPS estables, estela al mover la cámara, ventiladores que «no van al 100».
+
+**Medido (con el juego en la sesión de `Juegos` desconectada y Fran en la suya):** GPU 43-55 % a 1965 MHz (su
+máximo), 245 W, 61 °C, ventilador 78 %, sin ningún recorte (`clocks_throttle_reasons` 0x0); CPU 22-37 % con el
+núcleo más cargado en 33-69 %; RAM libre 2,3-2,9 GB de 15,3, comprometido 40,8 de 42,7 GB; `larp` 26 GB privados y
+2 GB residentes; páginas traídas del disco ~0/s. **La sesión de Fran come 6,7 GB** (Claude 1,6, WebView 0,9, node
+0,7, overlays de NVIDIA y Epic). Ojo: medido con la sesión de juego sin pantalla; lo representativo lo da el registro
+(abajo).
+
+**La configuración que tenía el juego** (`data\7952987A\settings.ini`): salida 2560×1440, escalador `default` (el del
+juego: 2/3 de la salida + su antialiasing temporal), motion blur del juego (`default` = prendido), sin tope de
+cuadros, Reflex `default`. La estela al mover la cámara cuadra con el motion blur y el antialiasing temporal a pocos
+cuadros (`probable`; se confirma jugando con los ajustes nuevos).
+
+**Ajustes fijos (hecho):** `Larp\user.ps1` (copia en el repo: `scripts/larpcity-user.ps1`), que el lanzador lee en
+cada arranque: DLSS Equilibrado, Reflex, motion blur apagado, tope 30 (`LARP_FRAME_RATE`). Probado sobre una copia del
+`settings.ini`: cambian exactamente 4 líneas y una segunda pasada no cambia nada. Rige desde el próximo arranque;
+sacar el archivo = volver atrás. Lo que se cambie en F10 para esas cuatro cosas vuelve a quedar así al arrancar.
+
+**Ventilador (medido, `C:\Games\_respaldos\afterburner-2026-12-14\informe.txt`):** el Afterburner 4.6.5 **no mueve
+el ventilador de esta 3090**: con `[Startup]` fijo en 60 % quedó en 78 % (12:22). La curva propia y el modo de
+arranque quedaron escritos pero no actúan; los originales están respaldados en esa carpeta. La tarea extra
+`MSIAfterburner-Juegos` se sacó (confirmado: el archivo de la tarea ya no existe). Y no hace falta para rendir: la
+placa está a 61 °C, sin recortes y a su reloj máximo; al 100 % sumaría ruido, no cuadros. No hay ningún «Command
+Center» de MSI instalado: lo único de MSI es el Afterburner (la placa madre es ASUS ROG Strix B450-F Gaming II).
+
+**Registro automático (hecho):** tarea `Registro-rendimiento-juegos` (SYSTEM, al prender la PC;
+`scripts/registro-rendimiento.ps1`, copia en `C:\Games\_herramientas`). Solo con `larp`, `vodka` o el exe de Xbox
+abiertos anota cada 5 s quién está en pantalla, GPU, CPU (total y núcleo máximo), RAM libre, páginas/s y el juego, en
+`C:\Games\_registros\rendimiento-AAAA-MM-DD.csv`. Cuesta un PowerShell residente (~70 MB). Se saca con
+`registro-rendimiento.ps1 -Desinstalar` (admin).
+
+**Partidas:** guardado `SARC0015` de las 11:55 (251 KB) y el perfil del jugador de las 11:38. Respaldo en
+`C:\Games\_respaldos\gta6-partidas-2026-12-14-1216\` (12 de 12 archivos, MD5 iguales). Si el prólogo terminó no se
+sabe desde afuera: un guardado a las 11:55, ~20 min después de crear el perfil, es compatible con el autoguardado
+al final del prólogo (`hipótesis`).
+
+### Los runners (investigado el 2026-12-14; Reddit y Facebook no se pueden leer desde acá)
+
+| Runner | Estado | Lo que importa para esta PC |
+|---|---|---|
+| **LarpCity v1.3.1** (larpcity/larp) | el que está; v1.4-rc.1 de prueba salió hoy | estable; sus issues se reiniciaron para la 1.4 |
+| **VODKA v0.7.2** (skuza-oss/vodka, 9,3 k ⭐) | fork de larp, salió hoy | más cuadros y menos RAM que LarpCity en una comparación directa; la 0.7.2 dice «las PC con 16 GiB o menos guardan menos páginas sin usar»; su lanzador trae ajustes de memoria virtual y HAGS |
+| Vodka Legacy, Allan, LVEGAS-vodka | forks de Vodka | para placas viejas o casos puntuales |
+| VIctory (cool_fox), El1xr, Tahiti, CNF | otras ramas | El1xr dice ~24 FPS a 1440p; cool_fox apuntó a los cuelgues por memoria en PCs de 16 y 24 GB |
+| Darner (el del «compilado» de Pivigames) | lo baja el Americas Launcher | Pivigames pide RTX 40 con 12-16 GB y **24-32 GB de RAM**; su imagen de ajustes usa generación de cuadros DLSS, que **la 3090 no tiene** (DLSS-G pide RTX 40) |
+
+Comparación directa (gamegpu, RTX 3060): VODKA 0.5.1 58 FPS de promedio con 1 % bajo de 42 contra 44 y 20 de
+LarpCity 1.3.1-rc.3 en un tiroteo; en la calle, 60 contra 46. RAM del sistema: 21,4-21,9 GB contra 24,3-24,9 GB.
+Los dos tienen reportes de «device removed» (NVIDIA). En los issues de Vodka, la estela aparece sobre todo con
+generación de cuadros y con DLSS en 0,77 o nativo (#79, #573, #775); en LarpCity, la generación de cuadros FSR a pocos
+cuadros arrastra el auto y su sombra (PR #4130, #3969).
+
+**Pasarse a Vodka (no hecho: falta el sí de Fran para bajarlo):** carpeta aparte (`C:\Games\GTA VI - VODKA`),
+LarpCity queda como estaba; zip de 19 MB más lo que baja su lanzador (Agility SDK, DLSS, Streamline); compila los
+sombreadores de nuevo (acá LarpCity tardó 28 min; Vodka dice 30-60); las partidas se llevan copiando `saves` (mismo
+juego; `probable`, se confirma cargando la partida).
+
+**RAM:** Corsair Vengeance RGB Pro CMR16GX4M2C3000C15 (2×8, 3000, CL15) en A2 y B2. Un módulo de 8 GB en A1 deja 24 GB
+(16 en doble canal y 8 en canal simple: anda bien). Dos de 4 GB en A1 y B1 dejan 24 GB en doble canal completo
+(8+4 por canal), con riesgo de bajar a 2933-2666 por mezclar cuatro módulos distintos. Lo mejor: otro kit igual (2×8)
+para 32 GB.
+
 ## Seguridad: cuándo puede pasar al usuario de Fran
 
 Primero, con Fran jugando en `Juegos`: conexiones de red de `larp.exe` y del juego, archivos que escribe fuera de
