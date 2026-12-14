@@ -12,7 +12,9 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 **PC (2026-12-13):** blindada (Defender con nube, muestras y PUA, sin exclusiones, punto de restauración de hoy,
 medido) y Descargas ordenada de 384 a 87 cosas con el doble clic `Escritorio\_PLANO\Ordenar Descargas.cmd`
 (cuarentena por reglas, con deshacer; prueba 24/24). El GTA VI que baja Fran **no entra**: 15,3 GB de RAM (pide
-24-32) y faltan ~120 GB de disco; qué desinstalar lo decide él (HANDOFF).
+24-32) y faltan ~120 GB de disco; qué desinstalar lo decide él (HANDOFF). **2026-12-14:** bajado entero (una ISO
+de 192,2 GB, montada en G: en solo lectura); el instalador sin firma, Defender sin hallazgos; C: con 39,1 GB libres,
+así que para instalar faltan ~155 GB que decide Fran.
 
 **Orden de Juegos (2026-12-12), en la notebook:** `Escritorio\Juegos` con puertas numeradas (01 Juegos de PC,
 02 Sega, 03 PS2, 04 PS3, 05 Android sólo PC, 06 Friv 2010, 07 Minecraft, 08 De a dos, 09 Por tipo y modo) y las

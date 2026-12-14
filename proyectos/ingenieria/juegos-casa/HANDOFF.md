@@ -97,6 +97,21 @@ cita R-02 (la restricción) y el auditor sólo lee IDs N/L0/L1/L2; el orden de l
 suelto que no traza a ningún L de este proyecto. Si se vuelve trabajo de todos los días, le corresponde un
 requisito propio (un L1 de «la bandeja se ordena con un comando y sin pérdida») al abrir la fase que lo pida.
 
+## 2026-12-14 - GTA VI bajado: medido, sin instalar
+
+Fran: «ya se descargo el gta, como hacemos». Medido por SSH: `Descargas\Grand Theft Auto VI www.gamesfull.app\`
+es **una ISO de 192,2 GB**, montada por la sesión en **G:** (solo lectura). Adentro: un `setup.exe` (Inno Setup,
+«Setup/Uninstall» 51.1052, **sin firma**, SHA-256 `508AD466C5516926872FC4F73C446B61CD7494B40F816A8A50B6CE91EAC70B6A`),
+`setup-0.bin` (`EF63B9B3...D945395`), `setup-1.bin` (`EDAACF90...579B169E`), seis `elamigos-N.bin` (196 GB entre
+todos) y un autorun. Defender (tiempo real prendido, firmas del 13/12, sin exclusiones): **0 hallazgos** sobre
+el instalador; los .bin van comprimidos y lo de adentro (Americas Launcher, Darner) recién se ve al instalar, con
+el tiempo real mirando. La web dice que es la versión de Xbox descifrada corriendo con un recompilador de la
+comunidad, no un juego de PC; hay clones del launcher con robadatos. **C: tiene 39,1 GB libres** (el torrent
+terminó de ocupar lo suyo; uTorrent sigue abierto compartiendo). Para instalar faltan ~155 GB: lo pesado sigue
+siendo Battlefront II 90, TLOU II 90 y TLOU I 74, y la elección es de Fran. RAM: 15,3 GB contra 24-32 pedidos.
+Sigue: con el disco hecho y las sesiones cerradas (paso 5 de abajo), Fran corre `G:\setup.exe`; después la sesión
+compara el launcher instalado con su release de GitHub y saca SHA-256 de cada .exe/.dll (paso 4).
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
