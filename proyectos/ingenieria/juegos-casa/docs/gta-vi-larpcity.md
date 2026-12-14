@@ -198,3 +198,30 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
   firma válida) en `C:\Games\_herramientas\FanControl`, sin ejecutar.
 - **Falta:** cómo abre VODKA el usuario `Juegos` (el `Grand Theft Auto VI.lnk` público abre
   `AmericasLauncher.exe`), diseño del ventilador, preparar Full, jugar y leer el CSV.
+
+## Armado de VODKA, tercera parte (Opus, 12:55-13:05, medido; Fran se fue a las 13:05)
+
+- **VODKA lee el `settings.ini`** (confirmado por su log del 13:01): toma `dlss` / `balanced` / `reflex on` /
+  `motion_blur off` / `frame_rate 30` y avisa que ignora `language`, `hud_placement`, `hud_scale` y `exposure`
+  (claves de LarpCity) y la **resolución**, que la da el lanzador (`launcher-config.json`, `resolution: default`).
+- **`useMfgUnlocker` = false**: en la 3090 la generación de cuadros DLSS no existe y el MFG Unlocker sin OptiScaler
+  no genera nada; es una pieza de terceros menos que pueda meter fallas. `dlssInt8` sigue apagado.
+- **Ventilador inteligente (andando, probado):** escribir por NvAPI pide admin (`NVAPI_INVALID_USER_PRIVILEGE`
+  sin admin). Tarea `Ventilador-inteligente` (SYSTEM, al prender) con `scripts/ventilador-inteligente.ps1`: juego
+  abierto (no cuenta `prepare-shaders`) o `C:\Games\_herramientas\ventilador\forzar-100.txt` → 100 %; si no, ≥56 °C
+  100 %, ≥50 °C 80 %, ≥42 °C 60 %, menos → automático de fábrica (la placa para el ventilador en reposo); sube al
+  instante, baja tras 30 s. Prueba por efecto como SYSTEM (13:00): reposo → Auto 0 RPM a 33 °C; forzado → Manual
+  100 y 2897 RPM; sin forzar → Auto. Log de cada cambio en `C:\Games\_registros\ventilador-AAAA-MM-DD.log`.
+- **Afterburner fuera del ventilador:** perfil de la 3090 original de vuelta y `SwAutoFanControl=0`; sigue para
+  mirar (RivaTuner).
+- **Seguridad (defecto propio, arreglado):** los scripts que corre SYSTEM vivían en `C:\Games\_herramientas`, que
+  cualquier usuario puede modificar: Juegos podía cambiarlos y ganar SYSTEM. Ahora en `C:\Games\_herramientas\sistema`
+  (sin herencia: Administradores y SYSTEM total, Usuarios leer/ejecutar). Probado sin admin: escribir ahí →
+  denegado; crear el forzado → permitido. Lo viejo, borrado. `scripts/cerrar-permisos-2026-12-14.ps1`.
+- **Accesos** en el Escritorio público: «GTA VI (VODKA)» (`vodka-launcher.exe`) y «GTA VI (LarpCity, respaldo)»
+  (`series-s.cmd`).
+- **Sombreadores Full como `Juegos`:** tarea `VODKA-sombreadores-Juegos` (Juegos, interactiva; la puede arrancar
+  cualquier usuario), corre `C:\Games\_herramientas\vodka-preparar.ps1` si existe `vodka-preparar.pedido` (adentro
+  el modo). Arrancó 13:01 en la sesión 6 de Juegos; log `C:\Games\_registros\vodka-sombreadores-Juegos-*.log`.
+- Todo lo de admin: `scripts/pedido-admin-2026-12-14.ps1` + el cierre de permisos; informe en
+  `C:\Games\_respaldos\admin-2026-12-14\informe.txt`.

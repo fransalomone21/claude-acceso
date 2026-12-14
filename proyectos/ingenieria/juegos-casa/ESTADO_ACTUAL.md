@@ -9,6 +9,11 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 `C:\Games`; y **los tres GoW borrados de la PC** por SSH, cada uno con su cantidad de archivos igual a la de la note
 (PC: de 4,2 a 82,7 GB libres, para el GTA).
 
+**GTA VI con VODKA (2026-12-14, 13:05), en la PC:** VODKA 0.7.2 instalado y configurado (lee el `settings.ini`;
+partida copiada; Series S; mando por SDL); sombreadores Full corriendo como Juegos; ventilador inteligente por NvAPI
+como SYSTEM (probado por efecto) en carpeta solo-admin; accesos en el Escritorio publico. Falta que Fran juegue y
+medir. `docs/gta-vi-larpcity.md`, «tercera parte».
+
 **GTA VI (2026-12-14), en la PC:** instalado y corrido con LarpCity en el usuario `Juegos`; la primera compilación
 de sombreadores duró ~28 min (10:12-10:40) y terminó (`probable`: caché quieta en 1,55 GB con la GPU trabajando);
 larp sin conexiones de red. Después (12:30): ~19 FPS con estela; ajustes fijos en `Larp\user.ps1` (DLSS

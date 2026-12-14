@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-14 (13:05, EN LA PC) - GTA VI con VODKA casi listo; Fran se fue («avanza sin pedirme permisos»)
+
+Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
+- **Listo y probado:** ventilador inteligente (SYSTEM; reposo silencioso, juego o >=56 C al 100 %), Afterburner sin
+  tocar el ventilador, scripts de SYSTEM en carpeta cerrada (probado: un usuario comun no puede escribir), accesos
+  «GTA VI (VODKA)» y «GTA VI (LarpCity, respaldo)» en el Escritorio publico, MFG Unlocker apagado, VODKA lee el
+  `settings.ini` (DLSS equilibrado, Reflex, sin blur, tope 30).
+- **Corriendo:** sombreadores Full como Juegos (tarea `VODKA-sombreadores-Juegos`, desde 13:01, ~1 h). Si falla, se
+  repite sin admin: `Set-Content C:\Games\_herramientas\vodka-preparar.pedido full` y
+  `Start-ScheduledTask VODKA-sombreadores-Juegos` (con la sesion de Juegos abierta).
+- **Falta, y solo Fran:** jugar en Juegos con su sesion CERRADA desde «GTA VI (VODKA)»: ver que carga la partida
+  de las 11:55, probar el DualShock 4 (SDL, esquema PlayStation) y dejar que el registro mida. Despues: leer
+  `C:\Games\_registros\rendimiento-*.csv` y el log de VODKA, y decidir resolucion, DLSS y Series S/X con Fran.
+
 ## 2026-12-14 (madrugada, EN LA NOTE) - Ejecutando el pedido de abajo (Fran se fue a dormir: «no preguntes»)
 
 - **Guardado de TLOU 2 respaldado (medido):** 28 archivos de 4 carpetas (Documentos 21 / 64 MB, Roaming\Naughty
