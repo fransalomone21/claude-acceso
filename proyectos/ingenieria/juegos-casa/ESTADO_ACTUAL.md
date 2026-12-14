@@ -15,7 +15,8 @@ medido) y Descargas ordenada de 384 a 87 cosas con el doble clic `Escritorio\_PL
 24-32) y faltan ~120 GB de disco; qué desinstalar lo decide él (HANDOFF). **2026-12-14:** bajado entero (una ISO
 de 192,2 GB, montada en G: en solo lectura); el instalador sin firma, Defender sin hallazgos; C: con 39,1 GB libres,
 así que para instalar faltaban ~155 GB. Con el sí de Fran, Battlefront II y TLOU II sacados de la PC (guardados
-respaldados con MD5): **C: con 219 GB libres**, ya entra.
+respaldados con MD5): **C: con 219 GB libres**, ya entra. Instalado por Fran desde el usuario estándar `Juegos`,
+revisado limpio (launcher igual al oficial de GitHub, Defender 0) y la ISO borrada: **C: con 204 GB libres**.
 
 **Orden de Juegos (2026-12-12), en la notebook:** `Escritorio\Juegos` con puertas numeradas (01 Juegos de PC,
 02 Sega, 03 PS2, 04 PS3, 05 Android sólo PC, 06 Friv 2010, 07 Minecraft, 08 De a dos, 09 Por tipo y modo) y las

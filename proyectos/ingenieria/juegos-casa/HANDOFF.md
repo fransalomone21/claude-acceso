@@ -149,6 +149,8 @@ entradas de inicio nuevas (el Inicio de `Juegos` sólo tiene desktop.ini). Anál
 riesgo:** el launcher baja y COMPILA el runner desde un git ajeno al elegirlo (XCL, Darner en codefloe, CGBJ,
 ReVIctory, Leila), con Git, VS Build Tools y Rust por winget: ese código no se revisó. **C: con 12,2 GB libres**:
 la ISO de 192 GB en Descargas ya se puede borrar (pide el sí de Fran; uTorrent la sigue compartiendo).
+**Hecho con el sí de Fran («Sí, borrala»):** ISO desmontada, uTorrent cerrado y la ISO borrada (1 archivo, 192,2
+GB): **C: con 204,4 GB libres**. En uTorrent el torrent va a figurar sin archivos.
 
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
