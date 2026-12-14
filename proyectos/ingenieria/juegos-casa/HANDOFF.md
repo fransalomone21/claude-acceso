@@ -33,6 +33,12 @@
   de 4,2 a **82,7 GB libres**. Ojo: la Collection tenía un archivo oculto (sin `-Force` daba 46). **La sesión de la PC
   ya no tiene que borrar nada de los GoW.**
 
+## 2026-12-14 (despues de las 12:40, EN LA PC) - armado de VODKA, primera parte
+
+Hecho: script de runtimes y README leidos (todo lo que se va a bajar es del fabricante), carpetas `data` y `cache`
+creadas junto a `vodka.exe`, partida copiada (12 archivos, MD5 iguales). Espera a Fran: cerrar el GTA viejo (sigue
+abierto en `Juegos`) y el si a las descargas. Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA».
+
 ## 2026-12-14 (12:40, EN LA PC) - VODKA bajado e instalado; el armado sigue en una sesion nueva
 
 Fran: «baja el mejor launcher», «apruebo todo lo que propongas», «manejalo vos» (la sesion nueva). Hecho: VODKA

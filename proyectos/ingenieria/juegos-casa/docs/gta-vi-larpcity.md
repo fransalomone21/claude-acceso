@@ -148,3 +148,34 @@ riesgo de VODKA es que cambia muy rápido, y por eso LarpCity queda. Fuentes:
 Primero, con Fran jugando en `Juegos`: conexiones de red de `larp.exe` y del juego, archivos que escribe fuera de
 su carpeta, entradas de inicio nuevas, y el análisis completo de Defender. Aunque dé limpio, el riesgo que queda
 son las **actualizaciones** (cada versión nueva es código nuevo); jugar desde `Juegos` no cuesta nada y lo evita.
+
+## Armado de VODKA (2026-12-14, 12:40 en adelante)
+
+**Leído antes de correr** (`scripts\get-runtimes.ps1` y `README.md` de la 0.7.2):
+
+| Componente | De dónde baja | Tamaño | ¿Se instala? |
+|---|---|---|---|
+| Direct3D 12 Agility SDK 1.620.2 | `api.nuget.org` (Microsoft) | 35 006 223 B | sí, obligatorio |
+| DLSS 310.9.16 (`nvngx_dlss.dll`) | `github.com/NVIDIA/DLSS` | 58 956 912 B | sí |
+| Streamline 2.14.16 (trae Reflex) | `github.com/NVIDIA-RTX/Streamline` | 276 016 170 B | sí |
+| SDL3 3.4.20 | `github.com/libsdl-org/SDL` | 1 166 032 B | sí |
+| FidelityFX 2.4.0 / XeSS 3.0.2 | GitHub de AMD / Intel | — | no (placa NVIDIA) |
+| MFG-Unlocker 1.7.3, DLSS INT8 | GitHub de **terceros** (no es el fabricante), sin firma exigida | — | no: se preguntaría antes |
+
+El script fija el SHA-256 de cada archivo y exige la firma Authenticode de Microsoft y NVIDIA.
+
+- `vodka.exe` tiene línea de comando (`config`, `prepare-shaders [--prepare-mode full]`, `run`, `nvprofile`).
+- Modo portátil: `data` y `cache` van junto a `vodka.exe` **sólo si las carpetas existen**; sin ellas usa
+  `%LOCALAPPDATA%\larp` de cada usuario. Creadas las dos; `vodka config` ya las muestra. La configuración del
+  lanzador queda junto al exe (`vodka-portable.txt`).
+- **Partida copiada** a `data\7952987A\saves`: 12 archivos, 0 distintos por MD5 contra la de LarpCity.
+- El DualShock 4 por USB anda desde la 0.4.6 sin SDL3 (changelog, `probable` hasta probarlo); SDL queda de plan.
+- Los sombreadores traducidos quedan en `cache` (compartidos); las tuberías que compila el driver van a la caché
+  de NVIDIA **de cada usuario** (`probable`): la preparación Full que sirve es la que se corre en `Juegos`.
+
+**Ventilador:** candidato FanControl V289 (`FanControl_289_net_4_8.zip`, 12,4 MB, `github.com/Rem0o/FanControl.Releases`,
+portátil; desde la V238 sin WinRing0). Usa NvAPI para NVIDIA, igual que el Afterburner, así que **puede fallar
+igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la curva. Sin bajar todavía.
+
+**El juego viejo sigue abierto** (12:37: `larp` pid 49760 en la sesión de `Juegos` desconectada, placa a 248 W y
+62 °C). Hay que cerrarlo antes de compilar y antes de la prueba del ventilador.
