@@ -10,6 +10,12 @@ antes»; «pasa los god of war a la notebook para liberar espacio»). La PC no e
 PC a la note), por eso lo hace esta sesion. El sí de Fran para borrar TLOU 2 de la note ya esta dado, con la
 condicion del respaldo de la partida.
 
+0. **SSH de ida y vuelta** (Fran: «quiero que sea full duplex esa conexion por ssh»): correr UNA vez, en la
+   note, `proyectos\ingenieria\pc-casa-control\scripts\preparar-ssh-note.ps1` (pide admin: Fran acepta la ventana).
+   Instala el OpenSSH Server de Windows y deja entrar SOLO la llave de la PC y SOLO desde 10.147.20.3 (la IP de
+   ZeroTier de la PC). Se deshace con `quitar-ssh-note.ps1`. Desde la PC se prueba con
+   `pc-casa-control\scripts\en-note.ps1 -Comando hostname`: tiene que contestar el nombre de la note.
+   Con eso, la sesion de la PC puede hacer los pasos 2 a 4 sola si la note no tiene sesion abierta.
 1. `git pull` en claude-acceso y `.\cascada.ps1 juegos-casa -Necesidad ninguna`. Nada mientras juegan.
 2. **TLOU Part II en la note:** medir donde esta instalado y donde guarda las partidas (buscar la carpeta de
    guardado por el juego, no suponerla). Copiar las partidas a `C:\Games\_respaldos\tlou2-2026-12-13\` con un

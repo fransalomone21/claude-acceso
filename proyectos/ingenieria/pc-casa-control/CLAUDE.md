@@ -16,6 +16,7 @@ reinvente ni toque el guardado a ciegas.
 | manejar el juego, repetir la captura de «Música de fondo», probar los mandos | `docs/camino.md` (entero) |
 | los scripts | `scripts/` (copias de los de la PC y de la notebook) |
 | **correr cualquier PowerShell en la PC desde la notebook** | `scripts/en-pc.ps1 -Comando '...'` o `-Archivo x.ps1 -Argumentos '...'`: siempre codificado (el SSH de la PC abre PowerShell; un comando sin codificar o en sintaxis de cmd falla en silencio). Sale 0 o 1 |
+| **la vuelta: correr PowerShell en la NOTEBOOK desde la PC** (2026-12-13, «full duplex») | `scripts/en-note.ps1 -Comando '...'` (llave `~\.ssh\note-desde-pc` de la PC, a `frans@10.147.20.2`). La note lo habilita UNA vez con `scripts/preparar-ssh-note.ps1` (solo esa llave, solo desde 10.147.20.3) y lo saca con `scripts/quitar-ssh-note.ps1` |
 | las tareas programadas de la PC | `tareas/tareas-programadas.xml.txt` |
 | la música instalada y su porqué | `proyectos/ingenieria/sparking-musica/` |
 
