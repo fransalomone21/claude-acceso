@@ -17,7 +17,7 @@ param([switch]$Instalar, [switch]$Desinstalar)
 $tarea   = 'Registro-rendimiento-juegos'
 $destino = 'C:\Games\_herramientas\registro-rendimiento.ps1'
 $carpeta = 'C:\Games\_registros'
-$juegos  = 'larp', 'vodka', 'game_scarlett_master', 'darner'
+$juegos  = 'larp', 'vodka', 'game_scarlett_master', 'darner', 'MiniXS'   # larp = LarpCity, Gimzzy y Dagorhir
 
 if ($Instalar -or $Desinstalar) {
     $adm = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)

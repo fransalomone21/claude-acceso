@@ -38,6 +38,21 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   VODKA 0.7.x. Partidas compatibles (7952987A), carpeta propia (%APPDATA%\GimzzyLarp). Veredicto: **vale probarlo
   en paralelo** (carpeta aparte, partida copiada), recompila sombreadores la primera vez; se decide midiendo la
   misma escena con F9 en los dos. Falta el si de Fran a la descarga.
+- **Banco de prueba de runners armado (19:30, Fran: «descarga todos los que consideres oportunidades»):** cuatro
+  carpetas en `C:\Games`, cada una con la partida copiada (12 archivos) y su acceso «GTA VI (…, prueba)» en el
+  Escritorio publico (`scripts/accesos-pruebas-gta.ps1`, con admin):
+  - **Gimzzy 4.8** (`GTA VI - Gimzzy`; Gitea oficial, sin SHA oficial: 34AD1EF2…94C4; `game-dir.txt` y `data\`
+    que copia una vez a %APPDATA%\GimzzyLarp; tope 30 en `options.ini`).
+  - **Dagorhir 0.3.3 Universal** (`GTA VI - Dagorhir`; GitHub dagorhir-larpiest, SHA = SHA256SUMS; creado el 09/12,
+    10 descargas; su medicion propia: 0,1 % bajos 30,5 contra 17,5 de VODKA 0.7.0 con promedio parecido, en
+    9800X3D+5090). `jugar.cmd` fija juego, datos, cache y 30; DLSS/D3D12/Streamline copiados de VODKA.
+  - **MiniXS 2.2.1** (`GTA VI - MiniXS`; GitHub Androtim, SHA = el publicado; pensado para 4-16 GB). `jugar.cmd`:
+    `play … --series-x --dlss quality --fps 30`. **El registro no lo anota**: Fran cancelo la ventana que sumaba
+    `MiniXS` a la lista (el cambio esta en el repo, falta instalarlo).
+  - La sesion no ejecuta ninguno (los abre Fran en Juegos). Facebook (con la sesion de Fran): VODKA es el mas
+    recomendado en Steam Argentina («el mejor port para nvidia», 3070+16 GB «perfectamente bien»); Gimzzy tiene
+    fans (75-90 FPS 4K con FG 4x, en placas grandes). Reddit bloqueado para la sesion; Discord sin probar.
+  - Comparacion: misma escena, mismo ajuste (Series X 1440p DLSS calidad 30), panel de cada uno a la vista.
 - **El mejor y el segundo (Fran: «probar ambos»; tablero gta6pcportstatus 14/12):** 1) **VODKA 0.7.3** (instalado;
   el de mas uso, absorbio en 0.7.1 el trabajo de Whiskey). 2) **Gimzzy 4.8**: otro linaje (CNF + Darner), ahorro de
   RAM por defecto. Descartados para esta PC: **Whiskey** (fork de VODKA 0.7.0, +5,1 % medido, ya credited en VODKA
