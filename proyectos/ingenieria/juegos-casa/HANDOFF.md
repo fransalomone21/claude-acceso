@@ -10,9 +10,12 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   tocar el ventilador, scripts de SYSTEM en carpeta cerrada (probado: un usuario comun no puede escribir), accesos
   «GTA VI (VODKA)» y «GTA VI (LarpCity, respaldo)» en el Escritorio publico, MFG Unlocker apagado, VODKA lee el
   `settings.ini` (DLSS equilibrado, Reflex, sin blur, tope 30).
-- **Corriendo:** sombreadores Full como Juegos (tarea `VODKA-sombreadores-Juegos`, desde 13:01, ~1 h). Si falla, se
-  repite sin admin: `Set-Content C:\Games\_herramientas\vodka-preparar.pedido full` y
-  `Start-ScheduledTask VODKA-sombreadores-Juegos` (con la sesion de Juegos abierta).
+- **Hecho:** sombreadores Full como Juegos (13:01-13:18, codigo 0, 25 758 tuberias). Para repetirlos sin admin:
+  `Set-Content C:\Games\_herramientas\vodka-preparar.pedido full` y `Start-ScheduledTask VODKA-sombreadores-Juegos`
+  (con la sesion de Juegos abierta).
+- **Un clic de Fran cuando vuelva (no urgente):** el ventilador oscila en reposo cada ~2 min (parado <-> 60 %); el
+  arreglo esta en el repo y probado en simulacion; se instala con `scripts\actualizar-ventilador.ps1` como admin
+  (lo prueba por efecto). Mientras tanto, no hay riesgo: solo el ruido de arrancar y parar.
 - **Falta, y solo Fran:** jugar en Juegos con su sesion CERRADA desde «GTA VI (VODKA)»: ver que carga la partida
   de las 11:55, probar el DualShock 4 (SDL, esquema PlayStation) y dejar que el registro mida. Despues: leer
   `C:\Games\_registros\rendimiento-*.csv` y el log de VODKA, y decidir resolucion, DLSS y Series S/X con Fran.

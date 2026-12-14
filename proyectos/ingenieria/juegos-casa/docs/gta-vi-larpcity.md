@@ -225,3 +225,13 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
   el modo). Arrancó 13:01 en la sesión 6 de Juegos; log `C:\Games\_registros\vodka-sombreadores-Juegos-*.log`.
 - Todo lo de admin: `scripts/pedido-admin-2026-12-14.ps1` + el cierre de permisos; informe en
   `C:\Games\_respaldos\admin-2026-12-14\informe.txt`.
+- **Sombreadores Full como Juegos: hechos** (13:01-13:18, código 0): 25 758 tuberías en 1 060 s, 25 752 traducciones
+  ya estaban (`cached`), 227 salteados. La caché de VODKA sigue con `shaders` solo (0,70 GB): las tuberías quedan en
+  la caché del driver **del usuario** que las compila, o sea la de Juegos (`probable`, por lo que no aparece en la
+  carpeta compartida). El pedido se borró solo.
+- **Defecto del ventilador visto en su log (13:14-13:19):** en reposo oscilaba cada ~2 min entre Auto (la placa
+  para el ventilador y sube a 42-44 °C) y 60 % (baja a 37 °C). Arreglado en el repo: debajo de 50 °C manda el
+  automático de fábrica, y para bajar tiene que sobrar 4 °C durante 60 s. Probado sin admin con
+  `ventilador-inteligente.ps1 -Simular`: reposo 37-44 °C queda en Auto; 51 °C → 80; 57 °C → 100; enfriando baja recién
+  tras 60 s con margen; juego → 100 al instante; una baja de 30 s no lo baja. **Instalarlo pide admin** (la carpeta
+  de SYSTEM está cerrada a propósito): `scripts/actualizar-ventilador.ps1`, que lo prueba por efecto.
