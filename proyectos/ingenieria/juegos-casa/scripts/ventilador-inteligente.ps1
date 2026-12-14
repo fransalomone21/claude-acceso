@@ -69,10 +69,12 @@ if ($sim) {
 # fabrica (que arranca solo cuando hace falta), y para BAJAR tiene que sobrar 4 C (histeresis) durante 60 s.
 function Objetivo([int]$t, [string]$juego) {
     if (Test-Path -LiteralPath $forzar) { return @(100, 'forzado (forzar-100.txt)') }
-    if ($juego) { return @(100, "juego abierto: $juego") }
-    if ($t -ge 56) { return @(100, "temp $t >= 56") }
-    if ($t -ge 50) { return @(80, "temp $t >= 50") }
-    return @('Auto', "temp $t < 50")
+    # curva por temperatura, con o sin juego (Fran, 2026-12-14 16:10: "no clavada en 100"); 40 % no arranca el ventilador parado, el piso es 55
+    if ($t -ge 78) { return @(100, "temp $t >= 78") }
+    if ($t -ge 72) { return @(85, "temp $t >= 72") }
+    if ($t -ge 65) { return @(70, "temp $t >= 65") }
+    if ($t -ge 55) { return @(55, "temp $t >= 55") }
+    return @('Auto', "temp $t < 55")
 }
 function Rango($o) { if ("$o" -eq 'Auto') { 0 } else { [int]$o } }
 
