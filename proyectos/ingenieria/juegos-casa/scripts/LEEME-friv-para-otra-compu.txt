@@ -1,0 +1,53 @@
+FRIV 2010 - LEER PRIMERO
+=======================
+
+Que es esto
+-----------
+Los juegos de Friv y de la epoca Flash (los de cuando eramos chicos), unos 1380, andando sin navegador y sin
+Flash. Salen de Flashpoint, un proyecto que guarda los juegos Flash para que no se pierdan. Te lo paso yo (Fran)
+desde mi PC por ZeroTier.
+
+Como se usa
+-----------
+1. La PRIMERA vez: abri "Flashpoint - buscar mas juegos" (esta en esta carpeta), espera que cargue y cerralo.
+   Eso lo deja configurado. Una vez sola.
+2. Despues, doble clic en cualquier juego y listo.
+3. "De a dos en el mismo teclado": los juegos para jugar dos en la misma compu, por tipo (plataformas tipo
+   Fireboy y Watergirl, peleas, deportes, bombas, tiros, carreras).
+4. "Versiones modificadas": premium desbloqueado o con trucos; las teclas del truco estan en el nombre.
+5. Si un juego no arranca, proba otro: la lista sale de Flashpoint y no los probamos uno por uno. Algunos de los
+   mas pesados se bajan de internet la primera vez que los abris (necesitas conexion esa vez).
+6. En "LEEME - que hay y que falta" esta la lista entera de que hay en cada carpeta.
+
+Que quedo en tu compu (no se instalo nada en Windows: son carpetas)
+-------------------------------------------------------------------
+  C:\Flashpoint                      Flashpoint y los juegos (unos 15 GB). NO la muevas: los accesos la buscan ahi.
+  C:\Games\_indice\iconos            los iconos de los accesos.
+  C:\Games\Ruffle                    el reproductor de Flash que usan los Fireboy y Watergirl 1 a 4.
+  C:\Games\Fireboy y Watergirl       esos cuatro juegos.
+  Escritorio\Friv 2010               los accesos, ordenados por carpetas (esta carpeta).
+Para sacar todo: borras esas cinco carpetas y listo.
+
+Si te paso juegos nuevos
+------------------------
+Yo abro el "compartir" de nuevo y vos pegas la misma linea de PowerShell que la primera vez: solo baja lo que
+cambio (lo que ya tenes lo saltea porque lo reconoce por su huella).
+
+
+PARA TU CLAUDE (si queres que te agregue mas juegos)
+====================================================
+Pasale este archivo entero. Lo que necesita saber:
+
+- Cada acceso es un .lnk a   C:\Flashpoint\CLIFp.exe play -f -i <ID>   con icono
+  C:\Games\_indice\iconos\fp-<ID>.ico. <ID> es el id del juego en Flashpoint (un UUID).
+- La base de Flashpoint es C:\Flashpoint\Data\flashpoint.sqlite (tabla "game": id, title, platform, etc.).
+  Ahi se buscan juegos por nombre para sacar el id. Tambien sale del launcher
+  (C:\Flashpoint\Launcher\Flashpoint.exe): clic derecho en el juego.
+- Los juegos bajados viven en C:\Flashpoint\Data\Games. CLIFp baja el que falte la primera vez que se abre.
+- Las herramientas que arme para esto estan en un repo publico, no hace falta rehacerlas:
+  https://github.com/fransalomone21/claude-acceso , carpeta proyectos/ingenieria/juegos-casa/scripts :
+    era-flash.py y era-flash.json   la lista de juegos, bajarlos con verificacion, la playlist e iconos
+    docs/era-flash.md               (en proyectos/ingenieria/juegos-casa/docs) como se hizo y que no se pudo
+    traer-carpetas.ps1              lo que trajo todo esto (retoma y verifica por SHA-256)
+- Reglas que conviene respetar: no mover C:\Flashpoint (los accesos tienen la ruta fija), un acceso nuevo con
+  la misma forma que los demas, y probar el juego abriendolo antes de decir que anda.
