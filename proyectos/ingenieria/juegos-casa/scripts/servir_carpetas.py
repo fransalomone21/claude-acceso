@@ -13,7 +13,13 @@ ap.add_argument('--ip', required=True, help='IP propia donde escuchar (la de Zer
 ap.add_argument('--permitir', required=True, nargs='+', help='IPs que pueden bajar')
 ap.add_argument('--puerto', type=int, default=8133)
 ap.add_argument('--extra', nargs='*', default=[], help='nombre=ruta de archivos sueltos (traer.ps1, la pagina)')
+ap.add_argument('--registro', help='archivo donde anotar cada pedido (para poder medir despues si se bajo)')
 a = ap.parse_args()
+REG = open(a.registro, 'a', encoding='utf-8', buffering=1) if a.registro else None
+
+def anotar(cli, cod, ruta, n_bytes):
+    if REG:
+        REG.write(f'{time.strftime("%Y-%m-%d %H:%M:%S")}\t{cli}\t{cod}\t{ruta}\t{n_bytes}\n')
 
 with open(a.manifiesto, encoding='utf-8-sig') as f:
     M = json.load(f)
@@ -27,6 +33,7 @@ class H(BaseHTTPRequestHandler):
         pass
 
     def _negar(self, cod, msg):
+        anotar(self.client_address[0], cod, self.path, 0)
         self.send_response(cod); self.send_header('Content-Type', 'text/plain; charset=utf-8'); self.end_headers()
         self.wfile.write(msg.encode('utf-8'))
 
@@ -44,13 +51,17 @@ class H(BaseHTTPRequestHandler):
             self.send_response(200)
         self.send_header('Content-Type', tipo); self.send_header('Content-Length', str(fin - ini + 1))
         self.send_header('Accept-Ranges', 'bytes'); self.end_headers()
-        with open(ruta, 'rb') as f:
-            f.seek(ini); quedan = fin - ini + 1
-            while quedan > 0:
-                b = f.read(min(1 << 20, quedan))
-                if not b:
-                    break
-                self.wfile.write(b); quedan -= len(b)
+        enviados = 0
+        try:
+            with open(ruta, 'rb') as f:
+                f.seek(ini); quedan = fin - ini + 1
+                while quedan > 0:
+                    b = f.read(min(1 << 20, quedan))
+                    if not b:
+                        break
+                    self.wfile.write(b); quedan -= len(b); enviados += len(b)
+        finally:
+            anotar(self.client_address[0], 206 if rng else 200, self.path, enviados)
 
     def do_GET(self):
         cli = self.client_address[0]

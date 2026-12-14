@@ -63,6 +63,6 @@ $gb = ($lista | ForEach-Object { $_.tam } | Measure-Object -Sum).Sum / 1GB
 if ($Seco) { exit 0 }
 $py = (Get-Command python -ErrorAction SilentlyContinue).Source
 $args_ = @((Join-Path $PSScriptRoot 'servir_carpetas.py'), '--manifiesto', $man, '--ip', $IP, '--puerto', $Puerto, '--permitir') + $Permitir +
-         @('--extra', "traer.ps1=$traer", "index.html=$(Join-Path $Trabajo 'index.html')")
+         @('--extra', "traer.ps1=$traer", "index.html=$(Join-Path $Trabajo 'index.html')", '--registro', (Join-Path $Trabajo 'registro.tsv'))
 Start-Process -FilePath $py -ArgumentList ($args_ | ForEach-Object { if ("$_" -match '\s') { '"' + $_ + '"' } else { "$_" } }) -WindowStyle Normal
 "Servidor abierto en una ventana propia: cerrala cuando el otro termine."

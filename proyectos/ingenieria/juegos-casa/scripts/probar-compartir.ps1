@@ -17,7 +17,7 @@ function Servidor($permitir) {
         -Carpetas "$O\juegos=>C:\Juegos", "$O\iconos\fp-*.ico=>{ESCRITORIO}\iconos" -Leeme (Join-Path $O 'juegos\a.txt') -LeemeDestino 'C:\Juegos\LEEME.txt' | Out-Null
     $py = (Get-Command python).Source
     $p = Start-Process $py -PassThru -WindowStyle Hidden -ArgumentList @("`"$(Join-Path $aca 'servir_carpetas.py')`"", '--manifiesto', "`"$T\manifiesto.json`"",
-        '--ip', '127.0.0.1', '--puerto', $Puerto, '--permitir', $permitir, '--extra', "`"traer.ps1=$T\traer.ps1`"")
+        '--ip', '127.0.0.1', '--puerto', $Puerto, '--permitir', $permitir, '--extra', "`"traer.ps1=$T\traer.ps1`"", '--registro', "`"$T\registro.tsv`"")
     $script:procs += $p; Start-Sleep -Seconds 2; $p
 }
 try {
@@ -33,6 +33,8 @@ try {
     Esperar ((Test-Path $g) -and (Get-FileHash $g).Hash -eq (Get-FileHash (Join-Path $O 'juegos\sub\grande.dat')).Hash) 'el archivo grande llego igual (SHA-256)'
     Esperar (Test-Path (Join-Path (Join-Path $D $esc) 'iconos\fp-1.ico')) '{ESCRITORIO} se resolvio al Escritorio del que recibe'
     Esperar (((Get-Content (Join-Path $D 'C\Juegos\LEEME.txt') -Raw) -eq 'uno')) 'el LEEME viaja a su destino'
+    $reg = @(Get-Content "$T\registro.tsv" -ErrorAction SilentlyContinue | ForEach-Object { $c = $_ -split "`t"; [pscustomobject]@{ ip = $c[1]; cod = $c[2]; bytes = [long]$c[4] } })
+    Esperar (($reg | Where-Object { $_.ip -eq '127.0.0.1' -and $_.cod -eq '200' } | Measure-Object bytes -Sum).Sum -ge 3MB) "el registro anota quien bajo y cuanto ($($reg.Count) renglones)"
     "retomar:"
     Remove-Item $g; [IO.File]::WriteAllBytes("$g.parte", [byte[]]$grande[0..(1MB-1)])
     $out = & (Join-Path $aca 'traer-carpetas.ps1') -Servidor "http://127.0.0.1:$Puerto" -Raiz $D; $rc = $LASTEXITCODE
@@ -50,6 +52,8 @@ try {
         $cod = try { (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$Puerto$ruta").StatusCode } catch { [int]$_.Exception.Response.StatusCode }
         Esperar ($cod -eq 403) "fuera de la lista, $ruta da 403 ($cod)"
     }
+    Start-Sleep -Milliseconds 500
+    Esperar (@(Get-Content "$T\registro.tsv" | Where-Object { $_ -match "`t127\.0\.0\.1`t403`t" }).Count -ge 3) 'y los negados tambien quedan anotados'
 } finally { $procs | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }; Remove-Item $C -Recurse -Force -ErrorAction SilentlyContinue }
-if ($casos -lt 11) { "PRUEBA: solo corrieron $casos de 11: algo revento antes"; exit 1 }
+if ($casos -lt 13) { "PRUEBA: solo corrieron $casos de 13: algo revento antes"; exit 1 }
 if ($fallas) { "PRUEBA: $fallas de $casos en rojo"; exit 1 } else { "PRUEBA: $casos de $casos en verde"; exit 0 }
