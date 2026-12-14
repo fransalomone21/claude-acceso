@@ -53,7 +53,30 @@ Todo el detalle y las fuentes: `docs/gta-vi-larpcity.md`, sección «Segunda vue
    «PlayStation input» = SDL (README de Vodka); el plan B es DS4Windows (mando de Xbox virtual). Lo que pide Fran del
    runner, en orden: el mejor para su PC con menos fallas visuales, el más configurable y transparente para que la
    sesión intervenga; gráficos contra rendimiento lo maneja él después.
-6. **Arranque con 7 rojos** (triage de lecciones, Drive, fases, catálogo, nube, telescopio, retiro): sin tocar en esta
+7. **Mensaje de retome** (el mismo que quedó en el chat):
+
+   ```
+   Retomar juegos-casa en la PC (PCFRAN, usuario Fran): GTA VI, pasar a VODKA y configurar el DualShock 4.
+   0. Misma PC: el perfil carga solo. Si no: bash .claude/nube/traer-perfil.sh en claude-acceso.
+   1. git pull en claude-acceso; .\cascada.ps1 juegos-casa -Necesidad ninguna y leer lo que pida la puerta;
+      despues docs/gta-vi-larpcity.md (seccion "Segunda vuelta") y este bloque del HANDOFF. NO rehacer la
+      investigacion de runners: esta en el doc con fuentes.
+   2. Fase 0 (Pre-A) del proyecto; el GTA va aparte. Cierra este tramo: GTA en VODKA cargando la partida,
+      el DualShock andando, y un CSV de C:\Games\_registros jugado en Juegos con la sesion de Fran cerrada.
+   3. Sonnet, esfuerzo medio, sin fan-out: runbook decidido (bajar, hash, instalar, partidas, medir).
+   4. Maquina: LarpCity 1.3.1 en C:\Games\GTA VI - LarpCity\Larp con user.ps1 (DLSS equilibrado, Reflex,
+      sin blur, tope 30); juego en C:\Games\Grand Theft Auto VI\_game; tarea Registro-rendimiento-juegos
+      (SYSTEM) -> C:\Games\_registros\rendimiento-AAAA-MM-DD.csv; partidas respaldadas en
+      C:\Games\_respaldos\gta6-partidas-2026-12-14-1216; el Afterburner 4.6.5 no mueve el ventilador
+      (originales en C:\Games\_respaldos\afterburner-2026-12-14); DualShock 4 USB (VID_054C PID_09CC),
+      ViGEmBus instalado, sin DS4Windows.
+   5. Resuelto: runner = VODKA 0.7.2 (skuza-oss/vodka), LarpCity de respaldo; estela = motion blur y TAA
+      del juego; ventilador no limita (61 C, sin recortes); RAM: 1x8 o 2x4 = 24 GB, ideal otro kit 2x8.
+   6. Primer comando (con el si de Fran): bajar vodka-win64.zip y SHA256SUMS.txt de la release v0.7.2 a
+      una carpeta nueva y comparar Get-FileHash -Algorithm SHA256 contra la lista.
+   7. Medir: en el CSV, en_pantalla = PCFRAN\Juegos; gpu_uso, cpu_nucleo_max y ram_libre_mb dicen el cuello.
+   ```
+8. **Arranque con 7 rojos** (triage de lecciones, Drive, fases, catálogo, nube, telescopio, retiro): sin tocar en esta
    sesión; la lección #6 repetida (actor por efecto) exige `aprender.py subir 6`.
 
 ## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
