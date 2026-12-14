@@ -22,6 +22,8 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
 - **Ventilador sin oscilar: INSTALADO (15:32, Fran acepto la ventana que abrio la sesion), VERDE** por efecto:
   forzado a 100 % con 2808 rpm, vuelve a Auto a los 61 s, reposo en Auto a 0 rpm. Detalle en el doc, «tercera
   parte». (La ventana de admin la abre la sesion con `Start-Process -Verb RunAs`; Fran solo dice «Si».)
+- **VODKA actualizado a 0.7.3** (15:45, sí de Fran): verificado por SHA-256, sin recompilar, config intacta;
+  respaldos de la partida y de los archivos de 0.7.2 en `C:\Games\_respaldos\`. Doc: «VODKA 0.7.3».
 - **Falta, y solo Fran:** jugar en Juegos con su sesion CERRADA desde «GTA VI (VODKA)»: ver que carga la partida
   de las 11:55, probar el DualShock 4 (SDL, esquema PlayStation) y dejar que el registro mida. Despues: leer
   `C:\Games\_registros\rendimiento-*.csv` y el log de VODKA, y decidir resolucion, DLSS y Series S/X con Fran.

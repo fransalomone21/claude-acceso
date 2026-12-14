@@ -240,3 +240,18 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
   log del control: arranca como SYSTEM (`PCFRAN$`, sesión 0), `inicio -> Auto (temp 43 < 50)`, sube por el forzado y
   baja a los 61 s. Ojo al medirlo sin admin: `Get-ScheduledTask` dice «no existe» y `schtasks` «acceso denegado» (la
   tarea es de SYSTEM y un usuario común no la ve); lo que prueba que corre es su log.
+
+### VODKA 0.7.3 (2026-12-14, 15:45, con el sí de Fran)
+
+- Salió a las 14:36 (hora local). Conserva la caché de 0.7.2 (sin recompilar); trae prioridad de CPU por demanda y
+  subprocesos según núcleos (+4,4 % de FPS en escenas pesadas y −14 % en el p99 en su prueba con Ryzen 5 7600 y
+  RTX 3070: en esta PC es `probable`), descompresión BCPack 2× y arreglos de audio. El DLSS 5 NR es opcional y viene
+  apagado: no se prende, porque gasta GPU y la meta es llegar a 30.
+- `vodka-win64.zip` SHA-256 `6fc2091e…61047`, igual al digest de GitHub y a `SHA256SUMS.txt`; Defender limpio.
+  Bajado en `C:\Games\_descargas\vodka-0.7.3`. El paquete no trae configuración ni datos: 195 archivos, todos ya
+  existían.
+- Respaldos: partida en `C:\Games\_respaldos\gta6-partidas-2026-12-14-pre073` (12 de 12, MD5 iguales; último
+  guardado 11:55:02) y los 195 archivos de 0.7.2 en `C:\Games\_respaldos\vodka-0.7.2-archivos` (para volver atrás,
+  se copian encima).
+- Instalado encima: 195 de 195 iguales al paquete (SHA-256), `shader-replace` con 182; `vodka.exe --version` →
+  `vodka 0.7.3`; `launcher-config.json` intacto (series-s, full, sdl, MFG Unlocker apagado).
