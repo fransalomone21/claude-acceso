@@ -235,3 +235,8 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
   `ventilador-inteligente.ps1 -Simular`: reposo 37-44 °C queda en Auto; 51 °C → 80; 57 °C → 100; enfriando baja recién
   tras 60 s con margen; juego → 100 al instante; una baja de 30 s no lo baja. **Instalarlo pide admin** (la carpeta
   de SYSTEM está cerrada a propósito): `scripts/actualizar-ventilador.ps1`, que lo prueba por efecto.
+- **Instalado (2026-12-14, 15:32; Fran aceptó la ventana): VERDE.** MD5 del instalado = el del repo (`A007B5D9…`);
+  reposo: Auto, 0 rpm, 40 °C; con `forzar-100.txt`: Manual 100 %, 2808 rpm; 70 s sin forzar: Auto, 0 rpm, 34 °C. El
+  log del control: arranca como SYSTEM (`PCFRAN$`, sesión 0), `inicio -> Auto (temp 43 < 50)`, sube por el forzado y
+  baja a los 61 s. Ojo al medirlo sin admin: `Get-ScheduledTask` dice «no existe» y `schtasks` «acceso denegado» (la
+  tarea es de SYSTEM y un usuario común no la ve); lo que prueba que corre es su log.

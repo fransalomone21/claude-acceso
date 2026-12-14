@@ -19,9 +19,9 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   escrito** en `docs/10-requisitos.md` (la meta «30 FPS estables, sin estela, en la PC de Fran» nunca se escribio).
   Primer paso de diseno de la proxima sesion del GTA: escribirlo (la puerta exige GtWR, catedra y NASA abiertos) y
   citarlo desde ahi. Los commits pusheados no se reescriben.
-- **Un clic de Fran cuando vuelva (no urgente):** el ventilador oscila en reposo cada ~2 min (parado <-> 60 %); el
-  arreglo esta en el repo y probado en simulacion; se instala con `scripts\actualizar-ventilador.ps1` como admin
-  (lo prueba por efecto). Mientras tanto, no hay riesgo: solo el ruido de arrancar y parar.
+- **Ventilador sin oscilar: INSTALADO (15:32, Fran acepto la ventana que abrio la sesion), VERDE** por efecto:
+  forzado a 100 % con 2808 rpm, vuelve a Auto a los 61 s, reposo en Auto a 0 rpm. Detalle en el doc, «tercera
+  parte». (La ventana de admin la abre la sesion con `Start-Process -Verb RunAs`; Fran solo dice «Si».)
 - **Falta, y solo Fran:** jugar en Juegos con su sesion CERRADA desde «GTA VI (VODKA)»: ver que carga la partida
   de las 11:55, probar el DualShock 4 (SDL, esquema PlayStation) y dejar que el registro mida. Despues: leer
   `C:\Games\_registros\rendimiento-*.csv` y el log de VODKA, y decidir resolucion, DLSS y Series S/X con Fran.
