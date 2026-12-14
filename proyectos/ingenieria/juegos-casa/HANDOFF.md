@@ -33,6 +33,15 @@
   de 4,2 a **82,7 GB libres**. Ojo: la Collection tenía un archivo oculto (sin `-Force` daba 46). **La sesión de la PC
   ya no tiene que borrar nada de los GoW.**
 
+## 2026-12-14 (12:40, EN LA PC) - VODKA bajado e instalado; el armado sigue en una sesion nueva
+
+Fran: «baja el mejor launcher», «apruebo todo lo que propongas», «manejalo vos» (la sesion nueva). Hecho: VODKA
+v0.7.2 `vodka-win64.zip` (19 959 097 bytes) en `C:\Games\_descargas\vodka-0.7.2\`, SHA-256 `1409b689...e23760`
+igual a `SHA256SUMS.txt` y al digest de GitHub; Defender sin hallazgos; extraido a `C:\Games\GTA VI - VODKA\` con
+`vodka-portable.txt` (196 archivos, 53 MB; `vodka.exe` y `vodka-launcher.exe` sin firma). LarpCity sin tocar.
+Partida: ultimo guardado 11:55:02 (respaldado); la sesion de Juegos quieta desde las 11:59 con `larp` abierto.
+Falta todo el armado: runtimes, carpeta del juego, partidas, sombreadores, mando, medir, ventiladores.
+
 ## 2026-12-14 (12:30, EN LA PC) - GTA VI: ajustes fijos, registro de rendimiento, Vodka a decidir
 
 Todo el detalle y las fuentes: `docs/gta-vi-larpcity.md`, sección «Segunda vuelta».

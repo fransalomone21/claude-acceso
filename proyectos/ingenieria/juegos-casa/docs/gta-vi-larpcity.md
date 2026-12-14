@@ -128,6 +128,21 @@ juego; `probable`, se confirma cargando la partida).
 (8+4 por canal), con riesgo de bajar a 2933-2666 por mezclar cuatro módulos distintos. Lo mejor: otro kit igual (2×8)
 para 32 GB.
 
+## Conclusion (que se eligio y por que, 2026-12-14)
+
+**VODKA v0.7.2** como runner principal, con LarpCity v1.3.1 instalado de respaldo. Lo que pidió Fran, en su
+orden: el mejor para esta PC (16 GB, 3090, 5700G) con menos fallas visuales; el más configurable y transparente
+para que la sesión intervenga. VODKA gana en lo primero (más FPS y mejores mínimos, ~3 GB menos de RAM, la 0.7.2
+apunta a 16 GB) y empata o gana en lo segundo (mismo sistema de variables `LARP_*` que larp, lanzador con diagnóstico,
+`bindings.ini` que se recarga en vivo, mandos de PlayStation por SDL3). En fallas visuales ninguno es limpio; el
+riesgo de VODKA es que cambia muy rápido, y por eso LarpCity queda. Fuentes:
+
+- <https://github.com/skuza-oss/vodka> y <https://github.com/skuza-oss/vodka/releases/tag/v0.7.2>
+- <https://github.com/larpcity/larp/releases> (v1.3.1 estable, v1.4-rc.1 de prueba)
+- <https://en.gamegpu.com/news/igry/stabilnye-60-fps-protiv-46-fps-v-pryamom-sravnenii-vodka-v0-5-1-i-larpcity-v1-3-1-v-gta-vi>
+- <https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-targets-crashes-on-16-GB-PCs-as-RTX-3050-performance-improves.1467191.0.html>
+- issues de VODKA sobre estela: <https://github.com/skuza-oss/vodka/issues/775>, <https://github.com/skuza-oss/vodka/issues/573>
+
 ## Seguridad: cuándo puede pasar al usuario de Fran
 
 Primero, con Fran jugando en `Juegos`: conexiones de red de `larp.exe` y del juego, archivos que escribe fuera de
