@@ -3,6 +3,50 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
+
+Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
+analizar antes de instalar. El juego: un repack ElAmigos de 192 GB (v0.2.1) que arranca con **Americas
+Launcher** (`isaac-btw/AmericasLauncher` en GitHub) + el runner **Darner** + un «CNF-Larp Info Update» que es
+un `.exe` suelto. Las guías de la comunidad avisan de clones del launcher con robadatos (dominios
+americas-launcher.com y americaslauncher.org, repos copiados). La sesión no lo baja (R-01) ni lo ejecuta (regla
+de seguridad, como Isaac el 2026-11-29): lo baja y lo corre Fran.
+
+**Antes que nada, medir si entra** (lo medido es viejo): la ficha pide Windows 11, 24-32 GB de RAM, GPU serie
+4000 con 12-16 GB. La PC tenía **15,3 GB de RAM y 106 GB libres** (2026-11-24) y el repack pesa 192 GB más los
+RAR. La note: 8 GB de video y ~10 GB libres. Si la PC no tiene RAM ni disco, se le dice a Fran antes de blindar.
+
+Hecho en la nube (sin máquina): nada en las máquinas. Lo que sigue, desde la note y por SSH a la PC
+(`pc-casa-control`, comandos codificados):
+
+1. Medir: RAM, disco libre, edición de Windows (Pro = Windows Sandbox), `Get-MpComputerStatus` (tiempo real,
+   protección contra alteraciones) y `Get-MpPreference` (nube, muestras, PUA, **exclusiones**).
+2. Prender: protección en la nube y envío de muestras, bloqueo de PUA, firmas al día. La protección contra
+   alteraciones no se cambia por script: si está apagada, la prende Fran en Seguridad de Windows.
+3. Punto de restauración en C: (prender la protección del sistema si está apagada).
+4. Cuando Fran lo baje: examen de Defender de la carpeta, SHA-256 de cada `.exe` y `.dll` (lista para pegar en
+   VirusTotal), y el launcher comparado contra el release de GitHub. Un pedido de exclusión o de apagar el
+   antivirus es rojo.
+5. Lo de Fran, antes de instalar: cerrar sesión en la PC de Google, Discord, Steam, Epic, banco y Mercado Pago, y
+   sacar las contraseñas guardadas del navegador. Un robadatos se lleva eso en segundos y el punto de
+   restauración no lo devuelve.
+6. Después de instalar, con su sí y nadie jugando: análisis sin conexión de Defender (reinicia la PC).
+
+```
+Proyecto juegos-casa (claude-acceso), sesion LOCAL en la notebook: blindar la PC antes de un repack dudoso.
+0. En la note el perfil se carga solo.
+1. .\cascada.ps1 juegos-casa -Necesidad ninguna  y leer lo que pida; despues el bloque 2026-12-13 de HANDOFF.md
+   y proyectos/ingenieria/pc-casa-control/CLAUDE.md (todo comando a la PC va codificado).
+2. Fase 0 (Pre-Fase A) sin cambio; esto es un pedido suelto dentro del proyecto. Lo cierra: Defender de la PC con
+   nube, muestras y PUA prendidos, sin exclusiones, y un punto de restauracion nuevo, todo MEDIDO por SSH.
+3. Sonnet, esfuerzo medio, sin agentes: es un runbook decidido.
+4. Maquina: PC Fran@10.147.20.3 con ~\.ssh\pc-cable; nada mientras juegan (quser y procesos de juego antes).
+5. Resuelto: que es el repack y que lo baja y lo corre Fran (no la sesion).
+6. Primer comando: medir RAM, disco libre y edicion de Windows de la PC; si no entra, decirselo a Fran y parar.
+7. Efecto: Get-MpPreference de la PC con MAPSReporting 2, SubmitSamplesConsent 1 o 3, PUAProtection 1 y
+   ExclusionPath vacio; Get-ComputerRestorePoint con uno de hoy.
+```
+
 ## 2026-12-12 - Juegos nuevos: auditoría y 5 gratis (note hecha; PC PENDIENTE)
 
 - Leer `docs/juegos-nuevos-2026-12.md` §0 (la opinión) y §10 (lo que decide Fran: Nintendo sí/no, copias de PS1,
