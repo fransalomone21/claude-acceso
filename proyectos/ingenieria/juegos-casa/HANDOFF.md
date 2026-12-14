@@ -26,6 +26,12 @@
   de desinstalación huérfana en HKLM (`{42018136-...}_is1`) para limpiar con admin.
 - El paso 0 (SSH de vuelta) **no se hizo**: pide la ventana de admin y Fran dormía.
 - Detalle chico: `traer-carpetas.ps1` termina diciendo «Abrí la carpeta 'Friv 2010'» aunque traiga otra cosa.
+- **2026-12-14, a la mañana (Fran: «Sí, borralo» y «necesita espacio para el gta»):** borrado el GoW III viejo de la
+  note (109 archivos, 18,9 GB) y su acceso en `games\shortcuts` del RPCS3 0.0.37; el índice ahora lo abre con
+  `C:\Games\RPCS3` (VERDE, 56 juegos, 467/467, medido). **En la PC, borrados los tres GoW de `Downloads`** (God of War
+  3, 108 archivos; Collection, 47; Volume II, 1951): antes de cada borrado se contó igual que en la note. La PC pasó
+  de 4,2 a **82,7 GB libres**. Ojo: la Collection tenía un archivo oculto (sin `-Force` daba 46). **La sesión de la PC
+  ya no tiene que borrar nada de los GoW.**
 
 ## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
 

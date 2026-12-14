@@ -4,8 +4,10 @@
 
 **Notebook (2026-12-14, madrugada):** los tres God of War de PS3 traídos de la PC por ZeroTier (2106 archivos,
 78,9 GB, SHA-256), God of War III arrancado en el RPCS3 de la note (51 FPS, medido); TLOU 2 borrado con el guardado
-respaldado antes (28 archivos, MD5): C: con 111,8 GB libres; índice VERDE con 56 juegos. Falta que la PC borre sus
-copias de los GoW (HANDOFF).
+respaldado antes (28 archivos, MD5): C: con 111,8 GB libres; índice VERDE con 56 juegos. Después, con el sí de Fran:
+el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso abre la copia nueva del RPCS3 de
+`C:\Games`; y **los tres GoW borrados de la PC** por SSH, cada uno con su cantidad de archivos igual a la de la note
+(PC: de 4,2 a 82,7 GB libres, para el GTA).
 
 **PC (2026-12-13):** blindada (Defender con nube, muestras y PUA, sin exclusiones, punto de restauración de hoy,
 medido) y Descargas ordenada de 384 a 87 cosas con el doble clic `Escritorio\_PLANO\Ordenar Descargas.cmd`
