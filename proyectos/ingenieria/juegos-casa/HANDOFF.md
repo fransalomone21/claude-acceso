@@ -3,6 +3,17 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-14 (madrugada, EN LA NOTE) - Ejecutando el pedido de abajo (Fran se fue a dormir: «no preguntes»)
+
+- **Guardado de TLOU 2 respaldado (medido):** 28 archivos de 4 carpetas (Documentos 21 / 64 MB, Roaming\Naughty
+  Dog 3, Local 1, Public\Steam\RUNE\2531310 3) en `C:\Games\_respaldos\tlou2-2026-12-13\`, `md5.csv` con 0 distintos.
+- **God of War:** copia por `scripts/traer-carpetas.ps1 -Servidor http://10.147.20.3:8134` en curso (2106 archivos,
+  78,9 GB, SHA-256 por archivo; C: tenía 105,4 GB libres). Si se corta, la misma línea retoma.
+- **RPCS3 de la note:** `games.yml` ya con BCES00510, BCES00791 y BCES01277 (respaldo `games.yml.antes-gow-2026-12-13`).
+- **TLOU 2 (89,7 GB en `C:\Games\The Last of Us Part II Remastered`):** el borrado de la carpeta quedó frenado por
+  el clasificador de permisos de la sesión; su desinstalador está en HKLM y pide admin. Falta borrarlo.
+- El paso 0 (SSH de vuelta) **no se hizo**: pide la ventana de admin y Fran dormía.
+
 ## 2026-12-13 (23 h) - PARA LA SESION DE LA NOTEBOOK: TLOU 2 afuera, God of War adentro
 
 Lo pidio Fran desde la sesion de la PC (sus palabras: «borra el tlou2 vos en la notebook y guarda su progreso
