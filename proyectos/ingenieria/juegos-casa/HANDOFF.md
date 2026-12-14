@@ -3,6 +3,36 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-13 (noche, EN LA PC) - Blindaje hecho y Descargas ordenada de un clic
+
+**Ojo con el retome de abajo:** decía «sesión LOCAL en la notebook, SSH a la PC», y la sesión corrió **en la PC**
+(PCFRAN, usuario Fran): todo fue local, sin SSH (lección 543: la máquina se mide con `$env:COMPUTERNAME`).
+
+**Blindaje (cerrado, medido por el informe del script con admin):** firmas al día (13/12, 1.465.81.0), MAPS 2,
+muestras 1, PUA 1, protección contra alteraciones prendida; **una exclusión muerta sacada**
+(`Descargas\Grounded...0xdeadcode`, la carpeta ya no existía) y ahora ninguna; protección del sistema en C: y
+**punto de restauración n.º 94 de hoy, 21:11**. Instantáneas: tope 10 GB. Herramienta: `scripts/blindar-pc.ps1`.
+
+**El juego no entra todavía:** la PC tiene **15,3 GB de RAM** (la ficha pide 24-32) y **122 GB libres** con el
+torrent en curso (`Descargas\Grand Theft Auto VI www.gamesfull.app`, 148 GB bajados de ~192). Para instalarlo
+faltan ~120 GB más. Lo pesado que sólo Fran puede decidir: STAR WARS Battlefront II 90 GB (`Program Files\EA
+Games`, tocado por última vez el 18/07), TLOU Part II 90 y Part I 74 (`C:\Games`), `C:\tts-iise` 19 GB (lo usa
+`apunte-iise`, tocado el 05/12) y la caché de sombreadores de NVIDIA 11 GB (se regenera). **No se mueven** de
+Descargas: los tres God of War de PS3 (los corre el RPCS3 de `Escritorio\Juegos\Juegos instalados` desde ahí) y
+`pluto_t6_full_game` (Plutonium lo usa desde ahí).
+
+**Orden (hecho):** Descargas de 384 a 87 cosas. A la cuarentena del Escritorio 100 archivos (3,65 GB: copias
+exactas, instaladores, torrents viejos, mods ya instalados, una descarga rota y **2 sospechosos**: un zip con la
+clave en el nombre y un .7z de 2 GB con nombre al azar). A su área 197 (Documentos, De WhatsApp, UNSAM, Docencia,
+mods de Minecraft). Deshacer en `Escritorio\_PLANO\orden-2026-12-13_*`. El mecanismo: doble clic en
+`Escritorio\_PLANO\Ordenar Descargas.cmd` o pedírselo a la sesión; Fran no quiere tarea semanal.
+
+**Pendiente de Fran:** 1) mirar y vaciar la cuarentena (lo único que libera espacio de verdad del orden); 2) decidir
+qué juego grande desinstalar si quiere el GTA, sabiendo lo de la RAM; 3) lo de siempre antes de instalar: cerrar
+sesión de Google, Discord, Steam, Epic, banco y Mercado Pago, y sacar las contraseñas del navegador. **Sigue
+(sesión):** cuando lo baje, `Start-MpScan` de la carpeta, SHA-256 de cada .exe/.dll y el launcher contra su release
+de GitHub (paso 4 del plan de abajo).
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
