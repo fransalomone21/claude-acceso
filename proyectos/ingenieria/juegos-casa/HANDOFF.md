@@ -33,6 +33,11 @@ sesión de Google, Discord, Steam, Epic, banco y Mercado Pago, y sacar las contr
 (sesión):** cuando lo baje, `Start-MpScan` de la carpeta, SHA-256 de cada .exe/.dll y el launcher contra su release
 de GitHub (paso 4 del plan de abajo).
 
+**Auditoría (`.claude/auditorias/2026-12-13-017f3c72.md`): P7 en ROJO, dicho y no arreglado.** El commit ba8e70b
+cita R-02 (la restricción) y el auditor sólo lee IDs N/L0/L1/L2; el orden de la PC y el blindaje son un pedido
+suelto que no traza a ningún L de este proyecto. Si se vuelve trabajo de todos los días, le corresponde un
+requisito propio (un L1 de «la bandeja se ordena con un comando y sin pérdida») al abrir la fase que lo pida.
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
