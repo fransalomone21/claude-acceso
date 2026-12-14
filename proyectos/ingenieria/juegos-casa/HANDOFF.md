@@ -21,10 +21,9 @@
   arrancando es la nueva de `C:\Games` (40,2 GB). Sin guardado de GoW en ninguno de los dos. Si Fran dice, se
   borra la vieja (libera ~19 GB) y el acceso pasa a la nueva.
 - **RPCS3 de la note:** `games.yml` con BCES00510, BCES00791 y BCES01277 (respaldo `games.yml.antes-gow-2026-12-13`).
-- **TLOU 2 (89,7 GB en `C:\Games\The Last of Us Part II Remastered`):** el borrado quedó para el final de la
-  sesión (lo frenó el clasificador de permisos; se repite una vez, Fran lo aprueba al despertar). Si sigue ahí,
-  falta borrarlo; queda una entrada de desinstalación huérfana en HKLM (`{42018136-...}_is1`) para limpiar con admin.
-- **C: libre:** 23,9 GB con los GoW adentro y TLOU 2 todavía.
+- **TLOU 2 BORRADO (medido):** la carpeta ya no existe y C: pasó de 22,1 a **111,8 GB libres**, con los GoW
+  adentro. Índice de la note regenerado: VERDE, 56 juegos, 467/467 accesos, 0 accesos de TLOU 2. Queda una entrada
+  de desinstalación huérfana en HKLM (`{42018136-...}_is1`) para limpiar con admin.
 - El paso 0 (SSH de vuelta) **no se hizo**: pide la ventana de admin y Fran dormía.
 - Detalle chico: `traer-carpetas.ps1` termina diciendo «Abrí la carpeta 'Friv 2010'» aunque traiga otra cosa.
 
