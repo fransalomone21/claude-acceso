@@ -152,6 +152,11 @@ la ISO de 192 GB en Descargas ya se puede borrar (pide el sí de Fran; uTorrent 
 **Hecho con el sí de Fran («Sí, borrala»):** ISO desmontada, uTorrent cerrado y la ISO borrada (1 archivo, 192,2
 GB): **C: con 204,4 GB libres**. En uTorrent el torrent va a figurar sin archivos.
 
+**Runner: LarpCity v1.3.1** en `C:\Games\GTA VI - LarpCity\Larp`, configurado y verificado: todo en
+`docs/gta-vi-larpcity.md`. **Sigue:** cuando Fran lo abra desde `Juegos`, medir por SSH las conexiones de red de
+`larp.exe` y del juego, lo que escribe fuera de su carpeta y si aparece algo que arranque solo; leer el análisis
+completo de Defender. Con eso se decide si puede pasar a su usuario (la recomendación es que no: ver el doc).
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder

@@ -39,6 +39,16 @@ LarpCity en su lista. LarpCity se usa **solo**, sin el launcher.
 - La primera vez compila shaders: puede tardar decenas de minutos y el mando no responde hasta el 100 %.
 - Jugar con la sesión de Fran **cerrada** (no «cambiar de usuario»): lo abierto en su sesión come RAM.
 
+## Hecho en la PC (medido, 2026-12-14)
+
+- `C:\Games\GTA VI - LarpCity\Larp\game-dir.txt` = `C:\Games\Grand Theft Auto VI\_game` (con su `configure.ps1`).
+- `Juegos` con permiso Modificar en `C:\Games\GTA VI - LarpCity` (partidas en `Larp\data`, logs). La carpeta del
+  juego queda de sólo lectura para `Juegos`: la caché va a su `%LOCALAPPDATA%\larp\cache`.
+- Perfil NVIDIA «Larp (shader heap)» para `larp.exe`, 2048 MiB (antes: el del driver, 512). Se saca con
+  `larp.exe nv-profile --remove`.
+- Memoria virtual: administrada por Windows (5,1 GB hoy, crece sola; 204 GB libres). No se tocó.
+- Driver NVIDIA 32.0.15.9186. El zip descargado, borrado.
+
 ## Seguridad: cuándo puede pasar al usuario de Fran
 
 Primero, con Fran jugando en `Juegos`: conexiones de red de `larp.exe` y del juego, archivos que escribe fuera de
