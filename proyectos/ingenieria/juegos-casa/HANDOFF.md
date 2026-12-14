@@ -24,6 +24,12 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   parte». (La ventana de admin la abre la sesion con `Start-Process -Verb RunAs`; Fran solo dice «Si».)
 - **VODKA actualizado a 0.7.3** (15:45, sí de Fran): verificado por SHA-256, sin recompilar, config intacta;
   respaldos de la partida y de los archivos de 0.7.2 en `C:\Games\_respaldos\`. Doc: «VODKA 0.7.3».
+- **Ajustes en frio (15:55, plan al 92 %):** el lanzador habia quedado en series-x 2560x1440; se volvio a
+  **series-s** (16 GB de RAM, el cuello medido era memoria y CPU, la GPU al ~45 %), se mantuvo 1440p y se paso
+  DLSS a **quality** (sobra GPU). XeSS, FSR, DLSS INT8 y NR-compat ya estaban bajados; **Neural Rendering no se
+  prende**: pide driver 610.88+ (hay 591.86) y gasta GPU. Respaldo de config en
+  `C:\Games\_respaldos\vodka-config-2026-12-14-1555`. El lanzador estaba abierto en Juegos: Fran lo cierra y lo
+  reabre, y mira que diga Series S (si lo pisa al cerrar, se elige a mano).
 - **Falta, y solo Fran:** jugar en Juegos con su sesion CERRADA desde «GTA VI (VODKA)»: ver que carga la partida
   de las 11:55, probar el DualShock 4 (SDL, esquema PlayStation) y dejar que el registro mida. Despues: leer
   `C:\Games\_registros\rendimiento-*.csv` y el log de VODKA, y decidir resolucion, DLSS y Series S/X con Fran.
