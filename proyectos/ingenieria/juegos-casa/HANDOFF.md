@@ -13,6 +13,12 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
 - **Hecho:** sombreadores Full como Juegos (13:01-13:18, codigo 0, 25 758 tuberias). Para repetirlos sin admin:
   `Set-Content C:\Games\_herramientas\vodka-preparar.pedido full` y `Start-ScheduledTask VODKA-sombreadores-Juegos`
   (con la sesion de Juegos abierta).
+- **Auditoria (`.claude/auditorias/2026-12-14-2f335edc.md`): 7 ROJOS en P7**, todos iguales: los commits de diseno
+  del GTA (7754dc4, 2ed66cb, c4c4b0d, d855570, ad23dcd, 39aee85, 604dc29) citan `R-01`/`R-02` (restricciones) o
+  nada, y el auditor exige IDs de nivel (`L0-…`, `L1-…`). La causa de fondo: el GTA VI **no tiene requisito
+  escrito** en `docs/10-requisitos.md` (la meta «30 FPS estables, sin estela, en la PC de Fran» nunca se escribio).
+  Primer paso de diseno de la proxima sesion del GTA: escribirlo (la puerta exige GtWR, catedra y NASA abiertos) y
+  citarlo desde ahi. Los commits pusheados no se reescriben.
 - **Un clic de Fran cuando vuelva (no urgente):** el ventilador oscila en reposo cada ~2 min (parado <-> 60 %); el
   arreglo esta en el repo y probado en simulacion; se instala con `scripts\actualizar-ventilador.ps1` como admin
   (lo prueba por efecto). Mientras tanto, no hay riesgo: solo el ruido de arrancar y parar.
