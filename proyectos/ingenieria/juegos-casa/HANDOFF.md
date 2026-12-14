@@ -130,6 +130,13 @@ hay ventana); la carpeta se borró a mano (451 archivos). Queda `Common Files\EA
 app de EA (hay que bajarlo de nuevo), y los guardados se copian de vuelta desde el respaldo. **El índice de la PC
 (forma vieja) queda con los accesos de los dos rotos** hasta regenerarlo.
 
+**Usuario aparte para el GTA (Fran: «dale crealo»):** en la PC, usuario local **`Juegos`, sin contraseña, en
+Administradores y Usuarios** (medido), para instalar y jugar el GTA sin ninguna cuenta de Fran a la vista; la UAC
+pide sólo «Sí». **Pendiente de la sesión, apenas termine la instalación: sacarlo de Administradores** (queda
+estándar) y revisar tareas programadas, servicios y programas de inicio nuevos, el launcher contra GitHub y un
+análisis completo de Defender. El usuario `Fran` es cuenta local (no Microsoft). Visto y no tocado: la cuenta
+**Invitado** está habilitada (último inicio 30/11).
+
 ## 2026-12-13 - Blindar la PC antes de un repack de origen dudoso (PENDIENTE: sesión local en la note)
 
 Pedido de Fran: un antivirus o medidas de seguridad para volver atrás, que no le roben datos y poder
