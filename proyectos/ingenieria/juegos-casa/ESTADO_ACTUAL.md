@@ -110,6 +110,10 @@ en cuadros y el MD5 de la ROM medidos (`PDP.md` §4).
 
 ## Lo próximo
 
+**Blindar la PC antes de un repack de 192 GB de origen dudoso** (pedido de Fran, 2026-12-13): sesión local en la
+note, retome en `HANDOFF.md` (bloque 2026-12-13). Primero medir si entra: la PC tenía 15,3 GB de RAM y 106 GB
+libres (2026-11-24) y la ficha pide 24-32 GB y 192 GB.
+
 **Zombie Trailer Park** (cuando Fran diga): elegir con él dificultad y mejoras (`docs/zombie-trailer-park.md` §8),
 leer las oleadas y armar la versión (§6). **Friv 2010**: preguntarle si saca las versiones con trucos (vida o plata
 infinita) que hay en «versiones»: dijo que no le interesan.
