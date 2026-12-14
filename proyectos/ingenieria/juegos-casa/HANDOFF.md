@@ -22,6 +22,12 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
 - **Ventilador sin oscilar: INSTALADO (15:32, Fran acepto la ventana que abrio la sesion), VERDE** por efecto:
   forzado a 100 % con 2808 rpm, vuelve a Auto a los 61 s, reposo en Auto a 0 rpm. Detalle en el doc, «tercera
   parte». (La ventana de admin la abre la sesion con `Start-Process -Verb RunAs`; Fran solo dice «Si».)
+- **Primera partida medida (16:00-17:39, series-x 1440p DLSS quality, VODKA 0.7.3, ventilador por curva):** 685
+  filas jugando: GPU 70 % prom (max 90; antes ~45 %), 65 C prom (max 68), ventilador estable en 70 % (la curva
+  anda; oscilo 55<->Auto solo al calentar), 250 W; CPU 56 % prom (un nucleo al 70-100 %); **RAM libre 2,9 GB prom,
+  1,7 GB min** (el juego 6,4-8,2 GB): la memoria sigue siendo el limite; VRAM 9,4 GB. Fran: «anda mucho mejor».
+  Sin FPS medidos: el panel de VODKA quedo prendido (`perfOverlay`), F9 lo muestra. Afterburner no se usa en Juegos
+  (pelearia con el control del ventilador).
 - **VODKA actualizado a 0.7.3** (15:45, sí de Fran): verificado por SHA-256, sin recompilar, config intacta;
   respaldos de la partida y de los archivos de 0.7.2 en `C:\Games\_respaldos\`. Doc: «VODKA 0.7.3».
 - **Ajustes en frio (15:55, plan al 92 %):** el lanzador habia quedado en series-x 2560x1440; se volvio a
