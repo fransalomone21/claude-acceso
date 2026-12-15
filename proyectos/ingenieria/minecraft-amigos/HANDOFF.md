@@ -3,6 +3,12 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-15 19:45: Vegeta, el atraso al explorar (detalle en `ESTADO_ACTUAL.md`)
+
+C2ME sólo en el server y visión 12. Si vuelve un atraso: `medir_reloj.py` (qué hacía el server en cada traba) y `medir_generacion.py`
+(pedazos por segundo), los dos sobre `MinecraftServer\diagnostico\vegeta-copia`. Si C2ME diera un problema: sacar su jar del server;
+respaldo en `tienda\respaldos\vegeta\20261215-antes-c2me`. Próximo paso barato: pregenerar 4000 bloques con Chunky, sin nadie (~1 h con C2ME).
+
 ## 2026-12-06 17:05: enemigos nuevos en Apretundo y Conejito (detalle en `ESTADO_ACTUAL.md`)
 
 Cartas `bosses-rise`, `born-in-chaos` y `mitologia` publicadas en los dos mundos, 0 trabas medidas en cada uno. Falta que

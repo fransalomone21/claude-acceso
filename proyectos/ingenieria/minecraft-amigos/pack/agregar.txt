@@ -132,3 +132,5 @@ macaws-windows
 # 30/11 (Fran: enemigos mas fuertes): bichos hostiles nuevos y mobs que pelean mejor (solo server). Aviones (Immersive Aircraft) y espacio: no hay para 1.21.4.
 ender-zoology
 difficulty
+# 15/12 SOLO EN EL SERVER, no en los clientes (a mano en agus-1.21.4\mods; por eso va comentado): genera el mapa en varios
+# hilos, 6,7 -> 35,5 pedazos por segundo. c2me-fabric==0.3.1.3.0+1.21.4

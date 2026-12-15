@@ -35,6 +35,8 @@ caballo de Agus). `medir_quieto.py` ya lo hace solo.
 | `tick_funcs.py` | funciones de datapack en `#minecraft:tick` y cuántos `@e` recorren | `python tick_funcs.py <carpeta mods>` |
 | `medir_mundo.py` | antes/después de **cualquier** mundo (vivo o congelado): jugadores en creativo (la carga es la real y los bichos no atacan), cuenta entidades, JFR, trabas | `python medir_mundo.py vegeta vegeta-x 10 fran,APRETIN1`; órdenes en `diagnostico\<etiqueta>.orden` |
 | `jfr_inclusivo.py` | marcos más presentes del hilo del server: sirve en Fabric (nombres `class_XXXX`), donde el reparto por fase no clasifica | `python jfr_inclusivo.py <jfr.exe> <x.jfr>`; en 1.21.4 `class_1948` = aparición de bichos, `class_2991` = funciones de datapack, `class_5574` = entidades |
+| `medir_reloj.py` | **el atraso que siente el jugador**: cronometra la respuesta del server con dos clientes, uno viajando por terreno nuevo, y guarda qué hacía el server en cada traba. Da ROJO si el viajero está muerto o no viajó. Sólo sobre una copia | `python medir_reloj.py <copia> <etq> fran APRETIN1 "nuevo:70:8000,-3500,12,0;quietos:8"` |
+| `medir_generacion.py` | pedazos de mapa nuevos por segundo, sin jugadores (Chunky), siempre en la misma zona | `python medir_generacion.py <copia> <etq>` |
 | `medir_quieto.py` | antes/después con jugadores quietos (Apretundo), en pacífico | arriba, paso 4 |
 | `prueba_lag.py` | un jugador en espectador por terreno nuevo (generación) | `python prueba_lag.py <etq> <x0> <z0> <dx> <dz> <min>`; ojo: un salto a terreno sin generar colgó el server 60 s |
 | `medir.ps1` | tráfico de la note por adaptador (Wi-Fi, ZeroTier) cada 10 s + JFR | `.\medir.ps1 -Puerto 25568 -Minutos 10` |

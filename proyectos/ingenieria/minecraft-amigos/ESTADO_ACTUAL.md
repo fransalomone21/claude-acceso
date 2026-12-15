@@ -1,6 +1,25 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-06 17:05 (enemigos nuevos en Apretundo y Conejito, sin trabas)
+**Última actualización:** 2026-12-15 19:45 (Vegeta: el atraso al explorar, causa y arreglo)
+
+**2026-12-15 19:45 — Vegeta: la causa del atraso al explorar, CONFIRMADA y arreglada en el server (L1-14, L1-37).** Pedido
+de Fran: que nadie quede 10 s atrás, que no se congelen los bichos ni los ítems. Medido sobre una copia del server
+(`diagnostico\vegeta-copia`, :25572) con los dos clientes reales (fran en la note, APRETIN1 en la PC):
+- **No es la red ni mods distintos.** Server, note y PC iguales por SHA-1 (127 / 150 / 150); ping de 2 a 4 ms; sin errores de
+  desfase entre mods en los registros de las partidas. Quietos: 20 TPS y respuesta de 31 ms.
+- **Es el mapa nuevo.** El server genera **6,7 pedazos por segundo** y con visión 16 un jugador corriendo pide ~11,5: lo
+  alcanza. Ahí el hilo del server espera (9 de 15 pilas en `StructureStatusUpdater` de FrozenLib, que pregunta en cada
+  tic en qué estructura está el jugador; 6 en la lectura del fluido en los ojos). Lo lento es el sorteo de estructuras
+  (Lithostitched, Moog's, Repurposed Structures), que va en un solo hilo. Al saltar a terreno nuevo: **33,2 s congelado** y fran expulsado.
+- **Arreglo:** C2ME 0.3.1.3.0 (versión estable para 1.21.4, SHA-1 `C9E97230…`) **sólo en el server** —los clientes no cambian— y
+  `view-distance` 16 → 12. Generación: **35,5 pedazos por segundo (5,3 veces)**, 0 errores en 1681 pedazos.
+- **Después, con los dos clientes:** salto de golpe a terreno virgen y 70 s a 12 bloques por segundo (caballo): trabas de **8,3 s y 5,1 s**
+  en los primeros 20 s (antes 33,2 s y expulsión), nadie expulsado, y **los 40 s siguientes sin una traba** (16,2 TPS de media
+  en la fase, respuesta mediana 26 ms, 4225 pedazos generados). Mejora confirmada; **no es cero**: el salto de golpe sigue trabando.
+- **Corrige el 6/12:** «0 trabas» se midió quietos, sin explorar. El arreglo de ese día vale para quietos.
+- Respaldo previo: `tienda\respaldos\vegeta\20261215-antes-c2me` (mundo entero y `server.properties`). Volver atrás: sacar el jar de
+  `agus-1.21.4\mods` y poner `view-distance=16`. R-05 (lista congelada): entra por el pedido de Fran; no agrega contenido.
+- Falta: que Fran y el amigo jueguen explorando; pregenerar los alrededores (Chunky ya está) si se quiere margen para elytra.
 
 **2026-12-06 17:05 — Enemigos de otros tipos en Apretundo y Conejito (L0-03, L1-14, L1-37).** Pedido de Fran: «agrega
 enemigos de otros tipos pero con el criterio que te pedi» (combate realista, jefes opcionales con botín, poder escapar,
