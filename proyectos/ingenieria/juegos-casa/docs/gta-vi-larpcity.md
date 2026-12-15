@@ -356,6 +356,30 @@ Puntaje de 7-Zip con 16 hilos: 79 076 MIPS. Errores de hardware (WHEA) en 24 h: 
   ajuste prudente, 1 a 3 % (estimado).
 - **Límites de la medición:** carga corta, 3090 en reposo y 7-Zip en vez del juego; en una partida larga va a dar más.
 
+**La partida del 14/12 cruzada (FPS del log de VODKA contra el registro de rendimiento, 16:31-17:39, 800 muestras):**
+
+| | Muestras | FPS | Núcleo más cargado | Procesador total | RAM libre | Páginas leídas por segundo |
+|---|---|---|---|---|---|---|
+| 29 FPS o más | 795 | 30,0 | 69 % | 55 % | 3,0 GB | 0 |
+| menos de 29 | 5 | 18,6-28,9 | 100 % | 93 % | 2,3 GB | 12 931 |
+
+(medianas). En 4 de las 5 caídas el procesador estaba al 91-100 % y entraban muchas páginas del disco. Son pocas y la escena
+era casi quieta: sirve para saber qué mirar en la ciudad, no para decidir.
+
+### Conclusión sobre el procesador (2026-12-15): todavía no conviene tocarlo
+
+1. **PBO con topes altos, no**, con el disipador de fábrica: ganaría pocos puntos y lo llevaría cerca de su límite.
+2. **El único ajuste que tendría sentido** es Curve Optimizer en −10 para todos los núcleos, con los topes de fábrica: menos
+   tensión, menos corriente, algo más de reloj. Ganancia estimada 1-3 % y algún grado menos; con el juego clavado en 30 no
+   se vería. Riesgo: cuelgues, sobre todo en reposo, y AMD lo trata como overclock (garantía). Vuelta atrás: Curve Optimizer en
+   Off y reiniciar; si Windows no arranca, valores de fábrica en la BIOS, y ahí hay que volver a poner la memoria a 3000 y
+   revisar Resizable BAR. Hay foros con casos que terminaron en borrar la BIOS o reinstalar Windows (leído sólo por el
+   buscador).
+3. **Ryzen Master quedó sin abrir**: si deja tocar esto en la B450-F II sigue **sin confirmar**. Se abre sólo si el punto 4 lo pide.
+4. **Lo que decide:** 10 minutos manejando por la ciudad con VODKA. Con cuadros perdidos, el procesador al máximo y sin
+   lecturas de disco, se prueba el −10. Si coinciden con poca RAM libre y páginas entrando, el problema es la memoria (16 GB) y
+   acelerar no lo arregla.
+
 **Foro, caso casi igual** (Steam, 2022, leído): 5700G, RTX 3080 y disipador de fábrica, 96 °C jugando; lo resolvió poniendo
 un tope de temperatura en la BIOS. <https://steamcommunity.com/discussions/forum/1/3426690213913712150>. Disipadores en un
 5700X (ComputerBase, usuario): con 3 hilos, Stealth 79,9 °C y Pure Rock 2 52,9 °C.

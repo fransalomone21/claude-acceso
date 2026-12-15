@@ -14,15 +14,15 @@ Cuatro runners en `C:\Games\GTA VI - *` con los mismos ajustes (Series X, 1440p,
 FSR, Reflex). Ventilador por curva y registro de rendimiento corriendo como SYSTEM. Memoria liberada
 (`scripts/liberar-memoria.ps1 -Deshacer` la vuelve).
 
-**Tarea 1, pedida por Fran: acelerar el Ryzen 7 5700G.** No se toco nada todavia; las dos busquedas web fallaron por la
-herramienta. Orden: (1) las CUATRO BUSQUEDAS (`perfil-global/chequeo-de-trabajo.md`): PBO y Curve Optimizer en un 5700G
-con placa de video aparte, y RAM 3000 contra 3600 en ese chip; (2) **medir antes**: relojes y temperatura en reposo y
-con carga (CPU-Z y HWMonitor estan instalados; en la BIOS marcaba 58 C y 1,406 V, y no se sabe que disipador tiene);
-si ya esta cerca de su limite termico, acelerar no sirve y lo primero es enfriar; (3) Ryzen Master 2.14.2 esta
-instalado: ver si deja tocar PBO en esta placa (**sin confirmar**); (4) de a un cambio, con prueba de estabilidad y
-vuelta atras escrita. AMD lo trata como overclock: garantia, y se le dice a Fran antes. El SO no se toca.
+**Tarea 1, el Ryzen 7 5700G: investigado y medido el 15/12 (02:00-02:20); NO se toco nada.** Todo en
+`docs/gta-vi-larpcity.md`, «Acelerar el procesador». Disipador de fabrica; 79 C a fondo y 4,25 GHz, frenado por el tope de
+corriente (`probable`); ganancia posible 1-3 % (estimada). Conclusion: no conviene todavia. Si la tarea 2 muestra cuadros
+perdidos con el procesador al maximo y sin lecturas de disco: Curve Optimizer -10 en todos los nucleos, con el si de Fran,
+viendo antes si Ryzen Master lo deja (**sin confirmar**, no se abrio). El antes y el despues se miden igual (3 min, con
+admin, sin el vidrio): `scripts/medir-procesador.ps1 -Etiqueta despues`, contra `2026-12-15-0207-antes3` de
+`C:\Games\_registros\procesador`.
 
-**Tarea 2: medir lo ya hecho.** Cuando Fran juegue 10 min por la ciudad con VODKA: FPS en
+**Tarea 2, la que sigue: medir lo ya hecho.** Cuando Fran juegue 10 min por la ciudad con VODKA: FPS en
 `C:\Games\GTA VI - VODKA\logs\launcher.log` (linea «fps, ms/frame») y `C:\Games\_registros\rendimiento-*.csv`. Contra el
 14/12 16:31-17:39: 30,0 FPS (escena casi quieta), GPU 71 %, RAM libre 2,9 GB prom y 1,7 min. Despues Gimzzy y Dagorhir
 (el log de Gimzzy vive en el perfil de Juegos: `scripts/admin-runners-2026-12-15.ps1` lo copia).
