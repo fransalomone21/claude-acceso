@@ -419,4 +419,5 @@ Con el MFG Unlocker prendido, que es como quedó el lanzador, habría corrido.
 **Hecho:** 0.7.5 confirmada (`926b76cb0a93-20261215054955`, la misma compilación que las notas oficiales); respaldo en
 `C:\Games\_respaldos\vodka-config-2026-12-15-pre075` (configuración, acceso, registro y partidas, MD5 iguales); ocho ajustes con
 `scripts/ajustar-vodka.py`; tres interruptores en `scripts/vodka-variables.txt`; el acceso «GTA VI (VODKA)» abre `vodka-jugar.cmd`,
-que los pone. **El que abra `vodka-launcher.exe` directo juega sin los arreglos.** Volver atrás: copiar los archivos del respaldo.
+que los pone. Sombreadores Full como `Juegos` (15:42-15:47, código 0): 25 752 traducidos de nuevo y 0 de la caché, o sea que el
+interruptor les llegó; el efecto en pantalla sigue sin ver. **El que abra `vodka-launcher.exe` directo juega sin los arreglos.** Volver atrás: copiar los archivos del respaldo.
