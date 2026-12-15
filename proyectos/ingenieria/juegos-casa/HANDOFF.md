@@ -51,6 +51,10 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **RESIZABLE BAR PRENDIDO, confirmado por efecto (15/12 01:50):** BAR1 = **32768 MiB** (antes 256). 3090 sana (x16, 24 GB,
+  0 errores), RAM a 3000, Secure Boot 1. Hecho con el vBIOS de Zotac y Resize BAR en Automatica. **Falta:** que el log de un
+  runner diga «GPU upload heaps (ReBAR) yes» y comparar RAM libre y FPS contra la partida del 14/12 (30 FPS, RAM libre
+  1,7-2,9 GB, GPU 71 %). Guardar la ROM nueva con GPU-Z cuando se pueda. Despues: PBO por Ryzen Master.
 - **vBIOS actualizado sin perder imagen (15/12 01:40), `probable`:** el programa de Zotac cargo nvflash.sys 01:40:10 y pidio
   el reinicio 01:40:31; la 3090 arranco bien (24 GB, x16, 350/385 W). Falta la prueba por efecto: Resize BAR en Automatica
   (y SR-IOV Deshabilitada, como estaba) y BAR1 = 32768 MiB. Despues, guardar la ROM nueva con GPU-Z.

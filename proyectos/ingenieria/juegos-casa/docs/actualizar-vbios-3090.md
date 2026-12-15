@@ -1,6 +1,9 @@
 # Actualizar la BIOS de la Zotac 3090 (para Resizable BAR)
 
-Hoja para abrir desde el celular. Escrita el 2026-12-15. **No se empieza sin el sí de Fran.**
+Hoja para abrir desde el celular. Escrita el 2026-12-15. **HECHO el 2026-12-15, 01:40, con el sí de Fran: BAR1 pasó
+de 256 a 32768 MiB, medido a las 01:50.** Sin pantalla negra ni errores. Queda como hoja de rescate.
+
+> Orden que anduvo: Resize BAR apagado → programa de Zotac (un minuto, reinicia solo) → imagen → Resize BAR en Automática.
 
 ## Antes (una sola vez)
 

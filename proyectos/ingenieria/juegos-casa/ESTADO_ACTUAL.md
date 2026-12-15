@@ -9,6 +9,10 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 `C:\Games`; y **los tres GoW borrados de la PC** por SSH, cada uno con su cantidad de archivos igual a la de la note
 (PC: de 4,2 a 82,7 GB libres, para el GTA).
 
+**GTA VI (2026-12-15, 01:50):** Resizable BAR prendido en la 3090 (BAR1 32768 MiB, antes 256), con el vBIOS de Zotac;
+cuatro runners con los mismos ajustes (VODKA medido a 30 FPS, escena quieta); memoria liberada. Falta jugar 10 min por la
+ciudad en cada uno y comparar. `docs/gta-vi-larpcity.md` y `docs/actualizar-vbios-3090.md`.
+
 **GTA VI con VODKA (2026-12-14, 13:05), en la PC:** VODKA 0.7.2 instalado y configurado (lee el `settings.ini`;
 partida copiada; Series S; mando por SDL); sombreadores Full hechos como Juegos; ventilador inteligente por NvAPI
 como SYSTEM en carpeta solo-admin, con la version sin oscilacion instalada a las 15:32 (VERDE por efecto); accesos
