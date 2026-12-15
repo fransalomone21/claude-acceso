@@ -51,6 +51,9 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **Camino confirmado con ASUS para ESTA placa (BIOS 5602):** la opcion existe desde la 4007 y la 4204 la mejoro para RTX 30
+  (notas de version de la B450-F II). Boton «ReSize BAR» en la primera pantalla (guia ASUS 1046107, ejemplo en otra placa), o
+  F7 > Advanced > PCI Subsystem Settings > Re-size BAR Support = Auto (guia ASUS). El manual E18263 no se pudo leer.
 - **Memoria liberada (15/12 00:28, aprobado por Fran, VERDE):** `scripts/liberar-memoria.ps1` (`-Deshacer` vuelve todo; estado
   en `C:\Games\_respaldos\liberar-memoria`): Edge sin precarga, grabacion de fondo apagada en Fran y Juegos, tres servicios a
   Manual, uTorrent y Epic fuera del arranque (los otros cuatro ya estaban apagados). Falta medir el efecto jugando.
