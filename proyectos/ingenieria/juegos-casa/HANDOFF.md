@@ -3,15 +3,6 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
-## 2026-12-15 (tarde, EN LA PC) - GTA VI a la notebook: el comando está listo, falta correrlo
-
-- Todo en `docs/gta-vi-larpcity.md`, «Pasarlo a la notebook», y los ajustes en `docs/gta-vi-comunidad.md` §5.
-- **En la PC:** `scripts/gta-a-la-note.ps1` (arma la lista, ~4 min la primera vez, y abre la ventana del servidor, puerto
-  8135). Con VODKA cerrado. Imprime la línea para la note.
-- **Falta (Fran):** la note al router por cable y correr la línea. Lo más probable es que diga NO ENTRA (~100 GB): con esa
-  pantalla se decide qué sale de la note. **Ojo: los tres God of War ya no están en la PC**, sólo en la note.
-- **Después de jugar en la note:** FPS en su `logs\launcher.log`, contra los 20 de #2699.
-
 ## RETOME (2026-12-15, 16:10, EN LA PC) - GTA VI: ver si las estelas se fueron
 
 - **Leer primero** `docs/gta-vi-comunidad.md` (causas, arreglos, opciones: no reinvestigar) y la última sección de
@@ -25,6 +16,21 @@
   `vodka-preparar.pedido` con `full` y `schtasks /run /tn VODKA-sombreadores-Juegos`, con el juego cerrado.
 - **Versión nueva de VODKA:** mirar si trae #2835 y #2751 o #2784; si los trae, se borran esos interruptores.
 - El GTA sigue sin requisito escrito en `docs/10-requisitos.md` (P7 en rojo, pendiente desde el 14/12).
+
+## POR LAS DUDAS - GTA VI en la notebook (guardado el 2026-12-15; Fran: «dejalo en un apartado de por las dudas»)
+
+**No es un pendiente: no se le ofrece ni se le recuerda.** Se retoma sólo si Fran lo pide («quiero el GTA en la note»).
+Nada quedó abierto ni copiado. Dos caminos:
+
+1. **Copiarlo** (para jugar afuera o con la PC ocupada). Armado y probado en la PC, nunca corrido en la note.
+   - En la PC, con VODKA cerrado: `scripts/gta-a-la-note.ps1`. Rehace la lista, abre la ventana del servidor (puerto 8135) e
+     **imprime la línea** para la note; usar esa, no una vieja (la dirección de la PC puede cambiar).
+   - La note, por cable al router y enchufada. Son 209 GB y 20 más de aire: el 14/12 le faltaban ~100. Si no entra, la línea
+     lista lo que más ocupa y no baja nada. **Los tres God of War están sólo en la note**: antes de sacarlos, copia a la PC.
+   - Se esperan ~20 FPS reales (#2699). Detalle: `docs/gta-vi-larpcity.md`, «Pasarlo a la notebook»; ajustes:
+     `docs/gta-vi-comunidad.md` §5. Si VODKA cambió de versión, correr antes `scripts/probar-gta-note.ps1` (espera la 0.7.5).
+2. **Verlo por la red desde la PC** (Apollo en la PC, Moonlight en la note; sesión 7 del plan). Sin armar. Es lo recomendado
+   para jugar en casa: se ve como en la PC y no copia nada, pero la PC queda ocupada.
 
 ## 2026-12-15 (mañana, EN LA NOTE) - Friv en un pendrive para Agustín
 
