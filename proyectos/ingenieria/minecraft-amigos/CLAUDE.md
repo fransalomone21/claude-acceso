@@ -18,6 +18,7 @@ andando para jugar con el hermano.
 | retomar, saber en qué anda | `ESTADO_ACTUAL.md` (entero — es corto) |
 | qué mods hay, de qué lado corren, de dónde salió cada uno | `pack/manifiesto.json` (generado) y `pack/agregar.txt` (lo pedido, comentado) |
 | sumar o sacar mods | `pack/agregar.txt` → `herramientas/armar_pack.py` → copiar al server los que no son `servidor: unsupported` |
+| **Vegeta se atrasa al explorar / qué mods sacar** | `docs/24-vegeta-sospechosos.md` |
 | tocar el server | `servidor/` (plantillas) y `herramientas/rcon.py` |
 | tocar el instalador de los amigos | `paquete/instalar-juntada.ps1` |
 | poner la PC de Fran (instancia + su server, puerto 25566) al día con el pack | `docs/actualizar-instancia-pc.md` (pasos 1-6, mecánico) |

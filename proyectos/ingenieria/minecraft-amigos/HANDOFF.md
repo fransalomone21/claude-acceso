@@ -9,6 +9,9 @@ C2ME sólo en el server y visión 12. Si vuelve un atraso: `medir_reloj.py` (qu�
 (pedazos por segundo), los dos sobre `MinecraftServer\diagnostico\vegeta-copia`. Si C2ME diera un problema: sacar su jar del server;
 respaldo en `tienda\respaldos\vegeta\20261215-antes-c2me`. Próximo paso barato: pregenerar 4000 bloques con Chunky, sin nadie (~1 h con C2ME).
 
+**Si hay que serruchar mods:** `docs/24-vegeta-sospechosos.md` (el orden, qué se pierde y cómo). El Vegeta real abrió (71 s) y cerró
+(12 s) por la Casa con C2ME.
+
 ## 2026-12-06 17:05: enemigos nuevos en Apretundo y Conejito (detalle en `ESTADO_ACTUAL.md`)
 
 Cartas `bosses-rise`, `born-in-chaos` y `mitologia` publicadas en los dos mundos, 0 trabas medidas en cada uno. Falta que
