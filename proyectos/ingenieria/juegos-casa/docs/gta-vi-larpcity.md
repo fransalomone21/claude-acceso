@@ -290,3 +290,73 @@ MiniXS.exe 2 GB (nuevo; sin el, su guia avisa cierres 0x887A0005).
 
 Admin: `scripts/admin-runners-2026-12-15.ps1` (informe y `settings.ini.antes` en `C:\Games\_registros\gimzzy`). Config
 anterior de los cuatro: `C:\Games\_respaldos\runners-config-2026-12-15`.
+
+## Acelerar el procesador: lo investigado (2026-12-15, antes de tocar nada)
+
+Las cuatro búsquedas, con foros (pedido de Fran). **No apareció ningún 5700G con placa aparte medido con y sin Curve
+Optimizer**: esa búsqueda dio vacía, y lo de abajo es lo más cercano.
+
+| Pregunta | Lo que hay | Grado |
+|---|---|---|
+| Cuánto rinde PBO | HotHardware (disipador Wraith Prism): núcleos apenas arriba de 4,7 GHz, pico a mitad de los 80 °C. Tom's Hardware: con placa aparte, acelerado no alcanza a un 5800X de fábrica | leído en la reseña |
+| Techo del chip | SkatterBencher: el tope de fábrica es 4,65 GHz; PBO solo no lo pasa, hace falta subir el tope (Fmax) | leído |
+| Curve Optimizer | En contra: −30 inestable, hubo que ir núcleo por núcleo (ComputerBase, leído); −15 que cerró el sistema entero (buscador, chip sin confirmar). overclock.net: ajustes finales de −10 a −24 según el núcleo, y uno en −3 | foros; overclock.net sólo por el buscador (cobra la lectura automática) |
+| ¿Se ve en esta placa? | Foro de ASUS: en una TUF B450M-PRO S (BIOS 4604), con 5700G aparecen PBO y Curve Optimizer. El manual de la B450-F II (2021) muestra PBO (p. 22 y 43), no Curve Optimizer | `probable` |
+| Ryzen Master | La guía de AMD da Curve Optimizer para los Ryzen 5000 de escritorio desde la 2.9 | `probable`, falta verlo acá |
+| Temperatura | ComputerBase, 5700G con 3070 Ti y disipador de caja: hasta 85 °C jugando; el foro lo da por normal (límite 95) | foro, leído |
+| RAM de 3000 a 3600 | Sin medición con placa aparte. Phoronix (foro, Linux): 3200 y 3600 empatan. Con módulos Corsair 3000 parecidos: 3600 a 1,45 V en uno, cierres a 3400 en otro | `hipótesis` que ayude; sólo por el buscador |
+| El GTA | gamegpu: 5800X, RTX 2060 y 16 GB a 3600 caía a 13-15 FPS en la ciudad; lo atribuyen a la VRAM y la RAM | sólo por el buscador |
+
+**Registros propios:** el informe de CPU-Z del 15/12 00:42 ya traía sensores: topes de fábrica (88 W, 65 A, 95 A, 95 °C,
+4,65 GHz), núcleos a 4,47-4,65 GHz y **71 °C con 29 W**, 1,40 V. Jugando con VODKA (14/12, 16:30-17:39) el núcleo más
+cargado iba al 64-76 % de mediana y el total al 54-59 %, con los 30 FPS clavados por el tope. Sin errores de hardware (WHEA)
+en el registro de Windows.
+
+**El dato que distingue:** si el juego pierde cuadros con un núcleo al 100 % y la placa libre, manda el procesador; si los
+pierde con poca RAM libre y páginas entrando del disco, manda la memoria. Falta la partida por la ciudad.
+
+Fuentes: <https://hothardware.com/reviews/amd-ryzen-5-5600g-and-ryzen-7-5700g-review?page=4>,
+<https://www.tomshardware.com/uk/reviews/amd-ryzen-7-5700g-review/4>,
+<https://skatterbencher.com/2021/04/27/skatterbencher-24-amd-ryzen-7-5700g-overclocked-to-4850-mhz/>,
+<https://www.computerbase.de/forum/threads/ryzen-7-5700g-hat-im-idle-zwischen-50-60grad-aber-im-spiel-bist-zu-85grad.2134945/>,
+<https://rog-forum.asus.com/t5/gaming-motherboards/tuf-gaming-b450m-pro-s-lost-pbo-settings-after-upgrade-to-ryzen/td-p/1032854>,
+<https://www.overclock.net/threads/official-amd-5700g-5600g-5300g-apu-apu.1792840/page-4>,
+<https://www.amd.com/content/dam/amd/en/documents/products/software-tools/faq-curve-optimizer.pdf>,
+<https://www.phoronix.com/forums/forum/hardware/processors-memory/1275217-amd-ryzen-7-5700g-linux-performance/page2>,
+<https://forums.tomshardware.com/threads/corsair-ram-cmk16gx4m2b3000c15-overclocking-with-ryzen-issue.3159013/>,
+<https://en.gamegpu.com/news/igry/neofitsialnyj-port-grand-theft-auto-vi-protestirovali-na-pk-s-videokartoj-geforce-rtx-2060-6gb>
+y el manual de BIOS E18263 de ASUS.
+
+**Conclusión de la investigación:** la ganancia esperable es chica y depende de la temperatura. Primero se mide (reposo,
+6 hilos, 16 hilos, con `scripts/medir-procesador.ps1`); recién con eso se propone un cambio.
+
+### El antes, medido (2026-12-15, 02:07-02:10, todo de fábrica, sin el vidrio del gabinete, sin juego abierto)
+
+Disipador: **el de fábrica** (lo dijo Fran; en el 5700G es el Wraith Stealth). Datos en
+`C:\Games\_registros\procesador\2026-12-15-0207-antes3`. La medición dura 3 minutos por pedido de Fran.
+
+| Carga (7-Zip) | Reloj | Temperatura (encapsulado / núcleo peor) | Consumo | Corriente de pico (tope 95 A) |
+|---|---|---|---|---|
+| Reposo | salta hasta 4,65 GHz | 50 / 43 °C | 9 W | 68 |
+| 1 hilo (corrida de las 02:00) | 4,58 GHz el más rápido | sin leer | sin leer | sin leer |
+| 6 hilos, ~45 s | 4,34 GHz promedio, 4,40-4,45 por núcleo | 73 / 72 °C | 47 W | **95** |
+| 16 hilos, ~60 s | 4,25 GHz (4,30 según CPU-Z) | 79 / 74 °C | 51 W de 88 | **95** |
+
+Puntaje de 7-Zip con 16 hilos: 79 076 MIPS. Errores de hardware (WHEA) en 24 h: 0.
+
+- **Lo que lo frena es el tope de corriente (EDC, 95 A), no la temperatura ni los vatios** (`probable`: sale de la tabla
+  cruda de CPU-Z, que no trae los nombres; los topes 88 W / 65 A / 95 A coinciden con los de fábrica que da SkatterBencher).
+- **La predicción falló:** se esperaban 80-95 °C y 88 W; dio 79 °C y 51 W. También cae la sospecha de que el disipador le
+  estuviera recortando velocidad: a 79 °C está lejos de 95. Un disipador mejor, solo, bajaría temperatura y ruido, no
+  sumaría cuadros.
+- **Pero el disipador sí limita el acelerar:** de reposo a fondo sube 29 °C con 42 W más, unos 0,7 °C por vatio. Subir los
+  topes a ~70 W lo dejaría cerca de 92 °C sin la placa trabajando al lado (estimado). Por eso PBO con topes altos no conviene
+  con este disipador.
+- **Techo de la ganancia:** con carga de juego va a ~4,42 GHz y su tope es 4,65: como mucho 5 % más de procesador; con un
+  ajuste prudente, 1 a 3 % (estimado).
+- **Límites de la medición:** carga corta, 3090 en reposo y 7-Zip en vez del juego; en una partida larga va a dar más.
+
+**Foro, caso casi igual** (Steam, 2022, leído): 5700G, RTX 3080 y disipador de fábrica, 96 °C jugando; lo resolvió poniendo
+un tope de temperatura en la BIOS. <https://steamcommunity.com/discussions/forum/1/3426690213913712150>. Disipadores en un
+5700X (ComputerBase, usuario): con 3 hilos, Stealth 79,9 °C y Pure Rock 2 52,9 °C.
+<https://www.computerbase.de/forum/threads/reicht-ein-amd-wraith-prism-fuer-einen-5700x-und-wie-schlagen-sich-andere-kuehler.2148134/>
