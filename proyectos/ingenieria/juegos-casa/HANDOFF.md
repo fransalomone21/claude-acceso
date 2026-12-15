@@ -46,6 +46,11 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   BitLocker, BIOS 5602. Pasos: CSM apagado, Above 4G Decoding prendido, Re-Size BAR en Auto. Comprobar al volver:
   `nvidia-smi -q -d MEMORY`, BAR1 total (antes 256 MiB; prendido, ~32768). Si sigue en 256 con la BIOS bien, falta
   el vBIOS de Zotac: no se flashea sin hablarlo con Fran.
+- **Resizable BAR, afinado (15/12 00:45):** Above 4G Decoding **ya esta prendido** (la 3090 tiene sus rangos en 0x7FE0000000,
+  arriba de 4 GB), asi que en la BIOS falta una sola opcion: Re-Size BAR Support. No se puede prender desde Windows (las
+  herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
+  en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
+  `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
 - **Memoria liberada (15/12 00:28, aprobado por Fran, VERDE):** `scripts/liberar-memoria.ps1` (`-Deshacer` vuelve todo; estado
   en `C:\Games\_respaldos\liberar-memoria`): Edge sin precarga, grabacion de fondo apagada en Fran y Juegos, tres servicios a
   Manual, uTorrent y Epic fuera del arranque (los otros cuatro ya estaban apagados). Falta medir el efecto jugando.
