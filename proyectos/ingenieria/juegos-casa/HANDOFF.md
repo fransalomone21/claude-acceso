@@ -42,6 +42,10 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   Reflex, sin blur. VODKA medido: 30,0 FPS (escena casi quieta). Registro con MiniXS y perfil NVIDIA instalados.
   Falta que Fran maneje 10 min por la ciudad en cada uno. Posible mejora: Resizable BAR en la BIOS. Doc: «Ajustes en
   frio de los cuatro runners».
+- **Resizable BAR: Fran lo prende en la BIOS (15/12 00:35).** Condiciones medidas: arranque UEFI, disco GPT, sin
+  BitLocker, BIOS 5602. Pasos: CSM apagado, Above 4G Decoding prendido, Re-Size BAR en Auto. Comprobar al volver:
+  `nvidia-smi -q -d MEMORY`, BAR1 total (antes 256 MiB; prendido, ~32768). Si sigue en 256 con la BIOS bien, falta
+  el vBIOS de Zotac: no se flashea sin hablarlo con Fran.
 - **Banco de prueba de runners armado (19:30, Fran: «descarga todos los que consideres oportunidades»):** cuatro
   carpetas en `C:\Games`, cada una con la partida copiada (12 archivos) y su acceso «GTA VI (…, prueba)» en el
   Escritorio publico (`scripts/accesos-pruebas-gta.ps1`, con admin):
