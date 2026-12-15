@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## RETOME (2026-12-15, 16:10, EN LA PC) - GTA VI: ver si las estelas se fueron
+
+- **Leer primero** `docs/gta-vi-comunidad.md` (causas, arreglos, opciones: no reinvestigar) y la última sección de
+  `docs/gta-vi-larpcity.md` (el antes medido). Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar`.
+- **Como quedó:** VODKA 0.7.5, Series X, 1440p, DLSS Calidad, sin generación ni MFG Unlocker, nitidez 0,2, sombra del sol alta, tope 60.
+  Interruptores en `C:\Games\_herramientas\vodka-variables.txt`. Se abre **sólo** con el acceso «GTA VI (VODKA)».
+- **Lo que falta: que Fran juegue 10 minutos manejando** y diga qué ve. En `logs\launcher.log` de VODKA tiene que decir
+  `render=1712x960` y **no** tiene que aparecer `lighting split: installed`. FPS: línea «fps, ms/frame», contra 38-41 de antes.
+- **Si queda una mancha oscura sólo detrás de los autos** (#2981): F10, escalador del juego (`upscaler = off`), y reiniciar.
+- **Si la ropa o las rejas cambian de color** (#2396): sacar el `#` de `LARP_PROMOTE_BINDINGS=0` en `vodka-variables.txt`, crear
+  `vodka-preparar.pedido` con `full` y `schtasks /run /tn VODKA-sombreadores-Juegos`, con el juego cerrado.
+- **Versión nueva de VODKA:** mirar si trae #2835 y #2751 o #2784; si los trae, se borran esos interruptores.
+- El GTA sigue sin requisito escrito en `docs/10-requisitos.md` (P7 en rojo, pendiente desde el 14/12).
+
 ## 2026-12-15 (mañana, EN LA NOTE) - Friv en un pendrive para Agustín
 
 - **Listo en `D:\Friv 2010` (medido):** 11,9 GB, SHA-256 igual en todos los archivos. Agustín abre `INSTALAR-FRIV`:

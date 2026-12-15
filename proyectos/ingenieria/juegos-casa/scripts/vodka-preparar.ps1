@@ -21,7 +21,17 @@ $env:LARP_GAME_DIR = 'C:\Games\Grand Theft Auto VI\_game'
 $env:LARP_CACHE_DIR = Join-Path $V 'cache'
 $env:LARP_DATA_DIR = Join-Path $V 'data'
 $env:NO_COLOR = '1'
-Add-Content -LiteralPath $log -Value "$(Get-Date -Format HH:mm:ss) inicio: usuario $env:USERNAME, sesion $((Get-Process -Id $PID).SessionId), modo $modo" -Encoding ASCII
+# los mismos interruptores con los que abre el juego (vodka-jugar.cmd): si difieren, se preparan sombreadores que no usa
+$puestas = @(Get-Content -LiteralPath 'C:\Games\_herramientas\vodka-variables.txt' -ErrorAction SilentlyContinue |
+    Where-Object { $_ -match '^LARP_[A-Z0-9_]+=' } | ForEach-Object {
+        $clave, $valor = $_.Trim() -split '=', 2      # ojo: PowerShell no distingue $v de $V
+        Set-Item -Path "Env:$clave" -Value $valor
+        "$clave=$valor" })
+if (-not (Test-Path -LiteralPath "$V\vodka.exe")) {
+    Add-Content -LiteralPath $log -Value "$(Get-Date -Format HH:mm:ss) FALLO: no esta $V\vodka.exe" -Encoding ASCII
+    exit 1
+}
+Add-Content -LiteralPath $log -Value "$(Get-Date -Format HH:mm:ss) inicio: usuario $env:USERNAME, sesion $((Get-Process -Id $PID).SessionId), modo $modo, interruptores: $($puestas -join ' ')" -Encoding ASCII
 & "$V\vodka.exe" prepare-shaders --prepare-mode $modo 2>&1 | ForEach-Object { "$_" } | Out-File -LiteralPath $log -Append -Encoding ascii
 $codigo = $LASTEXITCODE
 Add-Content -LiteralPath $log -Value "$(Get-Date -Format HH:mm:ss) fin: codigo $codigo" -Encoding ASCII

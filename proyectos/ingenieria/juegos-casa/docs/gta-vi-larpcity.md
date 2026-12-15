@@ -400,3 +400,23 @@ era casi quieta: sirve para saber qué mirar en la ciudad, no para decidir.
 un tope de temperatura en la BIOS. <https://steamcommunity.com/discussions/forum/1/3426690213913712150>. Disipadores en un
 5700X (ComputerBase, usuario): con 3 hilos, Stealth 79,9 °C y Pure Rock 2 52,9 °C.
 <https://www.computerbase.de/forum/threads/reicht-ein-amd-wraith-prism-fuer-einen-5700x-und-wie-schlagen-sich-andere-kuehler.2148134/>
+
+## VODKA 0.7.5: ajuste para imagen limpia (2026-12-15, 15:20-16:10)
+
+Por qué cada cosa y las fuentes: [`gta-vi-comunidad.md`](gta-vi-comunidad.md). Acá, lo medido y lo hecho.
+
+**El antes, la partida del 15/12 con la 0.7.3 (11:42-12:49):** Fran fue probando modos con F10. Desde las 11:58 jugó con DLSS Ultra
+Calidad (1968x1104), sin cuadros generados: **38-41 FPS reales** de promedio por tramo, mínimo 31,7 desde las 12:00. Desde esa hora:
+placa al 91 % de promedio (305 W, 68 °C), núcleo más cargado al 94 %, procesador total 77 %, RAM libre 2,4 GB (mínimo 2,1), video
+10,3 de 24 GB. La placa es el límite en ese modo y el procesador viene pegado atrás.
+
+**Lo que había quedado puesto para la próxima:** DLSS nativo, generación DLSS 2x con MFG Unlocker y nitidez al máximo: las tres
+cosas que dan estelas o titileo según los reportes.
+
+**La generación de DLSS no había corrido en esa partida:** el registro dice «not supported on current hardware» y caía sola en la de FSR.
+Con el MFG Unlocker prendido, que es como quedó el lanzador, habría corrido.
+
+**Hecho:** 0.7.5 confirmada (`926b76cb0a93-20261215054955`, la misma compilación que las notas oficiales); respaldo en
+`C:\Games\_respaldos\vodka-config-2026-12-15-pre075` (configuración, acceso, registro y partidas, MD5 iguales); ocho ajustes con
+`scripts/ajustar-vodka.py`; tres interruptores en `scripts/vodka-variables.txt`; el acceso «GTA VI (VODKA)» abre `vodka-jugar.cmd`,
+que los pone. **El que abra `vodka-launcher.exe` directo juega sin los arreglos.** Volver atrás: copiar los archivos del respaldo.
