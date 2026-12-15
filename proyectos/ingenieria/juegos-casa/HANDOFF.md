@@ -51,6 +51,14 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **Resizable BAR: la placa madre esta bien, falta el vBIOS (15/12 00:55, CORRIGE lo de abajo).** Foto de Fran: Above 4G
+  habilitada y Resize BAR en Auto **ya de antes**. CSM apagado (Secure Boot = 1 en el registro). BAR1 sigue en 256 MiB. La
+  version 94.02.42.80.9F existe **dos veces** en TechPowerUp con el mismo numero: 2021-01-06 (Resizable BAR no, 256 MB) y
+  2021-03-05 (si, 32 GB). Por descarte, la nuestra es la de enero: `probable`. Que CPU-Z muestre la capacidad no prueba
+  soporte: las viejas tambien la traen, limitada a 256 MB. **Como se confirma:** fecha del BIOS en GPU-Z o la lista de tamanos
+  admitidos (registro 0xBB4). GPU-Z lo corre Fran (la sesion no tiene permiso). Flashear el vBIOS: solo con el si de Fran,
+  el archivo de Zotac de su modelo y respaldo del actual; ganancia estimada 0-10 %, y el driver de NVIDIA lo activa por
+  juego, asi que puede no sumar nada en los runners. Fran prendio SR-IOV «por las dudas»: no suma ni molesta.
 - **Camino confirmado con ASUS para ESTA placa (BIOS 5602):** la opcion existe desde la 4007 y la 4204 la mejoro para RTX 30
   (notas de version de la B450-F II). Boton «ReSize BAR» en la primera pantalla (guia ASUS 1046107, ejemplo en otra placa), o
   F7 > Advanced > PCI Subsystem Settings > Re-size BAR Support = Auto (guia ASUS). El manual E18263 no se pudo leer.
