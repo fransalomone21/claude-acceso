@@ -51,6 +51,13 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **Resizable BAR SI les sirve a los runners (15/12 01:05, CORRIGE «puede no sumar nada»):** `play.log` de Gimzzy, linea 136:
+  «this card lacks GPU upload heaps (Resizable BAR): scratch memory is in the PC's memory, read over the bus». O sea: sin
+  el, usa RAM de la PC, que es el cuello. No depende de la lista de juegos de NVIDIA. Cuanto gana, sin medir.
+  GPU-Z (captura de Fran): todo en si menos «Resizable BAR enabled in BIOS: No». Ese renglon **engana**: caso identico
+  (B450, Ryzen 5500, Zotac 3060 Ti; Tom's Hardware 3892062, 01/2026) resuelto actualizando el vBIOS de la placa.
+  Modelo: **Trinity OC** (boost 1710, +10 % de consumo). Falta: guardar el vBIOS actual con GPU-Z (respaldo; su fecha
+  confirma la edicion). La pagina de Zotac pide captcha: la baja Fran. No se flashea sin ese respaldo y su si.
 - **Resizable BAR: la placa madre esta bien, falta el vBIOS (15/12 00:55, CORRIGE lo de abajo).** Foto de Fran: Above 4G
   habilitada y Resize BAR en Auto **ya de antes**. CSM apagado (Secure Boot = 1 en el registro). BAR1 sigue en 256 MiB. La
   version 94.02.42.80.9F existe **dos veces** en TechPowerUp con el mismo numero: 2021-01-06 (Resizable BAR no, 256 MB) y
