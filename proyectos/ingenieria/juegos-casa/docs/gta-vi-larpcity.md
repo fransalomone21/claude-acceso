@@ -255,3 +255,38 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
   se copian encima).
 - Instalado encima: 195 de 195 iguales al paquete (SHA-256), `shader-replace` con 182; `vodka.exe --version` →
   `vodka 0.7.3`; `launcher-config.json` intacto (series-s, full, sdl, MFG Unlocker apagado).
+
+## Ajustes en frio de los cuatro runners (2026-12-15, 00:20)
+
+**Medido en el log de VODKA** (`logs\launcher.log`, trae los FPS cada 5 s; 14/12, 16:31-17:39, Series X 1440p, DLSS calidad, tope 30):
+30,0 FPS de promedio y mediana, peor 10 % en 30,0, minimo 18,6 (al arrancar), p99 entre cuadros 34,5 ms; GPU ~71 %.
+Ojo: desde las 16:50 la escena casi no cambia (3 800-3 900 dibujos por cuadro), asi que **manejar por la ciudad sigue
+sin medirse**.
+
+**Gimzzy no se puede comparar todavia:** corria con otros ajustes (tope 60, GI alta, generacion apagada), por eso la
+GPU iba al 95 % y la VRAM a 14,6 GB; su log guardado es solo de compilacion (la partida de las 21:50-22:05 se piso).
+Dagorhir y MiniXS no corrieron nunca (cache vacia).
+
+**Los cuatro quedan iguales:** Series X, 2560x1440, tope 30, DLSS calidad, generacion de cuadros 2x por FSR, Reflex si,
+desenfoque no. Por que: es el perfil que los proyectos dan para 16-32 GB de VRAM (cnfgta6.wiki/settings y
+docs/setup-and-quickstart.md de MiniXS); la GPU tenia ~29 % libre a 30; el monitor (Dell S2716DG) es de 143 Hz. Es FSR
+y no DLSS porque en RTX 30 la de DLSS pide el MFG Unlocker. La generacion no esta medida aca: si deja estela, F10.
+
+| Runner | Donde viven los ajustes | Que se puede tocar en frio |
+|---|---|---|
+| VODKA | `launcher-config.json` (consola, resolucion, RT, presupuestos) y `data\7952987A\settings.ini` | todo |
+| Gimzzy | `options.ini`, `bin\extra-env.txt` y `%APPDATA%\GimzzyLarp\data\7952987A\settings.ini` **de Juegos** (pide admin) | todo; trae claves propias (`memory_saver`, `texture_cache`, `ray_tracing`) |
+| Dagorhir | `jugar.cmd` (variables `LARP_*`) y `data\7952987A\settings.ini` | todo |
+| MiniXS | `jugar.cmd` (opciones de `play`) y `data\7952987A\settings.ini` | todo |
+
+Una variable `LARP_*` le gana al archivo y **deja sin efecto esa fila del F10**: por eso el tope y el DLSS pasaron de los
+`.cmd` al `settings.ini`. No se tocan las claves de `[untested]` (nadie midio que hacen).
+
+**Perfil NVIDIA (memoria de sombreadores, 0x001abc0f):** vodka.exe 1 GB, larp.exe 2 GB (vale para Gimzzy y Dagorhir),
+MiniXS.exe 2 GB (nuevo; sin el, su guia avisa cierres 0x887A0005).
+
+**Sin aprovechar:** Resizable BAR esta apagado (BAR1 = 256 MiB) y los proyectos lo piden prendido; se prende en la BIOS
+(Above 4G Decoding + Re-Size BAR). Si el vBIOS de la Zotac (94.02.42.80.9f) lo admite, `hipotesis` hasta probarlo.
+
+Admin: `scripts/admin-runners-2026-12-15.ps1` (informe y `settings.ini.antes` en `C:\Games\_registros\gimzzy`). Config
+anterior de los cuatro: `C:\Games\_respaldos\runners-config-2026-12-15`.

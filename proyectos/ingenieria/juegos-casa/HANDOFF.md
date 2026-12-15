@@ -38,6 +38,10 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   VODKA 0.7.x. Partidas compatibles (7952987A), carpeta propia (%APPDATA%\GimzzyLarp). Veredicto: **vale probarlo
   en paralelo** (carpeta aparte, partida copiada), recompila sombreadores la primera vez; se decide midiendo la
   misma escena con F9 en los dos. Falta el si de Fran a la descarga.
+- **Los cuatro runners con los mismos ajustes (15/12 00:20):** Series X, 1440p, 30, DLSS calidad, generacion 2x FSR,
+  Reflex, sin blur. VODKA medido: 30,0 FPS (escena casi quieta). Registro con MiniXS y perfil NVIDIA instalados.
+  Falta que Fran maneje 10 min por la ciudad en cada uno. Posible mejora: Resizable BAR en la BIOS. Doc: «Ajustes en
+  frio de los cuatro runners».
 - **Banco de prueba de runners armado (19:30, Fran: «descarga todos los que consideres oportunidades»):** cuatro
   carpetas en `C:\Games`, cada una con la partida copiada (12 archivos) y su acceso «GTA VI (…, prueba)» en el
   Escritorio publico (`scripts/accesos-pruebas-gta.ps1`, con admin):
