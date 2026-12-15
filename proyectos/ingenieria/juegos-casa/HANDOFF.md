@@ -3,6 +3,35 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## RETOME (2026-12-15, 02:00, EN LA PC) - El GTA VI: acelerar el procesador, y medir
+
+**Necesidad:** `.\cascada.ps1 juegos-casa -Necesidad nueva` (y `-Sistema juegos-pc` antes de cambiar algo). Opus, esfuerzo
+alto, **sin agentes** (pedido de Fran). Se entra en la fase 0; el GTA va aparte y no tiene requisito escrito (P7 rojo).
+
+**Como quedo la maquina:** 3090 con vBIOS del 05/03/21 y **Resizable BAR prendido** (BAR1 32768 MiB); BIOS de la ASUS
+B450-F II 5602 con Above 4G habilitada, Resize BAR automatica; RAM 2x8 a 3000; HAGS si, VBS no, plan alto rendimiento.
+Cuatro runners en `C:\Games\GTA VI - *` con los mismos ajustes (Series X, 1440p, tope 30, DLSS calidad, generacion 2x
+FSR, Reflex). Ventilador por curva y registro de rendimiento corriendo como SYSTEM. Memoria liberada
+(`scripts/liberar-memoria.ps1 -Deshacer` la vuelve).
+
+**Tarea 1, pedida por Fran: acelerar el Ryzen 7 5700G.** No se toco nada todavia; las dos busquedas web fallaron por la
+herramienta. Orden: (1) las CUATRO BUSQUEDAS (`perfil-global/chequeo-de-trabajo.md`): PBO y Curve Optimizer en un 5700G
+con placa de video aparte, y RAM 3000 contra 3600 en ese chip; (2) **medir antes**: relojes y temperatura en reposo y
+con carga (CPU-Z y HWMonitor estan instalados; en la BIOS marcaba 58 C y 1,406 V, y no se sabe que disipador tiene);
+si ya esta cerca de su limite termico, acelerar no sirve y lo primero es enfriar; (3) Ryzen Master 2.14.2 esta
+instalado: ver si deja tocar PBO en esta placa (**sin confirmar**); (4) de a un cambio, con prueba de estabilidad y
+vuelta atras escrita. AMD lo trata como overclock: garantia, y se le dice a Fran antes. El SO no se toca.
+
+**Tarea 2: medir lo ya hecho.** Cuando Fran juegue 10 min por la ciudad con VODKA: FPS en
+`C:\Games\GTA VI - VODKA\logs\launcher.log` (linea «fps, ms/frame») y `C:\Games\_registros\rendimiento-*.csv`. Contra el
+14/12 16:31-17:39: 30,0 FPS (escena casi quieta), GPU 71 %, RAM libre 2,9 GB prom y 1,7 min. Despues Gimzzy y Dagorhir
+(el log de Gimzzy vive en el perfil de Juegos: `scripts/admin-runners-2026-12-15.ps1` lo copia).
+
+**Como trabajar con Fran:** las ventanas de admin las abre la sesion y el acepta; los programas bajados de internet los
+abre el; pip y winget se los niega el permiso a la sesion. Un paso para la BIOS se comprueba contra SU placa antes de
+darselo. Investigar primero, siempre. Para entrar a la BIOS: `shutdown /r /fw /t 180` con admin.
+
+**Primer comando:** `.\cascada.ps1 juegos-casa -Necesidad nueva`
 ## 2026-12-14 (13:05, EN LA PC) - GTA VI con VODKA casi listo; Fran se fue («avanza sin pedirme permisos»)
 
 Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
