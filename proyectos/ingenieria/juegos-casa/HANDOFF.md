@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-15 (mañana, EN LA NOTE) - Friv en un pendrive para Agustín
+
+- **Listo en `D:\Friv 2010` (medido):** 11,9 GB, SHA-256 igual en todos los archivos. Agustín abre `INSTALAR-FRIV`:
+  17 GB libres, sin internet ni admin. Probado en la note en una carpeta aparte, desde el disco: 7,5 min, 21 892
+  archivos iguales en tamaño, 1530 accesos, 1512 iconos, Defender sin avisos, y un juego abierto desde la copia.
+  **Sin probar:** en una compu que nunca tuvo Flashpoint.
+- **Pendrive:** SanDisk Cruzer Blade 16 GB, USB 2.0, FAT32. Lee 26 MB/s y escribe 6,9 MB/s. No se formateó: el límite es
+  el pendrive, y tiene fotos de la familia. Friv suelto son 15,5 GiB (no entraba) en ~25 000 archivos; va en 5 grandes.
+- **Juegos de PS2 sacados del pendrive**, con MD5 igual a otra copia: `ps2-casa/RUTAS.md`.
+- **Defender puso en cuarentena 3 `.php` de la note** al empaquetar (`Flashpoint\Legacy\cgi-bin\susisu.ktkr.net` y
+  `www.avenidacartum.com.br`): tablas de puntajes de dos sitios viejos. No viajan. No se restauraron.
+- Rehacerlo: `scripts/friv-a-pendrive.ps1 -Extra <..>\extra\raiz -ExtraAccesos <..>\extra\accesos` (17 min) y
+  `-Copiar D:`; `extra` está en `C:\Games\_descargas\friv-pendrive` (Ruffle y Fireboy 1 a 4, que sólo tiene la PC).
+
 ## RETOME (2026-12-15, 02:00, EN LA PC) - El GTA VI: acelerar el procesador, y medir
 
 **Necesidad:** `.\cascada.ps1 juegos-casa -Necesidad nueva` (y `-Sistema juegos-pc` antes de cambiar algo). Opus, esfuerzo

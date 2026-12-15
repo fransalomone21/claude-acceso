@@ -1,0 +1,22 @@
+FRIV 2010, EN PENDRIVE
+======================
+
+Para instalarlo
+---------------
+1. Doble clic en INSTALAR-FRIV. Necesita 17 GB libres en el disco C. No hace falta internet ni permisos de admin.
+2. Cuando diga LISTO, abri la carpeta "Friv 2010" del Escritorio.
+3. La PRIMERA vez: abri "Flashpoint - buscar mas juegos", espera que cargue y cerralo. Una vez sola.
+4. Despues, doble clic en cualquier juego y listo.
+
+Si Windows muestra un cartel azul: "Mas informacion" y "Ejecutar de todas formas".
+Si se corta, volve a abrir INSTALAR-FRIV: pisa lo que quedo a medias.
+
+Que deja en la compu (no instala nada en Windows, son carpetas)
+---------------------------------------------------------------
+  C:\Flashpoint              el programa y los juegos. NO la muevas: los accesos la buscan ahi.
+  C:\Games\                  iconos, Ruffle y los Fireboy y Watergirl 1 a 4.
+  Escritorio\Friv 2010       los accesos, por tipo de juego. "De a dos en el mismo teclado" es para jugar dos.
+Para sacarlo: borras esas carpetas.
+
+Algunos juegos no los probamos uno por uno: si alguno no arranca, proba otro. Unos pocos se bajan de internet la
+primera vez que los abris.

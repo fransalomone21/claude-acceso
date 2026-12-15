@@ -57,6 +57,11 @@ Medido el 2026-11-06 salvo donde se diga otra cosa.
 
 ## El pendrive (D:, SanDisk Cruzer Blade, FAT32, ~7 MB/s de escritura)
 
+**2026-12-15: ya no tiene juegos de PS2.** Fran los hizo sacar para llevarle Friv a Agustín (`juegos-casa`). Los cinco
+tienen copia con el mismo MD5: God of War II y Niveles de Poder 8.1 en la note; LEGO Batman, PES 6 y Simpsons **sólo en
+la PC**, en `C:\Games\PS2-ISOs\`. `ul.cfg`, CFG, ART y THM, respaldados en la note en
+`C:\Games\_respaldos\pendrive-ps2-2026-12-15\`. Las filas de abajo dicen cómo estaba armado, para rehacerlo.
+
 | Qué | Ruta |
 |---|---|
 | ISOs de menos de 4 GiB (OPL los lista solos) | `D:\DVD\` — LEGO Batman, Simpsons Hit and Run Latino, PES 6, God of War II (DVD5 PAL, 4,13 GB) |
