@@ -256,6 +256,22 @@ igual**: se prueba con un pedido fijo, con el juego cerrado, antes de armar la c
 - Instalado encima: 195 de 195 iguales al paquete (SHA-256), `shader-replace` con 182; `vodka.exe --version` →
   `vodka 0.7.3`; `launcher-config.json` intacto (series-s, full, sdl, MFG Unlocker apagado).
 
+### Dónde publica VODKA, y las 0.7.4 y 0.7.5 (2026-12-15, 10:20; SIN instalar)
+
+- **Canales oficiales** (los que enlaza su README): versiones y notas en <https://github.com/skuza-oss/vodka/releases>;
+  charla, ayuda y noticias en **Fluxer**, no en Discord: <https://fluxer.gg/KWtkSeP9> (81 914 miembros; pide cuenta, no se
+  entró); espejo en <https://git.gtahub.st/skuza/vodka> (a las 10:17 su versión más nueva era la 0.7.3). No apareció ningún
+  Discord oficial. Aviso sin cuenta: <https://github.com/skuza-oss/vodka/releases.atom>.
+- **Cuidado:** en los reportes de GitHub un filtro borra mensajes por malware (6 en una hora el 15/12). Se baja sólo de
+  «releases», con su SHA-256.
+- **0.7.4 (15/12, 02:16):** la que importa acá. Conserva la caché; arregla la falta de datos al manejar rápido, el reparto de
+  trabajo y el audio en procesadores de 8 núcleos y 16 hilos (el 5700G lo es), y anota la RAM libre en su log.
+- **0.7.5 (15/12, 02:57):** suma sólo la descarga en un clic de Reflex 2 Frame Warp, experimental y apagado de fábrica. No se prende.
+- **Quejas con la 0.7.5** (GitHub, leídas): tirones nuevos contra la 0.7.3 en una RTX 5060 Ti (#2852, sin confirmar). Caídas al
+  manejar rápido por la ciudad, del lado del procesador: 21-25 FPS en un i7-14700K (#2832) y tirones en un i5-11400F con 16 GB
+  (#2828; su log era de una versión vieja). Si a un 14700K le pasa, un 1-3 % más de 5700G no lo arregla.
+- **Orden:** partida por la ciudad con la 0.7.3, que es el antes; respaldo, 0.7.5 y la misma vuelta.
+
 ## Ajustes en frio de los cuatro runners (2026-12-15, 00:20)
 
 **Medido en el log de VODKA** (`logs\launcher.log`, trae los FPS cada 5 s; 14/12, 16:31-17:39, Series X 1440p, DLSS calidad, tope 30):

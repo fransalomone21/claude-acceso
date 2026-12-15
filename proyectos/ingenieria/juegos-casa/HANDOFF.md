@@ -22,6 +22,9 @@ viendo antes si Ryzen Master lo deja (**sin confirmar**, no se abrio). El antes 
 admin, sin el vidrio): `scripts/medir-procesador.ps1 -Etiqueta despues`, contra `2026-12-15-0207-antes3` de
 `C:\Games\_registros\procesador`.
 
+**VODKA 0.7.5 salio el 15/12 (SIN instalar; esta la 0.7.3):** primero la partida de la tarea 2 con la 0.7.3, despues respaldo,
+0.7.5 y la misma vuelta. Canales oficiales y que trae: `docs/gta-vi-larpcity.md`, «Donde publica VODKA».
+
 **Tarea 2, la que sigue: medir lo ya hecho.** Cuando Fran juegue 10 min por la ciudad con VODKA: FPS en
 `C:\Games\GTA VI - VODKA\logs\launcher.log` (linea «fps, ms/frame») y `C:\Games\_registros\rendimiento-*.csv`. Contra el
 14/12 16:31-17:39: 30,0 FPS (escena casi quieta), GPU 71 %, RAM libre 2,9 GB prom y 1,7 min. Despues Gimzzy y Dagorhir
