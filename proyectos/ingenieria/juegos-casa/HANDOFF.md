@@ -46,6 +46,11 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   BitLocker, BIOS 5602. Pasos: CSM apagado, Above 4G Decoding prendido, Re-Size BAR en Auto. Comprobar al volver:
   `nvidia-smi -q -d MEMORY`, BAR1 total (antes 256 MiB; prendido, ~32768). Si sigue en 256 con la BIOS bien, falta
   el vBIOS de Zotac: no se flashea sin hablarlo con Fran.
+- **Memoria liberada (15/12 00:28, aprobado por Fran, VERDE):** `scripts/liberar-memoria.ps1` (`-Deshacer` vuelve todo; estado
+  en `C:\Games\_respaldos\liberar-memoria`): Edge sin precarga, grabacion de fondo apagada en Fran y Juegos, tres servicios a
+  Manual, uTorrent y Epic fuera del arranque (los otros cuatro ya estaban apagados). Falta medir el efecto jugando.
+- **Despues del Resizable BAR, y por separado: PBO del 5700G** (Fran dijo si). Auditado sin nada que ganar: RAM ya a 3000,
+  VBS apagado, HAGS prendido, plan de energia alto. La sesion de Fran abierta ocupa 8,3 GB: se juega con ella CERRADA.
 - **Banco de prueba de runners armado (19:30, Fran: «descarga todos los que consideres oportunidades»):** cuatro
   carpetas en `C:\Games`, cada una con la partida copiada (12 archivos) y su acceso «GTA VI (…, prueba)» en el
   Escritorio publico (`scripts/accesos-pruebas-gta.ps1`, con admin):
