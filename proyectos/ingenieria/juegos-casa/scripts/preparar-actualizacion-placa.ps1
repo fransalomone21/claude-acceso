@@ -56,6 +56,9 @@ foreach ($k in $ajustes.Keys) { powercfg /setacvalueindex SCHEME_CURRENT $ajuste
 powercfg /setactive SCHEME_CURRENT
 foreach ($k in $ajustes.Keys) { $v = Leer $ajustes[$k]; Log ("{0} {1} = {2} (0 = nunca)" -f $(if ($v -eq 0) { 'VERDE' } else { 'ROJO' }), $k, $v) }
 foreach ($t in $tareas) { Stop-ScheduledTask -TaskName $t; Start-Sleep 1; $s = (Get-ScheduledTask -TaskName $t).State; Log ("{0} {1}: {2}" -f $(if ("$s" -ne 'Running') { 'VERDE' } else { 'ROJO' }), $t, $s) }
+# NvContainerLocalSystem relanza el NVIDIA Overlay apenas se lo cierra (visto el 2026-12-15); vuelve solo al reiniciar
+Stop-Service -Name NvContainerLocalSystem -Force -ErrorAction SilentlyContinue
+Log ('servicio NvContainerLocalSystem: ' + (Get-Service NvContainerLocalSystem -ErrorAction SilentlyContinue).Status)
 $cerrar = 'MSIAfterburner', 'RTSS', 'RTSSHooksLoader64', 'EncoderServer64', 'EncoderServer', 'GPU-Z*', 'NVIDIA Overlay'
 Get-Process -Name $cerrar -ErrorAction SilentlyContinue | ForEach-Object { $n = $_.Name; Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue; Log "cerrado: $n" }
 Start-Sleep 2

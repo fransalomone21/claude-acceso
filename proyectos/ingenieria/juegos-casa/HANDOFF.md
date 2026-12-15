@@ -51,6 +51,10 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **vBIOS EN CURSO (15/12 01:30).** Fran dio el si y dijo que apago Resize BAR en la BIOS y que tiene el cable (no se puede
+  medir desde Windows). PC preparada, todo VERDE. Corre el `ZT-A30900J-10P_rebar.exe`. **Al volver, lo primero:** 1) fecha
+  del vBIOS con GPU-Z o guardando la ROM (05/03/21 = quedo; el numero de version NO cambia); 2) con imagen y todo bien,
+  Resize BAR en Automatica; 3) BAR1 = 32768 MiB; 4) `preparar-actualizacion-placa.ps1 -Restaurar`.
 - **Actualizacion del vBIOS LISTA PARA HACER, NO HECHA (15/12 01:20).** Archivo de Zotac revisado, respaldos en verde. El
   procedimiento, el plan B y lo comprobado: `docs/actualizar-vbios-3090.md`. Cambio sobre el plan de abajo: **primero
   Resize BAR Deshabilitada en la BIOS, se actualiza, y recien con imagen se prende** (asi evitaron otros la pantalla
