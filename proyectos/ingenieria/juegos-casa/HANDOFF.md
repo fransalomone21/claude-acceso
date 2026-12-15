@@ -51,6 +51,14 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **vBIOS de la Zotac: CONFIRMADO edicion vieja (15/12 01:15).** Fran guardo la ROM con GPU-Z; su MD5 `f7f54e00…b8f5` es igual
+  a TechPowerUp 229495 (94.02.42.80.9F, 06/01/21, Resizable BAR no). La nueva es la 231771 (05/03/21, si, MD5
+  `0563d1c3…ef96`). Respaldo de solo lectura: `C:\Games\_respaldos\vbios-zotac-3090` (no va al repo).
+  **Plan, con el si de Fran en cada paso:** 1) el baja de Zotac «RTX 3090 Trinity OC VBIOS Update … Resizable Bar» (la
+  pagina pide captcha) SIN abrirlo; 2) la sesion mira firma y que traiga la 94.02.42.80.9F del 05/03/21; 3) cerrar
+  Afterburner, RTSS, GPU-Z y juegos, sin riesgo de corte de luz; 4) lo corre Fran y reinicia; 5) medir BAR1 (32 GB) y la
+  linea «GPU upload heaps (ReBAR)» del log de Gimzzy. Si falla, segun NVIDIA (por resumen: su pagina 5165 da 403): no
+  reiniciar y volver a correrlo. Rescate `probable`: video del 5700G por la placa madre y reescribir el respaldo.
 - **Resizable BAR SI les sirve a los runners (15/12 01:05, CORRIGE «puede no sumar nada»):** `play.log` de Gimzzy, linea 136:
   «this card lacks GPU upload heaps (Resizable BAR): scratch memory is in the PC's memory, read over the bus». O sea: sin
   el, usa RAM de la PC, que es el cuello. No depende de la lista de juegos de NVIDIA. Cuanto gana, sin medir.
