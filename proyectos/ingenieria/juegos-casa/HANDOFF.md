@@ -51,6 +51,10 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **Actualizacion del vBIOS LISTA PARA HACER, NO HECHA (15/12 01:20).** Archivo de Zotac revisado, respaldos en verde. El
+  procedimiento, el plan B y lo comprobado: `docs/actualizar-vbios-3090.md`. Cambio sobre el plan de abajo: **primero
+  Resize BAR Deshabilitada en la BIOS, se actualiza, y recien con imagen se prende** (asi evitaron otros la pantalla
+  negra). Espera el si de Fran y un cable del monitor a la placa madre.
 - **vBIOS de la Zotac: CONFIRMADO edicion vieja (15/12 01:15).** Fran guardo la ROM con GPU-Z; su MD5 `f7f54e00…b8f5` es igual
   a TechPowerUp 229495 (94.02.42.80.9F, 06/01/21, Resizable BAR no). La nueva es la 231771 (05/03/21, si, MD5
   `0563d1c3…ef96`). Respaldo de solo lectura: `C:\Games\_respaldos\vbios-zotac-3090` (no va al repo).
