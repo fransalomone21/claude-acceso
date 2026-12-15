@@ -14,6 +14,7 @@ ROM de la 8C medido (2.30); falta el de la 1C (sin video) y la elección escrita
 
 ## Lo que sigue, en orden
 
+0. **2026-12-15:** el pendrive se vació de juegos de PS2 para llevar Friv a Agustín; rearmarlo, con `RUTAS.md`.
 1. **Que Fran confirme con foto** la lista del OPL en la tele: LEGO Batman, Simpsons y **BT4 partido (ul)**.
    Si LEGO Batman (PAL) se ve mal: opciones del juego en OPL → modo de video NTSC (GSM).
 2. Hecho 2026-11-06: Niveles de Poder 8.1 en el pendrive (5 partes, suma = ISO), tapas en `D:\ART`, tema
