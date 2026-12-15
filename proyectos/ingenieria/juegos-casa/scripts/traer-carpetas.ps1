@@ -20,6 +20,7 @@ $ya = @{}; if (-not $Raiz -and (Test-Path $hechos)) { Get-Content $hechos | ForE
 function Bajar($url, $parte, $tam) {
     $desde = if (Test-Path -LiteralPath $parte) { (Get-Item -LiteralPath $parte).Length } else { 0 }
     if ($desde -gt $tam) { Remove-Item -LiteralPath $parte -Force; $desde = 0 }
+    if ($tam -eq 0) { [IO.File]::WriteAllBytes($parte, (New-Object byte[] 0)); return }      # un archivo vacio no se pide
     if ($desde -eq $tam) { return }
     $req = [Net.HttpWebRequest]::Create($url); $req.Timeout = 60000; $req.ReadWriteTimeout = 120000
     if ($desde -gt 0) { $req.AddRange([long]$desde) }
@@ -30,7 +31,18 @@ function Bajar($url, $parte, $tam) {
         else { "  el servidor no retomo: $(Split-Path $parte -Leaf) se baja entero"; $modo = [IO.FileMode]::Create }
     }
     $out = [IO.File]::Open($parte, $modo, [IO.FileAccess]::Write)
-    try { $buf = New-Object byte[] (1MB); while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) { $out.Write($buf, 0, $n) } }
+    $reloj = [Diagnostics.Stopwatch]::StartNew(); $van = [long]$desde; $antes = $van
+    try {
+        $buf = New-Object byte[] (1MB)
+        while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+            $out.Write($buf, 0, $n); $van += $n
+            if ($reloj.Elapsed.TotalSeconds -ge 20) {      # en un archivo grande, que se vea que avanza
+                $vel = ($van - $antes) / 1MB / $reloj.Elapsed.TotalSeconds
+                "    {0}: {1:N1} de {2:N1} GB, a {3:N0} MB/s" -f ((Split-Path $parte -Leaf) -replace '\.parte$'), ($van/1GB), ($tam/1GB), $vel
+                $antes = $van; $reloj.Restart()
+            }
+        }
+    }
     finally { $out.Close(); $in.Close(); $resp.Close() }
 }
 $arch = @($m.archivos); $total = ($arch | Measure-Object tam -Sum).Sum; $hecho = 0; $mal = @(); $t0 = Get-Date
@@ -58,5 +70,5 @@ for ($i = 0; $i -lt $arch.Count; $i++) {
     }
 }
 if ($mal) { "TERMINO CON $($mal.Count) ARCHIVOS SIN BAJAR (volve a correrlo: retoma):"; $mal | Select-Object -First 10 | ForEach-Object { "  $_" }; exit 1 }
-"LISTO: $($arch.Count) archivos verificados. Abri la carpeta 'Friv 2010' del Escritorio y lee el LEEME."
+"LISTO: $($arch.Count) archivos verificados. Si vino un LEEME, empeza por ahi."
 exit 0

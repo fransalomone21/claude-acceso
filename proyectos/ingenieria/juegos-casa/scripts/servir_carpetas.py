@@ -4,13 +4,13 @@
 # '..' ni con rutas absolutas (se sirve por NUMERO de entrada, no por ruta). Una IP que no esta en --permitir recibe
 # 403 y queda anotada. Rutas:  /  (pagina con las instrucciones)   /manifiesto.json   /traer.ps1   /a/<n>  (archivo n)
 # Soporta Range (retomar un archivo grande cortado). Ctrl+C lo cierra: sin la ventana abierta no hay nada servido.
-import argparse, json, os, sys, time
+import argparse, ipaddress, json, os, sys, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--manifiesto', required=True)
 ap.add_argument('--ip', required=True, help='IP propia donde escuchar (la de ZeroTier)')
-ap.add_argument('--permitir', required=True, nargs='+', help='IPs que pueden bajar')
+ap.add_argument('--permitir', required=True, nargs='+', help='IPs o redes (192.168.1.0/24) que pueden bajar')
 ap.add_argument('--puerto', type=int, default=8133)
 ap.add_argument('--extra', nargs='*', default=[], help='nombre=ruta de archivos sueltos (traer.ps1, la pagina)')
 ap.add_argument('--registro', help='archivo donde anotar cada pedido (para poder medir despues si se bajo)')
@@ -25,7 +25,7 @@ with open(a.manifiesto, encoding='utf-8-sig') as f:
     M = json.load(f)
 ARCH = M['archivos']                      # [{origen, destino, tam, sha256}]
 EXTRA = dict(x.split('=', 1) for x in a.extra)
-PERM = set(a.permitir)
+PERM = [ipaddress.ip_network(x, strict=False) for x in a.permitir]   # una IP sola es una red de una
 pedidos = {'ok': 0, 'negados': 0}
 
 class H(BaseHTTPRequestHandler):
@@ -65,7 +65,7 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         cli = self.client_address[0]
-        if cli not in PERM:
+        if not any(ipaddress.ip_address(cli) in red for red in PERM):
             pedidos['negados'] += 1
             print(f'{time.strftime("%H:%M:%S")}  NEGADO a {cli}: {self.path}', flush=True)
             return self._negar(403, 'esta compu no esta en la lista')
@@ -94,8 +94,11 @@ class H(BaseHTTPRequestHandler):
 
 s = ThreadingHTTPServer((a.ip, a.puerto), H)
 tot = sum(x['tam'] for x in ARCH) / 1024**3
-print(f'Sirviendo {len(ARCH)} archivos ({tot:.1f} GB) en http://{a.ip}:{a.puerto}/  solo para: {", ".join(sorted(PERM))}')
+print(f'Sirviendo {len(ARCH)} archivos ({tot:.1f} GB) en http://{a.ip}:{a.puerto}/  solo para: {", ".join(a.permitir)}')
 print('Ctrl+C (o cerrar esta ventana) corta todo.', flush=True)
+if os.name == 'nt':      # que la compu no se suspenda mientras sirve (se suelta solo al cerrar)
+    import ctypes
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
 try:
     s.serve_forever()
 except KeyboardInterrupt:

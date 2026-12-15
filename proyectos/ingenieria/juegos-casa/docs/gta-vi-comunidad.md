@@ -86,6 +86,25 @@ Fuentes principales: <https://github.com/skuza-oss/vodka/issues/775>, <https://g
 <https://www.facebook.com/groups/193399494192518/permalink/3440625219469913/>,
 <https://www.facebook.com/groups/193399494192518/permalink/3434939866705115/>.
 
+## 5. La notebook (RTX 4060 de 8 GB, 24 GB de RAM), 2026-12-15
+
+Leído en los reportes de VODKA; búsqueda «4060 laptop»: 62 resultados, cinco leídos enteros.
+
+| Equipo | Ajustes | Qué le pasa | Reporte |
+|---|---|---|---|
+| 4060 Laptop, Ryzen 7 7840HS, **24 GB** (el más parecido) | 0.7.5, Series S, 1080p, DLSS Calidad, generación 2x, tope 30 | **20 FPS reales** de mediana en la ciudad; tirones de más de 100 ms, más seguidos que con la 0.7.3 | #2699 |
+| 4060 Laptop, Ryzen 5 7535HS, 39 GB | 0.7.5, Series S, 1080p, DLSS Ultra Calidad, 3x | 14-15 FPS reales, lo frena el procesador (92 °C). **Caras negras al pasar la pantalla directo a la NVIDIA** (modo MUX); en modo híbrido, bien | #2827 |
+| 4060, Ryzen 7 8845HS, **16 GB** | 0.7.5, Series S, 1080p | 4-10 FPS: no le alcanza la memoria | #2904 |
+| 4060 Laptop, Ryzen 9 7945HX, 16 GB | 0.7.5, 1080p, DLSS Equilibrado, sin generación | se corta por falla de la placa a los 45-116 min | #2953 |
+| 4060 Laptop, 8945HS, 32 GB | 0.7.4, 1200p, DLSS Calidad | rayitas de colores en la sombra: es el reparto de iluminación, que ya va apagado | #2704 |
+
+Lo que publica VODKA con una 3070 de 8 GB: 33 FPS en la ciudad, Series S, 1080p, DLSS Calidad (versión 0.3.0, README).
+
+**Valores de la note** (`ajustar-vodka.py aplicar note`): Series S, 1080p, DLSS Calidad, tope 30, **generación 2x de fábrica**
+(la serie 40 la trae, sin MFG Unlocker), sombra del sol de fábrica, y los mismos tres interruptores. La generación va
+prendida acá y no en la PC porque 20 FPS reales se notan; si deja estelas, se apaga con F10. Todo `probable`: nadie lo vio
+en esta notebook.
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo

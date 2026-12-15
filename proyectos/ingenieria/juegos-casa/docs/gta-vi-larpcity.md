@@ -143,6 +143,25 @@ riesgo de VODKA es que cambia muy rápido, y por eso LarpCity queda. Fuentes:
 - <https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-targets-crashes-on-16-GB-PCs-as-RTX-3050-performance-improves.1467191.0.html>
 - issues de VODKA sobre estela: <https://github.com/skuza-oss/vodka/issues/775>, <https://github.com/skuza-oss/vodka/issues/573>
 
+## Pasarlo a la notebook (2026-12-15, pedido de Fran)
+
+**El comando** (en la note, PowerShell, con la ventana del servidor abierta en la PC): lo imprime
+`scripts/gta-a-la-note.ps1`, que corre en la PC y sirve el juego por HTTP, de solo lectura y sólo a la red de casa. La note
+corre `instalar-gta-note.ps1`: mide el disco y el cable **antes** de bajar, copia con SHA-256 y retoma, deja el acceso en el
+Escritorio, elige la NVIDIA en Windows y prepara los sombreadores (los de la PC no sirven: son de otra placa).
+
+- **Peso medido:** 347 archivos, 209,2 GB; pide 20 GB más de aire. La note tenía 130,5 GB el 14/12: **faltarían ~100 GB**. Si no
+  entra, la línea lo dice, lista lo que más ocupa y no baja nada. Los God of War (79 GB) están **sólo** en la note.
+- **Cable:** las dos al router, no un cable directo (que pide configurar direcciones a mano). Con 1 Gbps, ~35 min
+  (estimado); el copiador solo, con verificación, dio 246 MB/s en la PC: no frena. SSH de la PC a la note: cerrado (puerto 22,
+  medido); no hace falta.
+- **La partida** viaja como copia y sólo se pone si en la note no había: después cada máquina sigue con la suya.
+- **Probado en la PC** (`scripts/probar-gta-note.ps1`, 8/8): frena sin lugar, instala de punta a punta con una lista
+  recortada, `vodka.exe` de la copia contesta 0.7.5 y repetirla no pisa la partida. Aparte: frena en la PC misma y sin cable.
+  **Sin probar:** en la note, los sombreadores en su placa y el juego.
+- **Alternativa sin copiar nada:** la regla 4 del contrato (lo pesado por streaming desde la PC). Con la 4060 se esperan ~20
+  FPS reales contra 38-41 de la PC.
+
 ## Seguridad: cuándo puede pasar al usuario de Fran
 
 Primero, con Fran jugando en `Juegos`: conexiones de red de `larp.exe` y del juego, archivos que escribe fuera de

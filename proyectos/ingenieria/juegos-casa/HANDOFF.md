@@ -3,6 +3,15 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-15 (tarde, EN LA PC) - GTA VI a la notebook: el comando está listo, falta correrlo
+
+- Todo en `docs/gta-vi-larpcity.md`, «Pasarlo a la notebook», y los ajustes en `docs/gta-vi-comunidad.md` §5.
+- **En la PC:** `scripts/gta-a-la-note.ps1` (arma la lista, ~4 min la primera vez, y abre la ventana del servidor, puerto
+  8135). Con VODKA cerrado. Imprime la línea para la note.
+- **Falta (Fran):** la note al router por cable y correr la línea. Lo más probable es que diga NO ENTRA (~100 GB): con esa
+  pantalla se decide qué sale de la note. **Ojo: los tres God of War ya no están en la PC**, sólo en la note.
+- **Después de jugar en la note:** FPS en su `logs\launcher.log`, contra los 20 de #2699.
+
 ## RETOME (2026-12-15, 16:10, EN LA PC) - GTA VI: ver si las estelas se fueron
 
 - **Leer primero** `docs/gta-vi-comunidad.md` (causas, arreglos, opciones: no reinvestigar) y la última sección de

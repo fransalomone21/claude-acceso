@@ -9,6 +9,9 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 `C:\Games`; y **los tres GoW borrados de la PC** por SSH, cada uno con su cantidad de archivos igual a la de la note
 (PC: de 4,2 a 82,7 GB libres, para el GTA).
 
+**GTA VI a la notebook (2026-12-15, tarde):** comando listo y probado en la PC (8/8), sin correr en la note. Son 209 GB y a la
+note le faltarían ~100 (tenía 130,5 el 14/12). Con su 4060 se esperan ~20 FPS reales. `docs/gta-vi-larpcity.md`.
+
 **GTA VI, imagen limpia (2026-12-15, 16:00):** VODKA 0.7.5 ajustado contra estelas (DLSS Calidad, sin cuadros generados, nitidez
 0,2, tres interruptores por reportes probados) y lo que dice la comunidad registrado en `docs/gta-vi-comunidad.md`. El antes:
 38-41 FPS reales con la placa al 91 %. **Falta que Fran juegue y mire:** todo es `probable` hasta eso.

@@ -10,6 +10,7 @@ $grande = New-Object byte[] (3MB); (New-Object Random 7).NextBytes($grande)
 [IO.File]::WriteAllBytes((Join-Path $O 'juegos\sub\grande.dat'), $grande)
 Set-Content (Join-Path $O 'juegos\a.txt') 'uno' -NoNewline; Set-Content (Join-Path $O 'juegos\b.txt') 'dos' -NoNewline
 Set-Content (Join-Path $O 'iconos\fp-1.ico') 'ico' -NoNewline; Set-Content (Join-Path $O 'iconos\otro.ico') 'no' -NoNewline
+[IO.File]::WriteAllBytes((Join-Path $O 'juegos\vacio.txt'), (New-Object byte[] 0))
 $fallas = 0; $casos = 0; $procs = @()
 function Esperar($cond, $que) { $script:casos++; if ($cond) { "  OK   $que" } else { "  ROJO $que"; $script:fallas++ } }
 function Servidor($permitir) {
@@ -24,7 +25,7 @@ try {
     "manifiesto:"
     $p = Servidor '127.0.0.1'
     $m = @((Get-Content "$T\manifiesto.json" -Raw | ConvertFrom-Json).archivos)
-    Esperar ($m.Count -eq 5) "los 4 archivos + el LEEME, sin el .ico que no es fp-* ($($m.Count))"
+    Esperar ($m.Count -eq 6) "los 5 archivos + el LEEME, sin el .ico que no es fp-* ($($m.Count))"
     "bajada:"
     $out = & (Join-Path $aca 'traer-carpetas.ps1') -Servidor "http://127.0.0.1:$Puerto" -Raiz $D; $rc = $LASTEXITCODE
     $esc = [Environment]::GetFolderPath('Desktop') -replace '^([A-Za-z]):\\', '$1\'
@@ -35,6 +36,8 @@ try {
     Esperar (((Get-Content (Join-Path $D 'C\Juegos\LEEME.txt') -Raw) -eq 'uno')) 'el LEEME viaja a su destino'
     $reg = @(Get-Content "$T\registro.tsv" -ErrorAction SilentlyContinue | ForEach-Object { $c = $_ -split "`t"; [pscustomobject]@{ ip = $c[1]; cod = $c[2]; bytes = [long]$c[4] } })
     Esperar (($reg | Where-Object { $_.ip -eq '127.0.0.1' -and $_.cod -eq '200' } | Measure-Object bytes -Sum).Sum -ge 3MB) "el registro anota quien bajo y cuanto ($($reg.Count) renglones)"
+    $vacio = Join-Path $D 'C\Juegos\vacio.txt'
+    Esperar ((Test-Path $vacio) -and (Get-Item $vacio).Length -eq 0) 'un archivo vacio tambien llega'
     "retomar:"
     Remove-Item $g; [IO.File]::WriteAllBytes("$g.parte", [byte[]]$grande[0..(1MB-1)])
     $out = & (Join-Path $aca 'traer-carpetas.ps1') -Servidor "http://127.0.0.1:$Puerto" -Raiz $D; $rc = $LASTEXITCODE
@@ -54,6 +57,14 @@ try {
     }
     Start-Sleep -Milliseconds 500
     Esperar (@(Get-Content "$T\registro.tsv" | Where-Object { $_ -match "`t127\.0\.0\.1`t403`t" }).Count -ge 3) 'y los negados tambien quedan anotados'
+    Stop-Process -Id $p.Id -Force
+    "una red entera (la de casa):"
+    foreach ($par in @('127.0.0.0/24', 200), @('127.0.1.0/24', 403)) {
+        $p = Servidor $par[0]
+        $cod = try { (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$Puerto/a/0").StatusCode } catch { [int]$_.Exception.Response.StatusCode }
+        Esperar ($cod -eq $par[1]) "con $($par[0]) permitida, 127.0.0.1 da $($par[1]) ($cod)"
+        Stop-Process -Id $p.Id -Force
+    }
 } finally { $procs | ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }; Remove-Item $C -Recurse -Force -ErrorAction SilentlyContinue }
-if ($casos -lt 13) { "PRUEBA: solo corrieron $casos de 13: algo revento antes"; exit 1 }
+if ($casos -lt 16) { "PRUEBA: solo corrieron $casos de 16: algo revento antes"; exit 1 }
 if ($fallas) { "PRUEBA: $fallas de $casos en rojo"; exit 1 } else { "PRUEBA: $casos de $casos en verde"; exit 0 }

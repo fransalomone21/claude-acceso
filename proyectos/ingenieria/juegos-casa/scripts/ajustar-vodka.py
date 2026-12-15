@@ -2,6 +2,7 @@
 
   python ajustar-vodka.py            muestra que cambiaria
   python ajustar-vodka.py aplicar    lo escribe (con el juego y el lanzador cerrados)
+  python ajustar-vodka.py aplicar note <carpeta>   los de la notebook (RTX 4060 de 8 GB), sobre una copia
 
 Por que cada valor: docs/gta-vi-comunidad.md, seccion 4. Respaldo previo:
 C:/Games/_respaldos/vodka-config-2026-12-15-pre075 (volver atras = copiar los dos archivos de ahi).
@@ -33,6 +34,17 @@ AJUSTES = {
     "texture_quality": ("untested", "default"),
 }
 LANZADOR = {"useMfgUnlocker": False}
+
+# La notebook: con esa placa otros sacan unos 20 FPS reales, asi que va Series S, 1080p y el cuadro generado de
+# fabrica de la serie 40 (sin desbloqueo). Se apaga con F10 si deja estelas.
+AJUSTES_NOTE = {
+    **AJUSTES,
+    "frame_rate": ("picture", "30"),
+    "frame_generation": ("picture", "2x"),
+    "frame_generator": ("picture", "dlss"),
+    "directional_shadow_quality": ("untested", "default"),
+}
+LANZADOR_NOTE = {"useMfgUnlocker": False, "console": "series-s", "resolution": "1920x1080"}
 
 
 def ajustar_ini(texto):
@@ -69,7 +81,16 @@ def ajustar_ini(texto):
 
 
 def main():
-    aplicar = sys.argv[1:] == ["aplicar"]
+    global AJUSTES, LANZADOR, INI, JSON
+    aplicar = sys.argv[1:2] == ["aplicar"]
+    if sys.argv[2:3] == ["note"]:
+        raiz = Path(sys.argv[3])      # sin carpeta revienta: los valores de la note nunca van al juego de la PC
+        if raiz.resolve() == V.resolve():
+            raise SystemExit("esa carpeta es el VODKA de esta PC")
+        AJUSTES, LANZADOR = AJUSTES_NOTE, LANZADOR_NOTE
+        INI, JSON = raiz / "data/7952987A/settings.ini", raiz / "launcher-config.json"
+    elif sys.argv[2:]:
+        raise SystemExit(__doc__)
     crudo = INI.read_bytes().decode("utf-8")
     nuevo, cambios = ajustar_ini(crudo)
     conf_crudo = JSON.read_bytes().decode("utf-8")
