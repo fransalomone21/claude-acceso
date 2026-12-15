@@ -51,6 +51,9 @@ Detalle: `docs/gta-vi-larpcity.md`, «Armado de VODKA, tercera parte». Estado:
   herramientas que escriben la BIOS desde Windows se descartan por riesgo). vBIOS: el hermano 94.02.42.80.1F de Zotac figura
   en TechPowerUp con Resizable BAR si, el nuestro es .9F: `probable`, no haria falta flashear. Entrar directo:
   `shutdown /r /fw /t 0` con admin. El PBO va por Ryzen Master 2.14 (instalado), sin BIOS si lo permite la placa.
+- **vBIOS actualizado sin perder imagen (15/12 01:40), `probable`:** el programa de Zotac cargo nvflash.sys 01:40:10 y pidio
+  el reinicio 01:40:31; la 3090 arranco bien (24 GB, x16, 350/385 W). Falta la prueba por efecto: Resize BAR en Automatica
+  (y SR-IOV Deshabilitada, como estaba) y BAR1 = 32768 MiB. Despues, guardar la ROM nueva con GPU-Z.
 - **vBIOS EN CURSO (15/12 01:30).** Fran dio el si y dijo que apago Resize BAR en la BIOS y que tiene el cable (no se puede
   medir desde Windows). PC preparada, todo VERDE. Corre el `ZT-A30900J-10P_rebar.exe`. **Al volver, lo primero:** 1) fecha
   del vBIOS con GPU-Z o guardando la ROM (05/03/21 = quedo; el numero de version NO cambia); 2) con imagen y todo bien,
