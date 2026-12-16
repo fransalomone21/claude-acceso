@@ -3,6 +3,18 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-16 01:05, EN LA NOTE - Friv a la notebook de Agus por wifi: FRENADO por Fran para jugar
+
+- **No se retoma solo: espera que Fran avise** que terminaron de jugar. No queda nada corriendo en la note ni en la de Agus.
+- **Va por la red** (Fran: «No, seguí por wifi», el pendrive no está). Medido: 1,9 MB/s como mucho (las dos en 2,4 GHz); son ~12 GB, casi 2 h.
+  El router tiene 5 GHz y las dos placas lo aceptan: sería más rápido, sin probar; cambiar de banda corta el wifi unos segundos.
+- **Llegó:** 365 MB de `friv-juegos.7z.001`, en `C:\Games\_friv-paquete\datos` de Agus. Retoma desde ahí.
+- **Retomar** (todo en `C:\Games\_descargas\friv-pendrive` de la note, fuera del repo): `armar.ps1` (los juegos ya están en partes de
+  400 MB; falta el programa y los accesos) y, en paralelo, `python mandar_friv.py` (retoma, pausa con Agus en Vegeta, 1 MB/s con otros).
+- **Después:** SHA-256 de las dos puntas, `instalar-friv.ps1` por SSH (`agus.sh <script.ps1>`), abrir un juego, y borrar `_friv-paquete` de Agus.
+- **Ojo:** `friv-a-pendrive.ps1` dice que un `.7z` que ya está, está entero. Es falso: al cortarlo quedó `friv-programa.7z` de 1,66 GB
+  ilegible, con su nombre final (borrado). Si se corta el armado, borrar el último `.7z` antes de seguir.
+
 ## RETOME (2026-12-15, 16:10, EN LA PC) - GTA VI: ver si las estelas se fueron
 
 - **Leer primero** `docs/gta-vi-comunidad.md` (causas, arreglos, opciones: no reinvestigar) y la última sección de
