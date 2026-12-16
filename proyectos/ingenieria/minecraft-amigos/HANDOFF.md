@@ -3,7 +3,12 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-16 00:40: el reinicio de Vegeta espera el sí de Fran (detalle en `ESTADO_ACTUAL.md`)
+## 2026-12-16 01:00: Vegeta ya reiniciado; Fran pidió parar (detalle en `ESTADO_ACTUAL.md`)
+
+No abrir clientes sin su aviso, y de a uno: primero el de la note, y los otros cuando el server esté quieto. Próximo paso: probar en la copia
+sacar WilderWild + FrozenLib (doc 24, fila 1: se pierden sus bloques) contra la fila 3. Lo de abajo ya se corrió.
+
+## 2026-12-16 00:40: el reinicio de Vegeta (corrido a las 00:50)
 
 Con su sí: `herramientas/vegeta-reinicio-2026-12-16.ps1` (apaga por la Casa, respalda, cambia, prende). Después, ver el efecto: Glares
 en 0, un comando que ande y nadie expulsado. Ante la próxima traba: `jcmd <pid> JFR.dump name=caja filename=...` y `jfr_traba.py` sobre

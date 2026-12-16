@@ -2,6 +2,14 @@
 
 **Última actualización:** 2026-12-15 noche (kit con Prism 9.4 para la notebook de Agus)
 
+**2026-12-16 01:00 — Vegeta reiniciado con los arreglos; una congelada de 36,6 s al volver a entrar (L1-14, L1-37).** Reinicio por la Casa
+de 00:50 a 00:51:51, respaldo `tienda\respaldos\vegeta\20261216-0050-antes-glare`. Confirmado en disco y en el proceso: Glares apagados, `allow-flight=true`,
+`ops.json` conservado, JFR «caja» corriendo. Sin medir: Glares en 0, los comandos en el juego y cuánto alivia. Abrí los tres clientes casi juntos (el de
+la note comparte máquina con el server): de 00:55:36 a 00:56:13 el server se congeló y salieron deadshot1234 y SScarecrow. En la grabación
+(`diagnostico\vegeta-20261216-0057.jfr`) el hilo espera pedazos del mapa, parte pedidos por `StructureStatusUpdater` de FrozenLib (sólo 8 muestras):
+**probable** FrozenLib más la carga de abrir los clientes. Después, trabas de 7,2, 2,1 y 2,2 s con fran solo.
+**La muerte de fran fue antes del reinicio:** 00:40:20, flecha de esqueleto; tumba en -4722 257 -468 con 31 objetos y 1740 de experiencia, no vence.
+
 **2026-12-16 00:40 — Vegeta con los tres adentro, medido en vivo; el reinicio quedó armado y SIN correr (L1-14, L1-37).** Entraron
 fran, SScarecrow (PC) y deadshot1234 a las 00:07. Trabas reales: 12,8 s a las 00:17 y cinco de 2,0 a 2,6 s entre 00:27 y 00:29. La de
 13,4 s de las 00:31 coincide con el arranque de la grabación JFR: probable efecto de medir, no se cuenta. En régimen (3 min): sin trabas,
