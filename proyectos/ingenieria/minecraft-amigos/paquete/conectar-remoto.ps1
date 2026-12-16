@@ -25,8 +25,15 @@ if ($Sacar) {
 }
 
 if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) {
-    Write-Host 'Instalando el servidor SSH de Windows (puede tardar unos minutos)...'
-    Add-WindowsCapability -Online -Name 'OpenSSH.Server~~~~0.0.1.0' | Out-Null
+    # el instalador oficial de Microsoft, servido por la note: el de Windows Update (Add-WindowsCapability) puede colgarse
+    # (2026-12-15, mas de 10 min sin terminar). Solo se instala si la firma es de Microsoft.
+    Write-Host 'Instalando el servidor SSH de Microsoft...'
+    $msi = Join-Path $env:TEMP 'OpenSSH-Win64.msi'
+    foreach ($ip in $ips) { try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -Uri "http://${ip}:8790/OpenSSH-Win64.msi" -OutFile $msi; break } catch { } }
+    $g = Get-AuthenticodeSignature -LiteralPath $msi
+    if ($g.Status -ne 'Valid' -or $g.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { Write-Host 'ROJO: no baje el instalador, o no es de Microsoft.' -ForegroundColor Red; return }
+    $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+    Write-Host "instalador: $($p.ExitCode)"
 }
 if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) { Write-Host 'ROJO: no se instalo el servidor SSH.' -ForegroundColor Red; return }
 Start-Service sshd   # la primera vez crea sshd_config y las llaves de la maquina
@@ -47,3 +54,5 @@ Restart-Service sshd
 
 $mias = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notmatch '^(127|169)\.' } | ForEach-Object IPAddress) -join ', '
 Write-Host "LISTO. Pasale esto a Fran ->  usuario: $env:USERNAME   direccion: $mias" -ForegroundColor Green
+# avisa solo a la note (puerto 8791), si esta escuchando
+foreach ($ip in $ips) { try { [void](Invoke-WebRequest -UseBasicParsing -TimeoutSec 4 -Uri "http://${ip}:8791/listo/$([uri]::EscapeDataString($env:USERNAME))/$([uri]::EscapeDataString($env:COMPUTERNAME))"); break } catch { } }

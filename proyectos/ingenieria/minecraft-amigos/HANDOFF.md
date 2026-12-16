@@ -6,7 +6,9 @@
 ## 2026-12-15 noche: kit con Prism 9.4 para Agus (detalle en `ESTADO_ACTUAL.md`)
 
 Servido en el puerto 8790 de la note: por la red donde esté (`red_casa` de `/api/programa`) y por ZeroTier (sirve para Kevin). Se apaga
-matando el python que escucha en 8790. Falta ver a Agus y a Kevin en la lista de jugadores.
+matando el python que escucha en 8790 (quedó apagado). Agus entró y su notebook quedó liviana; se maneja por SSH (usuario y dirección: fuera
+del repo). **Pendiente de Fran:** cuando avise, abrir Vegeta en las tres máquinas (`prismlauncher -l "Nuevo 1.21.4" -s <server>`). En la PC,
+sólo con su aviso: hay que cerrar el juego abierto, entrar con el usuario Fran y que él cree la cuenta de Kevin (R-01).
 
 ## 2026-12-15 19:45: Vegeta, el atraso al explorar (detalle en `ESTADO_ACTUAL.md`)
 

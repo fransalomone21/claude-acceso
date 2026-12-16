@@ -7,7 +7,13 @@ estaba en otra red (no la de casa): el kit del 5/12 llevaba la IP vieja en `casa
 la note cambia de red** (`paquete\armar-kit-casa.ps1 -Servir`, 593 MB). Ahora trae el zip oficial de Prism 9.4 (GitHub) y lo instala
 sin permisos de administrador; winget queda de respaldo (instala la última, que es otra). Probado bajándolo por la IP de la red e
 instalándolo en una carpeta de juguete: SHA-1 igual, Prism 9.4.0.0, Java, 149 mods, los dos accesos. Vegeta prendido por la Casa (80 s),
-contesta por la red y por ZeroTier. **Sin medir:** la instalación en la máquina de Agus, ZeroTier ahí, y Agus y Kevin adentro.
+contesta por la red y por ZeroTier. **Confirmado en la máquina de Agus** (Vivobook, i5-1240P, Iris Xe, 16 GB; lo instaló Fran): kit, Prism 9.4, ZeroTier y `deadshot1234 joined the
+game` a las 23:10:36. **Entrada por SSH** con su permiso (`paquete\conectar-remoto.ps1`, servido por `servir-remoto.ps1`): solo llave, solo
+desde la note; se saca con `-Sacar`. `Add-WindowsCapability` no terminó en más de 10 min: ahora instala el MSI de OpenSSH firmado por Microsoft.
+**Su Vegeta, liviana** (sin placa de video): shaders apagados, Faithful 32x con cielos, cultivos y animaciones, visión 10, hojas y clima
+rápidos, 5 GB, más BadOptimizations 3.0.1 y ScalableLux 0.1.2 (solo cliente, solo ahí: van a mano, no están en `agregar.txt`). Lo de antes, en
+`antes-liviano-20261215` de su instancia. Medido: menú sin errores ni excepciones. **Sin medir:** los FPS en el mundo. **Riesgo:** con
+Rave, Discord, ChatGPT y Spotify abiertos le quedaba 1,1 GB libre y el menú tardó 191 s. Falta Kevin (PC, usuario de Windows Fran).
 
 **2026-12-15 19:45 — Vegeta: la causa del atraso al explorar, CONFIRMADA y arreglada en el server (L1-14, L1-37).** Pedido
 de Fran: que nadie quede 10 s atrás, que no se congelen los bichos ni los ítems. Medido sobre una copia del server
