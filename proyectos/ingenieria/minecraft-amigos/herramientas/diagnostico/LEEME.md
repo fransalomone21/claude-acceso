@@ -39,6 +39,8 @@ caballo de Agus). `medir_quieto.py` ya lo hace solo.
 | `medir_generacion.py` | pedazos de mapa nuevos por segundo, sin jugadores (Chunky), siempre en la misma zona | `python medir_generacion.py <copia> <etq>` |
 | `medir_quieto.py` | antes/después con jugadores quietos (Apretundo), en pacífico | arriba, paso 4 |
 | `prueba_lag.py` | un jugador en espectador por terreno nuevo (generación) | `python prueba_lag.py <etq> <x0> <z0> <dx> <dz> <min>`; ojo: un salto a terreno sin generar colgó el server 60 s |
+| `contar_bichos.py` | entidades guardadas por tipo, en total y cerca de cada jugador; sólo lee el disco, sirve con el server prendido | `python contar_bichos.py <carpeta world>` |
+| `jfr_traba.py` | qué hacía el server adentro de una traba contra el resto. Ojo: arrancar JFR en vivo puede trabar el server unos segundos | `python jfr_traba.py <jfr.exe> <x.jfr> HH:MM:SS HH:MM:SS` |
 | `medir.ps1` | tráfico de la note por adaptador (Wi-Fi, ZeroTier) cada 10 s + JFR | `.\medir.ps1 -Puerto 25568 -Minutos 10` |
 | `cap-pc.ps1` | captura de pantalla de la PC y lo último del log del cliente | se pasa codificado por SSH (ver `pc-casa-control`) |
 

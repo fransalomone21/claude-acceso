@@ -3,6 +3,12 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-16 00:40: el reinicio de Vegeta espera el sí de Fran (detalle en `ESTADO_ACTUAL.md`)
+
+Con su sí: `herramientas/vegeta-reinicio-2026-12-16.ps1` (apaga por la Casa, respalda, cambia, prende). Después, ver el efecto: Glares
+en 0, un comando que ande y nadie expulsado. Ante la próxima traba: `jcmd <pid> JFR.dump name=caja filename=...` y `jfr_traba.py` sobre
+esa hora. Recién con eso se elige qué estructuras sacar (`docs/24-vegeta-sospechosos.md`, fila 3).
+
 ## 2026-12-15 noche: kit con Prism 9.4 para Agus (detalle en `ESTADO_ACTUAL.md`)
 
 Servido en el puerto 8790 de la note: por la red donde esté (`red_casa` de `/api/programa`) y por ZeroTier (sirve para Kevin). Se apaga

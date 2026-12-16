@@ -2,6 +2,15 @@
 
 **Última actualización:** 2026-12-15 noche (kit con Prism 9.4 para la notebook de Agus)
 
+**2026-12-16 00:40 — Vegeta con los tres adentro, medido en vivo; el reinicio quedó armado y SIN correr (L1-14, L1-37).** Entraron
+fran, SScarecrow (PC) y deadshot1234 a las 00:07. Trabas reales: 12,8 s a las 00:17 y cinco de 2,0 a 2,6 s entre 00:27 y 00:29. La de
+13,4 s de las 00:31 coincide con el arranque de la grabación JFR: probable efecto de medir, no se cuenta. En régimen (3 min): sin trabas,
+pausas de memoria de 76 ms como mucho, procesador de la note al 18 %. Hilo del server: bichos ~41 %, aparición de bichos 18 %, funciones
+de datapack 14 %, Glares 6 % (30 salvajes, 15 al lado de la base). **deadshot1234 salió expulsado a las 00:35:34 por «floating too long».**
+**Armado y probado en copia:** `herramientas/vegeta-reinicio-2026-12-16.ps1` (Glares apagados, True Ending sólo con alguien en el End,
+`allow-flight=true`, JFR desde el arranque; `ops.json` ya escrito). No saca mods. Las trabas reales no quedaron grabadas: su causa de
+hoy está sin medir.
+
 **2026-12-15 noche — Kit de máquina invitada rearmado con Prism 9.4 para la notebook nueva de Agus (L0-16, L1-04).** La note
 estaba en otra red (no la de casa): el kit del 5/12 llevaba la IP vieja en `casa-red.txt`, así que **el kit se rearma cada vez que
 la note cambia de red** (`paquete\armar-kit-casa.ps1 -Servir`, 593 MB). Ahora trae el zip oficial de Prism 9.4 (GitHub) y lo instala
