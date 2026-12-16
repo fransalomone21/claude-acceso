@@ -1,6 +1,13 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-15 19:45 (Vegeta: el atraso al explorar, causa y arreglo)
+**Última actualización:** 2026-12-15 noche (kit con Prism 9.4 para la notebook de Agus)
+
+**2026-12-15 noche — Kit de máquina invitada rearmado con Prism 9.4 para la notebook nueva de Agus (L0-16, L1-04).** La note
+estaba en otra red (no la de casa): el kit del 5/12 llevaba la IP vieja en `casa-red.txt`, así que **el kit se rearma cada vez que
+la note cambia de red** (`paquete\armar-kit-casa.ps1 -Servir`, 593 MB). Ahora trae el zip oficial de Prism 9.4 (GitHub) y lo instala
+sin permisos de administrador; winget queda de respaldo (instala la última, que es otra). Probado bajándolo por la IP de la red e
+instalándolo en una carpeta de juguete: SHA-1 igual, Prism 9.4.0.0, Java, 149 mods, los dos accesos. Vegeta prendido por la Casa (80 s),
+contesta por la red y por ZeroTier. **Sin medir:** la instalación en la máquina de Agus, ZeroTier ahí, y Agus y Kevin adentro.
 
 **2026-12-15 19:45 — Vegeta: la causa del atraso al explorar, CONFIRMADA y arreglada en el server (L1-14, L1-37).** Pedido
 de Fran: que nadie quede 10 s atrás, que no se congelen los bichos ni los ítems. Medido sobre una copia del server
@@ -14,7 +21,7 @@ de Fran: que nadie quede 10 s atrás, que no se congelen los bichos ni los ítem
 - **Arreglo:** C2ME 0.3.1.3.0 (versión estable para 1.21.4, SHA-1 `C9E97230…`) **sólo en el server** —los clientes no cambian— y
   `view-distance` 16 → 12. Generación: **35,5 pedazos por segundo (5,3 veces)**, 0 errores en 1681 pedazos.
 - **Después, con los dos clientes:** salto de golpe a terreno virgen y 70 s a 12 bloques por segundo (caballo): trabas de **8,3 s y 5,1 s**
-  en los primeros 20 s (antes 33,2 s y expulsión), nadie expulsado, y **los 40 s siguientes sin una traba** (16,2 TPS de media
+  en los primeros 30 s, peor respuesta 10,1 s (antes 33,2 s y expulsión), nadie expulsado, y **los 40 s siguientes sin trabas de más de 1,5 s** (16,2 TPS de media
   en la fase, respuesta mediana 26 ms, 4225 pedazos generados). Mejora confirmada; **no es cero**: el salto de golpe sigue trabando.
 - **Corrige el 6/12:** «0 trabas» se midió quietos, sin explorar. El arreglo de ese día vale para quietos.
 - Respaldo previo: `tienda\respaldos\vegeta\20261215-antes-c2me` (mundo entero y `server.properties`). Volver atrás: sacar el jar de

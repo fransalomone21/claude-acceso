@@ -33,7 +33,15 @@ if (Get-Process -Name prismlauncher -ErrorAction SilentlyContinue) {
     Write-Output 'Cerra Prism Launcher y volve a correr esto: Prism pisa la configuracion al cerrarse.'; exit 1
 }
 
-# 1. Prism Launcher
+# 1. Prism Launcher: el 9.4 que viene en el kit (el zip oficial, sin permisos de administrador); winget solo si falta
+$zipPrism = Join-Path $aqui 'PrismLauncher-9.4.zip'
+if (-not (Find-Prism) -and (Test-Path -LiteralPath $zipPrism)) {
+    Write-Output 'Instalando Prism Launcher 9.4...'
+    $dp = Join-Path $env:LOCALAPPDATA 'Programs\PrismLauncher'
+    Expand-Archive -LiteralPath $zipPrism -DestinationPath $dp -Force
+    $lp = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Prism Launcher.lnk'))
+    $lp.TargetPath = Join-Path $dp 'prismlauncher.exe'; $lp.WorkingDirectory = $dp; $lp.Save()
+}
 if (-not (Find-Prism)) {
     Write-Output 'Instalando Prism Launcher...'
     winget install --id PrismLauncher.PrismLauncher -e --silent --accept-package-agreements --accept-source-agreements

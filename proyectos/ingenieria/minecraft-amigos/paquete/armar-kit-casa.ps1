@@ -22,6 +22,14 @@ if (-not (Test-Path -LiteralPath (Join-Path $paq 'red-zerotier.txt'))) {
     Write-Output 'ROJO: falta paquete\red-zerotier.txt (el id de la red de ZeroTier, fuera del repo).'; exit 1
 }
 
+# Prism 9.4 (la version de la note y la PC) adentro del kit: winget instala la ultima, que es otra
+$prism = Join-Path $base 'prism\PrismLauncher-9.4.zip'
+if (-not (Test-Path -LiteralPath $prism)) {
+    New-Item -ItemType Directory -Force -Path (Split-Path $prism) | Out-Null
+    & curl.exe -4 -s -L --fail -o $prism 'https://github.com/PrismLauncher/PrismLauncher/releases/download/9.4/PrismLauncher-Windows-MinGW-w64-9.4.zip'
+}
+if (-not (Test-Path -LiteralPath $prism) -or (Get-Item -LiteralPath $prism).Length -ne 40284279) { Write-Output 'ROJO: no baje entero Prism 9.4 de GitHub'; exit 1 }
+
 if (Test-Path -LiteralPath $kit) { Remove-Item -LiteralPath $kit -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $kit, $bajar | Out-Null
 $fuera = 'saves', 'screenshots', 'logs', 'crash-reports', 'xaero', 'XaeroWaypoints_BACKUP240807', '.fabric', 'frozenlib',
@@ -29,7 +37,7 @@ $fuera = 'saves', 'screenshots', 'logs', 'crash-reports', 'xaero', 'XaeroWaypoin
 robocopy $veg (Join-Path $kit 'instancias\Nuevo 1.21.4') /E /XD $fuera /XF command_history.txt usercache.json servers.dat_old /NFL /NDL /NJH /NJS /NP | Out-Null
 robocopy (Join-Path $pd 'java\java-runtime-delta') (Join-Path $kit 'java\java-runtime-delta') /E /NFL /NDL /NJH /NJS /NP | Out-Null
 Copy-Item -LiteralPath $exe, (Join-Path $paq 'instalar-casa.ps1'), (Join-Path $paq 'INSTALAR.bat'), (Join-Path $paq 'invitado-red.ps1'),
-    (Join-Path $paq 'red-zerotier.txt') -Destination $kit
+    (Join-Path $paq 'red-zerotier.txt'), $prism -Destination $kit
 [IO.File]::WriteAllLines((Join-Path $kit 'casa-red.txt'), [string[]]$prog.red_casa)
 
 $m = @(Get-ChildItem -LiteralPath (Join-Path $veg '.minecraft\mods') -Filter *.jar).Count
