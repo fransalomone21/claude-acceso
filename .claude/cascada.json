@@ -334,6 +334,7 @@
     "pc-casa-control":       {"necesidades": ["ingenieria-inversa"]},
     "juegos-casa":           {"necesidades": ["ingenieria-inversa"],
                               "requisitos": "docs/10-requisitos.md",
-                              "senales": ["\\bretrobat\\b", "\\bretroarch\\b", "double dragon", "juegos de a dos", "\\bnetplay\\b", "biblioteca de juegos"]}
+                              "senales": ["\\bretrobat\\b", "\\bretroarch\\b", "double dragon", "juegos de a dos", "\\bnetplay\\b", "biblioteca de juegos"]},
+    "kevin-entrenador":      {"necesidades": ["diseno"]}
   }
 }

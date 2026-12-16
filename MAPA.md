@@ -190,6 +190,7 @@ dato publicado.
 | `proyectos/documentos/malena/` | `malena` | `github.com/fransalomone21/malena`, **privado** — material de estudio para una amiga de Fran: lleva el informe de su grupo con nombres y mails de compañeros, y sus notas |
 | `proyectos/documentos/trabajo-final-iise/` | `trabajo-final-iise` | `github.com/fransalomone21/trabajo-final-iise`, **privado** — TP en grupo con los nombres de los compañeros; lo compartido va por la carpeta de Drive del grupo |
 | `proyectos/documentos/cohete-de-agua/` | `cohete-de-agua` | `github.com/fransalomone21/cohete-de-agua`, **privado** — trabajo en grupo con los apellidos de los compañeros; lo compartido va por la carpeta de Drive del grupo |
+| `proyectos/ingenieria/kevin-entrenador/` | `kevin-entrenador` | **ningún lado**: viaja en pendrive a la notebook de Kevin (decisión de Kevin, 2026-12-16; es la excepción a la regla de abajo). **Privado**: datos de negocio de un tercero y, cuando exista la app, datos de salud |
 
 **Desde el 2026-10-02 todos los repos propios tienen remote privado en GitHub**
 (decisión de Fran: «poder seguir avanzando proyectos en nube cuando me quedo sin
