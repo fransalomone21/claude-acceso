@@ -3,6 +3,18 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-16 20:40, EN LA PC - Fireboy and Watergirl 4 abría en negro: ARREGLADO en la PC
+
+- **Causa (confirmada):** el juego no dibuja nada hasta que le contesta `api.configar.org` (Spil Games), que ya no existe. Flashpoint
+  guarda esas respuestas en el zip del juego; el 2026-12-03 se pasó a Ruffle sólo el `.swf`.
+- **Arreglo:** `scripts/instalar-fireboy4.ps1` (`-Deshacer` vuelve atrás) compila `ruffle-con-respuestas.cs`, que le sirve al juego esas
+  respuestas desde `C:\Games\Fireboy y Watergirl\respuestas-4` y abre Ruffle. El `.swf` no se tocó. Sirve para otro Flash con el mismo mal.
+- **Medido** con el comando del acceso, en un escritorio invisible: portada, menú, mapa, nivel 29 con un clic, y los dos personajes se
+  mueven (D y flecha). Sin medir: que el avance quede guardado al cerrar y volver.
+- **Falta en las otras copias:** el paquete de Friv para Agus y el pendrive (`friv-pendrive\extra`, en la note) llevan el 4 sin las
+  respuestas y va a abrir en negro. Antes de mandarlos, sumar `respuestas-4` y `ruffle-con-respuestas.exe` y el acceso nuevo.
+- **Ojo al probar:** `--no-gui` de Ruffle estira la imagen 22 píxeles y los clics parecen fallar. Se prueba con las opciones de Fran.
+
 ## 2026-12-16 01:05, EN LA NOTE - Friv a la notebook de Agus por wifi: FRENADO por Fran para jugar
 
 - **No se retoma solo: espera que Fran avise** que terminaron de jugar. No queda nada corriendo en la note ni en la de Agus.
