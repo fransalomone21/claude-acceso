@@ -2,6 +2,12 @@
 
 **Última actualización:** 2026-12-15 noche (kit con Prism 9.4 para la notebook de Agus)
 
+**2026-12-16 01:08 — Vegeta vuelto a como estaba antes de jugar esta noche, por decisión de Fran (L1-38).** Se puso
+`tienda/respaldos/vegeta/20261215-antes-c2me/mundo`: copiado el 15/12 a las 19:36, su último guardado es del 6/12 a las 15:03 (nadie
+entró en el medio). 11339 de 11339 archivos. fran: vivo, 32 objetos, en -4681 229 -508, con la vida llevada de 4,7 a 20 a mano. Se deshizo lo
+de esta noche: ~35 min de deadshot1234 y el personaje de SScarecrow (0,7 h). **El mundo de esta noche quedó entero** en
+`tienda/respaldos/vegeta/20261216-0106-antes-de-volver`. Siguen puestos los arreglos (Glares, True Ending, `allow-flight`, comandos, JFR).
+
 **2026-12-16 01:00 — Vegeta reiniciado con los arreglos; una congelada de 36,6 s al volver a entrar (L1-14, L1-37).** Reinicio por la Casa
 de 00:50 a 00:51:51, respaldo `tienda\respaldos\vegeta\20261216-0050-antes-glare`. Confirmado en disco y en el proceso: Glares apagados, `allow-flight=true`,
 `ops.json` conservado, JFR «caja» corriendo. Sin medir: Glares en 0, los comandos en el juego y cuánto alivia. Abrí los tres clientes casi juntos (el de

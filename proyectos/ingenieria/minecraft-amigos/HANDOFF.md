@@ -3,6 +3,10 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-16 01:08: mundo vuelto al de antes de esta noche (detalle en `ESTADO_ACTUAL.md`)
+
+Para volver al de esta noche: apagar por la Casa y poner `tienda/respaldos/vegeta/20261216-0106-antes-de-volver/world`.
+
 ## 2026-12-16 01:00: Vegeta ya reiniciado; Fran pidió parar (detalle en `ESTADO_ACTUAL.md`)
 
 No abrir clientes sin su aviso, y de a uno: primero el de la note, y los otros cuando el server esté quieto. Próximo paso: probar en la copia
