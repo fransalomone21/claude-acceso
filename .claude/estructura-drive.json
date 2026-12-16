@@ -221,8 +221,8 @@
       {
         "sobre": "04 - TERCEROS - compartido con nombre/(la subcarpeta del proyecto de entrenador personal)",
         "id": "1Oa1aySa2WUlHfjWB90tyrgBxM-l0uMm3",
-        "rol": "reader",
-        "por-que": "el primo de Fran, dueno del proyecto kevin-entrenador (repo sin remoto): copia del proyecto para bajarla en su notebook. Creada 2026-12-16 por el conector y compartida a pedido de Fran, con el mail que dio el. Es una foto de ese dia, no un espejo. La subcarpeta lleva su nombre y por eso no se escribe aca.",
+        "rol": "writer",
+        "por-que": "el primo de Fran, dueno del proyecto kevin-entrenador (repo sin remoto): copia del proyecto para bajarla en su notebook. Creada 2026-12-16 por el conector y compartida a pedido de Fran, con el mail que dio el; subido de lector a editor el mismo dia, a pedido de Fran. Es una foto de ese dia, no un espejo. La subcarpeta lleva su nombre y por eso no se escribe aca.",
         "quien-sha256": [
           "76bd913e65d95140"
         ],
