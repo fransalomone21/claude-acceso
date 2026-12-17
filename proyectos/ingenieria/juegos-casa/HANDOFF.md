@@ -11,7 +11,8 @@
 - **Como quedó:** VODKA 0.7.7, Series X, 1440p, DLSS Calidad, distancia 80 %, gente 75 %, tráfico 65 %, tope 40, sin cuadros
   generados. Interruptores: `LARP_PINGPONG_EXCHANGE=0` y `LARP_SECONDARY_MIP_BIAS=0`. Se abre con el acceso «GTA VI (VODKA)».
 - **Respaldo de antes:** `C:\Games\_respaldos\vodka-config-2026-12-17-077` (ajustes, partidas y registro). Volver: copiar los archivos.
-- **Sombreadores de la 0.7.7:** sin preparar todavía: se hacen cuando termine la prueba de Mundo Conejito (pedido + tarea `VODKA-sombreadores-Juegos`). Si no, los hace el juego en la primera carga, una sola vez.
+- **Sombreadores de la 0.7.7:** **hechos** como `Juegos` (17/12, 10:37-10:45, código 0): 25 758 de 25 985, 227 salteados, igual que las veces
+  anteriores; registro `vodka-sombreadores-Juegos-2026-12-17-1037.log`. VODKA leyó los ajustes nuevos sin rechazar ninguno.
 - **Lo que falta:** que Fran maneje 10 minutos por la ciudad. Se espera 32-37 FPS y 20-30 % menos de dibujos por cuadro, contra la
   mediana de 27,8 FPS y 8213 dibujos del 16/12. Si se congela manejando, tope en 30 con F10.
 - **Espera el sí de Fran:** archivo de paginación fijo de 32 GB (admin y reiniciar).
