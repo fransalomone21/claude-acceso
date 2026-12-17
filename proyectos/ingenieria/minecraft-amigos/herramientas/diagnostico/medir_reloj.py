@@ -1,12 +1,14 @@
 """El atraso que siente el jugador, medido con el reloj: dos clientes adentro, uno viaja y el otro queda en la base.
 
 Cada medio segundo le pregunta la hora del juego al server y cronometra la respuesta: lo que tarda en contestar es lo
-que tarda en agarrar un item, pegarle a un bicho o mostrarle al otro lo que uno hizo. Si tarda mas de 1,5 s saca la
+que tarda en agarrar un item, pegarle a un bicho o mostrarle al otro lo que uno hizo. Si tarda mas de 0,5 s saca la
 pila del hilo del server (jstack) y dice QUE estaba haciendo. Corre sobre una COPIA del server (nunca el mundo real).
 
 Uso: python medir_reloj.py <carpeta de la copia> <etiqueta> <viajero> <quieto> "<fase>;<fase>..."
   fase = nombre:segundos            los dos quietos en la base
          nombre:segundos:x0,z0,dx,dz   el viajero arranca en x0,z0 y avanza dx,dz bloques por segundo
+         nombre:segundos:x0,z0,dx,dz|x0,z0,dx,dz   viajan los dos a la vez, cada uno por su lado
+         ...dz@minecraft:the_nether   ese tramo en otra dimension
 Sale: diagnostico/<etiqueta>.reloj.txt (resumen) y <etiqueta>.pilas.txt (una pila por cada traba)."""
 import os, re, subprocess, sys, threading, time
 
@@ -15,6 +17,7 @@ if "copia" not in os.path.basename(os.path.normpath(copia)).lower():
     sys.exit("esta prueba mueve jugadores por terreno nuevo: solo sobre una carpeta que diga 'copia'")
 SALIDA = r"C:\Users\frans\MinecraftServer\diagnostico"
 JDK = r"C:\Program Files\Java\jdk-21\bin"
+nivel = re.search(r"(?m)^level-name=(.+)", open(os.path.join(copia, "server.properties")).read()).group(1).strip()
 puerto = re.search(r"(?m)^server-port=(\d+)", open(os.path.join(copia, "server.properties")).read()).group(1)
 res = open(os.path.join(SALIDA, etq + ".reloj.txt"), "w", encoding="utf-8")
 pilas = open(os.path.join(SALIDA, etq + ".pilas.txt"), "w", encoding="utf-8")
@@ -54,7 +57,7 @@ threading.Thread(target=leer, daemon=True).start()
 
 def chunks():
     """Pedazos de mapa guardados en la copia (cabecera de cada region): con esto se sabe si genero terreno de verdad."""
-    d = os.path.join(copia, "world", "region"); n = 0
+    d = os.path.join(copia, nivel, "region"); n = 0
     for f in os.listdir(d):
         with open(os.path.join(d, f), "rb") as h: b = h.read(4096)
         n += sum(1 for i in range(0, len(b), 4) if any(b[i:i + 4]))
@@ -99,7 +102,7 @@ def sonda():
             pend["t"] = time.time(); c("time query gametime"); ult = 0
         else:
             d = time.time() - pend["t"]
-            if d > 1.5 and time.time() - ult > 2:
+            if d > 0.5 and time.time() - ult > 2:
                 ult = time.time()
                 try:
                     j = subprocess.run([os.path.join(JDK, "jstack.exe"), pid], capture_output=True, text=True, timeout=30).stdout
@@ -108,20 +111,24 @@ def sonda():
                     pilas.write(f"=== {time.strftime('%H:%M:%S')} trabado hace {d:.1f} s\n" + "\n\n".join(b) + "\n\n"); pilas.flush()
                 except Exception as e:
                     pilas.write(f"jstack: {e}\n")
-        time.sleep(0.5)
+        time.sleep(0.25)
 
 
 threading.Thread(target=sonda, daemon=True).start()
 for fase in plan.split(";"):
-    pasos = 0; f = fase.split(":"); seg = float(f[1]); ini = time.time()
+    pasos = 0; f = fase.split(":", 2); seg = float(f[1]); ini = time.time()
     if len(f) > 2:
-        x, z, dx, dz = map(float, f[2].split(","))
+        viajes = [[j] + list(map(float, t.split("@")[0].split(","))) + [(t.split("@") + ["minecraft:overworld"])[1]]
+                  for j, t in zip((viajero, quieto), f[2].split("|"))]
         while time.time() - ini < seg:
-            c(f"tp {viajero} {x:.0f} 170 {z:.0f}"); time.sleep(1); pasos += 1
-            c(f"execute positioned {x:.0f} 170 {z:.0f} if entity @a[name={viajero},distance=..40] if loaded {x:.0f} 170 {z:.0f} run say RELOJ-LLEGO")
-            x += dx; z += dz
+            for j, x, z, dx, dz, dim in viajes: c(f"execute in {dim} run tp {j} {x:.0f} 170 {z:.0f}")
+            time.sleep(1); pasos += len(viajes)
+            for v in viajes:
+                j, x, z, dx, dz, dim = v
+                c(f"execute in {dim} positioned {x:.0f} 170 {z:.0f} if entity @a[name={j},distance=..40] if loaded {x:.0f} 170 {z:.0f} run say RELOJ-LLEGO")
+                v[1] += dx; v[2] += dz
     else:
-        c(f"execute at @e[tag=reloj_base,limit=1] run tp {viajero} ~ ~ ~"); time.sleep(seg)
+        c(f"execute at @e[tag=reloj_base,limit=1] run tp {viajero} ~ ~ ~"); c(f"execute at @e[tag=reloj_base,limit=1] run tp {quieto} ~ ~ ~"); time.sleep(seg)
     fin = time.time()
     while pend["t"] and pend["t"] < fin and srv.poll() is None and time.time() - fin < 120: time.sleep(0.2)
     h = [x for x in horas if ini <= x[0] <= fin]

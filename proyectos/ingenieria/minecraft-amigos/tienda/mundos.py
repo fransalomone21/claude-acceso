@@ -357,7 +357,8 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
         cmd, cwd = ["cmd", "/c", bat], d
     salida = open(os.path.join(d, "server-prendido-por-la-casa.log"), "w", encoding="utf-8")
     p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=salida, stderr=subprocess.STDOUT, text=True,
-                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                         # prioridad normal explicita: sin esto hereda la de la Casa, y baja lo traba (2026-12-17)
+                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "NORMAL_PRIORITY_CLASS", 0))
     _procesos[mid] = p
     log(f"prendiendo {m['nombre']} en :{m['puerto']}")
     if not esperar:

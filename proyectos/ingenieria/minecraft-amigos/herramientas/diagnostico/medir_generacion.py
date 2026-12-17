@@ -7,11 +7,14 @@ radio = int(sys.argv[3]) if len(sys.argv) > 3 else 320
 centro = int(sys.argv[4]) if len(sys.argv) > 4 else 24000
 if "copia" not in os.path.basename(os.path.normpath(copia)).lower(): sys.exit("solo sobre una carpeta que diga 'copia'")
 
+nivel = re.search(r"(?m)^level-name=(.+)", open(os.path.join(copia, "server.properties")).read()).group(1).strip()
+
 
 def limpiar():
     n = 0
     for s in ("region", "entities", "poi"):
-        d = os.path.join(copia, "world", s)
+        d = os.path.join(copia, nivel, s)
+        if not os.path.isdir(d): continue
         for f in os.listdir(d):
             x, z = map(int, f.split(".")[1:3])
             if abs(x * 512 - centro) < 4096 and abs(z * 512 - centro) < 4096: os.remove(os.path.join(d, f)); n += 1

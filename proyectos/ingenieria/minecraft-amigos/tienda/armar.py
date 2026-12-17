@@ -317,7 +317,9 @@ def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8):
     pon = {"server-port": str(puerto), "level-name": nivel, "online-mode": "false", "motd": f"Tienda - {nivel}",
            "enable-rcon": "false", "max-players": "8", "spawn-protection": "0",
            # el lag de Apretundo (docs/21 §3): tirones al generar terreno; simular menos chunks alivia el hilo del server
-           "simulation-distance": "6"}
+           "simulation-distance": "6",
+           # sin esto el server expulsa por «floating too long» al que cae atrasado o planea (Agus, 2026-12-16)
+           "allow-flight": "true"}
     hechas = set()
     for i, l in enumerate(lineas):
         k = l.split("=", 1)[0]

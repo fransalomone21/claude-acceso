@@ -23,7 +23,9 @@ function Instalar-Tarea([string]$nombre, [string]$lanzador) {
     $acc = New-ScheduledTaskAction -Execute $pyw -Argument ('"' + $lanzador + '"') -WorkingDirectory $PSScriptRoot
     $trg = New-ScheduledTaskTrigger -AtLogOn -User $usuario
     $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
-        -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
+        -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew `
+        -Priority 4   # 4 = normal. La de fabrica (7) es baja en CPU y en disco, y los servers que prende la Casa la heredan:
+                      # 10 s trabados al entrar el primer jugador, 75 s para prender contra 33 (medido 2026-12-17)
     $pri = New-ScheduledTaskPrincipal -UserId $usuario -LogonType Interactive -RunLevel Limited
     Register-ScheduledTask -TaskName $nombre -Action $acc -Trigger $trg -Settings $set -Principal $pri -Force `
         -Description 'minecraft-amigos: la Casa (tienda.py, :8765) al iniciar sesion. Se saca con casa-al-iniciar.ps1 -Desinstalar' | Out-Null
@@ -44,6 +46,7 @@ function Probar-Tarea([string]$nombre) {
     $trg = @($t.Triggers | ForEach-Object { $_.CimClass.CimClassName }) -join ','
     Write-Output ("tarea '{0}': {1}; disparador {2}; con bateria arranca={3}, no se corta={4}" -f $nombre, $t.State, $trg,
         (-not $t.Settings.DisallowStartIfOnBatteries), (-not $t.Settings.StopIfGoingOnBatteries))
+    if ($t.Settings.Priority -gt 6) { Write-Output "ROJO: la tarea '$nombre' corre con prioridad baja ($($t.Settings.Priority)): los servers la heredan y se traban. Correr -Instalar"; return 1 }
     if (Contesta) { Write-Output "SIN MEDIR: la Casa ya contesta en :8765; apagarla para probar que la tarea la prende"; return 3 }
     $t0 = Get-Date
     Start-ScheduledTask -TaskName $nombre
