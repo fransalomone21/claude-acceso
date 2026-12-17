@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-15 (Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+**Última actualización:** 2026-12-17 (GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
 
 **Notebook (2026-12-14, madrugada):** los tres God of War de PS3 traídos de la PC por ZeroTier (2106 archivos,
 78,9 GB, SHA-256), God of War III arrancado en el RPCS3 de la note (51 FPS, medido); TLOU 2 borrado con el guardado
@@ -11,6 +11,10 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 
 **GTA VI en la notebook: guardado por las dudas** (Fran, 2026-12-15), no es un pendiente. El comando está armado y probado
 en la PC; `HANDOFF.md`, «POR LAS DUDAS».
+
+**GTA VI, equilibrio (2026-12-17):** VODKA 0.7.7. Medido en las dos últimas partidas: en la ciudad ~28 FPS, frenado por el
+procesador (94 %) con la placa al 72-78 %. DLSS vuelve a Calidad; distancia 80 %, gente 75 %, tráfico 65 %, tope 40. Se espera
+32-37 FPS: `hipótesis` hasta que Fran juegue. `docs/gta-vi-comunidad.md` §6.
 
 **GTA VI, imagen limpia (2026-12-15, 16:00):** VODKA 0.7.5 ajustado contra estelas (DLSS Calidad, sin cuadros generados, nitidez
 0,2, tres interruptores por reportes probados) y lo que dice la comunidad registrado en `docs/gta-vi-comunidad.md`. El antes:

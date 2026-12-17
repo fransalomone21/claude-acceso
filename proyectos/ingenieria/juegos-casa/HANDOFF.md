@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## RETOME (2026-12-17, EN LA PC) - GTA VI con la 0.7.7: equilibrado, falta jugarlo
+
+- **Leer primero** `docs/gta-vi-comunidad.md` §6 (lo medido, el criterio, la predicción y lo que queda sin usar). Necesidad:
+  `.\cascada.ps1 juegos-casa -Necesidad investigar`.
+- **Qué frena:** en la ciudad, el procesador (94 %, un núcleo al 100 %), con la placa al 72-78 %: ~28 FPS con la 0.7.5.
+- **Como quedó:** VODKA 0.7.7, Series X, 1440p, DLSS Calidad, distancia 80 %, gente 75 %, tráfico 65 %, tope 40, sin cuadros
+  generados. Interruptores: `LARP_PINGPONG_EXCHANGE=0` y `LARP_SECONDARY_MIP_BIAS=0`. Se abre con el acceso «GTA VI (VODKA)».
+- **Respaldo de antes:** `C:\Games\_respaldos\vodka-config-2026-12-17-077` (ajustes, partidas y registro). Volver: copiar los archivos.
+- **Sombreadores de la 0.7.7:** sin preparar todavía: se hacen cuando termine la prueba de Mundo Conejito (pedido + tarea `VODKA-sombreadores-Juegos`). Si no, los hace el juego en la primera carga, una sola vez.
+- **Lo que falta:** que Fran maneje 10 minutos por la ciudad. Se espera 32-37 FPS y 20-30 % menos de dibujos por cuadro, contra la
+  mediana de 27,8 FPS y 8213 dibujos del 16/12. Si se congela manejando, tope en 30 con F10.
+- **Espera el sí de Fran:** archivo de paginación fijo de 32 GB (admin y reiniciar).
+- El GTA sigue sin requisito escrito en `docs/10-requisitos.md` (pendiente desde el 14/12).
+
 ## 2026-12-16 20:40, EN LA PC - Fireboy and Watergirl 4 abría en negro: ARREGLADO en la PC
 
 - **Causa (confirmada):** el juego no dibuja nada hasta que le contesta `api.configar.org` (Spil Games), que ya no existe. Flashpoint
@@ -27,7 +41,7 @@
 - **Ojo:** `friv-a-pendrive.ps1` dice que un `.7z` que ya está, está entero. Es falso: al cortarlo quedó `friv-programa.7z` de 1,66 GB
   ilegible, con su nombre final (borrado). Si se corta el armado, borrar el último `.7z` antes de seguir.
 
-## RETOME (2026-12-15, 16:10, EN LA PC) - GTA VI: ver si las estelas se fueron
+## (reemplazado por el RETOME del 2026-12-17) 2026-12-15, 16:10, EN LA PC - GTA VI: ver si las estelas se fueron
 
 - **Leer primero** `docs/gta-vi-comunidad.md` (causas, arreglos, opciones: no reinvestigar) y la última sección de
   `docs/gta-vi-larpcity.md` (el antes medido). Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar`.

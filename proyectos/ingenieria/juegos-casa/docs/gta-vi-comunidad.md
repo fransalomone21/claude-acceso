@@ -105,10 +105,71 @@ Lo que publica VODKA con una 3070 de 8 GB: 33 FPS en la ciudad, Series S, 1080p,
 prendida acá y no en la PC porque 20 FPS reales se notan; si deja estelas, se apaga con F10. Todo `probable`: nadie lo vio
 en esta notebook.
 
+## 6. La 0.7.7 y el equilibrio para la PC (2026-12-17)
+
+**Versión:** la PC quedó en la **0.7.7** (la actualizó el lanzador el 17/12 a la 01:56, después de la última partida; compilación
+`6a4f304a73eb-20261217013752`, la misma de las notas oficiales). Las dos últimas partidas fueron con la 0.7.5.
+
+**Lo medido en esas dos partidas** (15/12 22:40-00:05 y 16/12 23:50-00:31, registro de VODKA cruzado con el de rendimiento):
+
+| Tramo | FPS (mediana) | Placa | Procesador / núcleo más cargado | RAM libre |
+|---|---|---|---|---|
+| 15/12, DLSS Calidad | 30,4 | 78 % | 94 % / 100 % | 2,2 GB |
+| 15/12, DLSS Equilibrado | 27,7 | 72 % | 94 % / 100 % | 2,2 GB |
+| 16/12, DLSS Equilibrado | 27,8 | 71 % | 93 % / 100 % | 2,0 GB |
+
+- **En la ciudad manda el procesador, no la placa** (`probable`: sale de los registros, falta el después). A igual cantidad de
+  dibujos (6-8 mil), Calidad dio 28,9 FPS y Equilibrado 27,2 y 28,8: bajar el DLSS no sumó.
+- **Cada mil dibujos cuestan 2,4 ms** (tiempo por cuadro = 18,5 + 2,41 por mil; 1305 muestras, R2 0,56). Un 5600X da casi lo
+  mismo: 15,4 + 2,09 (#2942). Con la mediana de 7150 dibujos, 30 FPS piden 6100.
+- **313 tirones de más de 100 ms**; en 232 lo que más pesa es la espera de los hilos que traducen los dibujos: otra vez el procesador.
+- **La memoria comprometida llega al borde:** quedaron 359 MB libres en el peor momento (RAM de 16 GB y archivo de paginación
+  automático de 12 GB). Es el mismo cuadro de #3832, donde recomiendan paginación fija de 24 a 32 GB. Sin tocar: pide reiniciar.
+
+**Qué trae la 0.7.7 que importe acá** (notas oficiales y reportes):
+
+| Qué | Efecto | Grado |
+|---|---|---|
+| Menos trabajo del procesador por cuadro | +6 % en la ciudad y +13 % manejando rápido, contra la 0.7.6 en una 3070 con 6 núcleos (VODKA). Un 5500 con 16 GB pasó de 19-20 a 25-29 FPS (#1896) | medido por otros |
+| Las congelaciones al manejar rápido | en ese mismo 5500 **siguen**: 7 de más de medio segundo en 57 min (#1896) | medido por otros |
+| `LARP_LIGHTING_SPLIT` y `LARP_P11_SPLIT` | vienen apagados: se sacaron de nuestra lista | notas oficiales y #3041 |
+| `LARP_PINGPONG_EXCHANGE` | **sigue prendido de fábrica** (#2835 sin integrar): nuestro `0` se queda | #3041, 17/12 |
+| Dibujo raro en asfalto, rejas y puentes | nuevo de la 0.7.7; se va con `LARP_SECONDARY_MIP_BIAS=0` (#3849) | probado por uno, 5080 |
+| «Shader replacements: Fix needed» en PC Setup | **falsa alarma** de la 0.7.7 (#3834): no se toca nada | explicado con el código |
+| Sombreadores | se traducen de nuevo una sola vez | notas oficiales |
+| Mapa a 3 FPS | lo causa un mod (VI Script Extender), que acá no está (#3821) | otro usuario |
+
+**El criterio:** la placa tiene aire, así que la imagen se queda alta; lo que se afloja es lo que cuesta dibujos.
+
+| Opción | Antes | Ahora | Por qué |
+|---|---|---|---|
+| DLSS | Equilibrado | **Calidad** (1712x960) | no costó FPS en la ciudad |
+| Distancia de dibujo (`draw_scale`) | 100 % | **80 %** | menos dibujos; es el valor del perfil Rendimiento de VODKA |
+| Gente (`crowd_density`) | 100 % | **75 %** | menos dibujos y menos cálculo, con la calle todavía viva |
+| Tráfico (`traffic_density`) | 100 % | **65 %** | cuenta también los autos estacionados |
+| Tope de FPS | 60 | **40** | un tope que deja aire al procesador ayuda a que las texturas lleguen (#1896) |
+| Sombra del sol alta, texturas completas, Series X, Reflex | igual | igual | las paga la placa o la memoria de video, que sobran (9-11 de 24 GB) |
+| Cuadros generados, MFG, reconstrucción de rayos, DLSS 5 | apagados | apagados | suman estelas, y hay reportes de más carga del procesador (#3464) |
+
+**Predicción, escrita antes de jugar:** en la ciudad, de ~28 a **32-37 FPS**; dibujos por cuadro 20-30 % abajo; placa al 80-90 %. Si
+los dibujos no bajan, los ajustes no llegaron. Nadie publicó cuántos dibujos saca cada opción: es estimación de esta sesión.
+
+**Si algo no gusta, con F10 y sin reiniciar:** se congela manejando rápido, tope en 30; la calle se ve vacía, tráfico y gente a 85 %;
+aparecen cosas de golpe, distancia a 90 %.
+
+**Lo que queda sin usar, en orden:** paginación fija de 32 GB (con el sí de Fran); `LARP_THIN_STREAM_YIELD=1` (a dos les sacó las
+congelaciones, a uno le costó 6 FPS: 35,7 a 29,3, #1896); `LARP_TITLE_PRIORITY_MAX=0` con `LARP_THIN_PRIORITY=above_normal` y
+`LARP_THIN_THREADS=4` (un 5600X, 37,2 a 39,1 FPS y menos de la mitad de cuadros lentos, en la 0.7.5, #2942).
+
+**Sin poder leer:** PortWatch (el navegador del panel le bloquea los programas) y los grupos de Facebook (no se abrieron).
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo
 (bajar a Calidad) y los cuadros generados (apagarlos). Las franjas y bloques se sacan con los dos `SPLIT` en 0. Se aplica todo
 junto porque cada arreglo está probado por separado por otros; si queda una mancha **sólo detrás de los autos**, es #2981 y el plan
 B es el escalador del juego. Si la ropa cambia de color, `LARP_PROMOTE_BINDINGS=0`. En esta PC todo es `probable` hasta que Fran
-juegue y lo vea. Cuando salga la 0.7.6 hay que mirar si trae #2835 y #2751 o #2784 de fábrica: ahí los interruptores sobran.
+juegue y lo vea. La 0.7.7 ya trae #2751 (los dos `SPLIT` se sacaron) y no #2835 (el otro queda).
+
+**Equilibrio (2026-12-17, 0.7.7):** en la ciudad frena el procesador. DLSS en Calidad, y distancia 80 %, gente 75 %, tráfico 65 % y
+tope 40 (§6). La tabla de §4 vale para la imagen; donde difiere de §6, manda §6.

@@ -4,8 +4,8 @@
 #
 # Estelas y dobles en reflejos (reportes 2789, 2264, 2185). Cambia sombreadores.
 LARP_PINGPONG_EXCHANGE=0
-# Franjas y bloques en superficies iluminadas, desde la 0.7.4 (reportes 2676, 2798). No cambia sombreadores.
-LARP_LIGHTING_SPLIT=0
-LARP_P11_SPLIT=0
+# Dibujo raro (muare) en asfalto, rejas y puentes al manejar, desde la 0.7.7 (reporte 3849). No cambia sombreadores.
+LARP_SECONDARY_MIP_BIAS=0
+# Sacados el 2026-12-17: LARP_LIGHTING_SPLIT y LARP_P11_SPLIT. La 0.7.7 ya los trae apagados (notas oficiales, 2751).
 # SOLO si la ropa, las patentes o las rejas cambian de color (reporte 2396): sacar el # de abajo. Cambia sombreadores.
 #LARP_PROMOTE_BINDINGS=0

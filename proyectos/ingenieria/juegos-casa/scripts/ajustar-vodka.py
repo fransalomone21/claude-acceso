@@ -1,11 +1,11 @@
-"""Ajustes de VODKA para la PC de Fran (RTX 3090, 5700G, 16 GB, 1440p): imagen limpia primero.
+"""Ajustes de VODKA para la PC de Fran (RTX 3090, 5700G, 16 GB, 1440p): la placa da imagen, el procesador se alivia.
 
   python ajustar-vodka.py            muestra que cambiaria
   python ajustar-vodka.py aplicar    lo escribe (con el juego y el lanzador cerrados)
   python ajustar-vodka.py aplicar note <carpeta>   los de la notebook (RTX 4060 de 8 GB), sobre una copia
 
-Por que cada valor: docs/gta-vi-comunidad.md, seccion 4. Respaldo previo:
-C:/Games/_respaldos/vodka-config-2026-12-15-pre075 (volver atras = copiar los dos archivos de ahi).
+Por que cada valor: docs/gta-vi-comunidad.md, secciones 4 y 6. Respaldo previo:
+C:/Games/_respaldos/vodka-config-2026-12-17-077 (volver atras = copiar los dos archivos de ahi).
 """
 import json
 import subprocess
@@ -17,8 +17,13 @@ INI = V / "data/7952987A/settings.ini"
 JSON = V / "launcher-config.json"
 
 # clave: (seccion, valor)
+# Medido el 15 y 16/12 en la ciudad: 28 FPS con el procesador al 94 % y la placa al 72-78 %; cada mil dibujos cuestan
+# 2,4 ms y bajar el DLSS no sumo nada. Por eso: DLSS Calidad, y menos dibujos (distancia, gente, trafico).
 AJUSTES = {
-    "frame_rate": ("picture", "60"),
+    "frame_rate": ("picture", "40"),
+    "draw_scale": ("picture", "80%"),
+    "crowd_density": ("picture", "75%"),
+    "traffic_density": ("picture", "65%"),
     "upscaler": ("picture", "dlss"),
     "upscaler_mode": ("picture", "quality"),
     "upscaler_sharpening": ("picture", "0.2"),
@@ -40,6 +45,9 @@ LANZADOR = {"useMfgUnlocker": False}
 AJUSTES_NOTE = {
     **AJUSTES,
     "frame_rate": ("picture", "30"),
+    "draw_scale": ("picture", "default"),      # sin medir en la note
+    "crowd_density": ("picture", "default"),
+    "traffic_density": ("picture", "default"),
     "frame_generation": ("picture", "2x"),
     "frame_generator": ("picture", "dlss"),
     "directional_shadow_quality": ("untested", "default"),
