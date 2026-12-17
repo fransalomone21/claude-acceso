@@ -3,6 +3,10 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## Notebook vieja (2026-12-17): Isaac copiado y arreglo del SSD puesto
+
+- Falta que Fran **reinicie** y abra el Isaac; despues medir trabas, FPS y guardado. Todo en `docs/notebook-vieja.md`.
+
 ## RETOME (2026-12-17, EN LA PC) - GTA VI con la 0.7.7: equilibrado, falta jugarlo
 
 - **Leer primero** `docs/gta-vi-comunidad.md` §6 (lo medido, el criterio, la predicción y lo que queda sin usar). Necesidad:
