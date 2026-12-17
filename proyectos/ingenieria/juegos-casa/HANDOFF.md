@@ -15,7 +15,9 @@
   anteriores; registro `vodka-sombreadores-Juegos-2026-12-17-1037.log`. VODKA leyó los ajustes nuevos sin rechazar ninguno.
 - **Lo que falta:** que Fran maneje 10 minutos por la ciudad. Se espera 32-37 FPS y 20-30 % menos de dibujos por cuadro, contra la
   mediana de 27,8 FPS y 8213 dibujos del 16/12. Si se congela manejando, tope en 30 con F10.
-- **Espera el sí de Fran:** archivo de paginación fijo de 32 GB (admin y reiniciar).
+- **Archivo de paginación fijo en 32 GB** (17/12, 11:19, con el sí de Fran): escrito y releído; **rige recién al reiniciar**, y el
+  reinicio lo hace Fran. Comprobar después: `Win32_PageFileUsage` con 32768 y límite de memoria comprometida ~47 GB (era 27,3).
+  Volver atrás: `scripts/fijar-paginacion.ps1 -Deshacer` (admin).
 - El GTA sigue sin requisito escrito en `docs/10-requisitos.md` (pendiente desde el 14/12).
 
 ## 2026-12-16 20:40, EN LA PC - Fireboy and Watergirl 4 abría en negro: ARREGLADO en la PC
