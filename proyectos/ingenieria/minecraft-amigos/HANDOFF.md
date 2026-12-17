@@ -3,6 +3,13 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-17: conejito sin trabas, y la prioridad baja de la Casa (detalle en `ESTADO_ACTUAL.md`)
+
+Conejito prendido en :25570, mapa generado. **Próximo paso barato para Vegeta:** volver a medir la entrada y el juego ahora que los servers
+corren con prioridad normal, ANTES de sacar ningún mod (doc 24): parte del atraso pudo ser esto. Antes de medir cualquier server:
+`herramientas/diagnostico/prioridad.ps1 8765,<puerto>`. Banco de punta a punta: `diagnostico/ensayo_dos.py`. Defecto visto y sin arreglar:
+`mundos.consola` llamado desde fuera de la Casa contesta True y el comando no llega (el server lee de un caño): para dar órdenes, por la Casa.
+
 ## 2026-12-16 01:08: mundo vuelto al de antes de esta noche (detalle en `ESTADO_ACTUAL.md`)
 
 Para volver al de esta noche: apagar por la Casa y poner `tienda/respaldos/vegeta/20261216-0106-antes-de-volver/world`.

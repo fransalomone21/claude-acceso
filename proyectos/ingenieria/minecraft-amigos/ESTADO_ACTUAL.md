@@ -1,6 +1,33 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-15 noche (kit con Prism 9.4 para la notebook de Agus)
+**Última actualización:** 2026-12-17 (conejito sin trabas; la prioridad baja de la Casa, arreglada para todos los mundos)
+
+**2026-12-17 10:21 — Conejito sin trabas, medido con los dos juegos reales (L1-14, L1-37, L1-26).** Dos causas, las dos confirmadas
+(se intervino y se vio el efecto). Conejito quedó prendido en :25570.
+- **1. La Casa le pasaba prioridad baja a TODO server que prendía (desde el 5/12).** La tarea `mc-casa` corría con la prioridad de
+  fábrica del Programador (7): CPU, disco y memoria por debajo de lo normal, y eso se hereda. Con el juego abierto en la note, el
+  server esperaba. Conejito real: prendía en 75-82 s y se trababa **7,7 y 10,4 s** al entrar el primer jugador; con prioridad normal,
+  **44 s y 0 trabas** en la misma secuencia. Arreglo: tarea con `-Priority 4` (`casa-al-iniciar.ps1`, cuyo `-Probar` ahora da ROJO con la baja:
+  visto) y `NORMAL_PRIORITY_CLASS` en `mundos.prender`. La Casa viva se corrigió sin reiniciarla (`diagnostico/prioridad.ps1 8765 -Normal`);
+  el código nuevo lo carga al próximo inicio de sesión. **Vegeta y Apretundo se jugaban con esto:** es sospechoso (hipótesis, sin
+  medir) de la congelada de 36,6 s de Vegeta del 16/12 al abrir los clientes.
+- **2. Volar por mapa sin generar.** Copia, fran (note) y APRETIN1 (PC) explorando a la vez en direcciones opuestas:
+
+  | Tramo | Como estaba | Con C2ME | Con el mapa generado antes |
+  |---|---|---|---|
+  | quietos / a caballo (12 bloques/s) | 20 TPS, 0 trabas | 20 TPS, 0 | 20 TPS, 0 |
+  | salto a terreno lejano | traba de 5,2 s | 3,2 s | 0,12 s |
+  | élitros (30 bloques/s) | **2,8 TPS, 15 trabas, peor 9,5 s** | 20 TPS, 0 | 20 TPS, peor 1,4 s |
+
+  Elegido: **mapa generado de antemano**, sin C2ME (en NeoForge 1.21.1 es alfa y hay bloqueos reportados con otros mods; se usó sólo para
+  generar, 26 → 75-147 pedazos por segundo). Instalado en el mundo real: superficie ±3000 bloques del inicio, Nether y End ±1000, Luna, Marte, Venus,
+  Mercurio, Glacio y cinturón de asteroides ±500, órbita ±250. 201 mil pedazos, 13 MB → 1,9 GB. Respaldo `respaldos\conejito\20261217-092241`.
+- **Verificación larga en la copia con ese mapa** (~20 min, dos corridas): superficie, Nether, End, Luna, Marte y los dos en dimensiones
+  distintas, 20 TPS, respuesta mediana 16-38 ms, ningún aviso «Can't keep up».
+- **Lo que queda:** un tirón suelto de ~1 s, la primera vez por encendido que se carga cierto pueblo o dungeon de un mod (el server convierte
+  planos guardados en una versión vieja del juego; visto en la pila). `mixin.perf.dynamic_dfu=false` no lo mejora (1,12 contra 1,24 s): no se dejó.
+- `allow-flight=true` en conejito y en `armar.py` para todo mundo vivo (a Agus lo echó de Vegeta por «floating too long»).
+- **Límite:** fuera de esos radios, volando con élitros los dos, vuelve la traba. Se agranda con `pregenerar_todo.py` + `instalar_mapa.py`.
 
 **2026-12-16 01:08 — Vegeta vuelto a como estaba antes de jugar esta noche, por decisión de Fran (L1-38).** Se puso
 `tienda/respaldos/vegeta/20261215-antes-c2me/mundo`: copiado el 15/12 a las 19:36, su último guardado es del 6/12 a las 15:03 (nadie
