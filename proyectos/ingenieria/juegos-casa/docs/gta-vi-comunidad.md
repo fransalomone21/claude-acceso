@@ -124,7 +124,8 @@ en esta notebook.
   mismo: 15,4 + 2,09 (#2942). Con la mediana de 7150 dibujos, 30 FPS piden 6100.
 - **313 tirones de más de 100 ms**; en 232 lo que más pesa es la espera de los hilos que traducen los dibujos: otra vez el procesador.
 - **La memoria comprometida llega al borde:** quedaron 359 MB libres en el peor momento (RAM de 16 GB y archivo de paginación
-  automático de 12 GB). Es el mismo cuadro de #3832, donde recomiendan paginación fija de 24 a 32 GB. Sin tocar: pide reiniciar.
+  automático de 12 GB). Es el mismo cuadro de #3832, donde recomiendan paginación fija de 24 a 32 GB. Fijado en 32 GB el 17/12
+  a las 11:19 (`scripts/fijar-paginacion.ps1`); rige al reiniciar.
 
 **Qué trae la 0.7.7 que importe acá** (notas oficiales y reportes):
 
@@ -157,7 +158,7 @@ los dibujos no bajan, los ajustes no llegaron. Nadie publicó cuántos dibujos s
 **Si algo no gusta, con F10 y sin reiniciar:** se congela manejando rápido, tope en 30; la calle se ve vacía, tráfico y gente a 85 %;
 aparecen cosas de golpe, distancia a 90 %.
 
-**Lo que queda sin usar, en orden:** paginación fija de 32 GB (con el sí de Fran); `LARP_THIN_STREAM_YIELD=1` (a dos les sacó las
+**Lo que queda sin usar, en orden:** `LARP_THIN_STREAM_YIELD=1` (a dos les sacó las
 congelaciones, a uno le costó 6 FPS: 35,7 a 29,3, #1896); `LARP_TITLE_PRIORITY_MAX=0` con `LARP_THIN_PRIORITY=above_normal` y
 `LARP_THIN_THREADS=4` (un 5600X, 37,2 a 39,1 FPS y menos de la mitad de cuadros lentos, en la 0.7.5, #2942).
 
