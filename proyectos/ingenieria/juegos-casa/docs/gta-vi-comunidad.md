@@ -350,6 +350,21 @@ memoria ahí se confunde con los cierres propios de VODKA. Queda como opción co
 **La vuelta atrás:** el perfil 1 de la BIOS (Tool → ASUS User Profile), guardado antes de tocar nada, con todo lo de hoy: D.O.C.P. 3000,
 Resizable BAR y Above 4G. «Load Optimized Defaults» también sirve, pero borra esas tres cosas.
 
+### 8.2 El primer intento (21/12, 19:05): 3400 no arrancó
+
+- **Medido después** (Windows y ZenTimings, 19:09): la memoria en **DDR4-2133 CL15-15-15-36, GDM apagado, 1,2 V**, la de seguridad de la
+  placa (los tiempos JEDEC del SPD); **VSOC 1,094 V** (el 1,10 sí quedó), Resizable BAR prendido (BAR1 32768 MiB). Fran vio que «arrancó
+  bien»: la placa no logró entrenar la memoria a 3400 CL18-20-20-40 con 1,40 V y arrancó sola en lo seguro, sin cartel a la vista.
+  Lección: después de tocar la RAM, «arrancó» no dice que quedó; se mide la velocidad.
+- **Correcciones a lo de arriba:** (1) el **Curve Optimizer ya estaba en −20** en todos los núcleos (Fran, 19:10): lo medido el 15/12 como
+  «de fábrica» en `gta-vi-larpcity.md` tenía ese −20 puesto. En el registro de Windows hay **0 errores WHEA desde febrero** y Fran nunca vio
+  colgarse VODKA: el −20 tiene historia limpia. (2) Las frecuencias que muestra ZenTimings en este procesador **se mueven en reposo** (es un
+  APU: baja el bus interno y la memoria cuando no hay carga; en la de las 19:09 dio MCLK 974 y FCLK 835 con la memoria en 2133). El «FCLK 1700
+  con la memoria a 1500» del primer relevamiento puede ser eso; igual se fija el bus a mano, igual a la memoria.
+- **Segundo intento:** DDR4-3200 **CL16-19-19-38** con 1,40 V, FCLK 1600, SoC 1,10 V, y **SoC/Uncore OC Mode** prendido (deja el bus y la
+  memoria fijos al máximo: menos saltos de reloj y lecturas que valen). Es la receta de 1usmus para este chip (TechPowerUp: AFR 3200 CL16 con
+  1,35-1,37 V), con 0,03-0,05 V de margen y el tRCD más flojo que el del XMP (11,9 contra 11,3 ns). Curve Optimizer: −20, como estaba.
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo

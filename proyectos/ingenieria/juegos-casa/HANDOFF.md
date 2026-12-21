@@ -13,8 +13,9 @@
   Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar` y `.\cascada.ps1 -Sistema juegos-pc ...`.
 - **La RAM es Hynix 8 Gb AFR** (etiqueta ver5.30, 2017; `probable`). De fábrica: 3000 CL16-17-17-35 con el bus interno a 1700 (desparejo).
 - **Fran decidió** (21/12 18:50): sin pruebas ni comparaciones; se deja permanente y se ajusta si hay problemas. Lo juzga él a ojo.
-- **Lo que tiene que haber quedado** (no verificado al escribir esto): DDR4-3400 CL18-20-20-40, FCLK 1700, DRAM 1,40 V, SoC 1,10 V,
-  Curve Optimizer −10 en todos los núcleos con PBO Limits en Auto (si la BIOS 5602 lo trae). Perfil 1 de la BIOS = lo de antes.
+- **19:05: 3400 no arrancó** (la placa volvió sola a 2133 JEDEC, medido). **19:15, segundo intento** (sin verificar al escribir esto):
+  DDR4-3200 CL16-19-19-38, 1,40 V, FCLK 1600, SoC 1,10 V, SoC/Uncore OC Mode prendido, Curve Optimizer −20 (ya estaba así antes de hoy).
+  Perfil 1 de la BIOS = lo de antes (3000). Si vuelve a dar 2133: no reintentar más alto; volver al perfil 1 o probar 3200 CL18-20-20.
 - **Primer paso al volver:** medir. `Win32_PhysicalMemory` tiene que dar 3400; ZenTimings (`C:\Games\_herramientas\oc\ZenTimings`,
   admin: Fran acepta, PawnIO ya instalado) con la cámara deja la captura en `ZenTimings\Screenshots`: MCLK = FCLK = UCLK = 1700.
   Después, sin pedirle nada a Fran: `WHEA-Logger` en el registro Sistema, y la próxima partida en `C:\Games\_registros\rendimiento-*.csv`
