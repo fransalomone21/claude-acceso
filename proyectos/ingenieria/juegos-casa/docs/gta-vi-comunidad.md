@@ -373,7 +373,27 @@ tFAW 34, tWTRS 4, tWTRL 12, tWR 24, tRTP 12, tCWL 16, tRFC 560 (350 ns), tRDRDSC
 Fran después: «podés hacer pruebas pero no me gusta que duren mucho» y «si podemos exprimir más, mejor».
 
 **Prueba corta** (19:26): TestMem5 0.13.1, `Extreme @ anta777`, 15 minutos; prueba 6,9 GB de 15,7 (el 43 %: el resto lo ocupa la sesión de
-Fran abierta). Resultado: abajo. Curve Optimizer: −20, como estaba.
+Fran abierta). **Cortada a los 9 minutos por Fran («no quiero esperar tanto»), sin ningún error** (TestMem5 frena y lo anota en el primero):
+3200 CL16 queda `probable` estable, no confirmado.
+
+### 8.4 Exprimir más (21/12, 19:40): tiempos chicos y PBO con tope de temperatura
+
+Con 3200 andando, lo que queda sin subir la frecuencia:
+
+| Qué | Hoy (Auto) | Queda | Por qué |
+|---|---|---|---|
+| Trfc | 560 (350 ns) | **480 (300 ns)** | el AFR hace 260-280 ns; 300 deja margen para el calor de la placa de video |
+| TrrdL / Tfaw | 9 / 34 | **6 / 24** | el preset «seguro» de la guía de integralfx (TrrdS queda en 6) |
+| Twr / Trtp | 24 / 12 | **20 / 10** | «seguro», pares por el GDM |
+| TrdrdScl / TwrwrScl | 5 / 5 | **4 / 4** | «seguro» |
+| Trc | 75 | **58** | tRAS + tRP + 1 |
+| Power Down Enable | Auto (prendido) | **Disabled** | un poco menos de demora; los presets de 1usmus lo apagan |
+| PBO Limits | Auto (88 W, 65 A, 95 A) | **Motherboard** | el procesador frenaba en los 95 A medidos el 15/12 |
+| Perform Thermal Throttle Limit | Auto (95 °C) | **Manual, 85 °C** | con el disipador de fábrica, el tope lo pone la temperatura y no pasa de 85 |
+| Curve Optimizer | −20 | **−20** | ya estaba y tiene historia limpia |
+
+Antes de tocar: perfil 2 de la BIOS = 3200 CL16 andando. **Si falla:** no arranca → la placa vuelve sola a 2133 → cargar el perfil 2. Se
+reinicia sola o WHEA de núcleo → Curve Optimizer a −15 o PBO Limits a Auto. Errores de memoria o el GTA se cierra → perfil 2. Curve Optimizer: −20, como estaba.
 
 ## Conclusion
 
