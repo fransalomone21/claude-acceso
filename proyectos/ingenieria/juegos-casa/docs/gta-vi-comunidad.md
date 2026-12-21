@@ -164,6 +164,59 @@ congelaciones, a uno le costó 6 FPS: 35,7 a 29,3, #1896); `LARP_TITLE_PRIORITY_
 
 **Sin poder leer:** PortWatch (el navegador del panel le bloquea los programas) y los grupos de Facebook (no se abrieron).
 
+## 7. Runners, driver y configuración de la PC (2026-12-21)
+
+**El después del 17/12, medido** (partida de 19:38 a 23:06, VODKA 0.7.7 con el equilibrio de §6): mediana de **28 a 33,7 FPS** en escenas
+de más de 3000 dibujos, 10 % peor en 28,8, tirones de más de 100 ms de 156 a **13**. La predicción de §6 (32-37) se cumplió.
+La memoria virtual de 32 GB rige desde el reinicio del 21/12 (medido).
+
+**Qué hay hoy:** LarpCity (`larpcity/larp`) está bloqueado en GitHub. VODKA: 0.8.1 estable (19/12) y 0.9.0-rc.4 de prueba (21/12).
+Creció **LARP More Better** (LMB, `larp-more-better/larp-more-better`, 0.8.1 del 21/12). BuildWatch cerró y recomienda esos dos.
+
+| Fuente | Equipo | Resultado |
+|---|---|---|
+| gamegpu, 18/12 | 7800X3D, RTX 5070, 32 GB, 1440p DLSS Calidad | LMB 0.6.3: 43,4 FPS y 1 % peor en 31,7; VODKA 0.7.7: 40,4 y 22,8; Victory Bogdy 34,7 y 20,2. LMB se ve más oscuro y con bruma |
+| #4343 | RTX 3080, 5700X, **16 GB** | la 0.8.1 cayó a 5 FPS; el registro muestra 278-650 MB de RAM libre: era la memoria |
+| #4428 | 4060 Ti, i5-14600KF | 0.8.1 contra 0.7.7: 23,3 contra 27,5 FPS y el doble de tirones |
+| #5140 | 4070 portátil, driver 591.86 | 0.8.1 y 0.9.0-rc.4 iguales, salvo manejando rápido: peor la 0.9 |
+| #4993 | 3070 con 16 GB; 3080 con 32 | congelaciones de 1 a 5 s en la 0.9 de prueba; **se van con `LARP_DSTORAGE_STORE_ZLIB=0`** (dos personas) |
+| #4335 | RTX 3060, 5600X | con el MFG Unlocker prendido y sin cuadros generados, 4-5 ms más por cuadro: se deja apagado |
+
+**El perfil para 16 GB** (#4233, 7800X3D con 16 GB): por debajo de 2 GB libres, VODKA crea y destruye memoria de la placa en el hilo que
+dibuja. Con `LARP_PRELOAD_NO_DEPTH=drawn`, `LARP_INFLATE_CACHE_MB=64` y `LARP_ARENA_KEEP=128` los tirones de más de 100 ms pasaron de 15
+a 0 (cambió también hilos y otras dos opciones a la vez). Las tres versiones de VODKA de esta PC leen esas variables; LMB no.
+
+**Ya no hacen falta desde la 0.8.0:** `LARP_PINGPONG_EXCHANGE=0` (viene de fábrica) y, desde la 0.9, `LARP_SECONDARY_MIP_BIAS=0` (#3853).
+
+**Driver de NVIDIA: se queda el 591.86.** El 621.47 (1/12) pierde hasta 18 % en el 1 % peor cuando frena el procesador (wccftech, un
+usuario, 16 juegos), y lee mal una posición de memoria en las RTX 30, con parpadeos (foro de NVIDIA, con prueba reproducible). El 617.42
+es el que recomienda la prensa, pero con una 3090 FE deja el monitor sin señal (foro de NVIDIA, un usuario, que con el 591.86 anda).
+LMB pide 621.01 o más nuevo por parpadeos en autos y ropa: si aparecen, es la primera sospecha.
+
+**Medido en esta PC, ya bien:** Resizable BAR (32 GB), programación de GPU por hardware, plan de alto rendimiento, aislamiento del núcleo
+apagado, BIOS 5602, chipset 8.05.04 (el 8.09.28 no trae cambios que toquen el rendimiento de un 5700G). Nadie midió que forzar Resizable BAR con
+Profile Inspector ayude en este juego: no se tocó.
+
+**Lo que más pesa y es gratis:** la sesión de Fran abierta de fondo ocupa **10,4 de 15,3 GB** (la de `Juegos` sin juego, 2,3). Para jugar,
+se **cierra** la sesión, no se cambia de usuario.
+
+**Riesgo conocido, no visto acá:** #4776, el juego puede desconectar el disco NVMe (varias marcas, dos Samsung). En esta PC (Samsung PM981) hay
+0 avisos de `stornvme` en 14 días. Si el juego muere con `0x800701B1`, no se insiste: se busca ese reporte.
+
+**Cómo se comparó:** `scripts/comparar-runners.ps1` corre VIrage (recorrido automático, no toca partidas) como `Juegos`, en su sesión de
+fondo; `scripts/resumir-comparacion.py` lo resume. Los cuatro con la misma base: Series X, 1440p, DLSS Calidad, sin cuadros generados,
+gente, tráfico y distancia al 100 %, tope 60.
+
+Fuentes: <https://en.gamegpu.com/news/igry/entuziast-sravnil-chetyre-versii-porta-gta-vi-na-svyazke-ryzen-7-7800x3d-i-geforce-rtx-5070>,
+<https://github.com/larp-more-better/larp-more-better/releases>, <https://github.com/skuza-oss/vodka/issues/4233>,
+<https://github.com/skuza-oss/vodka/issues/4993>, <https://github.com/skuza-oss/vodka/issues/4343>,
+<https://github.com/skuza-oss/vodka/issues/4428>, <https://github.com/skuza-oss/vodka/issues/4776>,
+<https://github.com/skuza-oss/vodka/issues/5140>, <https://github.com/VIrage-bench/VIrage>,
+<https://wccftech.com/nvidia-game-ready-driver-621-47-causes-18-percent-performance-drop-cpu-limited-scenes/>,
+<https://forums.developer.nvidia.com/t/621-47-driver-bug-d3d12-texture-samples-return-zero-when-the-samplers-gpu-handle-ends-with-1ffe0-standalone-repro/392561>,
+<https://www.nvidia.com/en-us/geforce/forums/game-ready-drivers/13/591391/geforce-grd-61742-feedback-thread-released-10626/>,
+<https://gtasignal.net/updates/gta-6-vodka-0-8-1>.
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo

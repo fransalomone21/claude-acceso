@@ -1,0 +1,13 @@
+# Ciudad y ruta (2026-12-21): las dos zonas de virage-reference donde a la PC de Fran la frena el procesador.
+# El centro de Vice City (mediodia y noche) y el manejo rapido a 180 km/h (172 s). Dura unos 6 minutos por runner.
+# Se instala en C:\Games\_herramientas\virage\tracks y se corre con comparar-runners.ps1 -Ruta virage-ciudad-y-ruta
+
+[override]
+motion = "camera"
+camera_nudge_s = 25
+
+[[include]]
+track = "zones/vice-city-downtown-1"
+
+[[include]]
+track = "zones/fast-drive"

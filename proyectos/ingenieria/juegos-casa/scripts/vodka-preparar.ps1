@@ -11,6 +11,28 @@ $log = 'C:\Games\_registros\vodka-sombreadores-{0}-{1:yyyy-MM-dd-HHmm}.log' -f $
 
 if (-not (Test-Path -LiteralPath $pedido)) { exit 0 }
 $modo = ((Get-Content -LiteralPath $pedido -ErrorAction SilentlyContinue) -join '').Trim()
+# "comparar <runners> <vueltas> [ruta]": mide los runners con VIrage (comparar-runners.ps1) en vez de preparar
+if ($modo -like 'comparar *') {
+    Remove-Item -LiteralPath $pedido -Force -ErrorAction SilentlyContinue
+    $partes = $modo -split '\s+'
+    $opciones = @{ Runners = $partes[1]; Vueltas = [int]$partes[2] }
+    if ($partes[3]) { $opciones.Ruta = $partes[3] }
+    & 'C:\Games\_herramientas\comparar-runners.ps1' @opciones
+    exit $LASTEXITCODE
+}
+# "precompilar-lmb <full|essential>": las tuberias de LARP More Better sin abrir el juego (hace falta haberlo abierto una
+# vez: ahi anota la lista). Con el juego abierto y 16 GB se frena solo por falta de memoria (medido 2026-12-21).
+if ($modo -match '^precompilar-lmb\s+(full|essential)$') {
+    $nivel = $Matches[1]
+    Remove-Item -LiteralPath $pedido -Force -ErrorAction SilentlyContinue
+    $registroLmb = 'C:\Games\_registros\lmb-precompilar-{0:yyyy-MM-dd-HHmm}.log' -f (Get-Date)
+    & 'C:\Games\GTA VI - LMB\bin\larp.exe' precompile --cache-dir 'C:\Games\GTA VI - LMB\cache' --tier $nivel 2>&1 |
+        ForEach-Object { "$_" } | Out-File -LiteralPath $registroLmb -Encoding ascii
+    Add-Content -LiteralPath $registroLmb -Value "fin: codigo $LASTEXITCODE" -Encoding ASCII
+    exit 0
+}
+# "<modo> <carpeta>": prepara otra instalacion de VODKA (las pruebas) en vez de la principal
+if ($modo -match '^(full|balanced|fast)\s+(C:\\Games\\.+)$') { $modo = $Matches[1]; $V = $Matches[2] }
 if ($modo -notin @('full', 'balanced', 'fast')) { $modo = 'full' }
 if (Get-Process vodka, larp -ErrorAction SilentlyContinue) {
     Add-Content -LiteralPath $log -Value "$(Get-Date -Format HH:mm:ss) no arranco: hay un juego o runner abierto" -Encoding ASCII
@@ -22,7 +44,10 @@ $env:LARP_CACHE_DIR = Join-Path $V 'cache'
 $env:LARP_DATA_DIR = Join-Path $V 'data'
 $env:NO_COLOR = '1'
 # los mismos interruptores con los que abre el juego (vodka-jugar.cmd): si difieren, se preparan sombreadores que no usa
-$puestas = @(Get-Content -LiteralPath 'C:\Games\_herramientas\vodka-variables.txt' -ErrorAction SilentlyContinue |
+# (las instalaciones de prueba van sin interruptores: se miden como vienen)
+$interruptores = 'C:\Games\_herramientas\vodka-variables.txt'
+if ($V -ne 'C:\Games\GTA VI - VODKA') { $interruptores = 'C:\Games\_herramientas\sin-interruptores.txt' }
+$puestas = @(Get-Content -LiteralPath $interruptores -ErrorAction SilentlyContinue |
     Where-Object { $_ -match '^LARP_[A-Z0-9_]+=' } | ForEach-Object {
         $clave, $valor = $_.Trim() -split '=', 2      # ojo: PowerShell no distingue $v de $V
         Set-Item -Path "Env:$clave" -Value $valor
