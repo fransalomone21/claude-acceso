@@ -23,10 +23,11 @@ $Corridas = "$Base\corridas"
 $registro = "$Base\comparar-{0:yyyy-MM-dd-HHmm}.log" -f (Get-Date)
 function Anotar([string]$texto) { Add-Content -LiteralPath $registro -Value "$(Get-Date -Format HH:mm:ss) $texto" -Encoding ASCII; Write-Host $texto }
 
+# Desde el 21/12 (tarde) la 0.8.1 es la principal, en 'GTA VI - VODKA', y la 0.7.7 quedo en 'GTA VI - VODKA 0.7.7 (anterior)'.
 $catalogo = @{
-    vodka077 = @{ exe = 'C:\Games\GTA VI - VODKA\vodka.exe'; raiz = 'C:\Games\GTA VI - VODKA'
+    vodka077 = @{ exe = 'C:\Games\GTA VI - VODKA 0.7.7 (anterior)\vodka.exe'; raiz = 'C:\Games\GTA VI - VODKA 0.7.7 (anterior)'
                   dlss = 'dlss'; streamline = 'streamline'; extra = @{ LARP_PINGPONG_EXCHANGE = '0'; LARP_SECONDARY_MIP_BIAS = '0' } }
-    vodka081 = @{ exe = 'C:\Games\GTA VI - VODKA 0.8.1\vodka.exe'; raiz = 'C:\Games\GTA VI - VODKA 0.8.1'
+    vodka081 = @{ exe = 'C:\Games\GTA VI - VODKA\vodka.exe'; raiz = 'C:\Games\GTA VI - VODKA'
                   dlss = 'dlss'; streamline = 'streamline'; extra = @{} }
     vodka09  = @{ exe = 'C:\Games\GTA VI - VODKA 0.9\vodka.exe'; raiz = 'C:\Games\GTA VI - VODKA 0.9'
                   dlss = 'dlss'; streamline = 'streamline'; extra = @{} }

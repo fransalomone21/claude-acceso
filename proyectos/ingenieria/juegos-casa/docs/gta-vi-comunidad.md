@@ -316,6 +316,40 @@ Fuentes: <https://github.com/irusanov/ZenTimings/releases/tag/v143.791>,
 <https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B450-E_GAMING/summit.pdf> (lista de compatibilidad con la ver5.30),
 <https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B450-F_GAMING_II/E18263_ROG_STRIX_B450-F_GAMING_II_BIOS_Manual_EM_WEB.pdf>.
 
+### 8.1 Lo que se aplica (decisión de Fran, 21/12 18:50)
+
+Fran: «no me interesa hacer pruebas ni comparar. me interesa los resultados, total mejora que hagamos mejora que dejaremos permanente y
+solo ajustaremos si hay problemas». O sea: **sin banco ni TestMem5**; se deja puesto y se corrige si aparece un problema. Por eso se
+elige lo que tiene **margen**, no el techo:
+
+| Qué | Antes | Queda | Por qué |
+|---|---|---|---|
+| Memoria | DDR4-3000, CL16-17-17-35 | **DDR4-3400, CL18-20-20-40** | el CL18 a 3400 da 10,6 ns, igual que hoy; el tRCD 20 da 11,8 ns, más que los 11,3 del XMP (en el AFR el tRCD no mejora con voltaje) |
+| Bus interno (FCLK) | 1700, desparejo con la memoria (1500) | **1700, parejo 1:1** | 1700 ya anda en este procesador (medido hoy); parejo saca la demora de cruzar dos relojes |
+| Voltaje de la RAM | 1,35 V | **1,40 V** | AFR: hasta 1,45 V todos los días |
+| Voltaje del SoC | 1,00 V (auto) | **1,10 V** | el controlador pasa de 1500 a 1700; por encima de ~1,15 V empeora |
+| Curve Optimizer | — | **−10 en todos los núcleos, con los topes de fábrica** (si la BIOS 5602 lo muestra) | menos voltaje, algo más de reloj y menos calor; con el disipador de fábrica no se suben los topes (§7, larpcity) |
+| PBO con topes de placa | — | **no** | calor: 0,7 °C por vatio medido con el disipador de fábrica |
+
+**Lo que no se hizo, y por qué:** 3600 (bus a 1800) daría ~2-3 % más, pero en el AFR 3600 es el techo típico: sin una prueba, un error de
+memoria ahí se confunde con los cierres propios de VODKA. Queda como opción con 25 min de TestMem5 (ya bajado, oficial, Defender limpio:
+`C:\Games\_herramientas\oc\TestMem5`, perfil `Extreme @ anta777`). Tampoco los tiempos secundarios: se dejan en Auto.
+
+**Riesgo que queda:** memoria inestable puede dañar archivos sin avisar. Respaldo de las partidas del GTA: `C:\Games\_respaldos\gta6-2026-12-21`.
+
+**Si aparece un problema** (para la sesión que lo atienda):
+
+- **Se reinicia sola o pantalla azul en el escritorio o en reposo:** primero el Curve Optimizer a 0. Mirar antes en el Visor de eventos
+  (Sistema) los `WHEA-Logger` 18/19 de núcleo, que apuntan a él.
+- **El GTA o Windows se cierran jugando, archivos dañados:** la memoria. Volver al perfil 1 (abajo), o aflojar a CL18-21-21 con 1,42 V.
+- **No da imagen al arrancar:** la placa reintenta sola y vuelve a la BIOS con «Overclocking failed»: F1, y cargar el perfil 1. Si queda
+  en negro más de 5 minutos con la luz DRAM prendida (Q-LED, arriba a la derecha, al lado de la memoria): apagar, desenchufar, puentear
+  los dos pines **CLRTC** 5-10 s (borde de abajo de la placa, entre el conector USB 2.0 del frente y los de luces; n.º 12 del plano, manual
+  E17112 p. 1-2 y 1-17), enchufar, prender con Supr y cargar el perfil 1. Los perfiles viven en la memoria de la BIOS y no se borran con CLRTC.
+
+**La vuelta atrás:** el perfil 1 de la BIOS (Tool → ASUS User Profile), guardado antes de tocar nada, con todo lo de hoy: D.O.C.P. 3000,
+Resizable BAR y Above 4G. «Load Optimized Defaults» también sirve, pero borra esas tres cosas.
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo

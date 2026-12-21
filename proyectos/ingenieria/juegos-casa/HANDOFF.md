@@ -7,6 +7,23 @@
 
 - Falta que Fran **reinicie** y abra el Isaac; despues medir trabas, FPS y guardado. Todo en `docs/notebook-vieja.md`.
 
+## RETOME (2026-12-21 18:55, EN LA PC) - Overclock de RAM y procesador: Fran lo aplica en la BIOS
+
+- **Leer primero** `docs/gta-vi-comunidad.md` §8 (lo medido de fábrica, el chip, los valores y qué hacer si hay problemas).
+  Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar` y `.\cascada.ps1 -Sistema juegos-pc ...`.
+- **La RAM es Hynix 8 Gb AFR** (etiqueta ver5.30, 2017; `probable`). De fábrica: 3000 CL16-17-17-35 con el bus interno a 1700 (desparejo).
+- **Fran decidió** (21/12 18:50): sin pruebas ni comparaciones; se deja permanente y se ajusta si hay problemas. Lo juzga él a ojo.
+- **Lo que tiene que haber quedado** (no verificado al escribir esto): DDR4-3400 CL18-20-20-40, FCLK 1700, DRAM 1,40 V, SoC 1,10 V,
+  Curve Optimizer −10 en todos los núcleos con PBO Limits en Auto (si la BIOS 5602 lo trae). Perfil 1 de la BIOS = lo de antes.
+- **Primer paso al volver:** medir. `Win32_PhysicalMemory` tiene que dar 3400; ZenTimings (`C:\Games\_herramientas\oc\ZenTimings`,
+  admin: Fran acepta, PawnIO ya instalado) con la cámara deja la captura en `ZenTimings\Screenshots`: MCLK = FCLK = UCLK = 1700.
+  Después, sin pedirle nada a Fran: `WHEA-Logger` en el registro Sistema, y la próxima partida en `C:\Games\_registros\rendimiento-*.csv`
+  y `logs\launcher.log` de VODKA contra los 33,7 FPS del 17/12.
+- **Herramientas puestas:** ZenTimings 1.43 y TestMem5 0.13.1 en `C:\Games\_herramientas\oc` (oficiales, Defender limpio); manuales E18263
+  y E17112 en `oc\manuales`. VIrage quedó pausado otra vez. `comparar-runners.ps1` corregido: `vodka081` = `GTA VI - VODKA`.
+- **Pendiente de la sesión:** registrar la lección de la serie escrita en el repo público (el modo automático frenó el commit) y el
+  defecto: la regla 5 de `verificar-estructura` busca mails y teléfonos, no seriales.
+
 ## RETOME (2026-12-21, EN LA PC) - GTA VI pasado a VODKA 0.8.1 en frio; falta jugarlo
 
 - **Leer primero** `docs/gta-vi-comunidad.md` §7 (runners, driver, PC, lo medido con VIrage). Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar`.
