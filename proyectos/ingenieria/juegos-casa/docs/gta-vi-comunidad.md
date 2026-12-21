@@ -278,7 +278,13 @@ admin, con PawnIO 2.2.0 instalado por su pedido; AGESA ComboAM4v2PI 1.2.0.E, SMU
 cero el *stepping*, la fecha y el número de serie. Lo dice la **etiqueta del módulo**, «ver 5.3Z»: 5 = Hynix, 3 = 8 Gb, y la última cifra es la
 revisión, contando A = 0 y M = 9. Del foro de Corsair (2019, leído): 5.39 = MFR (confirmado), 5.30 = AFR (presumido), 5.32 = CJR (presumido);
 por el mismo patrón 5.33 = DJR (`hipótesis`). Las listas de compatibilidad de placas dan este kit como **ver5.30, Hynix** (y otra tanda ver4.31,
-Samsung): sólo por el buscador, sin abrir la lista. O sea, lo más probable es AFR, y la etiqueta lo decide. Thaiphoon Burner no se usó: su sitio oficial (softnology.biz) es hoy un dominio en venta.
+Samsung): sólo por el buscador, sin abrir la lista. O sea, lo más probable es AFR, y la etiqueta lo decide.
+
+**La etiqueta, leída** (fotos de Fran, 21/12 18:36, ampliadas): `CMR16GX4M2C3000C15 · DDR4 16GB(2X8GB) 3000MHz 15-17-17-35 1.35V ver5.30`,
+y los cuatro primeros dígitos de la serie (la serie no se copia: el repo es público) son la fecha (aass): **semana 28 de 2017**, la
+época del AFR (el CJR llegó después). Dos señales independientes coinciden: **Hynix 8 Gb AFR (H8A)**, `probable` (no se vio la marca del chip, que está bajo el
+disipador). Se fotografió un solo módulo; el otro es del mismo kit. Después de volver a ponerlo, Windows ve los dos en A2 y B2 a 3000
+(medido 18:37). Thaiphoon Burner no se usó: su sitio oficial (softnology.biz) es hoy un dominio en venta.
 
 **Hasta dónde llega cada chip** (guía DDR4 de integralfx, leída entera la parte de chips, voltajes y tiempos):
 
