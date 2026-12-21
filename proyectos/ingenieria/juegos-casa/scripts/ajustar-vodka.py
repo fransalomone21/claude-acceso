@@ -29,9 +29,11 @@ AJUSTES = {
     "upscaler_sharpening": ("picture", "0.2"),
     "frame_generation": ("picture", "off"),
     "frame_generator": ("picture", "default"),
-    "ray_reconstruction": ("picture", "off"),
+    # 2026-12-21, 0.9.0-rc.4: la placa tiene ~25 % libre con el procesador al tope, asi que la gasta la reconstruccion de rayos
+    # (reflejos y luz mas limpios, sin costo de procesador). Si F9 muestra la placa arriba del 95 % y menos de 30 FPS, va "off".
+    "ray_reconstruction": ("picture", "on"),
     "neural_rendering": ("picture", "off"),
-    "reflex": ("picture", "on"),
+    "reflex": ("picture", "boost"),
     "motion_blur": ("picture", "off"),
     "texture_detail": ("picture", "full"),
     "directional_shadow_quality": ("untested", "high"),
