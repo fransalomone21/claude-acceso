@@ -18,7 +18,10 @@
 - **Pendiente de un si de Fran:** borrar lo que sobra (lista en el cierre de la sesion del 21/12; ~36 GB: 0.7.7 anterior, 0.9, LarpCity,
   Gimzzy, Dagorhir, MiniXS, descargas) y la cache DXCache de su usuario (10,9 GB, se rehace sola).
 - **VIrage pausado:** `C:\Games\_herramientas\virage\virage.exe.pausado` (renombrado para cortar la tanda). Volver a `.exe` para medir.
-- **Driver 591.86: no tocar** (621.47 pierde en escenas de procesador; 617.42 da pantalla negra en una 3090). Overclock: no conviene.
+- **Driver 591.86: no tocar** (621.47 pierde en escenas de procesador; 617.42 da pantalla negra en una 3090).
+- **Overclock, revisado el 21/12** (`docs/gta-vi-comunidad.md` §7): los núcleos solos no valen (+2-4 %); **la RAM sí puede** (+5-10 %
+  estimado, de 3000 a 3600 con el bus interno 1:1). Sesión aparte, en la BIOS, si Fran la pide: primero identificar el chip Hynix,
+  después subir de a un paso con prueba de estabilidad, y medir con la misma partida.
 
 ## (reemplazado por el RETOME del 2026-12-21) RETOME (2026-12-17, EN LA PC) - GTA VI con la 0.7.7: equilibrado, falta jugarlo
 

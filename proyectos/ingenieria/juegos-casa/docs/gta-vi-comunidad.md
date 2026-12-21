@@ -230,8 +230,21 @@ vuelven las estelas (#775, también en una 3090 a 1440p). Las sombras, la gente,
 equilibrio medido el 17/12 (33,7 FPS). Para probar en vivo con F10: DLSS Ultra Calidad (más nitidez, posibles estelas), gente y tráfico
 al 85 %.
 
-**Acelerar el procesador:** con el disipador de fábrica no conviene (§ «Acelerar el procesador» de `gta-vi-larpcity.md`): el techo es
-+1-3 % con Curve Optimizer en −10, invisible con el juego en 30-40.
+**Acelerar el procesador (revisado el 21/12, a pedido de Fran):** hay dos palancas distintas, y la del 15/12 era la menor.
+
+| Palanca | Qué cambia | Ganancia esperable en el GTA | Fuente | Riesgo |
+|---|---|---|---|---|
+| Núcleos: PBO + Curve Optimizer | jugando va a 4,25-4,45 GHz frenado por la corriente (EDC 95 A, medido el 15/12); el techo de fábrica es 4,65 | +3-5 % de reloj; en Geekbench de un hilo PBO dio +0,9 % y en varios +11 % (SkatterBencher). En el juego, `hipótesis` +2-4 % | SkatterBencher, HotHardware (con disipador de caja: mitad de los 80 °C) | calor con el disipador de fábrica; cuelgues si el CO es muy agresivo |
+| **RAM y su controlador** | hoy 3000 con latencias 15-17-17-35 y el bus interno a 1500; a 3600 el bus va a 1800 (1:1) | en juegos frenados por el procesador, un Zen 3: 3600 CL16 **+6 %** y 3800 ajustada **+12 %** contra 3200 CL14 (TechSpot); el 5700G tiene la mitad de caché que un 5800X y depende más de la memoria. En el GTA, `hipótesis` **+5-10 %**, sobre todo en el 1 % peor | TechSpot (Ryzen 5000 Memory Performance Guide); Tom's Hardware da sólo +1,3 % de 3200 a 3600 en su promedio, que mezcla escenas que frena la placa | la RAM es **SK Hynix** (CPU-Z del 15/12) y el chip exacto no se sabe; si no llega, se vuelve con «Load Optimized Defaults» o borrando el CMOS |
+
+**Conclusión:** subir sólo los núcleos no vale la pena (+2-4 % estimado, con más calor). La memoria sí puede valer: si el kit llega a 3600 con
+CL16-18 estable, se espera pasar de ~34 a ~36-37 FPS y menos caídas. Los dos juntos, +8-13 % (estimado), sin superar el tope de 40. Se
+hace en una sesión aparte, en la BIOS, con prueba de estabilidad (TestMem5 o similar, ~1 h) y la partida del 17/12 como antes. Primero se
+identifica el chip de la RAM (Thaiphoon Burner, o la etiqueta «ver» del módulo), porque decide hasta dónde llega.
+Fuentes: <https://www.techspot.com/article/2140-ryzen-5000-memory-performance/>, <https://www.tomshardware.com/features/ryzen-5000-ram-guide>,
+<https://skatterbencher.com/2021/04/27/skatterbencher-24-amd-ryzen-7-5700g-overclocked-to-4850-mhz/>,
+<https://hothardware.com/reviews/amd-ryzen-5-5600g-and-ryzen-7-5700g-review?page=4>,
+<https://www.tomshardware.com/reviews/amd-ryzen-7-5700g-review/2>.
 
 **Más RAM:** un módulo de 8 GB deja 24 GB con 16 en doble canal y 8 en canal simple (todo a 3000, la del kit). Según #4233 y #4343, lo que
 cambia con más RAM son los tirones, no el promedio. Mezclar kits en una B450 puede dar inestabilidad (foros): si se suma, se prueba con
