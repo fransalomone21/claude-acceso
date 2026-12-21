@@ -34,7 +34,8 @@ def medidas(ms):
 
 def leer(carpeta):
     run = json.loads((carpeta / "run.json").read_text(encoding="utf-8"))
-    nombres = {str(p["index"]): p["name"] for p in run.get("passes", [])}
+    # dos zonas pueden llamar igual a su pasada ("day-night"): se nombran por numero y nombre
+    nombres = {str(p["index"]): f'{p["index"]}-{p["name"]}' for p in run.get("passes", [])}
     por_ruta = collections.defaultdict(list)
     f = carpeta / "frames.csv"
     if f.exists():

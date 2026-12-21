@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-17 (GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+**Última actualización:** 2026-12-21 (GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
 
 **Notebook (2026-12-14, madrugada):** los tres God of War de PS3 traídos de la PC por ZeroTier (2106 archivos,
 78,9 GB, SHA-256), God of War III arrancado en el RPCS3 de la note (51 FPS, medido); TLOU 2 borrado con el guardado
@@ -11,6 +11,10 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 
 **GTA VI en la notebook: guardado por las dudas** (Fran, 2026-12-15), no es un pendiente. El comando está armado y probado
 en la PC; `HANDOFF.md`, «POR LAS DUDAS».
+
+**GTA VI, VODKA 0.8.1 (2026-12-21):** el 17/12 se jugo con la 0.7.7 equilibrada: 33,7 FPS y tirones de 156 a 13 (medido). Hoy, en frio:
+0.8.1 como principal (partidas MD5 iguales; la 0.7.7 de respaldo), perfil de 16 GB, driver 591.86 sin tocar. Comparados con VIrage: 0.8.1
+empata con la 0.7.7 en la ciudad y tironea menos en la ruta; 0.9 y LMB sin dato. Falta jugarla. `docs/gta-vi-comunidad.md` §7.
 
 **GTA VI, equilibrio (2026-12-17):** VODKA 0.7.7. Medido en las dos últimas partidas: en la ciudad ~28 FPS, frenado por el
 procesador (94 %) con la placa al 72-78 %. DLSS vuelve a Calidad; distancia 80 %, gente 75 %, tráfico 65 %, tope 40. Se espera

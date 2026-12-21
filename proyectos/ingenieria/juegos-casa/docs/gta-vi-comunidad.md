@@ -207,6 +207,36 @@ se **cierra** la sesión, no se cambia de usuario.
 fondo; `scripts/resumir-comparacion.py` lo resume. Los cuatro con la misma base: Series X, 1440p, DLSS Calidad, sin cuadros generados,
 gente, tráfico y distancia al 100 %, tope 60.
 
+**Lo medido con VIrage el 21/12** (recorrido `virage-ciudad-y-ruta`: centro de Vice City y ruta a 180 km/h; base neutra, sin recortes):
+
+| Runner | Centro: FPS, 1 % peor, >100 ms | Ruta: FPS, 1 % peor, >100 ms | ¿Llega al final de la ruta? |
+|---|---|---|---|
+| VODKA 0.7.7 (con sus dos interruptores) | 23,5 · 2,1 · 70 | 31,0 · 10,0 · 17 (264 cuadros >50 ms) | no: `camera_not_on_route` |
+| VODKA 0.8.1 | 23,0 · 2,0 · 72 | 32,5 · 8,6 · 8 (79 cuadros >50 ms) | no |
+| VODKA 0.9.0-rc.4 con `ZLIB=0` | sin dato: compiló más de 15 min al abrir y se cortó | — | — |
+| LMB 0.8.1 | sin dato: hay que precompilar aparte (con el juego abierto y 16 GB se frena solo) | — | — |
+
+Una corrida por runner: `probable`. Fran cortó las pruebas largas (no quiere tandas de horas). Las variantes con el perfil de 16 GB quedaron
+sin medir.
+
+**Lo que quedó puesto (21/12, en frío):** VODKA **0.8.1** en `C:\Games\GTA VI - VODKA` (la 0.7.7 en `GTA VI - VODKA 0.7.7 (anterior)`), con
+la partida y los ajustes de §6 (47 archivos, MD5 iguales), el perfil de 16 GB y `SECONDARY_MIP_BIAS=0` en `scripts/vodka-variables.txt`,
+sin MFG Unlocker (#4335) ni cuadros generados. Sombreadores Full hechos como `Juegos`. LMB 0.8.1 armado en `C:\Games\GTA VI - LMB` con
+la misma partida, el perfil de NVIDIA de 2 GB que exige y las tuberías esenciales precompiladas (`vodka-preparar.ps1`, pedido
+`precompilar-lmb essential|full`); se abre con su `larp-launcher.exe` desde `Juegos`.
+
+**Gráficos con la placa que sobra:** lo que usa sólo la placa y no el procesador es la resolución interna del DLSS, y por encima de Calidad
+vuelven las estelas (#775, también en una 3090 a 1440p). Las sombras, la gente, el tráfico y la distancia cuestan procesador. Se dejó el
+equilibrio medido el 17/12 (33,7 FPS). Para probar en vivo con F10: DLSS Ultra Calidad (más nitidez, posibles estelas), gente y tráfico
+al 85 %.
+
+**Acelerar el procesador:** con el disipador de fábrica no conviene (§ «Acelerar el procesador» de `gta-vi-larpcity.md`): el techo es
++1-3 % con Curve Optimizer en −10, invisible con el juego en 30-40.
+
+**Más RAM:** un módulo de 8 GB deja 24 GB con 16 en doble canal y 8 en canal simple (todo a 3000, la del kit). Según #4233 y #4343, lo que
+cambia con más RAM son los tirones, no el promedio. Mezclar kits en una B450 puede dar inestabilidad (foros): si se suma, se prueba con
+TestMem5 antes de jugar.
+
 Fuentes: <https://en.gamegpu.com/news/igry/entuziast-sravnil-chetyre-versii-porta-gta-vi-na-svyazke-ryzen-7-7800x3d-i-geforce-rtx-5070>,
 <https://github.com/larp-more-better/larp-more-better/releases>, <https://github.com/skuza-oss/vodka/issues/4233>,
 <https://github.com/skuza-oss/vodka/issues/4993>, <https://github.com/skuza-oss/vodka/issues/4343>,

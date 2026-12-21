@@ -7,7 +7,20 @@
 
 - Falta que Fran **reinicie** y abra el Isaac; despues medir trabas, FPS y guardado. Todo en `docs/notebook-vieja.md`.
 
-## RETOME (2026-12-17, EN LA PC) - GTA VI con la 0.7.7: equilibrado, falta jugarlo
+## RETOME (2026-12-21, EN LA PC) - GTA VI pasado a VODKA 0.8.1 en frio; falta jugarlo
+
+- **Leer primero** `docs/gta-vi-comunidad.md` §7 (runners, driver, PC, lo medido con VIrage). Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar`.
+- **Como quedo:** VODKA **0.8.1** en `C:\Games\GTA VI - VODKA` (acceso «GTA VI (VODKA)», igual que antes), ajustes del 17/12, perfil de
+  16 GB (`vodka-variables.txt`). La 0.7.7 entera en `C:\Games\GTA VI - VODKA 0.7.7 (anterior)`: volver = renombrar las dos carpetas.
+  Respaldo de partidas y ajustes: `C:\Games\_respaldos\gta6-2026-12-21`. LMB 0.8.1 en `C:\Games\GTA VI - LMB` (alternativa, sin acceso).
+- **Lo que falta:** que Fran juegue 10 minutos manejando por la ciudad **con su sesion cerrada** (ocupa 10,4 GB) y comparar con el 17/12:
+  33,7 FPS y 13 tirones de mas de 100 ms. Si la 0.8.1 anda peor, volver a la 0.7.7.
+- **Pendiente de un si de Fran:** borrar lo que sobra (lista en el cierre de la sesion del 21/12; ~36 GB: 0.7.7 anterior, 0.9, LarpCity,
+  Gimzzy, Dagorhir, MiniXS, descargas) y la cache DXCache de su usuario (10,9 GB, se rehace sola).
+- **VIrage pausado:** `C:\Games\_herramientas\virage\virage.exe.pausado` (renombrado para cortar la tanda). Volver a `.exe` para medir.
+- **Driver 591.86: no tocar** (621.47 pierde en escenas de procesador; 617.42 da pantalla negra en una 3090). Overclock: no conviene.
+
+## (reemplazado por el RETOME del 2026-12-21) RETOME (2026-12-17, EN LA PC) - GTA VI con la 0.7.7: equilibrado, falta jugarlo
 
 - **Leer primero** `docs/gta-vi-comunidad.md` §6 (lo medido, el criterio, la predicción y lo que queda sin usar). Necesidad:
   `.\cascada.ps1 juegos-casa -Necesidad investigar`.
