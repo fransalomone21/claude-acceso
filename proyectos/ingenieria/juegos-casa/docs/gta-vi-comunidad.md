@@ -363,7 +363,17 @@ Resizable BAR y Above 4G. «Load Optimized Defaults» también sirve, pero borra
   con la memoria a 1500» del primer relevamiento puede ser eso; igual se fija el bus a mano, igual a la memoria.
 - **Segundo intento:** DDR4-3200 **CL16-19-19-38** con 1,40 V, FCLK 1600, SoC 1,10 V, y **SoC/Uncore OC Mode** prendido (deja el bus y la
   memoria fijos al máximo: menos saltos de reloj y lecturas que valen). Es la receta de 1usmus para este chip (TechPowerUp: AFR 3200 CL16 con
-  1,35-1,37 V), con 0,03-0,05 V de margen y el tRCD más flojo que el del XMP (11,9 contra 11,3 ns). Curve Optimizer: −20, como estaba.
+  1,35-1,37 V), con 0,03-0,05 V de margen y el tRCD más flojo que el del XMP (11,9 contra 11,3 ns).
+
+### 8.3 3200 CL16: arrancó a la primera (21/12, 19:22)
+
+**Medido** (Windows y ZenTimings 19:25, con SoC/Uncore OC Mode prendido las lecturas quedan fijas): DDR4-3199, **MCLK = FCLK = UCLK =
+1599,8** (1:1), 16-19-19-38, tRC 75, GDM prendido, 1T, VSOC 1,094 V, 0 errores WHEA. Los secundarios quedaron en Auto: tRRDS 6, tRRDL 9,
+tFAW 34, tWTRS 4, tWTRL 12, tWR 24, tRTP 12, tCWL 16, tRFC 560 (350 ns), tRDRDSCL 5, tWRWRSCL 5; ProcODT 60 Ω. Fran: «arrancó de una».
+Fran después: «podés hacer pruebas pero no me gusta que duren mucho» y «si podemos exprimir más, mejor».
+
+**Prueba corta** (19:26): TestMem5 0.13.1, `Extreme @ anta777`, 15 minutos; prueba 6,9 GB de 15,7 (el 43 %: el resto lo ocupa la sesión de
+Fran abierta). Resultado: abajo. Curve Optimizer: −20, como estaba.
 
 ## Conclusion
 
