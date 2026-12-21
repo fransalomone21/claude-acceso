@@ -260,6 +260,56 @@ Fuentes: <https://en.gamegpu.com/news/igry/entuziast-sravnil-chetyre-versii-port
 <https://www.nvidia.com/en-us/geforce/forums/game-ready-drivers/13/591391/geforce-grd-61742-feedback-thread-released-10626/>,
 <https://gtasignal.net/updates/gta-6-vodka-0-8-1>.
 
+## 8. Overclock de la RAM y del procesador (2026-12-21, en curso)
+
+**Lo medido de fábrica** (ZenTimings v143.791, oficial de GitHub, SHA-256 igual al publicado, firmado y Defender limpio; lo abrió Fran como
+admin, con PawnIO 2.2.0 instalado por su pedido; AGESA ComboAM4v2PI 1.2.0.E, SMU 64.74.0):
+
+| Qué | Valor |
+|---|---|
+| Módulos | 2 × Corsair CMR16GX4M2C3000C15, 8 GB, **un rango, x8, chips SK Hynix de 8 Gb**, placa A rev. 0, en A2 y B2 |
+| Velocidad | DDR4-3000 (MCLK 1500) y UCLK 1500, pero **FCLK 1700**: el bus interno no va 1:1 con la memoria (`confirmado`, ZenTimings) |
+| Primarios | 16-17-17-35, tRC 70, 1T, GDM prendido (el XMP dice CL15; con GDM la placa lo sube a 16) |
+| Secundarios | tRRDS 6, tRRDL 8, tFAW 32, tWTRS 4, tWTRL 12, tWR 24, tRTP 12, tCWL 14, tRFC 525 (350 ns), tRDRDSCL 5, tWRWRSCL 5 |
+| Voltajes | VSOC 1,000 V, CLDO VDDP 0,751 V; VDIMM, VDDG CCD y VDDG IOD los da como n/d (esta placa no los informa) |
+| Terminación | ProcODT 60 Ω, RttNom apagado, RttWr apagado, RttPark RZQ/5 (48); drive strengths 24 Ω |
+
+**Qué chip es:** el SPD (volcado de 512 bytes, `C:\Users\Fran\Downloads\SPD_Corsair_CMR16GX4M2C3000C15_0x52.spd`) no lo dice: Corsair deja en
+cero el *stepping*, la fecha y el número de serie. Lo dice la **etiqueta del módulo**, «ver 5.3Z»: 5 = Hynix, 3 = 8 Gb, y la última cifra es la
+revisión, contando A = 0 y M = 9. Del foro de Corsair (2019, leído): 5.39 = MFR (confirmado), 5.30 = AFR (presumido), 5.32 = CJR (presumido);
+por el mismo patrón 5.33 = DJR (`hipótesis`). Las listas de compatibilidad de placas dan este kit como **ver5.30, Hynix** (y otra tanda ver4.31,
+Samsung): sólo por el buscador, sin abrir la lista. O sea, lo más probable es AFR, y la etiqueta lo decide. Thaiphoon Burner no se usó: su sitio oficial (softnology.biz) es hoy un dominio en venta.
+
+**Hasta dónde llega cada chip** (guía DDR4 de integralfx, leída entera la parte de chips, voltajes y tiempos):
+
+| Chip | Techo típico | Voltaje de todos los días | tRFC típico | Lugar en la tabla de la guía |
+|---|---|---|---|---|
+| AFR (H8A) | ~3600 | hasta 1,45 V | 260-280 ns | D, bajo |
+| CJR (H8C) | ~3800-4133 | hasta 1,45 V (más arriba se reportó desgaste) | 260-280 ns | B |
+| DJR (H8D) | 4000+ | hasta 1,55 V | 240-260 ns | A |
+| MFR (H8M) | 3200 o menos | — | — | F, malo |
+
+En los tres Hynix el tRCD y el tRP **no bajan con voltaje** (sólo el CL): al subir la frecuencia hay que aflojarlos. El controlador de Cezanne
+(5700G) es fuerte: FCLK 2000 a 1:1 es lo esperable (DDR4-4000), así que el techo lo pone el chip de la RAM, no el procesador.
+
+**Voltajes del controlador** (misma guía, Ryzen 5000): SoC 1,00-1,125 V típico, inestable por encima de ~1,15-1,25 V; VDDG por lo menos
+40 mV abajo del SoC; punto de partida 1,10 V SoC, 0,95 V VDDP, 0,95 V VDDG CCD y 1,05 V VDDG IOD. VDDP nunca más de 1,05 V. Prueba de
+estabilidad de cada paso: TestMem5 con el perfil de anta777 o 1usmus (1,5-2 h con 16 GB), y para el FCLK, Prime95 Large FFT junto con OCCT VRAM.
+
+**Los menús de esta placa** (manual oficial E18263, 2021, leído en las páginas 19-28 y 40-45): todo lo de memoria está en **Ai Tweaker**
+(Ai Overclock Tuner, Memory Frequency, FCLK Frequency, DRAM Timing Control, CPU SOC Voltage, DRAM Voltage, VDDG CCD/IOD Voltage Control,
+CLDO VDDP voltage) y repetido en **Advanced → AMD Overclocking**. PBO está en Ai Tweaker → Precision Boost Overdrive y en AMD Overclocking.
+**Curve Optimizer no figura en el manual de 2021**; si la BIOS 5602 (AGESA 1.2.0.E) lo trae, va a estar dentro de Precision Boost Overdrive
+(`hipótesis`, sin ver). Respaldo: **Tool → ASUS User Profile → Save to Profile** (8 lugares); vuelta: Load from Profile, o **Exit → Load
+Optimized Defaults**, o el jumper Clear CMOS.
+
+Fuentes: <https://github.com/irusanov/ZenTimings/releases/tag/v143.791>,
+<https://cdn.jsdelivr.net/gh/integralfx/MemTestHelper@oc-guide/DDR4%20OC%20Guide.md>,
+<https://forum.corsair.com/forums/topic/152314-die-versions-etc/>,
+<https://www.corsair.com/explorer/diy-builder/memory/how-to-decode-your-corsair-memory/>,
+<https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B450-E_GAMING/summit.pdf> (lista de compatibilidad con la ver5.30),
+<https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B450-F_GAMING_II/E18263_ROG_STRIX_B450-F_GAMING_II_BIOS_Manual_EM_WEB.pdf>.
+
 ## Conclusion
 
 Las estelas tienen tres fuentes separadas y cada una su arreglo: los reflejos (`LARP_PINGPONG_EXCHANGE=0`), el DLSS en nativo
