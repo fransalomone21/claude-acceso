@@ -37,6 +37,18 @@
 - **Pendiente de la sesión:** registrar la lección de la serie escrita en el repo público (el modo automático frenó el commit) y el
   defecto: la regla 5 de `verificar-estructura` busca mails y teléfonos, no seriales.
 
+## RETOME (2026-12-21, 21:00, EN LA PC) - GTA VI en VODKA 0.9.0-rc.4, pedido de Fran; falta jugarla
+
+- **Como quedo:** la 0.9.0-rc.4 es la principal (`C:\Games\GTA VI - VODKA`, mismo acceso); la 0.8.1 en `C:\Games\GTA VI - VODKA 0.8.1`
+  y la 0.7.7 en `... 0.7.7 (anterior)`. Partida y ajustes copiados de la 0.8.1 (47 archivos, MD5 iguales); respaldo previo en
+  `C:\Games\_respaldos\gta6-2026-12-21-pre09`. Volver = renombrar carpetas.
+- **Interruptores** (`scripts/vodka-variables.txt`): `LARP_DSTORAGE_STORE_ZLIB=0` (congelones de la 0.9, #4993) y el perfil de 16 GB.
+- **Ajustes:** los que eligio Fran en el lanzador de la 0.8.1 (reconstruccion de rayos, Reflex + Boost, calidad alta en casi todo,
+  gente 75 %, trafico 65 %, distancia 80 %, tope 40). Sin medir: si la placa llega al 95-99 % y baja de 30, lo primero que se apaga es la
+  reconstruccion de rayos (F10).
+- **Lo primero de la proxima sesion:** `python scripts/leer-vodka.py --cambios` dice que toco Fran desde esta lectura, sin fotos.
+- **La primera vez que abre la 0.9 puede tardar 10-15 min en la carga** (arma las tuberias de arranque; #5140 midio ~12 min). La segunda, menos de un minuto.
+
 ## RETOME (2026-12-21, EN LA PC) - GTA VI pasado a VODKA 0.8.1 en frio; falta jugarlo
 
 - **Leer primero** `docs/gta-vi-comunidad.md` §7 (runners, driver, PC, lo medido con VIrage). Necesidad: `.\cascada.ps1 juegos-casa -Necesidad investigar`.

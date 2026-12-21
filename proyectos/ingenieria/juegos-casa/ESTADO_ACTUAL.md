@@ -16,6 +16,10 @@ en la PC; `HANDOFF.md`, «POR LAS DUDAS».
 emparejar). Fran aplica en la BIOS DDR4-3400 CL18-20-20-40 con el bus 1:1 a 1700, 1,40 V y SoC 1,10 V, y Curve Optimizer −10; sin
 pruebas por decisión suya, se ajusta si hay problemas. **Sin verificar todavía.** `docs/gta-vi-comunidad.md` §8.
 
+**GTA VI, VODKA 0.9.0-rc.4 (2026-12-21, 21:00, pedido de Fran):** principal en `C:\Games\GTA VI - VODKA`, con la partida y los ajustes
+que Fran eligio en el lanzador (MD5 iguales); 0.8.1 y 0.7.7 de respaldo. `LARP_DSTORAGE_STORE_ZLIB=0` contra los congelones de las rc.
+Sin jugar todavia. Los ajustes se leen sin fotos con `scripts/leer-vodka.py`.
+
 **GTA VI, VODKA 0.8.1 (2026-12-21):** el 17/12 se jugo con la 0.7.7 equilibrada: 33,7 FPS y tirones de 156 a 13 (medido). Hoy, en frio:
 0.8.1 como principal (partidas MD5 iguales; la 0.7.7 de respaldo), perfil de 16 GB, driver 591.86 sin tocar. Comparados con VIrage: 0.8.1
 empata con la 0.7.7 en la ciudad y tironea menos en la ruta; 0.9 y LMB sin dato. Falta jugarla. `docs/gta-vi-comunidad.md` §7.

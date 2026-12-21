@@ -1,20 +1,18 @@
 # Interruptores de VODKA que no estan en su menu. Los leen vodka-jugar.cmd y vodka-preparar.ps1 (una sola fuente).
 # Por que cada uno: docs/gta-vi-comunidad.md. Cambiar uno de sombreadores obliga a prepararlos de nuevo.
 # Revisar en cada version nueva: cuando VODKA los traiga arreglados, se borran de aca.
-# Version a la que aplican: 0.8.1 (desde el 2026-12-21; antes 0.7.7).
+# Version a la que aplican: 0.9.0-rc.4 (desde el 2026-12-21 a la noche; antes 0.8.1 y 0.7.7).
 #
-# Dibujo raro (muare) en asfalto, rejas y puentes al manejar, desde la 0.7.7 (reporte 3849). La 0.8.1 no lo arregla
-# (lo arregla la 0.9, reporte 3853). No cambia sombreadores.
-LARP_SECONDARY_MIP_BIAS=0
+# Congelones de 1 a 5 s al moverse en las 0.9 de prueba (reporte 4993): con esto se fueron en dos PCs, una con 16 GB.
+# Es como se comportaba la 0.8.1. No cambia sombreadores. Sacarlo cuando la 0.9 estable lo arregle.
+LARP_DSTORAGE_STORE_ZLIB=0
 # Perfil para PCs con 16 GB (reporte 4233): menos memoria del juego, para que no quede por debajo de 1-2 GB libres, donde
 # VODKA arma y desarma memoria de la placa en el hilo que dibuja (tirones de 65-145 ms). En esa PC: de 15 a 0 tirones de
 # mas de 100 ms. En esta PC sin medir. No cambia sombreadores; para sacarlo, borrar las tres lineas.
 LARP_PRELOAD_NO_DEPTH=drawn
 LARP_INFLATE_CACHE_MB=64
 LARP_ARENA_KEEP=128
-# Sacados el 2026-12-21: LARP_PINGPONG_EXCHANGE=0, porque la 0.8.0 lo trae apagado de fabrica (2835).
-# Sacados el 2026-12-17: LARP_LIGHTING_SPLIT y LARP_P11_SPLIT. Desde la 0.8.0 vienen prendidos y corregidos (3051, 3186);
-# si vuelven las franjas sobre superficies iluminadas (2676), se ponen los dos en 0 aca.
-# SOLO si la ropa, las patentes o las rejas cambian de color (reporte 2396; la 0.9 lo arregla, 3894): sacar el # de abajo.
-# Cambia sombreadores.
-#LARP_PROMOTE_BINDINGS=0
+# Sacados el 2026-12-21: LARP_SECONDARY_MIP_BIAS=0 (la 0.9 arregla el muare, 3853) y LARP_PINGPONG_EXCHANGE=0 (apagado de
+# fabrica desde la 0.8.0, 2835). LARP_LIGHTING_SPLIT y LARP_P11_SPLIT vienen prendidos y corregidos desde la 0.8.0; si vuelven
+# las franjas sobre superficies iluminadas (2676), se ponen los dos en 0 aca.
+# La ropa que cambia de color (2396) la arregla la 0.9 (3894). Si vuelve: LARP_PROMOTE_BINDINGS=0 (cambia sombreadores).
