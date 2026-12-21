@@ -403,6 +403,25 @@ disipador llegó a 4450 MHz con PBO Motherboard, 4525 sin límites y 4650 recié
 y a veces se cuelga en reposo o con poca carga (AMD Community, Tom's Hardware, PCGH). Por eso el −20 se queda (acá no dio ni un error WHEA
 desde febrero), pero no se le suma el techo +200 sin probarlo.
 
+### 8.5 Medido después de la tercera visita (21/12, 19:56; `scripts\medir-procesador.ps1`, la misma de 3 minutos que el 15/12)
+
+Datos: `C:\Games\_registros\procesador\2026-12-21-1956-despues-pbo`. Memoria leída por CPU-Z: 1600,3 MHz, 16-19-19-38, **tRC 58** (el valor
+nuevo: los tiempos chicos entraron), 1T, controlador a 1595 MHz, SoC 1,09 V. WHEA: 0.
+
+| Carga | 15/12 (3000, de fábrica salvo Curve −20) | 21/12 (3200 ajustada, PBO «Motherboard», tope 90) |
+|---|---|---|
+| 6 hilos | 4337 MHz, 73 °C, 46,5 W | 4292 MHz, 74 °C, 48,8 W |
+| 16 hilos | 4250 MHz, 79 °C, 50,8 W | 4227 MHz, 81 °C, 60,3 W (núcleos 47,4) |
+| **7-Zip, 16 hilos** | **79 076 MIPS** | **89 923 MIPS (+13,7 %)** |
+
+- **La memoria rinde** (`probable`: una corrida de cada lado): el 7-Zip depende mucho de la memoria y subió 13,7 % con el mismo reloj.
+- **El PBO «Motherboard» no cambió nada:** la tabla de energía del procesador (informe de CPU-Z) sigue con **PPT 88 W, TDC 65 A y EDC 95 A**,
+  y el EDC está **en el tope (95,00 de 95,00) con 6 y con 16 hilos**, igual que el 15/12. El tope de temperatura sí entró (95 → 90). O sea:
+  esa opción no levanta los topes con este APU en esta BIOS, o no quedó guardada (sin saber cuál). Los vatios de más son del controlador
+  (SoC/Uncore OC Mode, SoC 1,10 V, memoria más rápida), no de los núcleos.
+- **Cuarta visita:** PBO Limits **Manual** con los topes de fábrica de un 5800X en este mismo zócalo (PPT 142 W, TDC 95 A, EDC 140 A),
+  con el tope de 90 °C. Si el EDC sigue en 95, la placa no lo deja subir con este APU y se vuelve a Auto.
+
 **¿Un disipador mejor?** Sí conviene, si sale barato. Con el de fábrica se midieron 0,7 °C por vatio (15/12), y con PBO el que frena es la
 temperatura: un disipador de torre le devuelve ese margen. En un 5700X, con 3 hilos, el de fábrica marcó 79,9 °C y un Pure Rock 2 52,9
 (ComputerBase, leído el 15/12). En el GTA se espera poco, +2-5 % (`hipótesis`), más el techo +200 que recién ahí vale la pena, y mucho
