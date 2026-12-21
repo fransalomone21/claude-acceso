@@ -389,8 +389,24 @@ Con 3200 andando, lo que queda sin subir la frecuencia:
 | Trc | 75 | **58** | tRAS + tRP + 1 |
 | Power Down Enable | Auto (prendido) | **Disabled** | un poco menos de demora; los presets de 1usmus lo apagan |
 | PBO Limits | Auto (88 W, 65 A, 95 A) | **Motherboard** | el procesador frenaba en los 95 A medidos el 15/12 |
-| Perform Thermal Throttle Limit | Auto (95 °C) | **Manual, 85 °C** | con el disipador de fábrica, el tope lo pone la temperatura y no pasa de 85 |
+| Perform Thermal Throttle Limit | Auto (95 °C) | **Manual, 90 °C** | con el disipador de fábrica, el tope lo pone la temperatura; 90 deja 5 de margen al máximo del chip (95) |
 | Curve Optimizer | −20 | **−20** | ya estaba y tiene historia limpia |
+| Precision Boost Overdrive Scalar | Auto | **Auto** | el 10X sube el voltaje (SkatterBencher lo midió): más calor, y con este disipador el calor es el límite |
+| Max CPU Boost Clock Override | 0 | **0 por ahora; +200 con un disipador mejor** | sube el techo de 4,65 a 4,85 GHz, pero con el de fábrica la temperatura corta antes, y es lo que más cuelgues en reposo da junto con un Curve Optimizer fuerte |
+
+**Lo investigado para el procesador** (21/12, 19:45, pedido de Fran «dame los cambios definitivos así exprimimos de una»):
+SkatterBencher #24 (5700G, refrigeración líquida, ASUS B550-I), leída entera la parte de PBO2: PBO + Curve Optimizer por núcleo + techo
++200 dio +6,7 % en un núcleo (Geekbench 5) y +16 % en varios; el Curve Optimizer −30 en todos los núcleos no aguantó, y dos de sus núcleos
+sólo daban −13; el Scalar 10X sube el voltaje; el techo +200 «no rinde mucho sin las otras herramientas»; el ajuste a mano en todos los
+núcleos (4,4 GHz con 1,325 V) pierde en un núcleo y sirve menos para jugar. En foros (sólo por el buscador): un 5700G sin dato de
+disipador llegó a 4450 MHz con PBO Motherboard, 4525 sin límites y 4650 recién con −15; con Ryzen 5000, −15 a −20 aguanta carga pesada
+y a veces se cuelga en reposo o con poca carga (AMD Community, Tom's Hardware, PCGH). Por eso el −20 se queda (acá no dio ni un error WHEA
+desde febrero), pero no se le suma el techo +200 sin probarlo.
+
+**¿Un disipador mejor?** Sí conviene, si sale barato. Con el de fábrica se midieron 0,7 °C por vatio (15/12), y con PBO el que frena es la
+temperatura: un disipador de torre le devuelve ese margen. En un 5700X, con 3 hilos, el de fábrica marcó 79,9 °C y un Pure Rock 2 52,9
+(ComputerBase, leído el 15/12). En el GTA se espera poco, +2-5 % (`hipótesis`), más el techo +200 que recién ahí vale la pena, y mucho
+menos ruido. Que entre: altura del gabinete y memoria alta (51 mm, en A2); una torre de 120 mm con el ventilador del lado de afuera.
 
 Antes de tocar: perfil 2 de la BIOS = 3200 CL16 andando. **Si falla:** no arranca → la placa vuelve sola a 2133 → cargar el perfil 2. Se
 reinicia sola o WHEA de núcleo → Curve Optimizer a −15 o PBO Limits a Auto. Errores de memoria o el GTA se cierra → perfil 2. Curve Optimizer: −20, como estaba.

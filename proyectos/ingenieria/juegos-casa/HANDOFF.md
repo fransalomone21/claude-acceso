@@ -17,7 +17,8 @@
   DDR4-3200 CL16-19-19-38, 1,40 V, FCLK 1600, SoC 1,10 V, SoC/Uncore OC Mode prendido, Curve Optimizer −20 (ya estaba así antes de hoy).
   Perfil 1 de la BIOS = lo de antes (3000). Si vuelve a dar 2133: no reintentar más alto; volver al perfil 1 o probar 3200 CL18-20-20.
 - **19:22: 3200 CL16 quedó** (medido: MCLK = FCLK = UCLK = 1600), TestMem5 9 min sin errores (cortado por Fran). **19:40, tercera visita**
-  (sin verificar al escribir esto): perfil 2 = 3200 andando; tiempos chicos ajustados y PBO Limits Motherboard con tope de 85 °C (§8.4).
+  (sin verificar al escribir esto): perfil 2 = 3200 andando; tiempos chicos ajustados y PBO Limits Motherboard con tope de 90 °C (§8.4).
+  Techo +200 MHz: no, hasta que haya un disipador mejor (Fran preguntó si conviene comprar uno: sí, si sale barato; §8.4).
   Verificar al volver: Win32_PhysicalMemory 3200, ZenTimings con Trfc 480 y Trc 58, y `scripts\medir-procesador.ps1` (3 min, admin).
 - **Primer paso al volver:** medir. `Win32_PhysicalMemory` tiene que dar 3400; ZenTimings (`C:\Games\_herramientas\oc\ZenTimings`,
   admin: Fran acepta, PawnIO ya instalado) con la cámara deja la captura en `ZenTimings\Screenshots`: MCLK = FCLK = UCLK = 1700.
