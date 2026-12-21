@@ -421,6 +421,12 @@ nuevo: los tiempos chicos entraron), 1T, controlador a 1595 MHz, SoC 1,09 V. WHE
   (SoC/Uncore OC Mode, SoC 1,10 V, memoria más rápida), no de los núcleos.
 - **Cuarta visita:** PBO Limits **Manual** con los topes de fábrica de un 5800X en este mismo zócalo (PPT 142 W, TDC 95 A, EDC 140 A),
   con el tope de 90 °C. Si el EDC sigue en 95, la placa no lo deja subir con este APU y se vuelve a Auto.
+- **Y la memoria, otra vez a 3400** (Fran: «¿no podemos subir un poco más la RAM?»). El primer 3400 (CL18-20-20-40, 1,40 V) no entrenó con
+  tiempos que tenían margen en nanosegundos: el límite más probable es la frecuencia, y para eso las perillas son el voltaje y la
+  terminación. Segundo intento: **DDR4-3400, FCLK 1700, 1,45 V** (el máximo diario del AFR), **18-21-21-42, tRC 64, tRFC 510** (300 ns a
+  3400), **ProcODT 48 Ω** (estaba en Auto, 60), el resto como en §8.4. Ganancia esperada contra 3200 CL16: +2-3 % (`hipótesis`; el ancho
+  de banda sube 6 % y el bus 6 %, la demora queda igual). Antes de tocar: **perfil 3** = 3200 afinado. Si vuelve a 2133: cargar el perfil 3
+  y poner de nuevo los topes del PBO a mano.
 
 **¿Un disipador mejor?** Sí conviene, si sale barato. Con el de fábrica se midieron 0,7 °C por vatio (15/12), y con PBO el que frena es la
 temperatura: un disipador de torre le devuelve ese margen. En un 5700X, con 3 hilos, el de fábrica marcó 79,9 °C y un Pure Rock 2 52,9

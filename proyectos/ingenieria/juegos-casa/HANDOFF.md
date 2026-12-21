@@ -22,6 +22,8 @@
 - **19:56, medido** (§8.5): 3200 con tRC 58 (los tiempos chicos entraron), 7-Zip +13,7 % contra el 15/12; el tope de 90 °C entró, pero el
   PBO «Motherboard» no: EDC sigue en 95 A y en el tope con 6 y 16 hilos. **Cuarta visita** (sin verificar al escribir esto): PBO Limits
   Manual 142 W / 95 A / 140 A. Verificar con `medir-procesador.ps1`: en la tabla de CPU-Z, fila 010, la tercera columna tiene que dar 140.
+  En la misma visita, segundo intento de **3400** (1,45 V, 18-21-21-42, tRC 64, tRFC 510, ProcODT 48; perfil 3 = 3200 afinado). Si
+  Win32_PhysicalMemory da 2133: Fran carga el perfil 3 y vuelve a poner el PBO a mano; no se reintenta 3400.
   Verificar al volver: Win32_PhysicalMemory 3200, ZenTimings con Trfc 480 y Trc 58, y `scripts\medir-procesador.ps1` (3 min, admin).
 - **Primer paso al volver:** medir. `Win32_PhysicalMemory` tiene que dar 3400; ZenTimings (`C:\Games\_herramientas\oc\ZenTimings`,
   admin: Fran acepta, PawnIO ya instalado) con la cámara deja la captura en `ZenTimings\Screenshots`: MCLK = FCLK = UCLK = 1700.
