@@ -24,6 +24,9 @@
   Manual 142 W / 95 A / 140 A. Verificar con `medir-procesador.ps1`: en la tabla de CPU-Z, fila 010, la tercera columna tiene que dar 140.
   En la misma visita, segundo intento de **3400** (1,45 V, 18-21-21-42, tRC 64, tRFC 510, ProcODT 48; perfil 3 = 3200 afinado). Si
   Win32_PhysicalMemory da 2133: Fran carga el perfil 3 y vuelve a poner el PBO a mano; no se reintenta 3400.
+- **20:14: 3400 falló otra vez** (volvió a 3200, perfil 3). **Último intento** (§8.6, sin verificar al escribir esto): 3333 CL16-20-20-40,
+  1,45 V, VDDP 0,900, ProcODT Auto, y PBO a mano 142/95/140. Si falla, la memoria queda en 3200 afinado y no se prueba más.
+  Falta medir si el PBO a mano sube el EDC (tabla de CPU-Z, fila 010, tercera columna = 140).
   Verificar al volver: Win32_PhysicalMemory 3200, ZenTimings con Trfc 480 y Trc 58, y `scripts\medir-procesador.ps1` (3 min, admin).
 - **Primer paso al volver:** medir. `Win32_PhysicalMemory` tiene que dar 3400; ZenTimings (`C:\Games\_herramientas\oc\ZenTimings`,
   admin: Fran acepta, PawnIO ya instalado) con la cámara deja la captura en `ZenTimings\Screenshots`: MCLK = FCLK = UCLK = 1700.

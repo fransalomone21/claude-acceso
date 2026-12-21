@@ -427,6 +427,20 @@ nuevo: los tiempos chicos entraron), 1T, controlador a 1595 MHz, SoC 1,09 V. WHE
   3400), **ProcODT 48 Ω** (estaba en Auto, 60), el resto como en §8.4. Ganancia esperada contra 3200 CL16: +2-3 % (`hipótesis`; el ancho
   de banda sube 6 % y el bus 6 %, la demora queda igual). Antes de tocar: **perfil 3** = 3200 afinado. Si vuelve a 2133: cargar el perfil 3
   y poner de nuevo los topes del PBO a mano.
+- **20:14: 3400 tampoco con 1,45 V y ProcODT 48** (Fran: «no se pudo»). Windows volvió a 3200 (medido), con el perfil 3 cargado; 0 WHEA.
+
+### 8.6 El techo de este chip, buscado (21/12, 20:20) y el último intento
+
+- **La calculadora de 1usmus** (DRAM Calculator for Ryzen) tiene presets del AFR **hasta 3200-3333** («fix to the AFR safe preset for
+  3200-3333 MHz», notas de la v1.6.0); TechPowerUp lista para MFR/AFR sólo 3200 CL16 con 1,35-1,37 V (leído).
+- **Foros** (por el buscador): «Hynix A-die… mostly capable of 3200, but a good many unable to get past 2933» (Tom's Hardware); a un kit
+  Corsair 3000 C15 le dijeron que 3200 es «probably the highest» (Linus Tech Tips); otro kit estable a 3200 no anduvo a 3466 «with any
+  settings» (TechPowerUp). La guía de integralfx da 3600 como techo *promedio* del AFR: este kit está debajo del promedio.
+- **El controlador no es el límite:** SkatterBencher corrió un 5700G a DDR4-4266 parejo (FCLK 2133).
+- **Último intento:** DDR4-**3333** (el techo de los presets), FCLK 1667, **CL16-20-20-40**, tRC 61, tRFC 500 (300 ns), 1,45 V, ProcODT en
+  Auto (el 48 no ayudó) y **CLDO VDDP 0,900 V** (hoy 0,751; la guía de integralfx dice que subirlo ayuda a entrenar, sin dato para
+  Cezanne: `hipótesis`). Ganancia contra 3200 CL16: +1-2 % (`hipótesis`). Si no arranca: perfil 3 y los topes del PBO a mano, y la
+  memoria queda en 3200 afinado, que ya da +13,7 % en 7-Zip.
 
 **¿Un disipador mejor?** Sí conviene, si sale barato. Con el de fábrica se midieron 0,7 °C por vatio (15/12), y con PBO el que frena es la
 temperatura: un disipador de torre le devuelve ese margen. En un 5700X, con 3 hilos, el de fábrica marcó 79,9 °C y un Pure Rock 2 52,9
