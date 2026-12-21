@@ -441,6 +441,13 @@ nuevo: los tiempos chicos entraron), 1T, controlador a 1595 MHz, SoC 1,09 V. WHE
   Auto (el 48 no ayudó) y **CLDO VDDP 0,900 V** (hoy 0,751; la guía de integralfx dice que subirlo ayuda a entrenar, sin dato para
   Cezanne: `hipótesis`). Ganancia contra 3200 CL16: +1-2 % (`hipótesis`). Si no arranca: perfil 3 y los topes del PBO a mano, y la
   memoria queda en 3200 afinado, que ya da +13,7 % en 7-Zip.
+- **Fran preguntó si vale la pena (20:20). Respuesta: no.** +1-2 % es ~0,5 FPS sobre ~34, no se ve a ojo; la chance de que arranque es
+  baja (el chip ya falló dos veces a 3400 y 3333 es su techo de preset), y al límite los cierres se confunden con los de VODKA.
+- **Medido 20:20** (`2026-12-21-2019-tras-intento-3400`): 7-Zip 89 048 MIPS (19:56 dio 89 923 con lo mismo: el banco varía ~1 %); 4258 MHz
+  con 6 hilos, 4219 con 16, 81 °C, 0 WHEA. **Los topes del PBO siguen de fábrica: PPT 88, TDC 65, EDC 95, y el EDC en el tope.** El
+  perfil 3 se guardó con «Motherboard»: los topes a mano nunca llegaron a medirse. Es lo único que queda que puede dar algo (+3-5 % de
+  reloj con carga de juego, `hipótesis`, si la placa lo deja), y no tiene riesgo de no arrancar.
+- **Lo que más se notaría y no es de la BIOS:** 32 GB (2 × 16). §7: con 16 GB los tirones vienen de la memoria libre, no del procesador.
 
 **¿Un disipador mejor?** Sí conviene, si sale barato. Con el de fábrica se midieron 0,7 °C por vatio (15/12), y con PBO el que frena es la
 temperatura: un disipador de torre le devuelve ese margen. En un 5700X, con 3 hilos, el de fábrica marcó 79,9 °C y un Pure Rock 2 52,9
