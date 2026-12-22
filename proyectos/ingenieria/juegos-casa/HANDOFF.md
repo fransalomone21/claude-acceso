@@ -21,8 +21,11 @@
   6.2.0 se bajó en la PC (firma válida de Cameron Gutman, 55 920 336 bytes, `C:\Games\_instaladores\moonlight`), se pasó
   por scp e instaló en silencio (salida 3010 = pide reinicio; el exe está). Tarea `MoonlightEmparejar` en la note vieja
   (interactiva, `pair 10.147.20.3 --pin 4071`): Moonlight abierto esperando el PIN; **borrar la tarea después**.
-- **isaac-ng.exe pide administrador** (tarea: 0x800702E4, ERROR_ELEVATION_REQUIRED): la sesión no lo puede abrir sin que
-  Fran acepte la ventana de UAC.
+- **isaac-ng.exe pedía administrador** por una marca `RUNASADMIN` en `HKCU\...\AppCompatFlags\Layers` (el manifiesto dice
+  `asInvoker`). Sacada (deshacer en `C:\Games\_deshacer\isaac-coop-2026-12-21\runasadmin.txt`); Fran tiene la misma marca en
+  otros 11 juegos, no se tocaron. **23:31: Isaac abierto en la pantalla de Fran** (proceso con ventana, sesión 5) con los 5
+  mods cargados y EID v5.26 (log). Ojo: las tareas programadas siguen dando 0x800702E4 con Isaac aunque arranca bien con
+  `Process.Start` sin shell (sin explicar).
 - **Falta:** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
