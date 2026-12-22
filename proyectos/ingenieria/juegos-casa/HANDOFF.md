@@ -38,6 +38,9 @@
   (WASD = stick, flechas = disparo, Espacio = RT, E = LT, Q = RB, Ctrl = LB, Esc = START, Tab = BACK, F12 apaga/prende)
   está en `C:\Games\_instaladores\teclado-a-mando` de la PC y **falta copiarlo**. Arrancarlo (tarea `TecladoAMando`, al
   iniciar sesión) lo frenó el modo automático: lo aprueba Fran. Orden: Moonlight primero, después el conversor.
+  **23:44, con el sí de Fran:** mapping copiado, `TecladoAMando` registrada (al iniciar sesión) y corriendo con Moonlight;
+  Sunshine: «Gamepad 0 will be Xbox 360 controller»; la PC ve «Controlador de Xbox 360 para Windows» (medido). Falta que
+  Joaqui pruebe que su teclado mueve SU personaje y no el de Fran (sin medir).
 - **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
