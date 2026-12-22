@@ -15,6 +15,14 @@
 - **Sunshine instalado por Fran** (22:15; `winget ... --source winget`: sin `--source` falla por la tienda de Microsoft):
   servicio corriendo, escucha 47984/47989/47990/48010, firewall de entrada abierto, ZeroTier y Ethernet como Privada (medido).
   La note principal sigue sin contestar SSH: Moonlight en la note vieja lo instala Fran a mano.
+- **22:40:** `todo-note-vieja.ps1` corrido por Fran en la note vieja: **la PC entra por SSH** (`ssh -i ~\.ssh\note-desde-pc
+  Usuario@10.147.20.179`, medido; la primera conexión tardó en el saludo, ConnectTimeout 40). Desde la note vieja **no
+  baja nada de github.com** (`InternetOpenUrl failed`, Invoke-RestMethod sin conexión); raw.githubusercontent sí. Moonlight
+  6.2.0 se bajó en la PC (firma válida de Cameron Gutman, 55 920 336 bytes, `C:\Games\_instaladores\moonlight`), se pasó
+  por scp e instaló en silencio (salida 3010 = pide reinicio; el exe está). Tarea `MoonlightEmparejar` en la note vieja
+  (interactiva, `pair 10.147.20.3 --pin 4071`): Moonlight abierto esperando el PIN; **borrar la tarea después**.
+- **isaac-ng.exe pide administrador** (tarea: 0x800702E4, ERROR_ELEVATION_REQUIRED): la sesión no lo puede abrir sin que
+  Fran acepte la ventana de UAC.
 - **Falta:** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
