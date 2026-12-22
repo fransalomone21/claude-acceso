@@ -28,8 +28,9 @@ $modulos = @(Get-CimInstance Win32_PhysicalMemory)
 $total = ($modulos | Measure-Object Capacity -Sum).Sum / 1GB
 Poner ("Total: {0:N0} GB en {1} modulo(s); la placa tiene 4 ranuras (A1, A2, B1, B2)" -f $total, $modulos.Count)
 foreach ($m in $modulos) {
-    # Speed y ConfiguredClockSpeed dan los dos la velocidad a la que va HOY (con un perfil de la BIOS), no la de la etiqueta
-    Poner ("  {0}: {1:N0} GB, {2}, {3}, va a {4} MT/s, {5} mV" -f $m.DeviceLocator, ($m.Capacity / 1GB), $m.Manufacturer, $m.PartNumber.Trim(), $m.ConfiguredClockSpeed, $m.ConfiguredVoltage)
+    # Speed y ConfiguredClockSpeed dan los dos la velocidad a la que va HOY (con un perfil de la BIOS), no la de la etiqueta.
+    # El voltaje no se pone: Windows dice 1,2 V con 1,40 V puestos en la BIOS (esta placa no lo informa; medido el 22/12).
+    Poner ("  {0}: {1:N0} GB, {2}, {3}, va a {4} MT/s" -f $m.DeviceLocator, ($m.Capacity / 1GB), $m.Manufacturer, $m.PartNumber.Trim(), $m.ConfiguredClockSpeed)
 }
 Poner ("Libre ahora: {0:N1} GB de {1:N1}" -f ($so.FreePhysicalMemory / 1MB), ($so.TotalVisibleMemorySize / 1MB))
 $pagina = @(Get-CimInstance Win32_PageFileUsage)
