@@ -31,6 +31,13 @@
   (`sunshine_state.json`, medido). La tarea `MoonlightEmparejar` se borró; queda **`MoonlightJugar`** en la note vieja
   (`Moonlight.exe stream 10.147.20.3 Desktop`, interactiva): desde la PC se relanza con
   `Start-ScheduledTask MoonlightJugar` por SSH. Sunshine transmitiendo (log: h264_nvenc, 60 fps, 2560x1440) con Isaac abierto.
+- **Los dos con teclado (pedido de Fran, 23:45):** Isaac toma UN teclado (foros de Steam); el de Joaqui se convierte
+  en mando virtual en la note vieja con **Keyboard2Xinput 1.2.1** (mirror RDCH106 en GitHub, .NET, Defender limpio) y
+  Moonlight lo pasa a la PC. Instalados en la note vieja por la sesión: VC++ x86 (salida 0) y **ViGEmBus 1.22.0**
+  (firma Nefarius, servicio Running). Copiado a `C:\Games\teclado-a-mando\Keyboard2Xinput`; el `mapping.ini` propio
+  (WASD = stick, flechas = disparo, Espacio = RT, E = LT, Q = RB, Ctrl = LB, Esc = START, Tab = BACK, F12 apaga/prende)
+  está en `C:\Games\_instaladores\teclado-a-mando` de la PC y **falta copiarlo**. Arrancarlo (tarea `TecladoAMando`, al
+  iniciar sesión) lo frenó el modo automático: lo aprueba Fran. Orden: Moonlight primero, después el conversor.
 - **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
