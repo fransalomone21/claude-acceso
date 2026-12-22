@@ -28,7 +28,8 @@ Lo que se mide se registra acá con su fecha; la historia y las fuentes, en `gta
 | Disco | **Samsung PM981 NVMe 1 TB**, salud bien; C: con 89 GB libres (22/12) | un solo disco |
 | Monitor | **Dell S2716DG**, 2560 × 1440 a 144 Hz con G-Sync | |
 | Windows | 11 Pro, build 26200; memoria virtual fija 32 GB; programación de GPU por hardware prendida; plan Alto rendimiento; aislamiento del núcleo apagado; 0 errores de hardware (WHEA) en 30 días | |
-| **Sin saber** | **la fuente (marca y vatios) y el gabinete** (altura máxima de disipador, ventiladores) | **deciden qué disipador entra y si banca un procesador más potente: preguntarle a Fran o pedir una foto de la etiqueta de la fuente** |
+| Fuente | **600 W, 80 Plus Bronce** (Fran, 22/12; marca y modelo sin saber) | **por debajo del mínimo de NVIDIA para una 3090 (750 W)**; la 3090 hace picos de ~1 ms de hasta 550-570 W (Guru3D, Seasonic). Ver §3 |
+| Gabinete | **Sharkoon** (Fran, 22/12; modelo sin saber) | el modelo dice la altura máxima de disipador; según el modelo, Sharkoon va de ~150 a ~165 mm: **pedirle el modelo o una foto** antes de elegir disipador |
 
 ## 2. Qué rinde y qué limita (medido)
 
@@ -58,6 +59,17 @@ este APU. Ponerlos a mano no se llegó a probar.
 
 ## 3. Lo que hay que saber para cada compra
 
+- **Fuente (lo primero, por riesgo):** 600 W Bronce con una 3090 de 350 W de tope y picos de ~570 W. NVIDIA pide 750 W; los que prueban
+  fuentes recomiendan 850 W para una 3090. Medido acá: la placa llegó a **339,6 W** de promedio de 5 s (registros del 14-17/12) y el total
+  del equipo jugando anda en ~450-500 W sin contar los picos. **Apagones de golpe (Kernel-Power 41, sin pantalla azul):** 64 desde febrero.
+  Cruzados con el registro de rendimiento (22/12, `apagones.ps1` de la sesión, no está en el repo), casi todos fueron **sin juego abierto**
+  y con horas hasta el arranque siguiente (cortes de luz o apagado desde la zapatilla), y el del 21/12 18:37 fue el overclock de la BIOS.
+  **Uno calza con la fuente:** el **14/12 a las 22:08**, con LarpCity jugando, la placa al 94 % y 309 W; el registro se corta y la PC vuelve
+  a arrancar a las 22:23 con apagón de golpe (`probable`; también puede ser un cuelgue). Fran no recuerda otros mientras jugaba
+  (sin preguntar todavía). **Qué comprar:** una de **850 W, 80 Plus Gold, ATX 3.0 o 3.1** (bancan los picos por norma) de una marca con
+  buenas pruebas; también es la que permite un procesador más potente después. **Mientras tanto, gratis:** bajar el tope de potencia de la
+  placa a ~280-300 W (`nvidia-smi -pl`, pide admin, se pierde al reiniciar salvo que lo ponga una tarea): con el procesador como límite en
+  el GTA, casi no cuesta FPS (la placa iba al 75-85 %) y achica los picos (`hipótesis`, sin medir).
 - **Disipador del procesador:** es lo que hoy limita acelerar (temperatura, 0,7 °C por vatio). Referencia: en un 5700X con 3 hilos, el de
   fábrica dio 79,9 °C y un be quiet! Pure Rock 2, 52,9 °C (ComputerBase). En el GTA se espera poco, +2-5 % (`hipótesis`), más el techo
   +200 MHz que recién con un disipador mejor vale la pena, y mucho menos ruido. **Que entre:** altura del gabinete (sin saber) y la memoria
@@ -67,7 +79,9 @@ este APU. Ponerlos a mano no se llegó a probar.
   El controlador del 5700G banca DDR4-4000 parejo; el techo lo pone el chip de la RAM (el AFR de hoy no pasa de 3200).
 - **Procesador:** el límite del GTA. En AM4 el que más rendiría en juegos es el **5800X3D** (96 MB de caché; estimado +30-50 % en escenas de
   procesador, sin medir con este juego). Antes de comprar: que la BIOS de esta placa lo soporte (lista de procesadores de ASUS para la
-  B450-F Gaming II), que la fuente banque los 105 W y que se cambie el disipador (el de fábrica no alcanza). Al sacar el 5700G se pierde su
+  B450-F Gaming II), **una fuente nueva** (con 600 W y la 3090, no: ver arriba) y otro disipador (el de fábrica no alcanza).
+- **Orden sugerido por lo medido:** fuente → RAM 2 × 16 → disipador → procesador. La fuente es riesgo; la RAM saca los tirones; el
+  disipador da poco solo; el procesador es lo que más FPS da, y necesita las tres anteriores. Al sacar el 5700G se pierde su
   video integrado (sin importancia con la 3090).
 - **Placa de video:** no limita en el GTA con DLSS Calidad.
 
