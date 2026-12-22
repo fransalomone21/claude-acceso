@@ -26,7 +26,12 @@
   otros 11 juegos, no se tocaron. **23:31: Isaac abierto en la pantalla de Fran** (proceso con ventana, sesión 5) con los 5
   mods cargados y EID v5.26 (log). Ojo: las tareas programadas siguen dando 0x800702E4 con Isaac aunque arranca bien con
   `Process.Start` sin shell (sin explicar).
-- **Falta:** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
+- **23:37, ANDANDO:** la note vieja estaba en ahorro de energía (se cortaba la red): con cargador ya no se duerme ni
+  hiberna (pantalla 30 min) y Wi-Fi/Ethernet sin ahorro. Fran creó el usuario de Sunshine y emparejó «note vieja»
+  (`sunshine_state.json`, medido). La tarea `MoonlightEmparejar` se borró; queda **`MoonlightJugar`** en la note vieja
+  (`Moonlight.exe stream 10.147.20.3 Desktop`, interactiva): desde la PC se relanza con
+  `Start-ScheduledTask MoonlightJugar` por SSH. Sunshine transmitiendo (log: h264_nvenc, 60 fps, 2560x1440) con Isaac abierto.
+- **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
 
