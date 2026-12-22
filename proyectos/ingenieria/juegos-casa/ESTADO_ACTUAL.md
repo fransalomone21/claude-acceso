@@ -12,6 +12,10 @@ el GoW III viejo de la note borrado (18,9 GB; C: 130,5 GB libres) y el acceso ab
 **GTA VI en la notebook: guardado por las dudas** (Fran, 2026-12-15), no es un pendiente. El comando está armado y probado
 en la PC; `HANDOFF.md`, «POR LAS DUDAS».
 
+**Isaac de a dos PC + note vieja (2026-12-21, 22:00):** se juega en la PC en coop local y la note vieja mira y manda
+por Sunshine + Moonlight (el online no anda con el repack). Mods prendidos en la PC con respaldo; falta instalar Sunshine
+y Moonlight y jugar. `docs/isaac-coop-dos-maquinas.md`, `HANDOFF.md`.
+
 **Overclock de la PC (2026-12-21, 18:55):** RAM identificada (Hynix 8 Gb AFR) y medida de fábrica (3000 CL16, bus interno a 1700 sin
 emparejar). Fran aplica en la BIOS DDR4-3400 CL18-20-20-40 con el bus 1:1 a 1700, 1,40 V y SoC 1,10 V, y Curve Optimizer −10; sin
 pruebas por decisión suya, se ajusta si hay problemas. **Sin verificar todavía.** `docs/gta-vi-comunidad.md` §8.

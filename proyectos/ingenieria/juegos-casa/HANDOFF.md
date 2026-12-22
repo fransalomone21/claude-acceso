@@ -3,6 +3,20 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## Isaac de a dos, PC + notebook vieja (2026-12-21, 22:00, EN LA PC)
+
+- Elegido: el juego corre **sólo en la PC** en coop local y la note vieja recibe la imagen por **Sunshine (PC) +
+  Moonlight (note vieja)**. El online de Rep+ no anda con el repack. `docs/isaac-coop-dos-maquinas.md`.
+- Hecho en la PC: respaldo de `My Games\Binding of Isaac Repentance+` (8 archivos, MD5 iguales) en
+  `C:\Games\_deshacer\isaac-coop-2026-12-21`; `EnableMods=1` (EID, Planetarium, POG, la danza y MCM, ya estaban en
+  `mods\`); `FoundHUD=1` ya estaba. El slot 1 venía guardando con mods apagados (9076 bytes al 16/12, log «ReadOnly to False»).
+- Medido: la PC tiene un mando «Wireless Controller» y ViGEmBus ya instalado; la note vieja contesta ping por ZeroTier;
+  la note principal no contestó SSH (apagada), así que la note vieja no se pudo tocar.
+- **Falta:** instalar Sunshine en la PC (el modo automático frenó el `winget install`; lo aprueba o lo corre Fran) y
+  crear su usuario en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
+  que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
+  el Workshop (sin releases en GitHub, medido): Fran baja el zip.
+
 ## Notebook vieja (2026-12-17): Isaac copiado y arreglo del SSD puesto
 
 - Falta que Fran **reinicie** y abra el Isaac; despues medir trabas, FPS y guardado. Todo en `docs/notebook-vieja.md`.
