@@ -12,8 +12,10 @@
   `mods\`); `FoundHUD=1` ya estaba. El slot 1 venía guardando con mods apagados (9076 bytes al 16/12, log «ReadOnly to False»).
 - Medido: la PC tiene un mando «Wireless Controller» y ViGEmBus ya instalado; la note vieja contesta ping por ZeroTier;
   la note principal no contestó SSH (apagada), así que la note vieja no se pudo tocar.
-- **Falta:** instalar Sunshine en la PC (el modo automático frenó el `winget install`; lo aprueba o lo corre Fran) y
-  crear su usuario en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
+- **Sunshine instalado por Fran** (22:15; `winget ... --source winget`: sin `--source` falla por la tienda de Microsoft):
+  servicio corriendo, escucha 47984/47989/47990/48010, firewall de entrada abierto, ZeroTier y Ethernet como Privada (medido).
+  La note principal sigue sin contestar SSH: Moonlight en la note vieja lo instala Fran a mano.
+- **Falta:** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
 
