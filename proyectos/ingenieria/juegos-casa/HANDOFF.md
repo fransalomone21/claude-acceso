@@ -47,6 +47,10 @@
   (UP/DOWN/LEFT/RIGHT) y el log del conversor apagado (`level OFF`; anotaba cada tecla en el SSD que se traba; respaldo
   `.config.antes`). Si sigue sin moverse al cargar: probar si el teclado del ASUS hace ghosting (foros de Steam lo
   señalan como causa típica) y, si sí, pasar el disparo a IJKL.
+  **00:09:** teclas iguales a las de Fran (leídas de su `inputconfigs.dat`; copia en `scripts/teclado-a-mando/mapping.ini`).
+  **00:21: Sunshine «CLIENT DISCONNECTED»** con la red arriba (ping 0-4 ms, Ethernet Up) y Moonlight vivo: causa sin medir.
+  Relanzado por SSH (Moonlight y después el conversor): transmite otra vez a las 00:22 y el mando sigue en la PC. Si se
+  repite: probar Moonlight contra la IP de la casa (PC 192.168.1.5, note vieja 192.168.1.2) en vez de ZeroTier.
 - **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
