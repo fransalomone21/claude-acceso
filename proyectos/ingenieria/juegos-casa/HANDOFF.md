@@ -41,6 +41,12 @@
   **23:44, con el sí de Fran:** mapping copiado, `TecladoAMando` registrada (al iniciar sesión) y corriendo con Moonlight;
   Sunshine: «Gamepad 0 will be Xbox 360 controller»; la PC ve «Controlador de Xbox 360 para Windows» (medido). Falta que
   Joaqui pruebe que su teclado mueve SU personaje y no el de Fran (sin medir).
+  **00:05 (22/12):** anda, pero Fran: «al cambiar de dirección tarda» y «cargando el disparo a veces no se mueve». En
+  `k2x.log`: con dos direcciones opuestas apretadas, soltar una deja el eje del stick en 0 (LRIGHT up 12,744 con LLEFT
+  apretado) = la falla SOCD conocida (`probable` como causa de lo que ve Fran). Arreglo: WASD a la **cruceta**
+  (UP/DOWN/LEFT/RIGHT) y el log del conversor apagado (`level OFF`; anotaba cada tecla en el SSD que se traba; respaldo
+  `.config.antes`). Si sigue sin moverse al cargar: probar si el teclado del ASUS hace ghosting (foros de Steam lo
+  señalan como causa típica) y, si sí, pasar el disparo a IJKL.
 - **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
