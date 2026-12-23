@@ -5,7 +5,9 @@
 
 ## 2026-12-23: skins en conejito (detalle en `ESTADO_ACTUAL.md`)
 
-Falta que Fran y Male digan si se ven la skin uno al otro. Para sacarlo: `python tienda/operar.py publicar conejito --sacar skins`.
+**Lo primero:** el wifi de la note salta de antena (38 veces en 2 h) y es la causa probable del corte de Male; con el sí de Fran, bajar la
+«Agresividad de itinerancia» a 1 con nadie jugando, y contar los eventos 7003 en 2 h de juego. Falta que `Minecraft.exe` ponga solo cada mundo en la
+lista de Multijugador (`herramientas/lista_servers.py` es la receta). Falta que Fran y Male digan si se ven la skin uno al otro. Para sacarlo: `python tienda/operar.py publicar conejito --sacar skins`.
 
 ## 2026-12-23: la notebook de Male (detalle en `ESTADO_ACTUAL.md`)
 

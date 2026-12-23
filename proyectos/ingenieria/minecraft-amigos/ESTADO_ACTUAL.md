@@ -1,6 +1,17 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-23 (skins en conejito; Male jugó desde su notebook, por ZeroTier)
+**Última actualización:** 2026-12-23 (conejito en la lista de Multijugador; skins de youtubers; la causa probable del corte de Male)
+
+**2026-12-23 16:35 — A Male se le cortó conejito: el wifi de la note, probable (L0-01, L1-12, L1-13).** 16:05:33, `male lost connection: Timed out`
+tras 2 h. La PC va por cable. La note saltó de antena a las 16:05:10 y 16:05:20, y **38 veces entre las 14:35 y las 16:32** (evento 7003 de la placa
+Intel AX201), con «Agresividad de itinerancia» en **5, Máximo**. Sin intervenir todavía: bajarla a 1 pide permiso de administrador y reinicia la placa
+(corta la partida). Un cable de red en la note evita el problema entero. Encaja con el pico de ~1 s cada ~15 s medido desde la de Male.
+- **Lista de Multijugador, hecho en la note y la PC:** «Mundo conejito» visible y primero (`herramientas/lista_servers.py`, copia en
+  `servers.dat.antes-lista`). El juego lo tenía guardado como oculto porque se entra directo con `--server`. Pasa con todo mundo que abre el programa:
+  falta que `Minecraft.exe` lo haga solo; la notebook de Male no lo tiene.
+- **58 skins de youtubers** en la biblioteca de Quick Skin de las dos (`herramientas/skins_youtubers.py`; 17 cuentas según la wiki de QSMP, el resto por
+  nombre y aspecto). El juego no registró errores al leerlas; verlas en el menú, sin medir.
+- **Relanzados:** `fran joined the game` 16:28:46 (note) y `male joined the game` 16:32:42 (PC).
 
 **2026-12-23 14:05 — Elegir la skin en conejito: carta `skins` (Quick Skin 5.0.3), publicada (L1-05, L1-06, L1-49).** Pedido de Fran. Server y
 cliente de prueba en verde, 193 s en total, respaldo `respaldos\conejito\20261223-140039`. Se eligió contra Skin Restorer (sólo server, por
