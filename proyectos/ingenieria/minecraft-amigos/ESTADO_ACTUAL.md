@@ -9,6 +9,8 @@ que tenía dos días y mueve objetos a un guardarropa. Al día en la note y la P
 la skin del otro. La PC tenía sólo la IP vieja de la note en `casa-red.txt`: puesta la de hoy; llega por ZeroTier y por el wifi.
 **14:06, los dos adentro, confirmado:** `fran joined the game` (note, 14:06:26) y `male joined the game` (PC, 14:06:38), lanzados por la sesión con
 `operar.py abrir` (no cuenta como el doble clic de cada uno que cierra la fase 3).
+**Photon v1.4 en conejito** (pedido de Fran): copiado a `shaderpacks` de la note y de la PC, mismo SHA-1 que el catálogo. A mano: no está en el
+pack del mundo (la carta `shaders` trae todos), así que otra máquina no lo recibe; la puesta al día no lo saca.
 
 **2026-12-23 13:45 — La notebook de Male: se maneja por SSH y tiene conejito listo (L0-16, L1-04, L1-26, L1-36).** HP con i7-1255U, 16 GB,
 Iris Xe. Usuario, direcciones y dispositivo de ZeroTier: fuera del repo (memoria `notebook-de-male`).
