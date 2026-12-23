@@ -1,6 +1,7 @@
 """Baja una skin por youtuber (API publica de Mojang) a <carpeta>, 64x64, con su nombre, para la biblioteca de Quick Skin
-(<instancia>/.minecraft/quickskin/uploads/skins). uso: skins_youtubers.py <carpeta>. Las imagenes no van al repo. 'w' = la cuenta la da la wiki de QSMP; 'n' = cuenta con su nombre y skin propia."""
-import base64, io, json, os, sys, time, urllib.request
+(<instancia>/.minecraft/quickskin/uploads/skins). uso: skins_youtubers.py <carpeta>. Las imagenes no van al repo. Lo que ya esta en la carpeta no se toca.
+'w' = la cuenta la da la wiki de QSMP, TortillaLand o Hermitcraft; 'n' = cuenta con su nombre y skin propia."""
+import base64, io, json, os, sys, time, urllib.error, urllib.request
 from PIL import Image
 SEL = """Vegetta777|VEGETTA777|n
 Vegetta (QSMP)|VegettaGaymer|w
@@ -34,7 +35,7 @@ Axozer|aXoZer|w
 Ibai|IBAISITOMC|w
 IlloJuan|IlloJuan|n
 Maximus|Maximus3blog|w
-AriGameplays|AriGameplays|n
+AriGameplays|AriGameplays|w
 JuegaGerman|JuegaGerman|n
 Fernanfloo|Fernanfloo|n
 Bobicraft|Bobicraft|n
@@ -53,18 +54,81 @@ Locochon|Locochon|n
 Sparta356|Sparta356|n
 Staryuuki|Staryuuki|n
 Mayichi|Mayichi|n
-Cristinini|Cristinini|n
+Cristinini|Cristinini|w
 Nexxuz|NexxuzHD|n
 Crisgreen|Crisgreen|n
 Coscu|Coscu|n
 Goncho|Goncho|n
 Brunenger|Brunenger|n
-Luisito Comunica|LuisitoComunica|n"""
+Luisito Comunica|LuisitoComunica|n
+Biyin|Biyin_|w
+Nia Lakshart|NiaLakshart|w
+Elisa Waves|elisawaves|w
+SugusSusana|SugusSusana|w
+Paracetamor|paracetamor|w
+Edurne|Edurnity|w
+Violeta G|VioletaG|w
+Aroyitt|Aroyitt|w
+Lenay|lenay_xo|w
+Tina|TeanaKitten|w
+Jaiden|JaidenHere|w
+Ironmouse|ironmouseparty|w
+Niki Nihachu|Nihachu|w
+Bagi|oiBagi|w
+Baghera (pato)|BagheraJones|w
+LDShadowLady|LDShadowLady|w
+Shubble (Navidad)|ShubbleYT|w
+Stressmonster|Stressmonster101|w
+ZombieCleo|ZombieCleo|n
+Nissaxter|Nissaxter|n
+Ama Blitz|amablitz|n
+Zeling|Zeling|n
+NimuVT|NimuVT|n
+Windygirk|WindyGirk|n
+Mictia|Mictia00|n
+Danyancat|danyancat|n
+Patty Dragona|PattyDragona|n
+Suzyroxx|Suzyroxx|n
+Andypsx|andypsx|n
+Desahogada|desahogada|n
+Vicky Palami|vickypalami|n
+Kimberly Loaiza|KimberlyLoaiza|n
+Julia MineGirl|juliaminegirl|n
+Luluca|Luluca|n
+Aphmau|Aphmau|n
+GeminiTay|GeminiTay|n
+iHasCupquake|ihasCupquake|n
+StacyPlays|StacyPlays|n
+Captain Puffy|CaptainPuffy|n
+Hannahxxrose (Navidad)|hannahxxrose|n
+FalseSymmetry|falsesymmetry|n
+PearlescentMoon|PearlescentMoon|n
+Katherine Elizabeth|katherineeliz|n
+Yammy|yammy_xox|n
+Salems Lady|Salems_Lady|n
+Sqaishey (pato)|Sqaishey|n
+LaurenZside|laurenzside|n
+Amy Lee33|Amy_lee33|n
+LilyPichu|LilyPichu|n
+Pokimane|pokimane|n
+Zoey Proasheck|zoeyproasheck|n
+GamingWithJen (vaquita)|gamingwithjen|n
+MeganPlays|MeganPlaysMC|n
+Aureylian|Aureylian|n
+Annie Fuchsia|AnnieFuchsia|n
+Teegs (Navidad)|Teegs|n
+Soupforeloise|soupforeloise|n"""
 UA = {"User-Agent": "skins-familia", "Content-Type": "application/json"}
 
 
 def pedir(u, d=None):
-    return json.load(urllib.request.urlopen(urllib.request.Request(u, d, UA), timeout=25))
+    for k in range(6):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(u, d, UA), timeout=25))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 5:
+                raise
+            time.sleep(10 * (k + 1))
 
 
 def bajar(cuenta):
@@ -100,6 +164,8 @@ os.makedirs(D, exist_ok=True)
 res = []
 for l in SEL.splitlines():
     nombre, cuenta, q = l.split("|")
+    if os.path.exists(os.path.join(D, nombre + ".png")):
+        continue
     b = bajar(cuenta)
     time.sleep(0.4)
     if not b:
@@ -110,4 +176,4 @@ for l in SEL.splitlines():
     assert im.size == (64, 64), (nombre, im.size)
     im.save(os.path.join(D, nombre + ".png"))
     res.append({"nombre": nombre, "archivo": nombre + ".png", "modelo": modelo, "cuenta": cuenta, "fuente": q})
-print(len(res), "listas;", sum(e["fuente"] == "w" for e in res), "con la cuenta de la wiki;", sum(e["modelo"] == "slim" for e in res), "slim")
+print(len(res), "nuevas;", sum(e["fuente"] == "w" for e in res), "con la cuenta de la wiki;", sum(e["modelo"] == "slim" for e in res), "slim")

@@ -9,6 +9,9 @@ Intel AX201), con «Agresividad de itinerancia» en **5, Máximo**. Sin interven
 - **Lista de Multijugador, hecho en la note y la PC:** «Mundo conejito» visible y primero (`herramientas/lista_servers.py`, copia en
   `servers.dat.antes-lista`). El juego lo tenía guardado como oculto porque se entra directo con `--server`. Pasa con todo mundo que abre el programa:
   falta que `Minecraft.exe` lo haga solo; la notebook de Male no lo tiene.
+- **18:18, 57 skins de creadoras más** (pedido de Fran), 115 en total, iguales por SHA-1 en la note y la PC, copiadas con los dos jugando y sin cortar
+  la partida (los dos conectados desde las 16:28 y 16:32). 18 cuentas las dan las wikis de QSMP, TortillaLand y Hermitcraft; el resto, nombre y aspecto.
+  El menú de Quick Skin 5.0.3 relee la carpeta solo mientras está abierto (leído en el jar: `pollLocalAssetFolder` en `tick`; el efecto, sin ver).
 - **58 skins de youtubers** en la biblioteca de Quick Skin de las dos (`herramientas/skins_youtubers.py`; 17 cuentas según la wiki de QSMP, el resto por
   nombre y aspecto). El juego no registró errores al leerlas; verlas en el menú, sin medir.
 - **Relanzados:** `fran joined the game` 16:28:46 (note) y `male joined the game` 16:32:42 (PC).
