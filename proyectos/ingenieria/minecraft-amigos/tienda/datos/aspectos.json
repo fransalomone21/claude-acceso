@@ -62,6 +62,7 @@
     "conejos-pascua":    {"granja": 2, "_motivo": "conejos de pascua y huevos"},
     "conejos-elegantes": {"granja": 2, "_motivo": "conejos con ropa"},
     "hamsters":          {"granja": 2, "_motivo": "hamsters para criar"},
-    "granja":            {"granja": 2, "_motivo": "cultivos y animales de granja"}
+    "granja":            {"granja": 2, "_motivo": "cultivos y animales de granja"},
+    "skins":             {"visual": 1, "_motivo": "cada jugador se ve con la skin que eligio"}
   }
 }

@@ -3,11 +3,15 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-23: skins en conejito (detalle en `ESTADO_ACTUAL.md`)
+
+Falta que Fran y Male digan si se ven la skin uno al otro. Para sacarlo: `python tienda/operar.py publicar conejito --sacar skins`.
+
 ## 2026-12-23: la notebook de Male (detalle en `ESTADO_ACTUAL.md`)
 
 Instalada y al día para conejito; se entra por SSH (memoria `notebook-de-male`). Male entró a conejito a las 13:51 por ZeroTier. Falta: que diga
-cómo le anda (FPS, sin medir; el pico de ~1 s de su wifi). Pendiente aparte:
-en la notebook de Agus, apagar la regla «OpenSSH SSH Server Preview (sshd)» (por puerto, como hace ahora `conectar-remoto.ps1`).
+cómo le anda (FPS, sin medir; el pico de ~1 s de su wifi). Fran dijo «olvidate» del puerto
+de Agus (2026-12-23), no reabrirlo sin que lo pida: en la notebook de Agus, apagar la regla «OpenSSH SSH Server Preview (sshd)» (por puerto, como hace ahora `conectar-remoto.ps1`).
 Ojo: `probar_semaforo.py` apaga y prende la Casa, y con ella **se cae el server que esté prendido** (pasó con conejito, sin nadie adentro).
 `probar_contrato.py` da 2 de 4 desde antes de hoy: faltan `lista` y `solo_estilo` en `tienda/datos/contrato.json` (entraron en `03d5744d`).
 

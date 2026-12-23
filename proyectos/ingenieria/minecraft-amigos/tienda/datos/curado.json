@@ -338,6 +338,9 @@
    "slug": "flower-mimics"
   },
   {
+   "slug": "quick-skin"
+  },
+  {
    "slug": "lets-do-meadow"
   },
   {
@@ -1558,6 +1561,16 @@
     "obsessed"
    ],
    "desc": "Un bicho que te acecha con una fijación enfermiza y vuelve más agresivo cada vez que te encuentra. Se pelea o se escapa. Sólo suma bichos (usa GeckoLib, que el pack ya trae): se puede sacar sin tocar el mundo."
+  },
+  {
+   "id": "skins",
+   "nombre": "Elegir tu skin (Quick Skin)",
+   "familia": "vida",
+   "sub": "diversion",
+   "mods": [
+    "quick-skin"
+   ],
+   "desc": "Un botón en el menú del juego para cambiarte la skin sin salir: arrastrás una imagen a la ventana o ponés el nombre de un jugador, y los demás te ven así. Anda sin cuenta paga. También trae capas."
   },
   {
    "id": "terror-flores",

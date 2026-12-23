@@ -1,6 +1,12 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-23 (Male juega conejito desde su notebook, por ZeroTier)
+**Última actualización:** 2026-12-23 (skins en conejito; Male jugó desde su notebook, por ZeroTier)
+
+**2026-12-23 14:05 — Elegir la skin en conejito: carta `skins` (Quick Skin 5.0.3), publicada (L1-05, L1-06, L1-49).** Pedido de Fran. Server y
+cliente de prueba en verde, 193 s en total, respaldo `respaldos\conejito\20261223-140039`. Se eligió contra Skin Restorer (sólo server, por
+comandos y con la imagen subida a internet): Quick Skin tiene menú, toma un archivo local y no toca el nombre. Versión 5.0.3 y no la 5.1.0,
+que tenía dos días y mueve objetos a un guardarropa. Al día en la note y la PC; la notebook de Male, al tocar JUGAR. **Sin medir:** que uno vea
+la skin del otro. La PC tenía sólo la IP vieja de la note en `casa-red.txt`: puesta la de hoy; llega por ZeroTier y por el wifi.
 
 **2026-12-23 13:45 — La notebook de Male: se maneja por SSH y tiene conejito listo (L0-16, L1-04, L1-26, L1-36).** HP con i7-1255U, 16 GB,
 Iris Xe. Usuario, direcciones y dispositivo de ZeroTier: fuera del repo (memoria `notebook-de-male`).

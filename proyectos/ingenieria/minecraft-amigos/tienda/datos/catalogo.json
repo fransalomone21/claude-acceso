@@ -8189,6 +8189,26 @@
    "tipo": "mod",
    "descargas": 7187154,
    "origen": "dependencia"
+  },
+  "quick-skin": {
+   "id": "zAIE84Ch",
+   "titulo": "Quick Skin",
+   "desc_en": "Sick of wasting time with Minecraft’s slow launcher just to change your skin? Quick Skin lets you swap skins instantly even on “offline” servers and gives you access to every official Minecraft cape.",
+   "icono": "https://cdn.modrinth.com/data/zAIE84Ch/3577bbf157f712883a6ac9b659b377f096ce7926.gif",
+   "galeria": [
+    "https://cdn.modrinth.com/data/zAIE84Ch/images/87bc47a3454c3ea67e46f189b4c3785aad627ae8_350.webp",
+    "https://cdn.modrinth.com/data/zAIE84Ch/images/89ca6801bdcbf4fdf276c2eb9a3fbf8f7c8437d7_350.webp",
+    "https://cdn.modrinth.com/data/zAIE84Ch/images/70086b367d3c74fa50bf495419f2cc69b35623d0_350.webp"
+   ],
+   "cliente": "optional",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "utility"
+   ],
+   "tipo": "mod",
+   "descargas": 846589,
+   "origen": "extra"
   }
  },
  "versiones": {
@@ -12562,6 +12582,16 @@
    "sha1": "0310135a01eeceefbc7f1ab017498a65f3ad6836",
    "sha512": "bfc76f6fd8c388d01b80601ad1b826f6b3f5ec5ea915e5725af129561e6bc4a10890975e6f6d2a0348d842c13042dcf1a9d0a1574fba76bce60119bee76e2dc2",
    "bytes": 391053,
+   "deps": []
+  },
+  "quick-skin": {
+   "version_id": "l1800Ggq",
+   "version": "mc1.21.1-v5.0.3-neoforge",
+   "archivo": "Quick Skin - NeoForge - 1.21.1-5.0.3.jar",
+   "url": "https://cdn.modrinth.com/data/zAIE84Ch/versions/l1800Ggq/Quick%20Skin%20-%20NeoForge%20-%201.21.1-5.0.3.jar",
+   "sha1": "652dbeb2ade5b711437999c0d68e208d9dbe9e72",
+   "sha512": "4aa22414acdf3544771adee3259e783e1334de4faa9ba58508cc8b7fb625351e389bc7ae6e0b2d579fc2ac5ece6b5774691eb47455bfbe786ee1e29e42489d9f",
+   "bytes": 6207168,
    "deps": []
   }
  },
