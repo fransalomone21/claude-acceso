@@ -1,13 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-23 (la notebook de Male, instalada para conejito; falta su cuenta y su autorización de ZeroTier)
+**Última actualización:** 2026-12-23 (la notebook de Male, instalada para conejito; ZeroTier andando; falta su cuenta de Prism)
 
 **2026-12-23 13:45 — La notebook de Male: se maneja por SSH y tiene conejito listo (L0-16, L1-04, L1-26, L1-36).** HP con i7-1255U, 16 GB,
 Iris Xe. Usuario, direcciones y dispositivo de ZeroTier: fuera del repo (memoria `notebook-de-male`).
 - **Hecho y medido:** Prism 9.4, Java 21, Minecraft 1.21.1 ya bajado (copiado de la note: 4652 archivos de 4652, 1,4 GB en 7 min), 99 de 99 mods
   por SHA-1 en 19,5 s, 6 GB, opciones livianas (visión 10, gráficos rápidos, 60 cuadros, castellano). Desde su máquina contestan la Casa y
   conejito (:25570, prendido por la Casa en 46 s, prioridad normal). ZeroTier 1.16.2 instalado y unido.
-- **Falta (de Fran):** autorizarla en ZeroTier Central (hoy ACCESS_DENIED) y su cuenta sin conexión en Prism (R-01). **Sin medir:** que el juego abra
+- **ZeroTier, confirmado 13:40** (la autorizó Fran): entra el SSH por ahí, y desde su máquina la Casa y :25570 contestan; su semáforo, todo verde
+  salvo la cuenta. **Falta (de Fran):** su cuenta sin conexión en Prism (R-01). **Sin medir:** que el juego abra
   en su máquina, los FPS y `joined the game`. El personaje de nadie está guardado en conejito: entra con el nombre que quiera.
 - **Defecto del programa, arreglado y publicado (`D8B5E58CE7…`, antes `39F8637BFF…`):** buscaba la Casa por el nombre `MSI`; con IPv6 en el wifi,
   el nombre da primero dos IPv6 en las que la Casa no atiende y .NET espera 21 s por cada una (42,1 s contra 0,2 s por IP). Ahora un nombre se
