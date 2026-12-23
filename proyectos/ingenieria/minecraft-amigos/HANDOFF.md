@@ -3,6 +3,14 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-23: la notebook de Male (detalle en `ESTADO_ACTUAL.md`)
+
+Instalada y al día para conejito; se entra por SSH (memoria `notebook-de-male`). Falta de Fran: autorizarla en ZeroTier y crear su cuenta sin
+conexión. Después: mirar `joined the game` en `server-conejito\logs\latest.log`, medir FPS y el pico de ~1 s de su wifi. Pendiente aparte:
+en la notebook de Agus, apagar la regla «OpenSSH SSH Server Preview (sshd)» (por puerto, como hace ahora `conectar-remoto.ps1`).
+Ojo: `probar_semaforo.py` apaga y prende la Casa, y con ella **se cae el server que esté prendido** (pasó con conejito, sin nadie adentro).
+`probar_contrato.py` da 2 de 4 desde antes de hoy: faltan `lista` y `solo_estilo` en `tienda/datos/contrato.json` (entraron en `03d5744d`).
+
 ## 2026-12-17: conejito sin trabas, y la prioridad baja de la Casa (detalle en `ESTADO_ACTUAL.md`)
 
 Conejito prendido en :25570, mapa generado. **Próximo paso barato para Vegeta:** volver a medir la entrada y el juego ahora que los servers

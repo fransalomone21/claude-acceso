@@ -6,7 +6,7 @@ $sale = 'C:\Users\frans\MinecraftServer\kit-casa\bajar\conectar.ps1'
 if ($Quitar) { Remove-Item -LiteralPath $sale -Force -ErrorAction SilentlyContinue; Write-Output 'sacado'; exit 0 }
 $pub = ((Get-Content -LiteralPath (Join-Path $env:USERPROFILE '.ssh\pc-cable.pub') -TotalCount 1) -split ' ')[0, 1] -join ' '
 $casa = @((Invoke-RestMethod 'http://127.0.0.1:8765/api/programa' -TimeoutSec 10).red_casa)
-$ips = @('10.147.20.2') + $casa
+$ips = $casa + '10.147.20.2'   # la red de casa primero: la invitada todavia no tiene ZeroTier
 $txt = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'conectar-remoto.ps1')).Replace('@LLAVE@', $pub).Replace('@IPS@', ($ips -join ','))
 [IO.File]::WriteAllText($sale, $txt, (New-Object Text.ASCIIEncoding))
 $err = $null; [void][Management.Automation.Language.Parser]::ParseFile($sale, [ref]$null, [ref]$err)

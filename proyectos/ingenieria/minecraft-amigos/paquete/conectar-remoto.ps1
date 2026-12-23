@@ -47,7 +47,9 @@ $t = [IO.File]::ReadAllText($conf)
 if ($t -notmatch '(?m)^PasswordAuthentication no') { [IO.File]::WriteAllText($conf, "PasswordAuthentication no`r`n" + $t) }
 
 # la regla que trae Windows abre el puerto a cualquiera: se apaga y queda una que solo acepta la note de Fran
-Get-NetFirewallRule -Name 'OpenSSH-Server-In-TCP*' -ErrorAction SilentlyContinue | Disable-NetFirewallRule
+# por PUERTO y no por nombre: el MSI crea la suya con otro nombre y quedaba abierta (medido en la de Male, 2026-12-23)
+Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 22 | Get-NetFirewallRule |
+    Where-Object { $_.Direction -eq 'Inbound' -and $_.Action -eq 'Allow' } | Disable-NetFirewallRule
 Remove-NetFirewallRule -Name $regla -ErrorAction SilentlyContinue
 New-NetFirewallRule -Name $regla -DisplayName $regla -Direction Inbound -Protocol TCP -LocalPort 22 -RemoteAddress $ips -Action Allow -Profile Any | Out-Null
 Restart-Service sshd

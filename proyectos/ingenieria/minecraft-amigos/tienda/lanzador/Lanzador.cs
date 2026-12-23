@@ -307,7 +307,6 @@ class Lanzador : Form
     {
         if (h == "127.0.0.1") return "(es esta maquina)";
         if (h.StartsWith("10.147.")) return "por ZeroTier";
-        if (h == "MSI") return "por el nombre MSI";
         return "por la red de casa (" + h + ")";
     }
 
@@ -462,10 +461,28 @@ class Lanzador : Form
     string RedCasa() { return Path.Combine(Path.GetDirectoryName(exe), "casa-red.txt"); }
 
     // ZeroTier, el nombre de la note y las IP de la red de casa que publicó la Casa la última vez que la alcancé
-    List<string> Candidatas()
+    IEnumerable<string> Candidatas()
     {
-        List<string> l = new List<string>(CASAS);
-        try { foreach (string s in File.ReadAllLines(RedCasa())) { string t = s.Trim(); if (t.Length > 0 && !l.Contains(t)) l.Add(t); } } catch { }
+        List<string> dadas = new List<string>();
+        foreach (string c in CASAS) foreach (string ip in Ipv4(c)) if (!dadas.Contains(ip)) { dadas.Add(ip); yield return ip; }
+        string[] red = new string[0];
+        try { red = File.ReadAllLines(RedCasa()); } catch { }
+        foreach (string s in red) { string t = s.Trim(); if (t.Length > 0 && !dadas.Contains(t)) { dadas.Add(t); yield return t; } }
+    }
+
+    // Un nombre se usa por sus IPv4, nunca tal cual: la Casa solo atiende en IPv4, y con IPv6 en la red (la notebook de Male,
+    // 2026-12-23) "MSI" da primero dos IPv6 y .NET espera 21 s por cada una: 42 s, mas que cualquier tope de Get.
+    static List<string> Ipv4(string h)
+    {
+        List<string> l = new List<string>(); IPAddress fija;
+        if (IPAddress.TryParse(h, out fija)) { l.Add(h); return l; }
+        try
+        {
+            IAsyncResult ar = Dns.BeginGetHostAddresses(h, null, null);
+            if (ar.AsyncWaitHandle.WaitOne(1500))
+                foreach (IPAddress a in Dns.EndGetHostAddresses(ar)) if (a.AddressFamily == AddressFamily.InterNetwork) l.Add(a.ToString());
+        }
+        catch { }
         return l;
     }
 
