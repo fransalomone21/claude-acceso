@@ -340,13 +340,14 @@ def sello(mid):
 
 def estado():
     """/api/mundos: el registro mas si cada server esta prendido y quien juega."""
+    import relevo as R
     out = []
-    for m in leer():
+    # la Casa de la PC recien instalada todavia no tiene ningun mundo: no es un error
+    for m in (leer() if os.path.exists(REGISTRO) or R.publica() else []):
         prendido = escucha(m["puerto"])
         out.append(dict(m, prendido=prendido, jugadores=jugadores(m) if prendido else [],
                         lista=os.path.exists(lista_de(m["id"])), sello=sello(m["id"]), respaldos=len(respaldos(m["id"])),
                         ultimo_respaldo=ultimo_respaldo(m["id"])))
-    import relevo as R
     R.completar(out)   # donde esta prendido y quien tiene el testigo, si hay mas de una Casa (docs/25)
     return {"mundos": out, "libre_gb": round(libre_gb(), 1), "margen_gb": MARGEN_GB}
 

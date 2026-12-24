@@ -1,15 +1,19 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 (Drive como tercero y la pestaña Ajustes, a medio verificar)
+**Última actualización:** 2026-12-24 (Drive como tercero con conejito de verdad, la Casa de la PC, la app que se actualiza sola)
 
-**2026-12-24 14:40 — Drive como tercero (L1-58, L1-61) y la pestaña Ajustes (L1-63 a L1-71): construidos, a medio verificar.** Detalle y lo
-que falta, en orden: `HANDOFF.md`.
-- **Confirmado contra el Drive real:** dos reclamos a la vez, 10 carreras, un solo ganador en las 10. Antes de arreglarlo ganaban las
-  dos: Drive deja crear dos carpetas con el mismo nombre.
-- **Confirmado con una carpeta en lugar de Drive:** la otra apagada en los dos sentidos, un corte de luz en cada paso de dejar y de
-  tomar, sin internet (viéndose, sola, a ciegas) y el mundo partido, sin pisar ninguno.
-- **Confirmado en juguete:** `probar_reglas.py` 12 casos y su rotura en rojo; `probar_ajustes.py` 10 casos.
-- **Sin medir todavía:** conejito de verdad por Drive, el permiso de lo subido, el azar con Drive completo y tres de las siete roturas.
+**2026-12-24 15:35 — Drive como tercero ANDA con conejito de verdad (L1-58, L1-61), la PC tiene su Casa (L1-16) y la app se actualiza sola
+(L1-03, L1-36). El programa nuevo, sin publicar.** Lo que sigue, en orden: `HANDOFF.md`.
+- **Confirmado con conejito real:** 1171 archivos en Drive iguales por SHA-1; con la Casa de la note apagada lo abrió una PC de juguete (bajó
+  162 MB, 101 s) y, con ésa apagada, lo abrió la note. El programa dijo «ya podés apagar la notebook». Un corte de red en el medio se retomó solo.
+- **Confirmado contra el Drive real:** dos reclamos a la vez, 10 carreras, un solo ganador. Antes ganaban las dos: Drive hace dos carpetas con
+  el mismo nombre.
+- **Confirmado en juguete:** `probar_relevo.py` todo bien (2029 s) y las siete roturas en rojo; `probar_reglas.py` 12, `probar_ajustes.py` 10,
+  `probar_actualizar.py` 6. Después se tocó `relevo.py` (pedido justo durante el guardado): repetir.
+- **Confirmado en la PC real:** la Casa se ve desde la note, vuelve sola y arranca con la máquina sin que nadie entre.
+- **Error, corregido a medias (L1-62):** se subió a la carpeta `Minecraft`, que Fran tenía compartida con tres personas, sin medir el permiso
+  antes. Se les sacó el acceso a las 15:27; falta medir que se haya repartido a todos los archivos.
+- **Sin medir:** conejito prendido en la PC real, la PC entrando a Drive, y la app nueva en la notebook de Male.
 
 **2026-12-24 13:20 — Prender y apagar desde Minecraft.exe, la página de mods adentro y el testigo note ↔ PC (L1-53 a L1-60;
 requisitos v0.5).** Diseño e investigación: `docs/25-un-mundo-dos-casas.md`.

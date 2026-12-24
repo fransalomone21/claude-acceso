@@ -377,6 +377,9 @@ TOMAR = [f"{p}:{c}" for p in ("bajar", "_aplicar", "_contenido", "anotar", "recl
 def casos_nube():
     b = Banco(nube=True)
     try:
+        r = b.prender("pc", "pc")   # recien prendidas, la note lo esta subiendo justo cuando la PC se lo pide
+        caso("N0 lo pide la PC mientras la note lo guarda en Drive", r.get("ok") and b.prendidos() == ["pc"], r.get("motivo"), b)
+        b.apagar("pc"); b.guardado()
         r = b.prender("pc", "note")
         caso("N1 prende en la note", r.get("ok") and b.prendidos() == ["note"], r.get("motivo"), b)
         b.apagar("note")
@@ -479,6 +482,26 @@ def casos_nube():
         r2 = b.prender("pc", "pc")
         caso("P5 elige el de aca: sigue ese, y el otro quedo conservado en Drive", r.get("ok") and r2.get("ok") and b.historia("pc")[:-1] == antes
              and len(os.listdir(os.path.join(b.nube, "juguete", "conservados"))) == 1, f"{r.get('motivo')} / {r2.get('motivo')}")
+    finally:
+        b.cerrar()
+
+
+def a_ciegas(mutante):
+    """La PC sola y sin internet pide un mundo que esta en Drive; se apaga, y la note lo abre por Drive. El azar casi nunca
+    arma esta secuencia (3 semillas, 2026-12-24): va derecho."""
+    b = Banco(mutante, nube=True)
+    try:
+        b.prender("pc", "pc")
+        if b.duenas() != ["pc"]:
+            return "no se pudo armar el caso"
+        b.apagar("pc"); b.guardado()
+        b.matar("note")
+        b.internet("pc", False)
+        b.prender("pc", "pc")
+        b.matar("pc")
+        b.subir("note")
+        b.prender("note", "note")
+        return b.mal()
     finally:
         b.cerrar()
 
@@ -654,12 +677,15 @@ if __name__ == "__main__":
             roto = azar(mutante, 40, 7)
             caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
         for mutante, debe in (("nube-sin-carrera", "el testigo esta en|prendido en"), ("nube-sin-anotar", "el testigo esta en|historia|prendido en"),
-                              ("nube-sin-contenido", "historia"), ("nube-optimista", "el testigo esta en|historia|prendido en")):
+                              ("nube-sin-contenido", "historia")):
             for s in (7, 8, 9):
                 roto = azar_nube(mutante, 40, s)
                 if roto:
                     break
             caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
+        roto = a_ciegas("nube-optimista")
+        caso("M nube-optimista: la medida lo ve", "el testigo esta en" in roto, roto or "NO LO VIO")
+        caso("M y sin la rotura, ese mismo camino da bien", not a_ciegas("nada"))
     else:
         t0 = time.time()
         if "--nube" not in sys.argv:

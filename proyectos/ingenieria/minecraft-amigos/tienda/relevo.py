@@ -592,7 +592,7 @@ def _duena(mid, e, vistas, contestan):
                   "quedarían dos mundos distintos")
 
 
-def traer(mid, log=print, tomar=True):
+def traer(mid, log=print, tomar=True, otra=True):
     """Deja el mundo aca igual al ultimo y, con tomar, se queda con el testigo. Sin tomar es una copia: sirve para que el
     proximo pase tarde segundos. Vale el pase mas alto entre lo que se sabe aca, lo que dice Drive y lo que dicen las vecinas."""
     with candado(mid):
@@ -635,6 +635,9 @@ def traer(mid, log=print, tomar=True):
                 return
             pedido.update(turno=man["turno"], huella=man["huella"])
         code, r = _pedir(_hosts[v], f"/api/relevo/{mid}/ceder", pedido, tope=600)
+        if code != 200 and otra and ((mirar(v) or {}).get("mundos", {}).get(mid) or {}).get("pase", 0) > s["pase"]:
+            log("mientras se copiaba lo guardó en Drive: lo tomo de ahí")   # la vecina lo solto en el medio: se mira de nuevo
+            return traer(mid, log, tomar, otra=False)
         if code != 200:
             raise M.Error(r.get("motivo") or f"la otra Casa contestó {code}")
         if r["pase"] <= aca["pase"]:
@@ -825,8 +828,8 @@ def dejar(mid, log=print):
         _subiendo[mid] = (0, mb)
         try:
             if not N.subir(mid, {s: local(m, donde[s]["ruta"]) for s in faltan}, os.path.join(DIR, f"{mid}-saliente"),
-                           lambda b: _subiendo.__setitem__(mid, (b / 1e6, mb)), lambda: en_uso(m)):
-                log(f"{mid}: lo prendieron, dejo de subir")
+                           lambda b: _subiendo.__setitem__(mid, (b / 1e6, mb)), lambda: en_uso(m) or leer(mid) != e):
+                log(f"{mid}: lo prendieron o se fue a otra máquina, dejo de subir")
                 return False
             hay = N.objetos(mid)
         finally:
@@ -834,6 +837,8 @@ def dejar(mid, log=print):
         mal = [s for s in faltan if hay.get(s) != donde[s]["bytes"]]
         if mal:
             raise N.SinNube(f"{len(mal)} archivos no llegaron iguales a Drive")
+    if leer(mid) != e:   # la limpieza la hace solo quien lo tiene: en el medio lo pudo pedir la otra
+        return False
     man = {"turno": e["turno"], "huella": h, "mundo": m, "archivos": archivos}
     N.guardar_manifiesto(mid, e["pase"] + 1, dict(man, pase=e["pase"] + 1))
     N.limpiar(mid, hay, man)
@@ -869,6 +874,7 @@ def como_va(mid, e=None):
 
 
 def _vuelta(mid, log):
+    _sin_nube.pop(mid, None)   # se esta probando de nuevo: el motivo de la vez pasada ya no vale
     e = leer(mid)
     if e["ciegas"] and not e["partido"]:
         aclarar(mid, log)
@@ -877,7 +883,6 @@ def _vuelta(mid, log):
     elif e["para"] == NUBE and _anotado.get(mid, 0) < e["pase"]:
         with candado(mid):
             _segun_drive(mid, leer(mid))
-    _sin_nube.pop(mid, None)
 
 
 def cuidar_nube(log, cada=15):

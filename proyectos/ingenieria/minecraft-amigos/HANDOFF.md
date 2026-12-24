@@ -3,24 +3,46 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 tarde: Drive como tercero y la pestaña Ajustes, A MEDIO VERIFICAR (diseño en `docs/25` §5 y `docs/26`)
+## 2026-12-24 15:35: RETOME. Drive anda, la PC está lista, falta la llave de Google, publicar y las pestañas
 
-**El programa publicado es el anterior; la Casa viva ya corre lo nuevo** (`nube` en `casa.json`; volver atrás: `casa.json.antes-nube` y
-reiniciar la tarea `mc-casa`). conejito quedó **apagado y subiendo solo a Drive** (1171 archivos; lento: la llave compartida de
-`rclone` se satura). Para verlo: `/api/mundos` → `nube`, o `python tienda/relevo.py`.
+**Leer y nada más:** este bloque, `docs/25` §5, `docs/26` entero, y el código que se toque. Fran está presente y contesta rápido.
 
-**Falta, en orden:**
-1. Que termine la subida (`Guardado en Drive`) y que `probar_relevo.py` y `--sabotaje` den todo bien (de a una tanda: comparten puertos).
-2. El pase real con la note «apagada»: instalar una PC de juguete (`paquete/instalar-casa-pc.ps1 -Casa 127.0.0.1 -Destino
-   C:\Users\frans\MinecraftServer\tienda\prueba-casa-pc -Puerto 8782 -SinSistema`), apagar la Casa de la note, copiarle el bloque `nube` a su
-   `casa.json`, prender conejito en `:8782`, apagarlo, esperar «Guardado»; y al revés. Comparar por SHA-1. Después, a `apartados`.
-3. Medir el permiso de lo subido (`verificar-drive.ps1`): sólo el dueño (L1-62).
-4. Publicar el programa: `probar_jugar.py`, `probar_previo.py`, `probar_contrato.py`, `probar_reglas.py`, `probar_ajustes.py`; compilar en
-   `tienda/lanzador/` es publicar; al final, el instalado con `--semaforo`.
-5. Encargo 2: Fran tiene la foto de «Ajustes» para dar su gusto; después respaldos a elección (L1-72), nombre (L1-73), apartar (L1-74),
-   semáforo (L1-75), cuentas (L1-76) y kit de invitado (L1-77).
+**Andando y probado de verdad**
+- conejito vive en Drive cuando nadie lo usa, y se abrió desde ahí con la otra máquina apagada, en los dos sentidos (la «PC» fue de
+  juguete en la note; 162 MB bajados, 101 s hasta escuchar). Está apagado y guardado.
+- La Casa de la PC (`C:\Games\MinecraftCasa`, tarea `mc-casa-pc` como Fran, dos reglas de firewall, con el sí de Fran): se la ve desde la
+  note, vuelve sola si se cae (41 s) y arrancó sola en un reinicio, antes del inicio de sesión. **conejito nunca se prendió ahí todavía.**
+- La app y los mods se actualizan solos al abrir y con la ventana abierta: `probar_actualizar.py` 6 de 6, con el programa viejo de Male
+  compilado de su fuente.
 
-**De Fran:** enchufar la PC (avisa él); el `client_id` propio de Google y entrar a Drive en la PC (`docs/25` §5, «Lo que falta»).
+**Sin publicar:** el `Minecraft.exe` nuevo (Drive, Ajustes, actualización sola). **La Casa de la note corre código de las 15:13:** reiniciar la
+tarea `mc-casa` (nadie adentro) para que tome lo último de `relevo.py` y `mundos.py`.
+
+**Lo que sigue, en orden**
+1. **La llave propia de Google** (Fran: «Sí, armala»). La PC no pudo entrar: «límite de frecuencia de inicio de sesión», error 403 de la llave
+   compartida de `rclone`. En el navegador del panel Fran ya entró con su cuenta (la que termina en `t1vl`, dueña del Drive) y **aceptó las
+   condiciones** en `console.cloud.google.com/projectcreate`. Seguir: proyecto «Minecraft Casa» → activar Google Drive API → pantalla de
+   consentimiento (Externo) → cliente OAuth «Desktop app» → **publicar** la app (si no, el permiso vence a los 7 días); si el botón está gris,
+   pide página de inicio y de privacidad en Branding. Pasos: rclone.org/drive, «Making your own client_id». No tocar «Comenzar gratis» (pide
+   tarjeta). La contraseña y los «Permitir» son de Fran. El secreto de la llave **no va al repo ni al chat**.
+2. **Pasar a esa llave.** Con permiso `drive.file` cada llave ve sólo lo que subió ella: lo que hay en Drive subido con la compartida no lo va a
+   ver la PC. Remote nuevo en la note y en la PC con la misma llave; carpeta nueva creada por esa llave; en la note: apagar la Casa, traer
+   conejito (`relevo.traer`), cambiar `nube` en `casa.json` (remoto, `carpeta_id`, `config`), prender la Casa: sube todo sola. Recién después de
+   verlo por SHA-1, sacar la carpeta vieja (con el sí de Fran). En la PC, `paquete/conectar-drive-pc.ps1` ya está con su ícono «Conectar Drive»
+   en el Escritorio: le falta recibir la llave y la carpeta nueva.
+3. **Permiso (L1-62).** La carpeta `Minecraft` estaba compartida con tres personas y lo subido lo heredó; a pedido de Fran se les sacó el acceso
+   (15:27). A los pocos segundos quedaban 186 archivos de 1197 sin cambiar: **volver a medir** que todo sea sólo del dueño.
+4. **Pruebas y publicar:** `probar_relevo.py` y `--sabotaje` (de a una, comparten puertos; no correr nada en 8781, 8782, 8783 a la vez),
+   `probar_reglas.py`, `probar_ajustes.py`, `probar_jugar.py` (conejito prendido), `probar_previo.py`, `probar_contrato.py`,
+   `probar_actualizar.py`. Compilar en `tienda/lanzador/` es publicar; al final el instalado con `--semaforo`. Después, el programa viejo real
+   (`MinecraftServer\lanzador\Minecraft.exe.antes-20261224`) abierto en una carpeta aparte.
+5. **conejito en la PC de verdad:** pide 8 GB libres (había 8,9). Prender ahí, entrar por el puerto desde la note, apagar, comparar SHA-1.
+6. **Las pestañas** (`docs/26`): Jugar, Mundo, Mods, Estilo, Máquinas; barras; «ojo con este mod»; buscar en Modrinth; perfiles de gráficos por
+   máquina; dibujos, animaciones y desplegables. A Fran le gustó «Ajustes» («si me gusta»). Los 49 candidatos: `docs/27-mods-candidatos.md` y
+   `tienda/datos/candidatos.json`. `tienda/capturar.py` saca la foto para mostrarle.
+
+**Suelto:** la PC de juguete quedó en `MinecraftServer\tienda\prueba-casa-pc` (apagada; mover a `apartados`). Volver atrás Drive:
+`casa.json.antes-nube`.
 
 ## 2026-12-24: el server desde el programa y un mundo en dos máquinas (detalle en `ESTADO_ACTUAL.md`, diseño en `docs/25-un-mundo-dos-casas.md`)
 
