@@ -16,6 +16,7 @@
   POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
   /api/mundos/<id>/reglas, y POST                              las reglas del mundo y quien usa comandos (reglas.py, docs/26)
   POST /api/mundos/<id>/estilo                                 los shaders y texturas, ya (en un mundo vivo van solos: _estilos)
+  /api/app/<id>/<que>                                          lo que piden las cinco pestanas (app.py, docs/28)
   -- S3 (Minecraft.exe) --
   /api/programa, /programa/Minecraft.exe   la version publicada del programa (SHA-1) y el archivo (L1-36)
   -- dos Casas (relevo.py, docs/25) --
@@ -230,6 +231,45 @@ class H(SimpleHTTPRequestHandler):
             return ruta if ruta.startswith(os.path.normpath(A.PUBLICADO)) else A.PUBLICADO
         return super().translate_path(path)
 
+    def end_headers(self):
+        if not self.path.startswith(("/api/", "/pack/", "/programa/", "/casa/")):   # las paginas: la ventana nunca muestra una vieja
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+    def _app(self, metodo):
+        """/api/app/<mundo>/<que> (app.py). 403: lo pide alguien que no es dueno."""
+        import app
+        ruta, q = app.consulta(self.path)
+        m = re.match(r"^/api/app/([a-z0-9-]+)/([a-z-]+)$", ruta)
+        log = []
+        try:
+            if not m:
+                raise M.Error("no existe")
+            if metodo == "GET" and m.group(2) == "foto":
+                with open(app.foto(M.uno(m.group(1)), q.get("id")), "rb") as f:
+                    b = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(b)))
+                self.send_header("Cache-Control", "max-age=31536000")
+                self.end_headers()
+                return self.wfile.write(b)
+            if metodo == "GET":
+                return self._json(app.get(m.group(1), m.group(2)))
+            if "nombre" in q:   # un archivo en el cuerpo
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 300_000_000:
+                    raise M.Error("ese archivo es demasiado grande")
+                r = app.subir(m.group(1), m.group(2), q, self.rfile.read(n))
+            else:
+                r = app.post(m.group(1), m.group(2), self._cuerpo(), log.append)
+            return self._json({"ok": True, "motivo": r, "log": log})
+        except Exception as e:   # un error nuestro se dice; no deja la pagina esperando
+            code = 403 if type(e).__name__ == "Negado" else 409 if isinstance(e, M.Error) else 500
+            if code == 500:
+                print(time.strftime("%Y-%m-%d %H:%M:%S ") + f"app {self.path}: {type(e).__name__}: {e}", flush=True)
+            return self._json({"ok": False, "motivo": str(e)[:1].upper() + str(e)[1:] if code != 500 else f"Algo falló adentro: {e}", "log": log}, code)
+
     def _relevo_get(self):
         u = urllib.parse.urlsplit(self.path)
         q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
@@ -321,9 +361,13 @@ class H(SimpleHTTPRequestHandler):
                 return self._json(dict(reglas.leer_donde_este(m.group(1)), ok=True))
             except M.Error as e:
                 return self._json({"ok": False, "motivo": str(e)}, 404)
+        if self.path.startswith("/api/app/"):
+            return self._app("GET")
         if self.path.startswith("/api/mundos"):
+            import app
             try:
-                return self._json(dict(M.estado(), casa=R.yo(), casas=R.casas(ips_casa()), programa=programa()["version"]))
+                avisos = app.latido(app.consulta(self.path)[1])
+                return self._json(dict(M.estado(), casa=R.yo(), casas=R.casas(ips_casa()), programa=programa()["version"], duenios=app.duenios(), avisos=avisos))
             except M.Error as e:
                 return self._json({"error": str(e)}, 500)
         if self.path.startswith("/api/programa"):
@@ -373,6 +417,8 @@ class H(SimpleHTTPRequestHandler):
         return self._json(dict(r, log=log), 200 if r["ok"] else 409)
 
     def do_POST(self):
+        if self.path.startswith("/api/app/"):
+            return self._app("POST")
         if self.path.startswith("/api/relevo/"):
             return self._relevo_post()
         if self.path.startswith("/api/server/") or self.path.startswith("/api/mundos/"):
@@ -408,7 +454,8 @@ def codigo():
     repo, b = os.path.dirname(A.AQUI), io.BytesIO()
     quiero = [os.path.join("tienda", f) for f in os.listdir(A.AQUI) if f.endswith(".py") and not f.startswith(("probar_", "banco_"))]
     quiero += [os.path.join("herramientas", f) for f in ("escribir-en-consola.ps1", "ctrl-c.ps1")]
-    quiero += [os.path.join("tienda", "web", "index.html"), os.path.join("tienda", "web", "ajustes.html"), os.path.join("tienda", "casa_pc.pyw")]
+    quiero += [os.path.join("tienda", "web", f) for f in os.listdir(WEB) if f.endswith((".html", ".js", ".css", ".json"))] + [os.path.join("tienda", "casa_pc.pyw")]
+    quiero += [os.path.join("tienda", "datos", "aspectos.json")]
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in sorted(quiero):
             i = zipfile.ZipInfo(rel.replace(os.sep, "/"), (2026, 1, 1, 0, 0, 0))

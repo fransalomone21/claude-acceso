@@ -36,7 +36,7 @@ function verGlobo(el) {
   deQuien = el;
   globito.innerHTML = `<b class="t">${esc(d.t)}</b><p><span class="r">Qué hace:</span> ${esc(d.que)}</p><p><span class="o">Tené en cuenta:</span> ${esc(d.ojo)}</p>${d.pie ? `<p class="pie">En Minecraft: ${esc(d.pie)}</p>` : ''}`;
   const a = (el.classList.contains('fila') ? el.querySelector('.rotulo') : el).getBoundingClientRect(), g = globito.getBoundingClientRect(), pie = $('pie') && $('pie').classList.contains('si') ? 62 : 0;
-  const x = Math.max(8, Math.min(a.left, innerWidth - g.width - 8)), arriba = a.bottom + g.height + 14 > innerHeight - pie && a.top - g.height - 12 > 0;
+  const x = Math.max(8, Math.min(a.left, document.documentElement.clientWidth - g.width - 8)), arriba = a.bottom + g.height + 14 > innerHeight - pie && a.top - g.height - 12 > 0;
   globito.style.transform = `translate(${x}px, ${arriba ? a.top - g.height - 11 : a.bottom + 11}px)`;
   globito.style.setProperty('--flecha', Math.max(10, Math.min(a.left - x + Math.min(a.width / 2, 40) - 6, g.width - 24)) + 'px');
   globito.classList.toggle('arriba', arriba); globito.classList.add('si'); el.setAttribute('aria-describedby', 'globito');
@@ -73,7 +73,7 @@ function decirOp(o, valor) {
 }
 // cfg: { valor, cambiado, leer (sin controles), traba (motivo), nota(v), marca: {en, texto}, max } ; poner(valor)
 function fila(o, cfg, poner) {
-  const f = nodo(`<div class="fila${cfg.cambiado ? ' cambio' : ''}"${globo(o)}><span class="rotulo" id="r-${o.id}">${esc(o.t)}</span><div></div>${o.vale && !cfg.leer ? `<span class="vale">vale ${esc(o.vale)}</span>` : '<span></span>'}</div>`);
+  const f = nodo(`<div class="fila${cfg.cambiado ? ' cambio' : ''}"${globo(o)}><span class="rotulo" id="r-${o.id}">${esc(o.t)}</span><div></div>${o.vale && !cfg.leer ? `<span class="vale">${o.vale === 'ya' && App.vivo && !App.m.prendido ? 'al prender el server' : o.vale === 'ya' ? 'vale ya' : esc(o.vale)}</span>` : '<span></span>'}</div>`);
   const d = f.children[1], nota = nodo('<div class="nota"></div>'), off = cfg.traba ? ' disabled' : '';
   const anotar = v => { const t = [cfg.traba, cfg.nota && cfg.nota(v), v === null && 'Hoy tiene un valor que no está en esta lista.'].filter(Boolean).join(' '); nota.textContent = t; t ? f.append(nota) : nota.remove(); };
   if (cfg.leer || o.tipo === 'fijo') { d.textContent = decirOp(o, cfg.valor); return f; }

@@ -3,7 +3,36 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 17:25: RETOME DE LA APP NUEVA (pieza B; manda sobre los de abajo)
+## 2026-12-24 18:00: RETOME DE LA APP NUEVA, SEGUNDO TRAMO (manda sobre los de abajo)
+
+Cortado porque Fran salió («cuando llego al lugar que voy mas tarde lo retomamos»). **La app de Fran y Male es la de hoy: la nueva no está publicada.** Manda `docs/28`.
+
+**conejito quedó PRENDIDO EN LA PC para que juegue Male** (pedido de Fran). Antes de publicar, reiniciar una Casa o apagar un server: `http://10.147.20.3:8765/api/mundos` (y
+`127.0.0.1:8765`), que no haya nadie. **No reiniciar `mc-casa-pc` con el server prendido.**
+
+**Primer comando:** `python tienda/probar_app.py --servir` (en segundo plano: Casa de juguete en :8791) y, al lado,
+`python -X utf8 tienda/capturar.py <salida.png> estilo`. `aplicar.py` YA se corrió: no se repite (`herramientas/app-nueva/` se puede borrar).
+
+| Pieza | Cómo está |
+|---|---|
+| Aplicada en `tienda/` | sí. `opciones.py` verde, `probar_app.py` 26 de 26 ya en su lugar |
+| `probar_relevo.py` con el `mundos.py` nuevo | **sin terminar**: lo corté yo al salir Fran. Los casos que llegaron a correr, todos bien; falta el azar con más semillas y toda la parte de Drive. Repetirla entera |
+| Jugar, Mundo y Estilo | **miradas**: en el navegador (Mundo entera salvo Álbum) y en la ventana de verdad (Jugar, Estilo). Se ven bien |
+| Retoques después de mirar | botones redondeados y desplegables del color del mundo en la ventana; «al prender el server» cuando está apagado; el globito ya no se mete abajo de la barra de la derecha; textos de Guía, Diario y Jugar. **Compilan; sin volver a mirarlos** |
+| Foto a Fran | sin mandar: mandarla con los retoques puestos |
+| Textos con fuente, Mods, Máquinas, los que no son dueños, publicar | sin empezar |
+
+**`capturar.py` es nuevo:** la clase `Ventana` abre una copia del programa contra la Casa de juguete, con datos propios, y le da órdenes a la página (`v.ir("mundo")`, `v.js("...")`,
+`v.seccion("shader")`, `v.foto(...)`). Con eso se prueba que cada cosa se hace **desde la ventana**. No toca la ventana de Fran.
+
+**Lo que ya se vio y falta:**
+- Los textos del semáforo (`Semaforo()` en `Lanzador.cs`) no tienen acentos y dicen «la Casa»: en Jugar se ven («falta el Java 21 de Prism: abri…»). Reescribirlos con su botón es
+  Máquinas (L1-75); `probar_semaforo.py` y `probar_previo.py` buscan esos textos: cambian juntos.
+- «Pasarlo ahora» y «Que esta PC también abra los mundos»: el código viejo está en `git show 009cfef5:proyectos/ingenieria/minecraft-amigos/tienda/lanzador/Lanzador.cs` (`Pasar`,
+  `InstalarCasaPC`); Conectar Drive, en `paquete/conectar-drive-pc.ps1`.
+- El orden que queda: mirar los retoques → foto → relevo entera → textos con fuente → Mods → Máquinas → no dueños → cierre (el detalle, en el bloque de abajo).
+
+## 2026-12-24 17:25: RETOME DE LA APP NUEVA (pieza B)
 
 Cortado por contexto (67 %). Manda `docs/28` (corregida a las 17 por `docs/29`). **Nada de esto está puesto: la app de Fran es la de hoy, intacta.**
 

@@ -43,7 +43,7 @@ const SECCIONES = {
     const r = recomendado(J.placa);
     A().innerHTML = cabeza('Gráficos', `Vale al abrir el juego. Tu placa: ${esc(J.placa || 'no se sabe')}.`) + `<div class="perfiles">${App.op.perfiles.map(p => {
       const m = S.medido && S.medido[p.id];
-      return `<button data-p="${p.id}"${traba ? ' disabled' : ''}${globo(p)}><b>${p.t}</b><small class="de">${esc(p.que)}</small><span class="chip">${m ? `medido: ${m.cuadros} cuadros, ${m.fecha}` : 'sin medir'}</span>${p.id === r ? '<span class="chip bien">para esta compu</span>' : ''}</button>`;
+      return `<button data-p="${p.id}"${traba ? ' disabled' : ''}${globo(p)}><b>${p.t}</b><small class="de">${esc(p.que)}</small><span class="chip">${m ? `${m.cuadros} cuadros, medido el ${m.fecha}` : 'cuadros: sin medir'}</span>${p.id === r ? '<span class="chip bien">para esta compu</span>' : ''}</button>`;
     }).join('')}</div><p class="de" id="agusto" style="margin:-6px 0 12px"></p>`;
     A().querySelector('.perfiles').onclick = e => {
       const b = e.target.closest('button'); if (!b) return; const p = App.op.perfiles.find(x => x.id === b.dataset.p);

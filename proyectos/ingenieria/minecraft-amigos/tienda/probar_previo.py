@@ -118,7 +118,8 @@ def compilar_sin_casa(destino):
     """El MISMO programa con el puerto de la Casa cerrado (copia del fuente en una carpeta aparte; no toca el del repo)."""
     base = tempfile.mkdtemp(prefix="previo-sin-casa-")
     shutil.copytree(os.path.join(AQUI, "lanzador"), os.path.join(base, "lanzador"), ignore=shutil.ignore_patterns("*.exe", "*.txt", "*.log", "*.ini"))
-    shutil.copytree(os.path.join(AQUI, "iconos"), os.path.join(base, "iconos"))
+    for x in ("iconos", "web"):
+        shutil.copytree(os.path.join(AQUI, x), os.path.join(base, x))
     fuente = os.path.join(base, "lanzador", "Lanzador.cs")
     s = open(fuente, encoding="utf-8").read()
     n = s.count("const int PUERTO_CASA = 8765;")

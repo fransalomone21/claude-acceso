@@ -36,7 +36,8 @@ def compilar(d, nombre, fuente, script, version=None):
     c = os.path.join(d, "fuente-" + nombre)
     l = os.path.join(c, "lanzador")
     os.makedirs(l)
-    shutil.copytree(os.path.join(AQUI, "iconos"), os.path.join(c, "iconos"))
+    for x in ("iconos", "web"):
+        shutil.copytree(os.path.join(AQUI, x), os.path.join(c, x))
     if os.path.isdir(os.path.join(AQUI, "lanzador", "webview2")):
         shutil.copytree(os.path.join(AQUI, "lanzador", "webview2"), os.path.join(l, "webview2"))
     for viejo, nuevo in (

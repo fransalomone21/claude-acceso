@@ -160,12 +160,12 @@ def actualizar(m):
 DIARIOS_QUE_QUEDAN = 7   # E2: los respaldos diarios que se guardan por mundo
 
 
-def respaldar(m, log=print, tipo="cambio"):
+def respaldar(m, log=print, tipo="cambio", nombre=None):
     """Antes de cambiar los mods (tipo 'cambio'): la lista vigente y una copia del mundo. Con el server prendido la copia
     se hace igual y queda marcada 'en caliente'. El diario (E2) va a 'diario-<fecha>' y no entra a 'volver al de ayer'."""
     stamp = time.strftime("%Y%m%d-%H%M%S")
     # el diario y el de antes de forzar un apagado trabado no entran a 'volver al de ayer'
-    dst = os.path.join(RESPALDOS, m["id"], {"diario": "diario-", "forzado": "forzado-", "partido": "partido-"}.get(tipo, "") + stamp)
+    dst = os.path.join(RESPALDOS, m["id"], {"diario": "diario-", "forzado": "forzado-", "partido": "partido-", "mano": "mano-"}.get(tipo, "") + stamp)
     os.makedirs(dst, exist_ok=True)
     if os.path.exists(lista_de(m["id"])):
         shutil.copy2(lista_de(m["id"]), os.path.join(dst, "lista.json"))
@@ -174,8 +174,8 @@ def respaldar(m, log=print, tipo="cambio"):
         # session.lock lo tiene tomado el server prendido: no se copia (no es parte del mundo)
         shutil.copytree(nivel, os.path.join(dst, "mundo"), ignore=shutil.ignore_patterns("session.lock"))
     caliente = escucha(m["puerto"])
-    json.dump({"mundo": m["id"], "fecha": stamp, "en_caliente": caliente, "tipo": tipo},
-              open(os.path.join(dst, "respaldo.json"), "w"))
+    with open(os.path.join(dst, "respaldo.json"), "w", encoding="utf-8") as f:   # combo y cartas: volver tambien vuelve lo elegido en Mods
+        json.dump({"mundo": m["id"], "fecha": stamp, "en_caliente": caliente, "tipo": tipo, "nombre": nombre, "combo": m.get("combo"), "cartas": m.get("cartas", [])}, f, ensure_ascii=False)
     log(f"respaldo {tipo} de {m['nombre']}: {dst}" + (" (server prendido: en caliente)" if caliente else ""))
     return dst
 
@@ -183,7 +183,7 @@ def respaldar(m, log=print, tipo="cambio"):
 def respaldos(mid):
     """Los de antes de cada cambio de mods (los que usa 'volver al de ayer'), del mas viejo al mas nuevo."""
     d = os.path.join(RESPALDOS, mid)
-    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith(("diario-", "forzado-", "partido-"))) if os.path.isdir(d) else []
+    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith(("diario-", "forzado-", "partido-", "mano-"))) if os.path.isdir(d) else []
 
 
 def diarios(mid):
@@ -201,38 +201,44 @@ def ultimo_respaldo(mid):
     return f"{f[:4]}-{f[4:6]}-{f[6:8]} {f[9:11]}:{f[11:13]}"
 
 
-def respaldo_diario(m, log=print):
-    """E2: con el server prendido, guarda en el momento (save-off, save-all flush), copia y vuelve a save-on; deja los
-    ultimos DIARIOS_QUE_QUEDAN. Si no puede escribir en la consola, copia igual (en caliente)."""
+def respaldar_quieto(m, tipo, log=print, nombre=None):
+    """Con el server prendido, guarda en el momento (save-off, save-all flush), copia y vuelve a save-on. Si no puede escribir en
+    la consola, o el server esta apagado, copia igual."""
     pudo = consola(m["id"], "save-off")
     try:
         if pudo and consola(m["id"], "save-all flush"):
             time.sleep(15)   # save-all flush escribe todos los chunks antes de devolver; 15 s alcanza con mundos de cientos de MB
-        dst = respaldar(m, log, tipo="diario")
+        return respaldar(m, log, tipo=tipo, nombre=nombre)
     finally:
         if pudo:   # si se apago el autoguardado, vuelve SIEMPRE
             consola(m["id"], "save-on")
+
+
+def respaldo_diario(m, log=print):
+    """E2: el del dia; deja los ultimos DIARIOS_QUE_QUEDAN."""
+    dst = respaldar_quieto(m, "diario", log)
     for viejo in diarios(m["id"])[:-DIARIOS_QUE_QUEDAN]:
         shutil.rmtree(viejo, ignore_errors=True)
         log(f"respaldo diario viejo de {m['nombre']} borrado: {os.path.basename(viejo)} (quedan {DIARIOS_QUE_QUEDAN})")
     return dst
 
 
-def volver(mid, log=print):
-    """Deja la lista y el mundo como estaban antes del ultimo cambio de mods. Lo de ahora se aparta, no se borra.
+def volver(mid, log=print, cual=None):
+    """Deja la lista y el mundo como estaban antes del ultimo cambio de mods, o como en la copia 'cual' (el nombre de su carpeta; la
+    copia elegida queda donde estaba). Lo de ahora se aparta, no se borra.
     Con el server prendido no se hace: el server pisaria el mundo devuelto al guardar."""
     import relevo as R
     with R.candado(mid):
-        return _volver(mid, log)
+        return _volver(mid, log, cual)
 
 
-def _volver(mid, log):
+def _volver(mid, log, cual=None):
     import relevo as R
     m = uno(mid)
     if escucha(m["puerto"]):
         raise Error(f"el server de {m['nombre']} esta prendido (:{m['puerto']}): apagarlo antes de volver al de ayer")
     R.traer(mid, log) if R.activo(m) else None   # docs/25: solo se toca el mundo donde esta el testigo
-    rs = [r for r in respaldos(mid) if os.path.exists(os.path.join(r, "lista.json"))]
+    rs = [r for r in ([os.path.join(RESPALDOS, mid, cual)] if cual else respaldos(mid)) if os.path.exists(os.path.join(r, "lista.json"))]
     if not rs:
         raise Error(f"{m['nombre']} no tiene respaldos")
     r = rs[-1]
@@ -248,7 +254,14 @@ def _volver(mid, log):
         if os.path.isdir(nivel):
             shutil.move(nivel, os.path.join(aparte, "mundo"))
         shutil.copytree(os.path.join(r, "mundo"), nivel)
-    os.replace(r, os.path.join(aparte, "respaldo-usado"))   # el respaldo usado sale de la pila: el siguiente es el anterior
+    try:
+        era = json.load(open(os.path.join(r, "respaldo.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        era = {}
+    m = {k: v for k, v in uno(mid).items() if k != "pendientes"}   # lo que esperaba al server era para el mundo de antes
+    actualizar(dict(m, combo=era.get("combo"), cartas=era["cartas"]) if "cartas" in era else m)
+    if not cual:
+        os.replace(r, os.path.join(aparte, "respaldo-usado"))   # el respaldo usado sale de la pila: el siguiente es el anterior
     log(f"{m['nombre']} volvio al respaldo {os.path.basename(r)}; lo de antes quedo en {aparte}")
     return aparte
 
@@ -408,6 +421,8 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
     while time.time() - t0 < 300 and p.poll() is None:
         if escucha(m["puerto"]):
             log(f"{m['nombre']} escuchando en :{m['puerto']} ({time.time() - t0:.0f} s)")
+            import reglas, threading
+            threading.Thread(target=reglas.al_prender, args=(mid, log), daemon=True).start()
             return {"ok": True, "motivo": "", "segundos": time.time() - t0}
         time.sleep(2)
     return {"ok": False, "motivo": f"{m['nombre']} no escucho en :{m['puerto']} (mirar {salida.name})"}

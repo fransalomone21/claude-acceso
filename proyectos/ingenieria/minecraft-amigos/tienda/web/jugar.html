@@ -19,7 +19,7 @@ const vistoK = () => `visto:${App.m.id}:${App.quien.toLowerCase()}`, visto = () 
 let N = null;
 function adentro() {
   const m = App.m, js = m.jugadores || [];
-  $('gente').innerHTML = `<div class="linea" style="justify-content:space-between"><div class="linea"><span class="punto${m.prendido ? js.length ? ' si' : ' ojo' : ''}"></span><b>${!m.prendido ? 'El server está apagado' : js.length ? `${js.map(esc).join(' y ')} ${js.length === 1 ? 'está adentro' : 'están adentro'}` : 'Prendido, sin nadie adentro'}</b></div><button id="invitar"${cosa('invitar')}>Invitar</button></div>`;
+  $('gente').innerHTML = `<div class="linea" style="justify-content:space-between"><div class="linea"><span class="punto${m.prendido ? js.length ? ' si' : ' ojo' : ''}"></span><b>${!m.prendido ? 'Ahora no hay nadie jugando' : js.length ? `${js.map(esc).join(' y ')} ${js.length === 1 ? 'está adentro' : 'están adentro'}` : 'Está prendido y no hay nadie adentro'}</b></div><button id="invitar"${cosa('invitar')}>Invitar</button></div>`;
   $('invitar').onclick = () => mientras('Avisando…', () => api('invitar', {}));
 }
 function novedades() {
@@ -32,7 +32,7 @@ function novedades() {
 const parrafo = (t, x) => x ? `<p class="de"><b>${t}</b> ${esc(x)}</p>` : '';
 const dibujar = (l, titulo, boton) => `<section class="panel aire"><div class="linea" style="justify-content:space-between;margin-bottom:8px"><h3>${titulo}</h3>${boton ? `<button class="chico" id="visto"${cosa('visto')}>Visto</button>` : ''}</div>${l.map(n =>
   n.sumo.map(c => `<div class="nov">${icono(c.impacto || c.familia)}<div><b>${esc(c.nombre)}</b> <span class="chip bien">se sumó</span> <span class="de">${cuando(n.fecha)}</span><p>${esc(c.desc)}</p>${parrafo('Dónde está:', c.donde)}${parrafo('Cómo se empieza:', c.empieza)}</div></div>`).join('')
-  + (n.saco.length ? `<div class="nov">${icono('mecanismos')}<div><b>Se sacó: ${n.saco.map(c => esc(c.nombre)).join(', ')}</b> <span class="de">${cuando(n.fecha)}</span>${n.saco.map(c => c.desc ? `<p class="de">${esc(c.nombre)}: ${esc(c.desc)}</p>` : '').join('')}</div></div>` : '')).join('')}</section>`;
+  + (n.saco.length ? `<div class="nov">${icono('mecanismos')}<div><b>${n.saco.map(c => esc(c.nombre)).join(', ')}</b> <span class="chip mal">se sacó</span> <span class="de">${cuando(n.fecha)}</span>${n.saco.map(c => c.desc ? `<p class="de">${esc(c.nombre)}: ${esc(c.desc)}</p>` : '').join('')}</div></div>` : '')).join('')}</section>`;
 (async () => {
   if (!await abrirPagina('jugar', true)) return;
   $('aca').innerHTML = '<section class="panel aire" id="gente"></section><div id="novedades"></div>'; adentro();

@@ -52,13 +52,15 @@ def compilar(d):
             ("const int PUERTO_CASA = 8765;", "const int PUERTO_CASA = 8783;"),
             ('if (!v.ContainsKey("sha1") || v["sha1"] == null) return false;', "return false;"),   # no se cambia por el publicado
             ('new Mutex(true, "MinecraftCasa-Lanzador"', 'new Mutex(true, "MinecraftCasa-Prueba"'),
+            ('Path.Combine(dir, "datos")', f'@"{d}\\datos-web"'),   # ni lee ni escribe lo que la ventana de verdad recuerda
             ('Text = "Minecraft Casa";', 'Text = "Minecraft Casa (prueba)";'),
             ('Process.GetProcessesByName("javaw")', "new Process[0]"), ('Process.GetProcessesByName("prismlauncher")', "new Process[0]")):
         assert viejo in src, viejo
         src = src.replace(viejo, nuevo)
     l = os.path.join(d, "fuente", "lanzador")
     os.makedirs(l)
-    shutil.copytree(os.path.join(AQUI, "iconos"), os.path.join(d, "fuente", "iconos"))
+    for x in ("iconos", "web"):
+        shutil.copytree(os.path.join(AQUI, x), os.path.join(d, "fuente", x))
     if os.path.isdir(os.path.join(AQUI, "lanzador", "webview2")):
         shutil.copytree(os.path.join(AQUI, "lanzador", "webview2"), os.path.join(l, "webview2"))
     shutil.copy2(os.path.join(AQUI, "lanzador", "compilar.ps1"), l)
