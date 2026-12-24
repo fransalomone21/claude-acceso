@@ -3,6 +3,25 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-24 tarde: Drive como tercero y la pestaña Ajustes, A MEDIO VERIFICAR (diseño en `docs/25` §5 y `docs/26`)
+
+**El programa publicado es el anterior; la Casa viva ya corre lo nuevo** (`nube` en `casa.json`; volver atrás: `casa.json.antes-nube` y
+reiniciar la tarea `mc-casa`). conejito quedó **apagado y subiendo solo a Drive** (1171 archivos; lento: la llave compartida de
+`rclone` se satura). Para verlo: `/api/mundos` → `nube`, o `python tienda/relevo.py`.
+
+**Falta, en orden:**
+1. Que termine la subida (`Guardado en Drive`) y que `probar_relevo.py` y `--sabotaje` den todo bien (de a una tanda: comparten puertos).
+2. El pase real con la note «apagada»: instalar una PC de juguete (`paquete/instalar-casa-pc.ps1 -Casa 127.0.0.1 -Destino
+   C:\Users\frans\MinecraftServer\tienda\prueba-casa-pc -Puerto 8782 -SinSistema`), apagar la Casa de la note, copiarle el bloque `nube` a su
+   `casa.json`, prender conejito en `:8782`, apagarlo, esperar «Guardado»; y al revés. Comparar por SHA-1. Después, a `apartados`.
+3. Medir el permiso de lo subido (`verificar-drive.ps1`): sólo el dueño (L1-62).
+4. Publicar el programa: `probar_jugar.py`, `probar_previo.py`, `probar_contrato.py`, `probar_reglas.py`, `probar_ajustes.py`; compilar en
+   `tienda/lanzador/` es publicar; al final, el instalado con `--semaforo`.
+5. Encargo 2: Fran tiene la foto de «Ajustes» para dar su gusto; después respaldos a elección (L1-72), nombre (L1-73), apartar (L1-74),
+   semáforo (L1-75), cuentas (L1-76) y kit de invitado (L1-77).
+
+**De Fran:** enchufar la PC (avisa él); el `client_id` propio de Google y entrar a Drive en la PC (`docs/25` §5, «Lo que falta»).
+
 ## 2026-12-24: el server desde el programa y un mundo en dos máquinas (detalle en `ESTADO_ACTUAL.md`, diseño en `docs/25-un-mundo-dos-casas.md`)
 
 **Lo primero, cuando la PC esté prendida:** abrir Minecraft ahí (se actualiza solo), Avanzado → «Que esta PC tambien abra los

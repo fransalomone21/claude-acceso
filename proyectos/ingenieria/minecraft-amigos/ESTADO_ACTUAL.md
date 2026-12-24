@@ -1,6 +1,15 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 (el server desde el programa, la tienda adentro, y un mundo en la note o en la PC sin partirse)
+**Última actualización:** 2026-12-24 (Drive como tercero y la pestaña Ajustes, a medio verificar)
+
+**2026-12-24 14:40 — Drive como tercero (L1-58, L1-61) y la pestaña Ajustes (L1-63 a L1-71): construidos, a medio verificar.** Detalle y lo
+que falta, en orden: `HANDOFF.md`.
+- **Confirmado contra el Drive real:** dos reclamos a la vez, 10 carreras, un solo ganador en las 10. Antes de arreglarlo ganaban las
+  dos: Drive deja crear dos carpetas con el mismo nombre.
+- **Confirmado con una carpeta en lugar de Drive:** la otra apagada en los dos sentidos, un corte de luz en cada paso de dejar y de
+  tomar, sin internet (viéndose, sola, a ciegas) y el mundo partido, sin pisar ninguno.
+- **Confirmado en juguete:** `probar_reglas.py` 12 casos y su rotura en rojo; `probar_ajustes.py` 10 casos.
+- **Sin medir todavía:** conejito de verdad por Drive, el permiso de lo subido, el azar con Drive completo y tres de las siete roturas.
 
 **2026-12-24 13:20 — Prender y apagar desde Minecraft.exe, la página de mods adentro y el testigo note ↔ PC (L1-53 a L1-60;
 requisitos v0.5).** Diseño e investigación: `docs/25-un-mundo-dos-casas.md`.
