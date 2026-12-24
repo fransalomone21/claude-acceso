@@ -1126,17 +1126,63 @@
   },
   {
    "id": "ayudas",
-   "nombre": "Ayudas de viaje y minería",
+   "nombre": "Piedras de viaje",
    "familia": "mecanismos",
    "sub": "ayudas",
    "mods": [
-    "waystones",
-    "vein-mining",
-    "fallingtree",
-    "carry-on",
+    "waystones"
+   ],
+   "desc": "Piedras para teletransportarte entre tus bases y las aldeas. Piden obsidiana, amatista, perlas de ender y una esmeralda, y cada viaje cuesta experiencia."
+  },
+  {
+   "id": "vetas",
+   "nombre": "Vetas enteras (encantamiento)",
+   "familia": "mecanismos",
+   "sub": "ayudas",
+   "mods": [
+    "vein-mining"
+   ],
+   "desc": "Con el encantamiento, picás un mineral y sale la veta entera, hasta 50 bloques. Gasta la herramienta y da hambre como si los picaras uno por uno."
+  },
+  {
+   "id": "brujula-biomas",
+   "nombre": "Brújula de biomas",
+   "familia": "mecanismos",
+   "sub": "ayudas",
+   "mods": [
     "natures-compass"
    ],
-   "desc": "Piedras de teletransporte entre bases, minar una veta entera de un golpe, talar el árbol completo, levantar cofres y animales, y una brújula que encuentra biomas."
+   "desc": "Una brújula que te lleva al bioma que le pidas. Se hace con troncos, brotes y una brújula común."
+  },
+  {
+   "id": "dormir",
+   "nombre": "Bolsa de dormir y hamaca",
+   "familia": "mecanismos",
+   "sub": "ayudas",
+   "mods": [
+    "comforts"
+   ],
+   "desc": "La bolsa te deja dormir en cualquier lado sin cambiar dónde reaparecés; la hamaca pasa el día hasta la noche. Se hacen con lana."
+  },
+  {
+   "id": "cargar",
+   "nombre": "Cargar cofres y animales",
+   "familia": "mecanismos",
+   "sub": "ayudas",
+   "mods": [
+    "carry-on"
+   ],
+   "desc": "Levantás con la mano un cofre lleno, un horno o un animal, y lo llevás caminando. Está desde el primer día."
+  },
+  {
+   "id": "arboles",
+   "nombre": "Árboles de un golpe",
+   "familia": "mecanismos",
+   "sub": "ayudas",
+   "mods": [
+    "fallingtree"
+   ],
+   "desc": "Talás un tronco y cae el árbol entero. Está desde el primer día."
   },
   {
    "id": "almacenamiento",
@@ -1268,10 +1314,9 @@
     "farmers-delight",
     "oceans-delight",
     "enders-delight",
-    "my-nethers-delight",
-    "rightclickharvest"
+    "my-nethers-delight"
    ],
-   "desc": "Cocina de verdad: cultivos nuevos, ollas, sartenes y platos que dan buenos efectos. Cosechar con clic derecho."
+   "desc": "Cocina de verdad: cultivos nuevos, ollas, sartenes y platos que dan buenos efectos."
   },
   {
    "id": "mas-delight",
@@ -1311,10 +1356,9 @@
     "chipped",
     "stoneworks",
     "immersive-lanterns",
-    "comforts",
     "aureljs-paintings"
    ],
-   "desc": "Mesas, sillas, camas, bolsas de dormir, faroles y miles de variantes de bloques para que la base quede linda."
+   "desc": "Mesas, sillas, camas, faroles y miles de variantes de bloques para que la base quede linda."
   },
   {
    "id": "macaw",
@@ -1853,7 +1897,7 @@
   "mecanismos": {
    "create": "Create y sus agregados",
    "vehiculos": "Vehículos",
-   "ayudas": "Ayudas y almacenamiento"
+   "ayudas": "Lo hace más fácil"
   },
   "mundo": {
    "biomas": "Biomas nuevos",

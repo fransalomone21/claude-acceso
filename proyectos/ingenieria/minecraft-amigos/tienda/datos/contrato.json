@@ -1,10 +1,10 @@
 {
  "_que_es": "El contrato Casa <-> programa (docs/16 §5.5): los campos que Minecraft.exe lee de cada respuesta de la Casa. Lo valida tienda/probar_contrato.py contra Lanzador.cs (lo que lee el programa) y contra la Casa viva (lo que manda).",
- "/api/mundos": {"raiz": ["mundos", "casa", "casas"], "cada mundos": ["id", "nombre", "estado", "puerto", "prendido", "instancia", "ram_gb", "version", "concepto", "jugadores", "en", "testigo", "ultimo_respaldo"]},
- "/api/programa": {"raiz": ["sha1", "red_casa"]},
+ "/api/mundos": {"raiz": ["mundos", "casa", "casas"], "cada mundos": ["id", "nombre", "estado", "puerto", "prendido", "instancia", "ram_gb", "version", "concepto", "jugadores", "en", "testigo", "ultimo_respaldo", "sello"]},
+ "/api/programa": {"raiz": ["sha1", "red_casa", "version"]},
  "/pack/mundo-{id}.json": {"raiz": ["nombre", "mods"], "cada mods": ["archivo", "sha1", "url", "lado"]},
  "/api/doctor/{id}": {"raiz": ["resumen", "diagnostico"]},
- "_opcionales": ["contesta", "hosts", "icono", "lista", "log", "motivo", "mundo", "ok", "opcional", "publica", "resultado", "shader_defecto", "solo_estilo", "tipo"],
- "_fuera_de_la_casa": ["profile", "accounts", "JoinServerOnLaunch", "MaxMemAlloc", "MinMemAlloc", "OverrideCommands", "OverrideMemory", "PreLaunchCommand", "mod", "resourcepack", "shader", "combo", "nuevo"],
+ "_opcionales": ["contesta", "hosts", "icono", "lista", "log", "motivo", "mundo", "ok", "opcional", "publica", "resultado", "shader_defecto", "solo_estilo", "tipo", "nube", "fase", "texto", "confirmar"],
+ "_fuera_de_la_casa": ["profile", "accounts", "JoinServerOnLaunch", "MaxMemAlloc", "MinMemAlloc", "OverrideCommands", "OverrideMemory", "PreLaunchCommand", "mod", "resourcepack", "shader", "combo", "nuevo", "n", "que", "abierto", "opciones", "shaders", "si", "skins", "texturas", "enableShaders", "shaderPack", "resourcePacks"],
  "/api/catalogo": {"raiz": ["combos", "cartas"], "cada combos": ["id", "nombre"]}
 }

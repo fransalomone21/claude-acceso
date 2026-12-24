@@ -230,18 +230,20 @@ def conservar(mid, huella):
 def limpiar(mid, hay, nuevo):
     """Quedan la version nueva, la anterior y las conservadas. SOLO lo corre quien tiene el testigo, antes de soltarlo:
     asi nadie esta subiendo ni bajando a la vez. Borra de verdad (la papelera de Drive tambien ocupa cupo), y unicamente
-    lo que subio esta herramienta: nombres de 40 hexadecimales adentro de objetos/."""
-    ns = _manifiestos(mid)
+    lo que subio esta herramienta: nombres de 40 hexadecimales adentro de objetos/.
+    La anterior es la que marca el testigo de Drive, no la ultima lista: una subida cortada deja una lista mas nueva, y se borraba
+    la que valia antes de anotar la otra (2026-12-24; probar_relevo.limpieza)."""
+    ns, ts = _manifiestos(mid), testigos(mid)
     otros = [n for n in ns if n[9:49] != nuevo["huella"]]
+    guardo = [n for n in otros if ts and n[9:49] == ts[0]["huella"]] or otros[-1:]
     quedan = {a["sha1"] for a in nuevo["archivos"]}
-    for carpeta, n in [("manifiestos", n) for n in otros[-1:]] + [("conservados", n) for n in _manifiestos(mid, "conservados")]:
+    for carpeta, n in [("manifiestos", n) for n in guardo] + [("conservados", n) for n in _manifiestos(mid, "conservados")]:
         quedan |= {a["sha1"] for a in json.loads(_rclone(["cat", _ruta(mid, carpeta, n)], 120))["archivos"]}
     sobran = [s for s in hay if SHA.fullmatch(s) and s not in quedan]
     if sobran:
         _borrar(_ruta(mid, "objetos"), sobran)
-    if otros[:-1]:
-        _borrar(_ruta(mid, "manifiestos"), otros[:-1])
-    ts = testigos(mid)
+    if len(otros) > len(guardo):
+        _borrar(_ruta(mid, "manifiestos"), [n for n in otros if n not in guardo])
     viejos = [t["nombre"] for t in ts if t["pase"] < ts[0]["pase"] - 6]
     if viejos:
         _borrar(_ruta(mid, "testigo"), viejos)

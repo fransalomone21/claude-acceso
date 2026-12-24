@@ -1,7 +1,8 @@
 """Puntajes por aspecto de una seleccion de cartas (L1-39, L1-41, L1-42, L1-44; concepto 13-concepto-sistema.md 6b).
 
 Cada carta aporta -3..+3 por aspecto: la base por las categorias de Modrinth de sus proyectos (una vez por carta) y por
-el tipo (shader, texturas), mas lo curado en datos/aspectos.json con su motivo. El puntaje 0-10 lleva rendimiento
+el tipo (shader, texturas), mas lo curado en datos/aspectos.json con su motivo. Lo que hace el juego mas facil sale de
+datos/ayudas.json, mod por mod: baja la dificultad, y el doble de lo regalado que de lo ganado (Fran, 2026-12-24). El puntaje 0-10 lleva rendimiento
 decreciente: 10 * (1 - e^(-suma/k)); minecraftidad arranca en 10 y baja: 10 * e^(-resta/k). El peso suma ademas cada mod.
 Variado no lo aporta ninguna carta sola: cuenta los tipos distintos (subfamilias) que hay. La pagina hace la misma cuenta en vivo
 con lo que manda para_pagina() (web/casa.js, barras); probar_paginas.py mide que den igual.
@@ -21,6 +22,18 @@ def cargar():
     return leer("aspectos.json"), leer("curado.json"), leer("catalogo.json")["proyectos"]
 
 
+def ayudas(mods):
+    """Lo que hace mas facil el juego entre esos mods: [{slug, que, como, desde, desde_texto, cuanto}], lo mas fuerte primero."""
+    global _AYUDAS
+    if _AYUDAS is None:
+        _AYUDAS = json.load(open(os.path.join(DATOS, "ayudas.json"), encoding="utf-8"))
+    r = [dict(_AYUDAS["mods"][m], slug=m, desde_texto=_AYUDAS["desde"][_AYUDAS["mods"][m]["desde"]]) for m in mods if m in _AYUDAS["mods"]]
+    return sorted(r, key=lambda a: (a["desde"] != "gratis", -a["cuanto"]))
+
+
+_AYUDAS = None
+
+
 def aporte_carta(carta, tabla, catalogo):
     """{aspecto: (aporte, [motivos])} de una carta."""
     ap, mot = {}, {}
@@ -38,6 +51,9 @@ def aporte_carta(carta, tabla, catalogo):
         if t in tabla["tipos"] and not cur:
             for asp, v in tabla["tipos"][t].items():
                 if not asp.startswith("_"): sumar(asp, v, tabla["tipos"][t]["_motivo"])
+    for a in ayudas(carta.get("mods", []))[:1]:   # la mas fuerte de la carta: 3 regalada baja 3; 3 ganada baja 1
+        baja = a["cuanto"] if a["desde"] == "gratis" else a["cuanto"] // 2
+        if baja: sumar("dificultad", -baja, f"lo hace mas facil: {a['que']}")
     if cur:
         for asp, v in cur.items():
             if not asp.startswith("_"): sumar(asp, v, cur.get("_motivo", "(sin motivo)"))
@@ -81,7 +97,7 @@ def ojo(aporte):
 
 def de_carta(carta, tabla, catalogo):
     ap = {a: v for a, (v, _) in aporte_carta(carta, tabla, catalogo).items()}
-    return {"aporte": ap, "ojo": ojo(ap), "motivo": tabla["cartas"].get(carta["id"], {}).get("_motivo", "")}
+    return {"aporte": ap, "ojo": ojo(ap), "motivo": tabla["cartas"].get(carta["id"], {}).get("_motivo", ""), "facilita": ayudas(carta.get("mods", []))}
 
 
 def para_pagina(tabla, curado):
@@ -98,7 +114,7 @@ def verificar(tabla, curado, catalogo):
         cur = tabla["cartas"].get(c["id"], {})
         if cur and not cur.get("_motivo"):
             mal.append(c["id"] + ": curada sin motivo")
-        elif not ap and not cur:
+        elif not ap and not cur and not ayudas(c.get("mods", [])):
             mal.append(c["id"] + ": sin aporte (ninguna categoria de Modrinth suma y no esta curada)")
     return mal
 

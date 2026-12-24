@@ -15,7 +15,7 @@
   POST /api/server/<id>/prender | /apagar                      (prender avisa y no prende si no entra en memoria)
   POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
   /api/mundos/<id>/reglas, y POST                              las reglas del mundo y quien usa comandos (reglas.py, docs/26)
-  POST /api/mundos/<id>/estilo                                 los shaders y texturas de la instancia de la note, para todos
+  POST /api/mundos/<id>/estilo                                 los shaders y texturas, ya (en un mundo vivo van solos: _estilos)
   -- S3 (Minecraft.exe) --
   /api/programa, /programa/Minecraft.exe   la version publicada del programa (SHA-1) y el archivo (L1-36)
   -- dos Casas (relevo.py, docs/25) --
@@ -425,6 +425,25 @@ def _copiar_callado(mid):
         print(f"relevo {mid}: sin copia: {e}", flush=True)
 
 
+def _estilos():
+    """Los shaders y texturas son los mismos en todas las compus: apenas cambia la carpeta de estilos (mundos.ESTILOS), va a la lista
+    de cada mundo vivo y a cada compu le llega sola. En un mundo con testigo, donde esta el testigo; si anda en la otra, espera."""
+    espera = {}
+    while True:
+        for m in (M.leer() if os.path.exists(M.REGISTRO) else []):
+            try:
+                if time.time() < espera.get(m["id"], 0) or not M.estilo_atrasado(m):
+                    continue
+                with R.candado(m["id"], 60):
+                    R.traer(m["id"]) if R.activo(m) else None
+                    M.publicar_estilo(m["id"], lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True))
+                R.despertar.set()
+            except Exception as e:
+                espera[m["id"]] = time.time() + 600
+                print(time.strftime("%Y-%m-%d %H:%M:%S ") + f"estilos de {m['id']}: {e}", flush=True)
+        time.sleep(30)
+
+
 def _cuidador():
     """E2: cada minuto, respaldo diario de los mundos vivos prendidos y apagado de los que llevan 20 min vacios."""
     import time, operar as O
@@ -445,6 +464,8 @@ if __name__ == "__main__":
     if VERSION == "1.21.1" and "--cuidador" in sys.argv:
         threading.Thread(target=_cuidador, daemon=True).start()
     R.ocupado, R.es_casa = (lambda: _estado["ocupado"]), True
+    if R.publica() and VERSION == "1.21.1":
+        threading.Thread(target=_estilos, daemon=True).start()
     if R.casa():
         threading.Thread(target=R.vigilar, daemon=True).start()
         if not R.publica():

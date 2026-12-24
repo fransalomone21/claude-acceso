@@ -45,6 +45,8 @@ def compilar(d, nombre, fuente, script, version=None):
             ('Process.GetProcessesByName("javaw")', "new Process[0]")):
         assert viejo in fuente, viejo
         fuente = fuente.replace(viejo, nuevo)
+    # el titulo, segun la version: que Fran no confunda la copia con la suya
+    fuente = fuente.replace('Text = "Minecraft Casa";', 'Text = "Minecraft Casa (prueba)";').replace('Text = "Minecraft - "', 'Text = "(prueba) Minecraft - "')
     if version:
         script = re.sub(r"\$\(\(Get-Date\)[^;]*?\)\);", str(version) + ";", script)
         assert str(version) in script
@@ -86,8 +88,9 @@ def espera(f, tope):
 
 
 def main():
-    if any("Minecraft Casa" in J.texto(h) for h in J.hijos(0)):
-        print("[NO CORRE] hay un Minecraft Casa abierto"); return 2
+    # el de Fran puede estar abierto: la copia tiene su Mutex, su puerto y su carpeta, y se la cierra por su ruta (2026-12-24)
+    if any("(prueba)" in J.texto(h) and "Minecraft" in J.texto(h) for h in J.hijos(0)):
+        print("[NO CORRE] hay otra prueba del programa andando"); return 2
     d = tempfile.mkdtemp(prefix="mc-actualizar-")
     s = ThreadingHTTPServer(("127.0.0.1", 8783), Casa)
     s.handle_error = lambda *a: None

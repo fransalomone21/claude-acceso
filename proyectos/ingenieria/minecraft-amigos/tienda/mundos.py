@@ -83,7 +83,7 @@ def estilo_de(mid):
 
 
 def lista_servida(mid):
-    """La lista que baja cada maquina: el pack del mundo mas los shaders y texturas que compartio Fran."""
+    """La lista que baja cada maquina: el pack del mundo mas todos los shaders y texturas, sin prender ninguno."""
     d = json.load(open(lista_de(mid), encoding="utf-8"))
     if os.path.exists(estilo_de(mid)):
         tiene = {e["archivo"].lower() for e in d["mods"]}
@@ -549,35 +549,56 @@ def _forzar(m, pid, log):
             f"({resp}): puede faltar lo de los últimos minutos."}
 
 
+ESTILOS = os.path.join(RAIZ, "estilos")   # shaders\\ y texturas\\: los que tienen TODAS las compus
+
+
+def _fuentes_estilo(m):
+    """De donde salen: la carpeta de estilos, la misma para todo mundo vivo; en uno congelado, su instancia en la note."""
+    if m["estado"] == "vivo":
+        return (("shader", os.path.join(ESTILOS, "shaders")), ("resourcepack", os.path.join(ESTILOS, "texturas")))
+    mc = os.path.join(os.environ["APPDATA"], "PrismLauncher", "instances", m["instancia"] or m["nombre"], ".minecraft")
+    return (("shader", os.path.join(mc, "shaderpacks")), ("resourcepack", os.path.join(mc, "resourcepacks")))
+
+
+def _zips_estilo(m):
+    return [(tipo, n, os.path.join(d, n)) for tipo, d in _fuentes_estilo(m) for n in (sorted(os.listdir(d)) if os.path.isdir(d) else [])
+            if n.lower().endswith(".zip") and os.path.isfile(os.path.join(d, n))]
+
+
+def _firma_estilo(m):
+    return [[tipo, n, os.path.getsize(f), os.stat(f).st_mtime_ns] for tipo, n, f in _zips_estilo(m)]
+
+
+def estilo_atrasado(m):
+    """Cambio la carpeta de estilos y la lista de este mundo todavia no lo sabe. Los estilos son de 1.21.1."""
+    if m["estado"] != "vivo" or not m["version"].startswith("1.21.1") or not os.path.isdir(ESTILOS):
+        return False
+    try:
+        return json.load(open(estilo_de(m["id"]), encoding="utf-8")).get("firma") != _firma_estilo(m)
+    except (OSError, ValueError):
+        return True
+
+
 def publicar_estilo(mid, log=print):
-    """Shaders y packs de texturas de un mundo congelado (Fran, 2026-12-05: «quiero que el exe tenga lo de los shader y
-    texture packs»): los de su instancia en la note, publicados para que el exe los ponga en cada maquina al JUGAR.
-    'solo_estilo': el exe no mira mods/ ni prende nada; cada uno elige shader y texturas en el juego. Los archivos se
-    publican por su SHA-1 (nombres con espacios y simbolos no viajan bien en una URL). python mundos.py --estilo vegeta
-    En un mundo vivo van a estilo-<id>.json, aparte del pack (publicar mods no los borra); la Casa los suma al servir la
-    lista y el exe los baja sin prenderlos ('opcional'): cada uno elige."""
+    """Los shaders y texturas de un mundo, para todas las compus. Fran, 2026-12-24: «todos deberian tenerlas en sus maquinas y poder
+    elegir en la app cuales usar». Van a estilo-<id>.json, aparte del pack (publicar mods no los borra); la Casa los suma al servir
+    la lista y el exe los baja sin prenderlos ('opcional'): cada uno elige. La Casa lo corre sola cuando cambia la carpeta
+    (tienda._estilos). En un mundo congelado ('solo_estilo'), los de su instancia: python mundos.py --estilo vegeta.
+    Los archivos se publican por su SHA-1: nombres con espacios y simbolos no viajan bien en una URL."""
     import hashlib
     m = uno(mid)
-    mc = os.path.join(os.environ["APPDATA"], "PrismLauncher", "instances", m["instancia"] or m["nombre"], ".minecraft")
+    vivo, firma = m["estado"] == "vivo", _firma_estilo(m)
     destino = os.path.join(PUBLICADO, f"estilo-{mid}")
     os.makedirs(destino, exist_ok=True)
     entradas = []
-    for tipo, sub in (("shader", "shaderpacks"), ("resourcepack", "resourcepacks")):
-        d = os.path.join(mc, sub)
-        for n in (sorted(os.listdir(d)) if os.path.isdir(d) else []):
-            f = os.path.join(d, n)
-            if not (os.path.isfile(f) and n.lower().endswith(".zip")):
-                continue
-            with open(f, "rb") as z:
-                sha = hashlib.sha1(z.read()).hexdigest()
-            if not os.path.exists(os.path.join(destino, sha + ".zip")):
-                shutil.copy2(f, os.path.join(destino, sha + ".zip"))
-            entradas.append({"tipo": tipo, "archivo": n, "sha1": sha, "url": f"estilo-{mid}/{sha}.zip", "lado": "client"})
-    vivo = m["estado"] == "vivo"
-    if vivo:   # solo lo que el pack del mundo no trae ya
-        pack = {e["archivo"].lower() for e in json.load(open(lista_de(mid), encoding="utf-8"))["mods"]}
-        entradas = [dict(e, opcional=True) for e in entradas if e["archivo"].lower() not in pack]
-    lista = {"nombre": m["nombre"], "publicado": time.strftime("%Y-%m-%d %H:%M:%S"), "solo_estilo": not vivo, "mods": entradas}
+    for tipo, n, f in _zips_estilo(m):
+        with open(f, "rb") as z:
+            sha = hashlib.sha1(z.read()).hexdigest()
+        if not os.path.exists(os.path.join(destino, sha + ".zip")):
+            shutil.copy2(f, os.path.join(destino, sha + ".zip"))
+        entradas.append({"tipo": tipo, "archivo": n, "sha1": sha, "url": f"estilo-{mid}/{sha}.zip", "lado": "client", **({"opcional": True} if vivo else {})})
+    lista = {"nombre": m["nombre"], "publicado": time.strftime("%Y-%m-%d %H:%M:%S"), "solo_estilo": not vivo, "mods": entradas,
+             **({"firma": firma} if vivo else {})}
     with open(estilo_de(mid) if vivo else lista_de(mid), "w", encoding="utf-8") as f:
         json.dump(lista, f, indent=1)   # ASCII: el exe lee nombres con simbolos sin depender de la codificacion
     log(f"estilo de {m['nombre']}: {len(entradas)} shaders y texturas publicados")

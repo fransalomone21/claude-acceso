@@ -4,7 +4,7 @@
 después «Reduci la ambiguedad». Es la especificación contra la que se fabrica; los pedidos textuales y lo que eligió están en
 [`26-todo-en-el-programa.md`](26-todo-en-el-programa.md). Lo que acá no está, no se fabrica: se anota al final y se le propone.
 
-## 1. Las ocho reglas que valen en toda la app
+## 1. Las diez reglas que valen en toda la app
 
 1. **Un solo mundo elegido.** Arriba de todo, en las cinco pestañas: `[Mundo ▾] [Quién juega ▾]`. Cambiarlo cambia todas. Ninguna página tiene
    otro selector. El último renglón del selector es «+ Mundo nuevo…».
@@ -21,6 +21,15 @@ después «Reduci la ambiguedad». Es la especificación contra la que se fabric
 8. **Criollo y con acentos.** No van: «la Casa» (→ «la notebook» o «la PC»), «confirmar y publicar» (→ «Probar y poner en el mundo»), «combo» (→
    «combinación»), «instancia» (→ «tu juego»), «publicado», «pack», «testigo». «Prism» aparece una sola vez, en Máquinas › Cuentas. Las
    distancias se dicen en bloques (1 pedazo = 16).
+9. **Todo se explica solo al pasarle el mouse** (Fran: «cuando pise una opcion con el mouse debe haber una breve descripcion de que hace eso y algo
+   importante a tener en cuenta»). Cada opción, botón, barra y valor abre un globito con dos renglones: **Qué hace** (una frase) y **Tené en cuenta**
+   (lo único importante: qué se pierde, qué pide, con qué se cruza). También con el teclado, y en Jugar. El texto vive al lado de la opción, en el mismo
+   dato que la dibuja, y una prueba da error si a alguna le falta uno de los dos. **Primero se usa lo ya escrito:** el juego trae en castellano el nombre y
+   la descripción de sus reglas y opciones (`es_ar`), y los mods, los de las suyas; a mano va sólo lo que falta o no se entiende.
+10. **Lo que ayuda se marca, y se separa lo regalado de lo ganado.** Fran: «no quiero mas cosas que ayuden o hagan facil la experiencia» y, por el
+    encantamiento de las vetas, «me parece bien porque te lo tenes que ganar, esa idea me gusta». Todo mod o regla que facilita lleva **«Lo hace más fácil»** y
+    al lado **«desde el primer día»** o **«te lo ganás»** (`datos/ayudas.json`, mod por mod). Nada que ayude desde el primer día se recomienda ni viene
+    prendido. En Mundo › Cómo es, un renglón cuenta cuáles hay puestas; en Mods, un filtro las muestra juntas.
 
 **La ventana** tiene un solo tamaño para las cinco pestañas: 1040×700, agrandable, mínimo 900×600, y entra siempre en la pantalla.
 
@@ -37,16 +46,18 @@ página: la cara animada del mundo, quién está adentro, **Novedades** (§6) y 
 | **Cómo es** | nueve barras | tocar una abre qué mide, qué la sube y qué la baja; no se editan | — |
 | **Cómo se juega** | Dificultad | Pacífico · **Fácil** · Normal · Difícil | ya |
 | | Modo | **Supervivencia** · Creativo · Aventura | ya |
-| | Al morir, tus cosas | **Quedan en tu tumba** (mod You're in Grave Danger) · Las conservás (`keepInventory`) | ya |
-| | Los creepers y otros bichos rompen | **Sí** · No (`mobGriefing`; en No, los aldeanos dejan de cosechar: se dice) | ya |
-| | Para pasar la noche | **Todos en la cama** · La mitad · Uno solo (`playersSleepingPercentage` 100, 50, 1) | ya |
-| | El tiempo | **Día y noche** · Siempre de día (`doDaylightCycle`, y pone la mañana) | ya |
+| | Para pasar la noche | No se saltea · **Todos en la cama** · La mitad · Uno solo (`playersSleepingPercentage` 101, 100, 50, 1) | ya |
 | | Lluvia y tormentas | **Sí** · No (`doWeatherCycle`, y despeja) | ya |
-| | El fuego se propaga | **Sí** · No (`doFireTick`) | ya |
-| | Daño por caída | **Sí** · No (`fallDamage`) | ya |
-| | Fantasmas si no dormís | **Sí** · No (`doInsomnia`) | ya |
-| | Saqueos y patrullas | **Sí** · No (`disableRaids` + `doPatrolSpawning`) | ya |
 | | Pegarse entre ustedes | **Sí** · No (`pvp`) | al prender |
+| | Al morir | no se elige: tus cosas quedan en una tumba (mod You're in Grave Danger). Fran: «con lo de la tumba es mas que suficiente» | — |
+| **Lo hace más difícil** (apagado) | La vida no se recupera sola | **No** · Sí (`naturalRegeneration`) | ya |
+| | Si le pegás a uno, se enojan todos | **No** · Sí (`universalAnger`) | ya |
+| **Lo hace más fácil** (cerrado, todo apagado, con la cuenta de cuántas hay prendidas) | Los creepers no rompen | **No** · Sí (`mobGriefing`; en Sí, los aldeanos dejan de cosechar) | ya |
+| | Siempre de día | **No** · Sí (`doDaylightCycle`, y pone la mañana) | ya |
+| | Sin daño por caída | **No** · Sí (`fallDamage`) | ya |
+| | Sin fantasmas por no dormir | **No** · Sí (`doInsomnia`) | ya |
+| | Sin saqueos ni patrullas | **No** · Sí (`disableRaids`, `doPatrolSpawning`) | ya |
+| | El fuego no se propaga | **No** · Sí (`doFireTick`) | ya |
 | **Monstruos de los mods** | uno por renglón | **Sí** · No. La lista sale sola: las reglas verdadero/falso del mundo que no son de Minecraft (en conejito, las de Born in Chaos). El nombre, del mod; si no trae, el de la regla | ya |
 | **El server** | Cuántos entran | 1 a 30 (**8**) | al prender |
 | | Hasta dónde manda el mapa | 64 a 256 bloques (**160**); más de 192 avisa que puede trabarse al explorar | al prender |
@@ -82,11 +93,10 @@ carrito: las barras con la marca de dónde estaban antes, los «ojo» juntos y e
 | Gráficos | Distancia que ves, 32 a 512 bloques, con la marca del server: «el server manda 160: más no se nota» · Cuadros por segundo: **Como el monitor** (`enableVsync`), 60, 90, 120, 144, Sin tope · Gráficos: Rápidos, Lindos · Nubes: No, Planas, Con volumen · Partículas: Todas, Menos, Mínimas · Campo de visión, 60 a 110 · Brillo · Pantalla completa · Tamaño de los menús |
 | Más detalles (cerrado) | Sombras de los bichos · Mezcla de colores entre biomas · Distancia a la que se ven los bichos · Cámara que se mueve al caminar |
 | Shader | Ninguno o uno de los del mundo, con dos renglones y su peso: Liviano, Medio, Pesado |
-| Texturas | tildes |
+| Texturas | tildes, con dos renglones cada una |
 | Sonido | General · Música · Monstruos · Animales · Ambiente · Clima · Subtítulos de los sonidos |
 | Manejo | Sensibilidad del mouse · Saltar solo los bloques · Agacharse y Correr: mantener apretado o tocar una vez |
 | Idioma y skin | Castellano (Argentina), Castellano (España), Inglés · «Sumar una skin…» |
-| Sólo el dueño | «Compartir mis shaders y texturas con los demás» |
 
 | Perfil | Distancia | Cuadros | Gráficos | Nubes | Partículas | Sombras | Mezcla | Bichos | Shader |
 |---|---|---|---|---|---|---|---|---|---|
@@ -94,6 +104,10 @@ carrito: las barras con la marca de dónde estaban antes, los «ojo» juntos y e
 | Equilibrado | 160 | como el monitor | Lindos | Planas | Menos | Sí | 2 | 100 % | ninguno |
 | Lindo | 192 | como el monitor | Lindos | Con volumen | Todas | Sí | 2 | 100 % | Complementary Reimagined |
 | Para fotos | 256 | como el monitor | Lindos | Con volumen | Todas | Sí | 5 | 150 % | Photon |
+
+**Los shaders y las texturas son los mismos en todas las compus** (Fran: «todos deberian tenerlas en sus maquinas y poder elegir en la app cuales usar»). No
+hay «compartir»: salen de una sola carpeta (`MinecraftServer\tienda\estilos`, hecho el 24/12), llegan solos y ninguno viene prendido. El dueño suma o saca desde
+acá con «Sumar un shader o una textura…» y «Sacar de todas las compus». Una opción que en ese mundo no haría nada no se ofrece.
 
 La distancia nunca pasa la del server. «Recomendado» sale de la placa: integrada (Iris, UHD, Radeon Graphics) → Fluido; RTX o RX → Lindo; otra → Equilibrado.
 Al lado va «medido: N cuadros, fecha» si está en `datos/fps.json`; si no, «sin medir». Los dos shaders viajan con todo mundo vivo, sin prenderse. Los
@@ -115,6 +129,7 @@ mods de rendimiento (BadOptimizations, ScalableLux) ya van en todos los mundos: 
   - **«Tranqui»**: nada de lo anterior.
 - **¿Toca lo ya explorado?** Sí (bichos sueltos) · Sólo terreno sin explorar (biomas, lugares, minerales) · No toca el terreno.
 - **Si lo sacás después:** «desaparecen sus N bloques y M objetos» · «no deja rastro».
+- **¿Lo hace más fácil?** Qué facilita, y si es «desde el primer día» o «te lo ganás» y cómo (`aspectos.ayudas`).
 - **Compatibilidad:** «Sin probar en este mundo» hasta que pasa la prueba de server y de juego; después, «Probado con todo lo de este mundo» y la fecha.
 
 **Los textos a mano** (`datos/guia.json`: cómo se entra, cómo se empieza, dónde está) tienen hasta 240 letras y su fuente. Nombran las cosas por su
@@ -151,6 +166,13 @@ leer («En este mundo» y las fichas) · Estilo, entero · Máquinas, sólo «Es
 | **A. Fichas** | `tienda/fichas.py`, `tienda/probar_fichas.py`, `tienda/datos/fichas.json`, `tienda/datos/guia.json` | las cartas de conejito y Apretundo tienen ficha; todas sus dimensiones, cómo se entra, con fuente; los sabotajes en rojo: formato desconocido (tiene que dar `null`), id que ya no existe, receta cambiada, mod que pisa el terreno |
 | **B. La app** | `tienda/lanzador/Lanzador.cs`, `tienda/web/`, `tienda/tienda.py`, `reglas.py`, `mundos.py`, `operar.py`, `catalogar.py`, `docs/10-requisitos.md` | cada renglón de §2 a §7 hecho desde `Minecraft.exe`, con su prueba de efecto (el valor quedó en el archivo o en el server); foto de cada pestaña |
 
+**A está hecha** (4f4aa848). Cómo se usa: la nota `pieza-a-fichas-para-la-app.md`, copiada al final de este documento.
+
+**B empieza por investigar, no por dibujar** (Fran: «prioriza que las ideas de como se hace todo esten bien conceptualmente y de que las solcuiones sean las
+mejores, investiga cosas que ya puedan estar resuletas, descricpiones etc.»): cómo lo resuelven los lanzadores (Modrinth, Prism, CurseForge, ATLauncher) y los
+paneles de server (Aternos, Exaroton, Crafty, Pterodactyl), qué textos oficiales en castellano ya existen, y qué se copia. Queda en `docs/29-investigacion-app.md`
+con fuentes y conclusión, y **corrige esta especificación** donde otro lo haya resuelto mejor.
+
 **Lo que A le entrega a B:** `fichas.de_mundo(cartas)` devuelve `{"cartas": {id: ficha}, "dimensiones": [...], "linea": [...]}`, con los textos ya
 armados y `revisar: true` donde corresponda. B no abre los mods ni calcula veredictos.
 
@@ -160,3 +182,14 @@ Estilo → Mods → Máquinas → §6. Foto a Fran de cada una, **sin frenar a e
 
 **Afuera, a propósito:** probar en una copia y apagado solo (Fran no los eligió); medir los cuadros de cada perfil (abre el juego: se hace con él);
 cuánto pega cada arma.
+
+## 9. Cómo se usan las fichas (de la sesión que las hizo)
+
+- `fichas.de_mundo(cartas, candidatas=(), mundo=None)`: `cartas` son las que el mundo **ya tiene**; las que se están por sumar van en `candidatas`: ahí
+  «pisa el terreno» da «Puede joder el mundo», y en una puesta, «Ojo». Una candidata suma lo que arrastra. Puede tirar `armar.Bloqueado`.
+- `fichas.de_archivo(ruta, cartas, nombre=, familia=, desc=)`: la ficha de un mod recién bajado, sin carta.
+- **Ficha:** `veredicto` (`joder`, `ojo`, `tranqui`) y `veredicto_texto`, `motivos`, `impacto_texto`, `toca` y `toca_texto`, `si_lo_sacas`, `compatibilidad`, `probado`,
+  `choca`, `trae`, `empieza` (null o `{texto, fuente, revisar, por_que}`), `reglas` (`{id, nombre}`), `mb`, `ya_esta`, `mods`, `hechos` (`null` es «no se sabe»).
+- **Dimensión:** `id, nombre, mod, slug, orden, texto, fuente, revisar, por_que`. **Línea:** `{nivel, nombre, de, materiales: [{id, nombre, mod, slug, piezas, que_da, como,
+  cuanto, revisar}]}`; `nivel: null` es «sin lugar claro».
+- `datos/fichas.json` se rehace solo cuando aparece un mod; se commitea.

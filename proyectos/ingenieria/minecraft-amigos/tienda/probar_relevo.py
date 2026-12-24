@@ -89,6 +89,14 @@ if mutante == "nube-sin-contenido":   # toma el testigo de Drive sin traer lo ul
 if mutante == "nube-optimista":       # sin internet, abre igual sin preguntarle a nadie
     prender = R.prender
     R.prender = lambda mid, en="auto", log=print, a_ciegas=False: prender(mid, en, log, True)
+if mutante == "nube-borra-la-que-vale":   # limpia sin mirar que version marca el testigo de Drive
+    limpiar = N.limpiar
+    def sin_mirar(mid, hay, nuevo):
+        ts = N.testigos
+        N.testigos = lambda m: [dict(t, huella="") for t in ts(m)]
+        try: return limpiar(mid, hay, nuevo)
+        finally: N.testigos = ts
+    N.limpiar = sin_mirar
 def cortable(donde, nombre):          # un corte de luz justo antes o justo despues de un paso
     f = getattr(donde, nombre)
     def g(*a, **k):
@@ -201,7 +209,13 @@ class Banco:
         pase, para, _, h, _ = n.split(".")
         if para != "nube":
             return para, None
-        man = json.load(open(os.path.join(self.nube, "juguete", "manifiestos", f"{pase}-{h}.json"), encoding="utf-8"))
+        lista = os.path.join(self.nube, "juguete", "manifiestos", f"{pase}-{h}.json")
+        if not os.path.exists(lista):
+            return "nube", f"INCOMPLETA: a la version que vale en Drive (pase {int(pase)}) le falta la lista"
+        man = json.load(open(lista, encoding="utf-8"))
+        faltan = [a["ruta"] for a in man["archivos"] if a["bytes"] and not os.path.exists(os.path.join(self.nube, "juguete", "objetos", a["sha1"]))]
+        if faltan:
+            return "nube", f"INCOMPLETA: a la version que vale en Drive (pase {int(pase)}) le faltan {len(faltan)} archivos"
         sha = next((a["sha1"] for a in man["archivos"] if a["ruta"] == "server/mundo/historia.txt"), None)
         return para, open(os.path.join(self.nube, "juguete", "objetos", sha), encoding="utf-8").read().split("\n")[:-1] if sha else []
 
@@ -252,6 +266,8 @@ class Banco:
             return f"el testigo esta en {d}"
         if len(p) > 1:
             return f"hay server prendido en {p}"
+        if self.nube and "INCOMPLETA" in (self.en_nube()[1] or ""):
+            return self.en_nube()[1]
         if d and self.nube and self.en_nube()[0] == "nube":   # Drive tambien cuenta: dos lugares de donde abrirlo
             alla = max(os.listdir(os.path.join(self.nube, "juguete", "testigo"))).split(".")[0]
             if int(alla) > json.load(open(self.testigo(d[0])))["pase"]:
@@ -575,6 +591,37 @@ def cortes():
         b.cerrar()
 
 
+def limpieza(mutante="nada"):
+    """'' si hasta anotar la version nueva sigue entera la que Drive marca. Lo encontro el azar con semilla 3 (2026-12-24): sin
+    internet el mundo cambia de manos sin que Drive se entere; si despues una subida se corta y se vuelve a jugar, 'la anterior'
+    pasaba a ser la cortada y se borraba la que valia."""
+    b = Banco(mutante, nube=True)
+    try:
+        b.prender("note", "note"); b.apagar("note")
+        if not b.guardado():
+            return "no llego a guardarse la primera"
+        for x in PUERTOS:
+            b.internet(x, False)
+        if not b.prender("note", "note").get("ok"):
+            return "sin internet y viendose, no abrio"
+        for x in PUERTOS:
+            b.internet(x, True)
+        for vuelta in (1, 2):   # la 1.a deja una lista de mas; la 2.a limpia con esa lista ahi
+            b.cortar_en("note", "limpiar:despues")
+            b.apagar("note")
+            if not b.murio("note"):
+                return f"la vuelta {vuelta} no se corto donde tenia que cortarse"
+            roto = b.mal()
+            b.subir("note")
+            if roto:
+                return f"vuelta {vuelta}: {roto}"
+            if vuelta == 1 and not b.prender("note", "note").get("ok"):
+                return "despues del corte no volvio a abrir"
+        return "" if b.guardado() and not b.mal() else f"al final: {b.mal() or 'no quedo en Drive'}"
+    finally:
+        b.cerrar()
+
+
 def azar_nube(mutante="nada", pasos=40, semilla=None):
     """Lo mismo que azar, con Drive, internet que va y viene y cortes en un paso cualquiera."""
     rnd = random.Random(semilla)
@@ -686,6 +733,8 @@ if __name__ == "__main__":
         roto = a_ciegas("nube-optimista")
         caso("M nube-optimista: la medida lo ve", "el testigo esta en" in roto, roto or "NO LO VIO")
         caso("M y sin la rotura, ese mismo camino da bien", not a_ciegas("nada"))
+        roto = limpieza("nube-borra-la-que-vale")
+        caso("M nube-borra-la-que-vale: la medida lo ve", "INCOMPLETA" in roto, roto or "NO LO VIO")
     else:
         t0 = time.time()
         if "--nube" not in sys.argv:
@@ -696,6 +745,8 @@ if __name__ == "__main__":
         casos_nube()
         casos_mixto()
         cortes()
+        roto = limpieza()
+        caso("L la version que vale en Drive queda entera hasta anotar la nueva", not roto, roto)
         for s in (1, 2, 3):
             roto = azar_nube(semilla=s)
             caso(f"AN{s} azar con Drive, semilla {s}", not roto, roto)

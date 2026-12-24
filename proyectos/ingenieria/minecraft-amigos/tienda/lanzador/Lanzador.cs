@@ -151,7 +151,7 @@ class Lanzador : Form
     Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label(), lRam = new Label(), lAlDia = new Label();
     Panel barra = new Panel();
     Button bJugar = new Button(), bAvanzado = new Button(), bCrear = new Button(), bVolver = new Button(), bServer = new Button(),
-           bEstilo = new Button(), bCasaPC = new Button(), bCarpeta = new Button(), bPrism = new Button(), bPasar = new Button(),
+           bCasaPC = new Button(), bCarpeta = new Button(), bPrism = new Button(), bPasar = new Button(),
            tabJugar = new Button(), tabMods = new Button(), tabAjustes = new Button();
     Panel pAvanzado = new Panel(), pJugar = new Panel();
     PaginaMods pMods;
@@ -495,7 +495,7 @@ class Lanzador : Form
         cDonde.SetBounds(162, a, 156, 28); cDonde.DropDownStyle = ComboBoxStyle.DropDownList; pAvanzado.Controls.Add(cDonde);
         Boton(bPasar, "Pasar el mundo ahi", 324, a - 3, 156); a += 38;
         Boton(bCrear, "Mundo nuevo", 0, a, 156); Boton(bVolver, "Volver al de ayer", 162, a, 156); Boton(bCarpeta, "Carpeta del juego", 324, a, 156); a += 38;
-        Boton(bPrism, "Abrir Prism", 0, a, 156); Boton(bEstilo, "Compartir mis shaders y texturas", 162, a, 318); bEstilo.Visible = enNote;
+        Boton(bPrism, "Abrir Prism", 0, a, 156);
         // la PC de casa se reconoce por su carpeta de juegos; el boton se va solo cuando ya tiene su Casa
         Boton(bCasaPC, "Que esta PC tambien abra los mundos", 162, a, 318); bCasaPC.Visible = esPC && !File.Exists(CASA_PC + @"\datos\casa.json"); a += 40;
         pAvanzado.SetBounds(20, altoBase, 480, a); pAvanzado.Visible = false; pJugar.Controls.Add(pAvanzado);
@@ -519,7 +519,6 @@ class Lanzador : Form
         bVolver.Click += delegate { Volver(); };
         bServer.Click += delegate { if (B(Sel(), "prendido")) Apagar(); else PrenderServer(); };
         bPasar.Click += delegate { Pasar(); };
-        bEstilo.Click += delegate { Estilo(); };
         bCasaPC.Click += delegate { InstalarCasaPC(); };
         bCarpeta.Click += delegate { if (Sel() != null) Abrir(Path.Combine(Instancia(Sel()), ".minecraft")); };
         bPrism.Click += delegate { Abrir(Prism()); };
@@ -1253,12 +1252,6 @@ class Lanzador : Form
             Msg(listo ? "Listo: esta PC ya puede abrir los mundos compartidos. En Avanzado, Donde corre el server, elegi la PC." : "No quedo andando: volve a tocar el boton o avisale a la sesion.");
             UI(delegate { bCasaPC.Visible = !listo; });
         });
-    }
-
-    void Estilo()
-    {
-        Dictionary<string, object> m = Sel(); if (m == null) return;
-        AccionCasa("/api/mundos/" + S(m, "id") + "/estilo", "Publicando tus shaders y texturas de " + S(m, "nombre") + "...", "Listo: a los demas les llegan al tocar JUGAR.");
     }
 
     // La lista de Multijugador: el mundo visible, primero y con la direccion de donde esta prendido hoy. Entrar con --server lo
