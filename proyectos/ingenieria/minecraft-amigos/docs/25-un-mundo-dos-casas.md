@@ -78,13 +78,36 @@ la Casa). **Los mods se siguen cambiando sólo en la note**: un dueño.
 mentira. Se rompe cada fila de la tabla de arriba a propósito y se cuenta en cuántas máquinas quedó el testigo: **nunca más
 de una**. Después, una vez, el pase real de conejito note → PC → note comparando SHA-1.
 
-## 5. La pieza que falta: Drive como tercero (L1-58, espera el sí de Fran)
+## 5. Drive como tercero (L1-58): aprobado por Fran el 2026-12-24 («Sí, usá mi Drive»), sin construir
 
-Con dos máquinas solas, la que quedó sin testigo no puede saber si la otra, apagada, avanzó: por eso hoy se niega. Con un
-tercero siempre prendido alcanza la **mayoría de tres** (note, PC, Drive): para tomar el testigo hacen falta dos de los tres.
-- Al apagar el server, se sube lo que cambió (12 MB en el ensayo; la primera vez, 2,4 GB) y el testigo queda en Drive.
-- Para prender con la otra apagada, se lo toma de Drive. En casa sin internet, alcanza con que las dos máquinas se vean.
-- Solo y sin internet no se puede prender: es el único caso que queda afuera, y es el que partiría el mundo.
-- **Riesgo a medir antes:** Drive no tiene «cambiar sólo si nadie lo cambió». Se toma renombrando un único archivo, se espera
-  y se vuelve a leer; hay que probar dos tomas simultáneas contra el Drive real.
-- Pide de Fran: subir el mundo a su Drive privado y darle a la PC acceso a esa carpeta.
+Diseño de la sesión que hizo el testigo; **es un diseño, nada de esto está probado**.
+
+**Medido el 2026-12-24:** `rclone` 1.75.1 en la note, config en `C:\Users\frans\.config\rclone\rclone.conf` (pasar siempre
+`--config`), remote `drive-personal` (la raíz de Mi unidad, privada; `drive-apuntes` es la PÚBLICA: nunca). Libres **6,9 GB** de
+15; conejito pesa 2,4 GB. Hay una carpeta `Minecraft/` en la raíz: el mundo va adentro, en `Minecraft/Mundos compartidos/<id>/`.
+`rclone` avisa que su `client_id` compartido deja de andar durante 2026: puede hacer falta uno propio (lo crea Fran).
+
+**Cómo se guarda.** `objetos/<sha1>` (cada archivo una vez, el nombre es su huella: no se pisa nada y se retoma si se corta),
+`manifiestos/<pase>.json` y `testigo/`, donde cada archivo dice en el nombre pase, dueño, turno y huella (un solo listado lo
+cuenta todo). Se suben enlaces duros nombrados por SHA-1 y se comparan contra el SHA-1 que informa Drive. Se guardan pocas
+versiones: el lugar es poco.
+
+**Drive es un estacionamiento, no una máquina.** `para: "nube"` en el testigo:
+1. *Dejar* (server apagado): subir lo que falta **sin tomar el candado** (prender no espera a la subida; el testigo sigue acá);
+   después, con el candado, volver a mirar que el mundo no cambió, anotar acá `pase+1 → nube` y recién ahí escribirlo en Drive.
+   En ese orden, un corte deja el testigo sin dueño y se completa solo; al revés quedarían dos.
+2. *Tomar*: bajar lo que falta y verificarlo, escribir el reclamo `pase+1 → yo` y listar. Gana el reclamo **creado primero según
+   Drive** (`--drive-use-created-date`), no el último que escribió. Hay que probar dos reclamos simultáneos contra el Drive real.
+3. *Sin internet con las dos máquinas a la vista*: se ponen de acuerdo entre ellas (las dos son todas las que pueden reclamar).
+4. *Sola y sin internet*: no se puede saber. Que el programa le pregunte a la persona («¿lo abrieron en la otra desde el …?») y
+   lo anote; si igual se partió, al volver internet se detecta, no se pisa nada y se elige.
+
+**Lo que ve Fran:** «Subiendo el mundo a Drive: no apagues esta máquina» y después «Guardado en Drive 13:20: ya la podés apagar».
+
+**La PC necesita entrar a Drive.** No copiarle la llave de la note: abre TODO el Drive de Fran a quien use esa PC. Alternativa a
+probar: un permiso `drive.file` (sólo ve lo que creó rclone), con un inicio de sesión de Fran en la PC, junto con el clic de «Que
+esta PC tambien abra los mundos». Hipótesis: con el mismo `client_id` ve lo que subió la note. Hasta que él esté en la PC, todo
+lo demás se prueba con una «PC» de juguete en la note (`instalar-casa-pc.ps1 -SinSistema`; el ensayo del 2026-12-24 lo hizo así).
+
+**Pruebas:** sumarle a `probar_relevo.py` la nube con un remote local de rclone (una carpeta), los cortes en cada paso de dejar y
+tomar, y el azar con «sin internet»; con sus roturas en rojo. Después, una vez, contra Drive.

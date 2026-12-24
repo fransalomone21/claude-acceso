@@ -10,8 +10,9 @@ mundos», aceptar el permiso de Windows. Desde la note se mide con `python tiend
 `instalar-casa-pc.ps1 -Medir`. Después, un pase real: «Donde corre el server» = la PC, Prender. **La Casa de la PC se iguala sola
 al código de la note**: no se le copia nada a mano. Ojo: el server en la PC va con 6 GB (`ram_max_gb` de su `casa.json`).
 
-**Espera el sí de Fran (L1-58):** guardar el testigo y la copia del mundo en su Drive privado, para abrir en una con la otra
-apagada. Diseño en `docs/25-un-mundo-dos-casas.md` §2 y §5. Hasta entonces, antes de apagar la note: «Pasar el mundo ahi».
+**Lo que sigue, encargado a una sesión nueva (2026-12-24 13:30):** (1) Drive como tercero, con el sí de Fran (L1-58): diseño en
+`docs/25-un-mundo-dos-casas.md` §5; (2) que todo Minecraft se configure desde el programa: `docs/26-todo-en-el-programa.md`. Hasta
+que (1) ande, antes de apagar la note: «Pasar el mundo ahi».
 
 **Reglas nuevas:** el testigo no se edita a mano; un script que toque el mundo llama antes a `relevo.exigir(<id>)`; para compartir
 otro mundo, `python tienda/relevo.py activar <id>` en la note, una vez. Antes de publicar un exe: `probar_jugar.py`,
