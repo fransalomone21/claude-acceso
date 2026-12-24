@@ -29,6 +29,6 @@ No estaba. Copiado de la note (1628 archivos, 2004 MB, huella MD5 igual), acceso
 **deshabilitada**, no borrada. Medido despues: tarea `Disabled`, ningun proceso del conversor, ningun mando virtual,
 sin remapeo de Windows (`Scancode Map` vacio) y el Isaac sin teclas propias guardadas (no hay `inputconfigs.dat`: usa
 las de fabrica). Causa `probable`: al medir, el conversor ya estaba cerrado (ultima corrida 23/12 12:28, termino con
-0x8007042B) y el Isaac seguia abierto desde el 23/12 12:31. **Falta** que Fran cierre y abra el Isaac y lo confirme.
+0x8007042B) y el Isaac seguia abierto desde el 23/12 12:31. **Fran, el mismo dia: «Anda bien»** (se le pidio reabrir el Isaac; cual de las dos cosas lo arreglo no se separo).
 Para volver a jugar de a dos con la PC, en la note vieja: `Enable-ScheduledTask TecladoAMando`, y al terminar
 `Disable-ScheduledTask TecladoAMando`.
