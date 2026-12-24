@@ -23,3 +23,12 @@ queda. Deshacer: punto de restauracion «Antes de la limpieza 2026-12-17» y `Do
 
 No estaba. Copiado de la note (1628 archivos, 2004 MB, huella MD5 igual), acceso en el Escritorio, `SteamCloud=0`,
 `EnableMods=0`, pantalla completa. **Falta:** que Fran reinicie y lo abra; medir los FPS y que guarde.
+
+**Teclado normal (2026-12-24).** Fran: «quedó raro de la vez que usamos sunshine y moonlight». La tarea `TecladoAMando`
+(Keyboard2Xinput, teclado -> mando virtual para el coop con la PC) arrancaba en cada inicio de sesion: quedo
+**deshabilitada**, no borrada. Medido despues: tarea `Disabled`, ningun proceso del conversor, ningun mando virtual,
+sin remapeo de Windows (`Scancode Map` vacio) y el Isaac sin teclas propias guardadas (no hay `inputconfigs.dat`: usa
+las de fabrica). Causa `probable`: al medir, el conversor ya estaba cerrado (ultima corrida 23/12 12:28, termino con
+0x8007042B) y el Isaac seguia abierto desde el 23/12 12:31. **Falta** que Fran cierre y abra el Isaac y lo confirme.
+Para volver a jugar de a dos con la PC, en la note vieja: `Enable-ScheduledTask TecladoAMando`, y al terminar
+`Disable-ScheduledTask TecladoAMando`.

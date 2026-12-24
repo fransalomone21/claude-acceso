@@ -51,6 +51,8 @@
   **00:21: Sunshine «CLIENT DISCONNECTED»** con la red arriba (ping 0-4 ms, Ethernet Up) y Moonlight vivo: causa sin medir.
   Relanzado por SSH (Moonlight y después el conversor): transmite otra vez a las 00:22 y el mando sigue en la PC. Si se
   repite: probar Moonlight contra la IP de la casa (PC 192.168.1.5, note vieja 192.168.1.2) en vez de ZeroTier.
+- **2026-12-24: `TecladoAMando` deshabilitada** (Fran pidio el teclado normal en la note vieja). Para el coop hay que
+  prenderla otra vez; falta que Fran confirme el Isaac. `docs/notebook-vieja.md`, «Teclado normal».
 - **Falta (viejo):** crear el usuario de Sunshine en `https://localhost:47990`; Moonlight en la note vieja y emparejar con el PIN; jugar y mirar
   que el log de Isaac diga «ReadOnly to False» con mods. Si las stats del jugador 2 no salen, Stats+ sólo existe en
   el Workshop (sin releases en GitHub, medido): Fran baja el zip.
