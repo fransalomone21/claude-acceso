@@ -3,13 +3,13 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
-## 2026-12-24 - Friv: Angry Birds, tirar la base del otro y Bad Piggies (en la note; PC PENDIENTE)
+## 2026-12-24 - Friv: Angry Birds, tirar la base del otro y Bad Piggies (sólo en la note, decisión de Fran)
 
 - 56 juegos nuevos en `era-flash.json` (grupos `dos-base`, `angry`, `construir`), bajados, con icono y acceso; indice de
   la note VERDE. Sin abrir ninguno: los prueba Fran. Detalle y los dudosos: `docs/era-flash.md` §9.
 - **Mas tarde:** los mas jugados de a dos van primero y numerados, y una carpeta «00 - LOS MAS JUGADOS» (28); +15 juegos;
   aparecieron los Fireboy 1 a 4, que en la note faltaban por un defecto del indice. `docs/era-flash.md` §10.
-- PENDIENTE, la PC: `scripts/friv-pc.ps1` freno porque hay un `java` corriendo (el Minecraft). Ese server queda siempre
+- **La PC no lleva esto: Fran, 2026-12-24, «Dejalo en la note».** No es un pendiente. Si lo pide: `scripts/friv-pc.ps1` freno porque hay un `java` corriendo (el Minecraft). Ese server queda siempre
   prendido, asi que el freno va a saltar siempre: con el si de Fran, `friv-pc.ps1 -AunqueJueguen` con nadie jugando.
 
 ## Isaac de a dos, PC + notebook vieja (2026-12-21, 22:00, EN LA PC)
