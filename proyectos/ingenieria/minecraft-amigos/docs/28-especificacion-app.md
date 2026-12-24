@@ -3,6 +3,7 @@
 **2026-12-24, 16:40.** Fran: «asegurate de que las opciones de la app sean coherentes […] intuitiva y tenga muchas opciones de configuracion» y
 después «Reduci la ambiguedad». Es la especificación contra la que se fabrica; los pedidos textuales y lo que eligió están en
 [`26-todo-en-el-programa.md`](26-todo-en-el-programa.md). Lo que acá no está, no se fabrica: se anota al final y se le propone.
+**Corregida el 24/12 a las 17** con lo que ya resolvieron otros: [`29-investigacion-app.md`](29-investigacion-app.md) §5 dice qué cambió y por qué.
 
 ## 1. Las diez reglas que valen en toda la app
 
@@ -14,7 +15,8 @@ después «Reduci la ambiguedad». Es la especificación contra la que se fabric
 3. **Cada sección dice a quién le cambia algo:** «Para todos», «Sólo vos, en esta compu» o «Esta compu».
 4. **Cada opción dice desde cuándo vale:** «ya», «al prender el server» o «al abrir el juego».
 5. **Dos maneras de aplicar y ninguna más.** Los valores se guardan juntos con «Guardar» (abajo, con «Deshacer»). Las acciones (Sacar, Volver a
-   éste, Prender…) son un botón y pasan en el momento. Piden confirmación sólo las que hacen perder algo o echan a alguien: volver a un respaldo,
+   éste, Prender…) son un botón y pasan en el momento. La barra de «Guardar» aparece sólo si tocaste algo, y lo sin guardar no se pierde al cambiar de
+   pestaña. Piden confirmación sólo las que hacen perder algo o echan a alguien: volver a un respaldo,
    sacar a un jugador, apartar un mundo y apagar con gente adentro.
 6. **Lo que no se sabe dice «no se sabe».** Nunca un 0, nunca un hueco.
 7. **Lo que ahora no se puede queda a la vista, apagado y con el porqué al lado** («cerrá el juego», «hace falta la notebook prendida»).
@@ -25,7 +27,10 @@ después «Reduci la ambiguedad». Es la especificación contra la que se fabric
    importante a tener en cuenta»). Cada opción, botón, barra y valor abre un globito con dos renglones: **Qué hace** (una frase) y **Tené en cuenta**
    (lo único importante: qué se pierde, qué pide, con qué se cruza). También con el teclado, y en Jugar. El texto vive al lado de la opción, en el mismo
    dato que la dibuja, y una prueba da error si a alguna le falta uno de los dos. **Primero se usa lo ya escrito:** el juego trae en castellano el nombre y
-   la descripción de sus reglas y opciones (`es_ar`), y los mods, los de las suyas; a mano va sólo lo que falta o no se entiende.
+   la descripción de sus reglas y opciones (`es_ar`), y los mods, los de las suyas; a mano va sólo lo que falta o no se entiende. Al pie, chico, el
+   nombre oficial («En Minecraft: Regenerar salud»), para reconocerla en el juego. **Lo que hace perder algo o echa a alguien no va sólo en el
+   globito:** se ve siempre, al lado del botón y en la confirmación. El globito sale también con el teclado, se va con Escape, no tapa lo que
+   explica y se le puede poner el mouse encima.
 10. **Lo que ayuda se marca, y se separa lo regalado de lo ganado.** Fran: «no quiero mas cosas que ayuden o hagan facil la experiencia» y, por el
     encantamiento de las vetas, «me parece bien porque te lo tenes que ganar, esa idea me gusta». Todo mod o regla que facilita lleva **«Lo hace más fácil»** y
     al lado **«desde el primer día»** o **«te lo ganás»** (`datos/ayudas.json`, mod por mod). Nada que ayude desde el primer día se recomienda ni viene
@@ -40,6 +45,8 @@ server», **Memoria de tu juego** (Liviano, Normal, A fondo, con los GB), **JUGA
 página: la cara animada del mundo, quién está adentro, **Novedades** (§6) y «Invitar». **«Avanzado» desaparece:** cada cosa va a su pestaña.
 
 ## 3. Mundo — «Para todos»
+
+Un índice fijo a la izquierda con las secciones y **una sección por vez**: diez en fila no se recorren.
 
 | Sección | Opción | Valores (en negrita, el de hoy en conejito) | Vale |
 |---|---|---|---|
@@ -82,7 +89,7 @@ leen de `level.dat` con el server apagado y se le preguntan por la consola con e
 **Mods — «Para todos».** Tres filtros: «En este mundo», «Todos», «Para probar». Un buscador: si no lo encuentra acá, ofrece «Buscar en Modrinth»
 (sólo 1.21.1 con NeoForge, hasta 10 resultados). Un mod de «Para probar» o de Modrinth se suma con «Traer»: baja el archivo exacto, arma su ficha y
 queda como uno más; **no entra a ningún mundo hasta «Probar y poner en el mundo»**. Por carta: ícono, nombre, dos renglones, los «ojo» y «Sumar» o
-«Sacar»; «Ver ficha» abre fotos, en qué impacta, cómo se empieza, qué barras mueve, con qué choca y qué pasa si después lo sacás. A la derecha, el
+«Sacar» (si otro mod de ese mundo lo necesita, lo dice antes); «Ver ficha» abre fotos, en qué impacta, cómo se empieza, qué barras mueve, con qué choca y qué pasa si después lo sacás. A la derecha, el
 carrito: las barras con la marca de dónde estaban antes, los «ojo» juntos y el botón. Las combinaciones van en un desplegable cerrado arriba.
 
 **Estilo — «Sólo vos, en esta compu, para este mundo».** Vale al abrir el juego; con el juego abierto se mira y no se guarda.
