@@ -3,7 +3,16 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 15:55: RETOME (manda sobre el de abajo). La llave propia anda y la PC ya entró a Drive; falta publicar y las pestañas
+## 2026-12-24 16:30: EN CURSO (manda sobre los de abajo)
+
+- **Hecho:** conejito en la PC de verdad con la note apagada (1513 de 1513 iguales); la copia vieja de Drive, borrada con el sí de Fran.
+- **Corriendo:** el resto de `probar_relevo.py`, sus roturas, y `probar_reglas`, `probar_ajustes`, `probar_contrato`, `probar_previo` (salidas en el
+  scratchpad de la sesión «Seguí Minecraft»). Con todo en verde: `probar_actualizar.py`, compilar en `tienda/lanzador/` (publica) y mirar el
+  semáforo del instalado.
+- **La app nueva** se fabrica contra `docs/28-especificacion-app.md` (cerrada). Pieza A, fichas y guía: en su sesión (`mc-fichas`). Pieza B, la app:
+  arranca **después** de publicar lo de hoy, porque toca los mismos archivos.
+
+## 2026-12-24 15:55: RETOME. La llave propia anda y la PC ya entró a Drive; falta publicar y las pestañas
 
 Cortado por el límite de 5 horas del plan (96 %), con el sí de Fran: «lo que reste en otro momento lo retomamos».
 - **Hecho:** proyecto «Minecraft Casa» en Google Cloud, app «En producción» (el permiso no vence a los 7 días), llave de escritorio y permiso

@@ -35,6 +35,39 @@ probados en 1.21.4). Los cuadros por segundo de cada perfil se miden antes de ll
 **Orden acordado:** primero que todo se actualice solo (es lo que le hace llegar lo demás a Male); después las pestañas, con foto a
 Fran antes de seguir. A Fran se le avisa al final de todo.
 
+### Coherencia de las opciones, y lo que Fran eligió (24/12, 16:20)
+
+Fran: «asegurate de que las opciones de la app sean coherentes chequea todo y asegurate de que este bien planteado y sea intutiva y tenga
+muchas opciones de configuracion, proponeme ideas tambien ahora».
+
+**Lo incoherente, mirado en el código y en la ventana. Se arregla sin preguntar:**
+
+| Hoy | Queda |
+|---|---|
+| «Volver al de ayer» vuelve a antes del último cambio de mods, no a ayer | la lista de respaldos con fecha y motivo, y «volver a éste» |
+| tres selectores de mundo (Jugar, Mods, Ajustes) que pueden quedar distintos | uno solo, para todas las pestañas |
+| dos distancias que se pisan: Fran tiene 26 y el server manda 10, así que 26 no se nota | juntas, y la página dice «el server manda 10: más no se nota» |
+| «Avanzado» junta cosas de cinco temas | cada botón va a su pestaña; en Jugar queda lo de jugar |
+| «Memoria» no dice de quién es, y la del server no se puede cambiar | «Memoria de tu juego»; la del server, en Mundo |
+| palabras de adentro («la Casa», «Prism», «confirmar y publicar») y textos sin acentos | criollo y con acentos |
+| faltan las reglas que más se tocan | no perder las cosas al morir, creepers que no rompen, dormir con uno solo, siempre de día, sin incendios |
+
+**Lo que eligió:**
+- **Quién cambia mods y reglas: «Sólo yo».** Los demás ven una app más simple: jugar, prender el server y su propio estilo.
+- **Sí:** Novedades (tarjeta por mod sumado) · Diario del mundo (horas, muertes, logros) · Álbum de fotos · Aviso de que entraron, con invitar ·
+  Perfiles de un toque · Guardar ahora (respaldo con nombre). **No eligió:** probar en una copia, apagado solo opcional.
+- **Suyo, textual:** «descripciones de como entrar a una dimensión de algun mod, comparaciones simples de que material le sigue ahora  los que ya
+  estaban, para saber que línea de progreso seguir, pequeñas descripciones que no queden obsoletas, imagínate algun sistema».
+- **Suyo, textual:** «Asegurar compatibilidad y una descripción extensa disponible del mod con la idea de que sirva para darme cuenta si va a joder
+  o no el mundo y en que impacta principalmente».
+
+**El sistema para que no queden viejas: la ficha sale del mod, no de la memoria de nadie.** `tienda/fichas.py` lee el archivo de cada mod y saca
+hechos: dimensiones, biomas, estructuras, bichos y dónde aparecen, cuántos bloques e ítems, recetas (la del portal, la de la mejora de cada
+material), y de ahí **en qué impacta** (terreno nuevo, bichos sueltos, sólo muebles, sólo se ve), **si toca lo ya explorado** y **si se puede sacar
+después sin dejar agujeros**. Va guardada con el SHA-1 del mod: si el mod cambia de versión, la ficha se rehace sola. El texto escrito a mano
+(cómo se entra, cómo se empieza) lleva el SHA-1 con el que se revisó; si ya no coincide, la página muestra sólo los hechos y avisa que hay que
+revisarlo. La línea de progreso se arma igual: qué material sale de cuál, según las recetas de los mods que **ese mundo** tiene.
+
 ### Cómo se actualiza solo: qué hay y qué falta
 
 | Al abrir la app | Hoy | Falta |

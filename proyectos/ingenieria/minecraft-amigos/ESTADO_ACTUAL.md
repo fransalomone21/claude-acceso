@@ -1,6 +1,16 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 (Drive como tercero con conejito de verdad, la Casa de la PC, la app que se actualiza sola)
+**Última actualización:** 2026-12-24 16:25 (conejito abierto en la PC de verdad con la note apagada; la app nueva, especificada)
+
+**2026-12-24 16:25 — conejito se abrió en la PC DE VERDAD con la Casa de la note apagada (L1-58, L1-56, L1-61), con la llave propia de Google.**
+- **Confirmado:** note apagada 16:08:53 → la PC lo tomó de Drive y lo prendió en 33 s (20 de server); desde la note contestó el saludo de
+  Minecraft 1.21.1 por ZeroTier; al apagarlo quedó en Drive en 32 s. Después, **PC, Drive y note iguales por SHA-1: 1513 de 1513**.
+- **Llave propia** (`tienda/llave.py`): proyecto «Minecraft Casa» de Fran, app en producción, permiso `drive.file`. La carpeta nueva es «Mundos (llave
+  propia)», adentro de `Minecraft/Mundos compartidos`, medida sólo de Fran antes y después de subir (1178 objetos). La copia vieja se borró con su
+  sí, después de lo de arriba: `casa.json.antes-nube` y `casa.json.antes-llave-propia` ya no sirven para volver atrás.
+- **Medido:** crear una carpeta adentro de otra que la llave no ve, anda. La subida entera (2,4 GB) tardó 4 min 20 s.
+- `probar_jugar.py` 3 de 3. `probar_relevo.py`: 57 bien y 0 mal hasta los cortes de luz; el resto y las roturas, corriendo.
+- **La app que sigue** está cerrada en `docs/28-especificacion-app.md`. **El programa nuevo, sin publicar todavía.**
 
 **2026-12-24 15:35 — Drive como tercero ANDA con conejito de verdad (L1-58, L1-61), la PC tiene su Casa (L1-16) y la app se actualiza sola
 (L1-03, L1-36). El programa nuevo, sin publicar.** Lo que sigue, en orden: `HANDOFF.md`.
