@@ -21,6 +21,7 @@ andando para jugar con el hermano.
 | **Vegeta se atrasa al explorar / qué mods sacar** | `docs/24-vegeta-sospechosos.md` |
 | **un mundo se traba, o probarlo con los dos juegos** | `herramientas/diagnostico/LEEME.md` (paso 0: la prioridad del server) |
 | **prender un mundo en la note o en la PC, o tocar el testigo** | `docs/25-un-mundo-dos-casas.md` y `tienda/relevo.py` (su cabecera) |
+| **que la PC no se suspenda ni se reinicie sola mientras hostea** | `herramientas/pc-siempre-prendida.ps1` (sin nada mide; `-Aplicar` y `-Deshacer` piden admin) |
 | **qué falta para configurar todo desde Minecraft.exe** | `docs/26-todo-en-el-programa.md` |
 | tocar el server | `servidor/` (plantillas) y `herramientas/rcon.py` |
 | tocar el instalador de los amigos | `paquete/instalar-juntada.ps1` |

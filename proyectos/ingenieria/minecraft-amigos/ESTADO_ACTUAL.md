@@ -2,6 +2,15 @@
 
 **Última actualización:** 2026-12-24 17:15 (programa publicado; lo que facilita, afuera o marcado; shaders y texturas para todos)
 
+**2026-12-24 18:05 — Que la PC no se apague sola mientras hostea conejito (pedido de Fran; L1-16, L1-58): a medias.**
+- **Medido en la PC:** el plan activo (Alto rendimiento) ya tiene suspender e hibernar en «nunca». Los otros dos planes suspenden a los 15 min.
+- **Sin aplicar:** `herramientas/pc-siempre-prendida.ps1 -Aplicar` (los tres planes en «nunca», y Windows Update sin reiniciar con la sesión abierta).
+  La ventana de administrador se canceló o venció. Hay 10 actualizaciones pendientes, entre ellas Windows 26H2, y el horario activo es de 11 a 5: hoy
+  puede reiniciarse entre las 5 y las 11. El script sin argumentos da ROJO (6 cosas): visto. El VERDE, sin ver.
+- **Lo que ningún ajuste tapa:** 18 cortes en seco en 30 días (evento 41; 17 sin código de pantalla azul), el último hoy 14:23. Causa por corte sin separar
+  (luz, zapatilla, fuente de 600 W: `juegos-casa/docs/pc-ficha.md` §3). La Casa vuelve sola con la máquina; el server no: lo prende JUGAR.
+- **El cuidador** apaga el server guardando a los 20 min sin nadie (`operar.py`, `CASA_APAGAR_VACIO_MIN`). No se tocó: cambiarlo pide reiniciar `mc-casa-pc`.
+
 **2026-12-24 17:55 — Entrar desde la note a conejito prendido en la PC, con el juego de verdad: anda (L1-59, L1-55, L1-57).**
 - **Confirmado:** JUGAR en el programa de Fran (el viejo, `3BA9DDD315`, abierto desde las 15:50) lo metió en 106 s; la PC ve `fran` adentro y el juego está conectado a 10.147.20.3:25570.
 - **Confirmado:** con él adentro, a la Casa de la note se le pidió prenderlo ahí: contestó «ya estaba prendido en la PC» y no abrió nada. Turno 8 en la PC, 7 en la note.

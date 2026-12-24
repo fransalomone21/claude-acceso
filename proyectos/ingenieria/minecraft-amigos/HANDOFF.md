@@ -10,6 +10,9 @@ Cortado porque Fran salió («cuando llego al lugar que voy mas tarde lo retomam
 **conejito quedó PRENDIDO EN LA PC para que juegue Male** (pedido de Fran). Antes de publicar, reiniciar una Casa o apagar un server: `http://10.147.20.3:8765/api/mundos` (y
 `127.0.0.1:8765`), que no haya nadie. **No reiniciar `mc-casa-pc` con el server prendido.**
 
+**18:05, pendiente en la PC:** `herramientas/pc-siempre-prendida.ps1 -Aplicar` (que no se reinicie sola por Windows Update): Fran tiene que aceptar la ventana de
+administrador. Sin argumentos mide; tiene que dar VERDE. Y su decisión: si el cuidador deja de apagar conejito a los 20 min vacío.
+
 **Primer comando:** `python tienda/probar_app.py --servir` (en segundo plano: Casa de juguete en :8791) y, al lado,
 `python -X utf8 tienda/capturar.py <salida.png> estilo`. `aplicar.py` YA se corrió: no se repite (`herramientas/app-nueva/` se puede borrar).
 
