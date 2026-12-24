@@ -11,8 +11,8 @@
 - **Confirmado en juguete:** `probar_relevo.py` todo bien (2029 s) y las siete roturas en rojo; `probar_reglas.py` 12, `probar_ajustes.py` 10,
   `probar_actualizar.py` 6. Después se tocó `relevo.py` (pedido justo durante el guardado): repetir.
 - **Confirmado en la PC real:** la Casa se ve desde la note, vuelve sola y arranca con la máquina sin que nadie entre.
-- **Error, corregido a medias (L1-62):** se subió a la carpeta `Minecraft`, que Fran tenía compartida con tres personas, sin medir el permiso
-  antes. Se les sacó el acceso a las 15:27; falta medir que se haya repartido a todos los archivos.
+- **Error, corregido (L1-62):** se subió a la carpeta `Minecraft`, que Fran tenía compartida con tres personas, sin medir el permiso
+  antes. Se les sacó el acceso a las 15:27 y se midió: los 1197 objetos quedaron sólo de Fran.
 - **Sin medir:** conejito prendido en la PC real, la PC entrando a Drive, y la app nueva en la notebook de Male.
 
 **2026-12-24 13:20 — Prender y apagar desde Minecraft.exe, la página de mods adentro y el testigo note ↔ PC (L1-53 a L1-60;

@@ -30,8 +30,8 @@ tarea `mc-casa` (nadie adentro) para que tome lo último de `relevo.py` y `mundo
    conejito (`relevo.traer`), cambiar `nube` en `casa.json` (remoto, `carpeta_id`, `config`), prender la Casa: sube todo sola. Recién después de
    verlo por SHA-1, sacar la carpeta vieja (con el sí de Fran). En la PC, `paquete/conectar-drive-pc.ps1` ya está con su ícono «Conectar Drive»
    en el Escritorio: le falta recibir la llave y la carpeta nueva.
-3. **Permiso (L1-62).** La carpeta `Minecraft` estaba compartida con tres personas y lo subido lo heredó; a pedido de Fran se les sacó el acceso
-   (15:27). A los pocos segundos quedaban 186 archivos de 1197 sin cambiar: **volver a medir** que todo sea sólo del dueño.
+3. **Permiso (L1-62): listo.** La carpeta `Minecraft` estaba compartida con tres personas; a pedido de Fran se les saco el acceso y se midio: los 1197
+   objetos quedaron solo del duenio. Con la carpeta nueva, medirlo **antes** de subir el mundo.
 4. **Pruebas y publicar:** `probar_relevo.py` y `--sabotaje` (de a una, comparten puertos; no correr nada en 8781, 8782, 8783 a la vez),
    `probar_reglas.py`, `probar_ajustes.py`, `probar_jugar.py` (conejito prendido), `probar_previo.py`, `probar_contrato.py`,
    `probar_actualizar.py`. Compilar en `tienda/lanzador/` es publicar; al final el instalado con `--semaforo`. Después, el programa viejo real
