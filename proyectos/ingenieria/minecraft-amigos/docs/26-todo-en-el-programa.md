@@ -4,6 +4,57 @@
 antes, el mismo día: «Integra la pagina de mods al .exe asi todo se maneja desde ahi. despeus lo actualizamos a los demas
 dispositivos».
 
+**Ampliado por Fran el mismo día, textual** (llegó por la sesión que coordina):
+
+> «quiero que tenga deslizadores combinaciones de mods, varias pestanias todo organizado, principalmente funcional, que deje elegir
+> agregar shaders pack de texturas, etc. Mods nuevos o saca mods facil mente, algun sistema que vos elijas claude para que las apps se
+> actualicen solas al entrar en cualquier maquinca asi si yo cmabio algo de mundo conejtio, y desarrollamos la app, male cuando abra su
+> app vieja se le actualice sola, tanto la app como los cambios del cliente necesarios si agregue o saque mdos etc. delega
+> inteligentemente»
+
+> «decime como va quedar todo al final en pocas palbras, ademas quiero que lo mejores esteticamente, y busques nuevos mods de distintos
+> tipos, busca conejitos para el mundo conejito, y un sistema que te diga ojo con este mod, aumenta mucho la dificultad, y indicadores en
+> barras que te digan que tan dificil es el mundo, que tan cute, que tan diverso, y asi, con una breve descricpicon disponible para leer,
+> pensa como organizar todo mejroa el estilo, y decime al final de todo cuando este todo hecho, preparalo para recibir nuevos pedidos,
+> quiero una arquitectura modular que me sirva integrar facil, que necesitamos de los otros dispositivos para poner todo al dia»
+
+Y al ver la foto de la primera pantalla de «Ajustes» (14:38), en el chat de la sesión que la hizo:
+
+> «si me gusta, si podes agregale animaciones y cosas personalizaas de cada sever y tipo de mod,s desplegables de info para que no tenga
+> que buscar nada en internet, configuraciones optimas de shaders prehechas y mods de rendimiento, pensalos para balancear graficos y
+> rendimiento para los dispositivos que ya conoces y mediste. agrega imagenes senciallas representativas, pensa la idea y dame algo como
+> vos quieras. Hace todo lo que sea necesario con la pc»
+
+Lo que sale de ahí para fabricar: (a) cada mundo con su cara —color, dibujo, animación corta— y cada tipo de mod con su ícono; (b) un
+desplegable por mod que alcance sin salir a internet: qué suma, dónde se encuentra, cómo se empieza, qué barras mueve, con qué choca;
+(c) perfiles de gráficos armados por máquina, con el recomendado marcado solo por la placa: la note (RTX 4060 Laptop, 24 GB), la PC
+(RTX 3090, 15 GB), la de Male (Iris Xe, 16 GB) y la de Agus (Iris Xe, 16 GB; su perfil liviano ya está medido hasta el menú,
+`ESTADO_ACTUAL.md` 2026-12-15); (d) mods de rendimiento del cliente como parte del perfil (BadOptimizations y ScalableLux ya
+probados en 1.21.4). Los cuadros por segundo de cada perfil se miden antes de llamarlos «óptimos».
+
+**Orden acordado:** primero que todo se actualice solo (es lo que le hace llegar lo demás a Male); después las pestañas, con foto a
+Fran antes de seguir. A Fran se le avisa al final de todo.
+
+### Cómo se actualiza solo: qué hay y qué falta
+
+| Al abrir la app | Hoy | Falta |
+|---|---|---|
+| el programa | se iguala al publicado por la note (L1-36) | con la note apagada, la Casa de la PC no lo sirve: un número de versión que sólo suba, y que la PC también lo tenga |
+| los mods | recién al tocar JUGAR (L1-03) | que empiece solo al abrir, con el avance a la vista |
+| shaders y texturas que Fran sacó | quedan para siempre | apartar los que puso la app y ya no están en la lista; los que puso el jugador no se tocan |
+| la app abierta mientras Fran publica | no se entera | enterarse en la vuelta de cada 5 segundos que ya hace |
+
+**Se da por hecho cuando** el programa viejo de Male (`D8B5E58CE7`) abierto sobre una carpeta de juguete, sin tocar nada más, queda
+siendo el nuevo y con los mods, shaders y texturas de conejito de hoy; y después de sumar y sacar un mod, al reabrir queda igual a lo
+publicado por SHA-1.
+
+### Cómo se organiza
+
+Jugar · Mundo (barras, dificultad, respaldos, reglas) · Mods (combinaciones, buscar, sumar, sacar, «ojo con este mod») · Estilo
+(shaders, texturas, gráficos, skin: de cada jugador) · Máquinas (cuál está al día, dónde corre, Drive). Una página por pestaña, que
+sirve la Casa: cambiarle la cara no pide recompilar. Los candidatos de otra sesión están en `27-mods-candidatos.md` y
+`tienda/datos/candidatos.json`: se muestran «Para probar», y al conejito de verdad no entra ninguno sin que Fran lo elija.
+
 **Cómo se ve cumplido:** Fran no abre Prism, ni carpetas, ni archivos, ni una sesión para configurar nada de lo de abajo. Los
 requisitos se escriben con IDs (v0.6 de `10-requisitos.md`) antes de fabricar.
 
