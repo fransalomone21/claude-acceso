@@ -1,5 +1,5 @@
 """Pone la app nueva (docs/28) en tienda/: los .py nuevos, los cambios en los que ya estan, la ventana y el compilador. Se corre UNA vez, desde
-cualquier lado, despues de las 17:30 del 24/12 y con la Casa desocupada. Cada cambio exige encontrar su texto una sola vez: si algo cambio en
+cualquier lado, con la Casa desocupada. Cada cambio exige encontrar su texto una sola vez: si algo cambio en
 el medio, corta sin escribir nada. No compila en tienda/lanzador (eso publica) ni reinicia la Casa.
 
   python herramientas/app-nueva/aplicar.py [carpeta de una copia de tienda/, para ensayar]
@@ -8,8 +8,6 @@ import json, os, shutil, subprocess, sys, time, urllib.request
 N = os.path.dirname(os.path.abspath(__file__)) + "/"
 ENSAYO = len(sys.argv) > 1
 T = (sys.argv[1].rstrip("/\\") if ENSAYO else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(N))), "tienda")) + "/"
-if not ENSAYO and time.strftime("%Y-%m-%d %H:%M") < "2026-12-24 17:30":
-    sys.exit("todavia no son las 17:30")
 if not ENSAYO and json.load(urllib.request.urlopen("http://127.0.0.1:8765/api/estado", timeout=10))["ocupado"]:
     sys.exit("la Casa esta ocupada")
 
@@ -28,6 +26,7 @@ def cambiar(f, pares):
 listo = [
     cambiar("reglas.py", [
         ('import json, os, re, uuid\n', 'import json, os, re, time, uuid\n'),
+        ('for n in dict.fromkeys(conocidos + ops)]}', 'for n in dict.fromkeys(conocidos + ops + (M.jugadores(m) if prendido else []))]}'),   # el que entra por primera vez
         ('          "view-distance": (range(4, 17), None)}', '          "view-distance": (range(4, 17), None),\n          "simulation-distance": (range(4, 13), None)}'),
         ('"max-players": "8", "view-distance": "10"}', '"max-players": "8", "view-distance": "10", "simulation-distance": "6"}'),
         ('    if "reglas" in p:\n        return poner(mid, p["reglas"], log)\n', '    if "opciones" in p or "monstruos" in p:\n        return guardar(mid, p.get("opciones"), p.get("monstruos"), log)\n    if "reglas" in p:\n        return poner(mid, p["reglas"], log)\n'),

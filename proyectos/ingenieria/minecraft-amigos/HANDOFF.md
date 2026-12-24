@@ -7,9 +7,9 @@
 
 Cortado por contexto (67 %). Manda `docs/28` (corregida a las 17 por `docs/29`). **Nada de esto está puesto: la app de Fran es la de hoy, intacta.**
 
-**Primer comando** (después de las 17:30, con la Casa desocupada y sin otra prueba corriendo): `python herramientas/app-nueva/aplicar.py`, después
+**Primer comando** (ya se puede tocar `tienda/`; con la Casa desocupada): `python herramientas/app-nueva/aplicar.py`, después
 `python tienda/opciones.py --textos` y `python tienda/probar_app.py`. `aplicar.py` pone todo de una vez en `tienda/` y corta sin escribir si algo cambió en el medio; no
-publica ni reinicia la Casa. Cuando ande, `herramientas/app-nueva/` se borra (sus archivos ya viven en `tienda/`).
+publica ni reinicia la Casa. Hasta que la sesión que coordina avise, no correr `probar_relevo.py` (:8781 y :8782 ocupados); :8783 está libre. Cuando ande, `herramientas/app-nueva/` se borra (sus archivos ya viven en `tienda/`).
 
 | Pieza | Cómo está |
 |---|---|
@@ -17,11 +17,11 @@ publica ni reinicia la Casa. Cuando ande, `herramientas/app-nueva/` se borra (su
 | Caras (6 mundos) e íconos (10 tipos), `web/caras.js` | vistos en foto y mandados a Fran; falta su opinión |
 | Textos: `web/opciones.json` (43 opciones, 57 botones) y `web/juego_es.json` | `opciones.py` en verde: ninguno sin «Qué hace» ni «Tené en cuenta». **Que lo que afirman del juego sea cierto está sin medir**: escritos de memoria, salvo los oficiales |
 | `web/casa.css`, `casa.js`, `mundo.html`, `estilo.html`, `jugar.html` | escritos, sin error de sintaxis. **Nunca abiertos en una ventana** |
-| `app.py`, `reglas_mas.py`, cambios en `mundos.py`, `tienda.py`, `reglas.py` | escritos; aplican limpio sobre una copia. **`probar_app.py` (26 casos y 4 roturas) todavía no dio ni un verde**: su única corrida chocó con otra prueba en :8781. Ahora usa :8791 y :25594 |
+| `app.py`, `reglas_mas.py`, cambios en `mundos.py`, `tienda.py`, `reglas.py` | **probados sobre una copia (17:26): `probar_app.py` 26 de 26, las 4 roturas en rojo por su motivo, `probar_reglas.py` en verde.** Con un server de mentira; con uno de verdad, sin medir. Usa :8791 y :25594 |
 | La ventana (`ventana.py` sobre `Lanzador.cs`) | compila sobre una copia. **Nunca abierta** |
 | `mods.html`, `maquinas.html` | sin empezar |
 
-**Orden:** aplicar → `probar_app.py` y su `--sabotaje` → `probar_app.py --servir` para mirar las páginas → foto de la ventana con `capturar.py` (acepta la pestaña; hay que
+**Orden:** aplicar → `probar_app.py` una vez, ya en su lugar → `probar_app.py --servir` para mirar las páginas → foto de la ventana con `capturar.py` (acepta la pestaña; hay que
 darle `/api/app/` al Casa de mentira) → commit de Mundo, Estilo y Jugar con foto a Fran → Mods → Máquinas → requisitos v0.7 → pruebas de cierre → publicar.
 
 **Lo que hay que saber:**
@@ -33,6 +33,9 @@ darle `/api/app/` al Casa de mentira) → commit de Mundo, Estilo y Jugar con fo
   `operar.py` mandar `quien`. Sin eso, el 403 se saltea.
 - `duenios` va en `casa.json` de la note y de la PC (sin él, vale «fran»). `datos/contrato.json` necesita los campos nuevos que lee el programa.
 - **Sin construir:** volver de «la notebook o la PC» a «sólo la notebook» (el botón queda apagado y lo dice); quitar el testigo toca Drive y la otra Casa.
+- `ayudas` es ahora sólo Waystones; `vetas`, `brujula-biomas` y `dormir` son cartas propias. Mapa, minimapa, luz en la mano y tumba no tienen carta y también cuentan en «Lo hace
+  más fácil»: `app.comoes` ya los suma por el núcleo.
+- La Casa de la PC corre el código de antes hasta que se reinicie: las pestañas nuevas no andan contra ella.
 - Novedades sale de comparar las listas de los respaldos: no hay nota aparte que se desactualice.
 
 ## 2026-12-24 16:30: EN CURSO 

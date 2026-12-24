@@ -50,6 +50,10 @@ def juguete(d):
                 os.makedirs(os.path.join(d, "respaldos", "conejito", r), exist_ok=True)
                 shutil.copy2(a, os.path.join(d, "respaldos", "conejito", r))
     os.makedirs(os.path.join(d, "estilos", "shaders")); os.makedirs(os.path.join(d, "estilos", "texturas"))
+    os.makedirs(os.path.join(d, "cache"))
+    for f in os.scandir(os.path.join(DE, "cache")):   # los mods, enlazados (borrar el enlace no borra el mod); los indices, copiados: se escriben
+        if f.is_file():
+            (os.link if f.name.endswith((".jar", ".zip")) else shutil.copy2)(f.path, os.path.join(d, "cache", f.name))
     m = dict(m, puerto=SERVER); m.pop("relevo", None); m.pop("pendientes", None)
     json.dump([m, dict(next(x for x in mundos if x["id"] == "apretundo"), puerto=SERVER + 1)], open(os.path.join(d, "mundos.json"), "w", encoding="utf-8"))
     json.dump({"casa": "note", "nombre": "la notebook", "orden": 0, "publica": True, "hosts": [], "vecinas": [], "duenios": ["fran"]}, open(os.path.join(d, "casa.json"), "w"))
