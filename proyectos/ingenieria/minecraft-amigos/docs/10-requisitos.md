@@ -1,5 +1,8 @@
 # Requisitos — fase 2: el pack nuevo y la tienda de mods
 
+**Versión 0.6, 24 de diciembre de 2026: todo se configura desde el programa** (pedido de Fran del día; N-21, R-07, L0-23 y
+L1-61 a L1-77). Inventario y diseño: [`26-todo-en-el-programa.md`](26-todo-en-el-programa.md).
+
 **Versión 0.5, 24 de diciembre de 2026: el server en dos máquinas** (pedido de Fran del día; N-19, N-20, L0-21, L0-22 y
 L1-53 a L1-60; cambian N-08, L0-08, L1-16 y L1-30). Diseño: [`25-un-mundo-dos-casas.md`](25-un-mundo-dos-casas.md).
 
@@ -46,6 +49,10 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | **testigo** | el permiso de prender el server de un mundo: hay uno por mundo y lo tiene una sola máquina |
 | **turno** | el número que sube cada vez que se prende el server de un mundo |
 | **prueba de cliente** | abrir una instancia de la selección en la Casa hasta el menú principal, sin jugador |
+| **reglas del mundo** | la dificultad, el modo de juego, el PvP, el tope de jugadores y la distancia de visión del server de un mundo |
+| **ajustes del juego** | el idioma, la distancia de visión, el tope de cuadros por segundo, la calidad gráfica y el volumen de la instancia de una máquina |
+| **operador** | el jugador que tiene permiso de usar comandos en un mundo |
+| **semáforo** | la lista de chequeos que corre el programa antes de jugar, cada uno en verde, aviso o rojo |
 
 ## 2. Necesidades de Fran
 
@@ -71,6 +78,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-18 | Ver cómo va a ser un pack —aventurero, difícil y demás aspectos— con indicadores que cambian mientras lo arma, subir o bajar la dificultad con mods de dificultad, y que los texture y resource packs entren con la misma lógica. |
 | N-19 | Prender y apagar el server desde el programa, en cualquier máquina, para que cualquiera juegue a la distancia. |
 | N-20 | Abrir el mismo mundo desde la notebook o desde la PC, sin depender una de la otra y sin que el mundo se parta en dos. |
+| N-21 | Configurar todo lo del Minecraft desde el programa, sin abrir Prism, carpetas, archivos ni una sesión. |
 
 ## 3. Restricciones
 
@@ -82,6 +90,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | R-04 | Todo mundo nuevo usa Minecraft 1.21.1 con NeoForge. | Fran, 2026-11-30 |
 | R-05 | El mundo Vegeta (1.21.4 Fabric) conserva su lista de mods del 2026-11-30. | Fran, 2026-11-30 |
 | R-06 | La cantidad de mundos y de servers no tiene tope. | Fran, 2026-11-30 («no quiero limitar los servers que quiera tener») |
+| R-07 | La copia de un mundo compartido va sólo a la carpeta privada `Minecraft/Mundos compartidos` del Drive de Fran. | Fran, 2026-12-24 («Sí, usá mi Drive») |
 
 ## 4. Nivel 0
 
@@ -109,6 +118,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-20 | N-18 | El sistema deberá mostrar el perfil por aspecto de cada selección. | funcional | demostración |
 | L0-21 | N-19 | El sistema deberá prender y apagar el server de un mundo por pedido de cada máquina de los jugadores. | funcional | demostración |
 | L0-22 | N-20 | El sistema deberá conservar una única historia de cada mundo. | funcional | ensayo |
+| L0-23 | N-21 | El programa deberá ofrecer cada ajuste del inventario de `26-todo-en-el-programa.md`. | funcional | demostración |
 
 ## 5. Nivel 1
 
@@ -173,6 +183,23 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-58 | L0-22 | Con la notebook de Fran o la PC de casa apagada, el sistema deberá prender el server en la máquina de la casa encendida. | funcional | ensayo |
 | L1-59 | L0-21 | Al apretar Jugar, el programa deberá conectar el juego a la máquina anfitriona del mundo elegido. | interfaz | demostración |
 | L1-60 | L0-18 | El programa deberá mostrar la tienda dentro de la ventana del programa. | funcional | inspección |
+| L1-61 | L0-22 | Con el mundo guardado en Drive, el programa deberá mostrar el aviso de que la máquina anfitriona se puede apagar. | funcional | ensayo |
+| L1-62 | L0-22, R-07 | El sistema deberá guardar cada archivo de Drive con permiso de acceso únicamente para el dueño. | restricción | inspección (el permiso del objeto) |
+| L1-63 | L0-23 | El programa deberá cambiar las reglas del mundo elegido. | funcional | ensayo |
+| L1-64 | L0-23 | Cuando el sistema publica una selección, el sistema deberá conservar las reglas del mundo. | funcional | ensayo |
+| L1-65 | L0-23 | El programa deberá cambiar los ajustes del juego de la máquina donde corre. | funcional | ensayo |
+| L1-66 | L0-23 | El programa deberá activar el shader elegido por el jugador en la instancia del mundo elegido. | funcional | ensayo |
+| L1-67 | L0-23 | El programa deberá activar los packs de texturas elegidos por el jugador en la instancia del mundo elegido. | funcional | ensayo |
+| L1-68 | L0-23 | El programa deberá sumar el archivo de skin elegido por el jugador a la biblioteca de skins del juego. | funcional | ensayo |
+| L1-69 | L0-23 | El programa deberá cambiar el permiso de operador de cada jugador del mundo elegido. | funcional | ensayo |
+| L1-70 | L0-23 | Con el server prendido, el programa deberá enviar el aviso escrito a los jugadores conectados. | funcional | demostración |
+| L1-71 | L0-23 | Con el server prendido, el programa deberá desconectar al jugador elegido. | funcional | demostración |
+| L1-72 | L0-23, L0-10 | El programa deberá devolver el mundo elegido al respaldo elegido. | funcional | ensayo |
+| L1-73 | L0-23 | El programa deberá cambiar el nombre del mundo elegido. | funcional | ensayo |
+| L1-74 | L0-23 | El programa deberá apartar el mundo elegido con los archivos del mundo conservados. | funcional | ensayo |
+| L1-75 | L0-23 | El programa deberá mostrar cada chequeo del semáforo con la acción que lo pone en verde. | funcional | inspección |
+| L1-76 | L0-23, R-01 | El programa deberá abrir la pantalla de cuentas de Prism. | interfaz | demostración |
+| L1-77 | L0-23, L0-16 | El programa deberá armar el paquete de instalación de una máquina invitada. | funcional | demostración |
 | L1-38 | L0-10 | Ante el pedido de Fran, el sistema deberá devolver el mundo elegido y la lista de mods del mundo al respaldo previo al último cambio de mods. | funcional | ensayo |
 
 ## 6. Rationale
@@ -243,8 +270,17 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 - **L1-55 a L1-57 (una única historia).** El método —un testigo con número de turno— lo fija el estudio de
   `25-un-mundo-dos-casas.md` §1 (SEH p. 60): un candado solo, o sincronizar la carpeta, dejan dos copias vivas. L1-57
   prefiere no abrir antes que abrir viejo: la consecuencia de abrir viejo es perder una de las dos partidas.
-- **L1-58 (la otra apagada).** Necesita un lugar siempre prendido que guarde el testigo y la última copia. El diseño usa el
-  Drive privado de Fran, y **queda sin cumplir hasta su sí**: es subir el mundo a un servicio de afuera.
+- **L1-58 (la otra apagada).** Necesita un lugar siempre prendido que guarde el testigo y la última copia: el Drive privado de
+  Fran, con su sí del 2026-12-24. El método lo fija el estudio de `25-un-mundo-dos-casas.md` §1 y §5 (SEH p. 60); lo medido está
+  en `ESTADO_ACTUAL.md`. **L1-61** nace de ahí: apagar la máquina a mitad de la subida deja el mundo sin poder abrirse en la otra,
+  y la persona no tiene otra forma de saberlo.
+- **N-21 y L0-23 (v0.6).** Fran, 2026-12-24: «quiero que este todo en esa app, de forma tal que configure todo lo del minecraft
+  ahi». El inventario es la lista cerrada contra la que se verifica: un ajuste nuevo se suma ahí primero.
+- **L1-64.** Medido: preparar el server pisa el tope de jugadores y otras cuatro líneas en cada prendido, así que una regla
+  cambiada a mano hoy se pierde.
+- **L1-65 a L1-68** son de cada máquina y de cada jugador: Fran maneja lo visual y el sistema no elige por él (su reparto del
+  2026-12-05). **L1-63 y L1-69 a L1-74** valen para todos los jugadores del mundo, y viajan con el mundo.
+- **L1-76.** La cuenta la crea cada uno (R-01): el requisito llega hasta la puerta.
 - **L1-06 y L1-10** son lo «probado» de N-07: la tienda no puede publicar lo que no arranca ni lo que trae
   un castigo. Cada uno nace con su sabotaje.
 - **L1-14, 18 a 20 TPS.** 20 es el máximo del juego; 18 deja el margen que spark muestra sin que se note.

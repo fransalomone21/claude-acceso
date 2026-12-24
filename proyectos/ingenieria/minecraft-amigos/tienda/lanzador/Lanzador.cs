@@ -1,5 +1,7 @@
 // Minecraft.exe (Minecraft Casa, S3): la unica puerta de cada maquina (L0-18).
-//   Dos pestanas: Jugar y Mods. La de Mods es la tienda de la Casa, adentro de esta ventana (WebView2, L1-60).
+//   Tres pestanas: Jugar, Mods y Ajustes. Las dos ultimas son paginas de la Casa, adentro de esta ventana (WebView2, L1-60).
+//   En Ajustes (docs/26) lo de todos lo guarda la Casa; lo de esta maquina (opciones, shader, texturas, skins) lo lee y lo
+//   escribe este programa, que la pagina llama por mensajes (DeAjustes).
 //   Vista principal (L1-30): mundo, quien juega, memoria, JUGAR y el server (prender y apagar sin abrir el juego: L1-53,
 //   L1-54). Lo demas en Avanzado, cerrado al abrir (L1-31).
 //   Puede haber dos Casas (la note y la PC, docs/25): habla con la que conteste y entra al server donde este (L1-59).
@@ -68,6 +70,8 @@ class PaginaMods : Panel
         }
         catch (Exception e) { Fallo(e.Message); }
     }
+
+    public void Decir(string t) { if (web != null) web.CoreWebView2.PostWebMessageAsString(t); }
 }
 
 // Lo justo de NBT para tocar servers.dat (la lista de Multijugador) sin perder nada de lo que no se entiende.
@@ -145,10 +149,11 @@ class Lanzador : Form
     Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label(), lRam = new Label();
     Button bJugar = new Button(), bAvanzado = new Button(), bCrear = new Button(), bVolver = new Button(), bServer = new Button(),
            bEstilo = new Button(), bCasaPC = new Button(), bCarpeta = new Button(), bPrism = new Button(), bPasar = new Button(),
-           tabJugar = new Button(), tabMods = new Button();
+           tabJugar = new Button(), tabMods = new Button(), tabAjustes = new Button();
     Panel pAvanzado = new Panel(), pJugar = new Panel();
     PaginaMods pMods;
-    bool enMods;
+    string vista = "jugar";   // jugar, mods o ajustes
+    bool enMods { get { return vista != "jugar"; } }
     Size tamJugar = new Size(520, 400), tamMods = new Size(1240, 800);
     const int ALTO_TABS = 40;
     System.Windows.Forms.Timer reloj = new System.Windows.Forms.Timer();
@@ -188,6 +193,8 @@ class Lanzador : Form
         if (pp >= 0 && args.Length > pp + 1) { Environment.Exit(new Lanzador(true).PrepararATexto(args[pp + 1])); return; }
         int vg = Array.IndexOf(args, "--vigia");
         if (vg >= 0 && args.Length > vg + 3) { Environment.Exit(new Lanzador(true).VigiaATexto(args[vg + 1], args[vg + 2], int.Parse(args[vg + 3]))); return; }
+        int aj = Array.IndexOf(args, "--ajustes");
+        if (aj >= 0 && args.Length > aj + 2) { Environment.Exit(new Lanzador(true).AjustesATexto(args[aj + 1], args[aj + 2])); return; }
         // uno solo por maquina (docs/16 §5.5): dos a la vez ponian al dia la misma instancia; el segundo trae al primero
         bool primero;
         using (Mutex mx = new Mutex(true, "MinecraftCasa-Lanzador", out primero))
@@ -449,9 +456,10 @@ class Lanzador : Form
         StartPosition = FormStartPosition.CenterScreen;
         try { Icon = Icon.ExtractAssociatedIcon(exe); } catch { }
 
-        Pestana(tabJugar, "Jugar", 0); Pestana(tabMods, "Mods", 110);
-        tabJugar.Click += delegate { VerMods(false, null); };
-        tabMods.Click += delegate { VerMods(true, null); };
+        Pestana(tabJugar, "Jugar", 0); Pestana(tabMods, "Mods", 110); Pestana(tabAjustes, "Ajustes", 220);
+        tabJugar.Click += delegate { Ver("jugar", null); };
+        tabMods.Click += delegate { Ver("mods", null); };
+        tabAjustes.Click += delegate { Ver("ajustes", null); };
         pJugar.SetBounds(0, ALTO_TABS, 520, 400); Controls.Add(pJugar);
 
         int y = 12;
@@ -460,8 +468,8 @@ class Lanzador : Form
         lDetalle.SetBounds(130, y, 370, 40); lDetalle.ForeColor = Color.DimGray; pJugar.Controls.Add(lDetalle); y += 44;
         Rotulo(pJugar, "Quien juega", y); Combo(pJugar, cQuien, y); y += 34;
         Rotulo(pJugar, "Memoria", y); Combo(pJugar, cRam, y); y += 40;
-        lEstado.SetBounds(20, y, 326, 40); lEstado.TextAlign = ContentAlignment.MiddleLeft; pJugar.Controls.Add(lEstado);
-        bServer.Text = "Prender server"; bServer.FlatStyle = FlatStyle.Flat; bServer.SetBounds(352, y + 2, 148, 36); pJugar.Controls.Add(bServer); y += 48;
+        lEstado.SetBounds(20, y, 326, 58); lEstado.TextAlign = ContentAlignment.MiddleLeft; pJugar.Controls.Add(lEstado);
+        bServer.Text = "Prender server"; bServer.FlatStyle = FlatStyle.Flat; bServer.SetBounds(352, y + 11, 148, 36); pJugar.Controls.Add(bServer); y += 66;
         bJugar.Text = "JUGAR"; bJugar.Font = new Font("Segoe UI", 14f, FontStyle.Bold); bJugar.SetBounds(20, y, 480, 50);
         bJugar.BackColor = Color.FromArgb(76, 175, 80); bJugar.ForeColor = Color.White; bJugar.FlatStyle = FlatStyle.Flat;
         pJugar.Controls.Add(bJugar); y += 58;
@@ -496,7 +504,7 @@ class Lanzador : Form
             pAvanzado.Visible = !pAvanzado.Visible;
             Acomodar();
         };
-        bCrear.Click += delegate { VerMods(true, "nuevo"); };
+        bCrear.Click += delegate { Ver("mods", "nuevo"); };
         bVolver.Click += delegate { Volver(); };
         bServer.Click += delegate { if (B(Sel(), "prendido")) Apagar(); else PrenderServer(); };
         bPasar.Click += delegate { Pasar(); };
@@ -781,49 +789,213 @@ class Lanzador : Form
     }
     void Marcar()
     {
-        tabJugar.Font = new Font("Segoe UI", 10.5f, enMods ? FontStyle.Regular : FontStyle.Bold); tabMods.Font = new Font("Segoe UI", 10.5f, enMods ? FontStyle.Bold : FontStyle.Regular);
-        tabJugar.BackColor = enMods ? SystemColors.ControlLight : SystemColors.Window; tabMods.BackColor = enMods ? SystemColors.Window : SystemColors.ControlLight;
+        foreach (Button b in new Button[] { tabJugar, tabMods, tabAjustes })
+        {
+            bool si = b == (vista == "mods" ? tabMods : vista == "ajustes" ? tabAjustes : tabJugar);
+            b.Font = new Font("Segoe UI", 10.5f, si ? FontStyle.Bold : FontStyle.Regular); b.BackColor = si ? SystemColors.Window : SystemColors.ControlLight;
+        }
     }
 
-    void VerMods(bool mods, string mundo)
+    void Ver(string cual, string mundo)
     {
-        if (mods && casa == null) { Msg("Todavia no encuentro la Casa: la tienda de mods esta ahi."); return; }
-        if (mods && !Publica()) { Msg("Los mods se cambian con la notebook prendida. Desde aca podes prender el server y jugar."); return; }
-        if (mods == enMods && mundo == null) return;
-        if (enMods && !mods) tamMods = ClientSize;
-        enMods = mods;
+        bool pagina = cual != "jugar", estaba = enMods;
+        if (pagina && casa == null) { Msg("Todavia no encuentro la Casa: los mods y los ajustes estan ahi."); return; }
+        if (cual == "mods" && !Publica()) { Ver("jugar", null); Msg("Los mods se cambian con la notebook prendida. Desde aca podes prender el server y jugar."); return; }
+        if (cual == vista && mundo == null) return;
+        if (estaba && !pagina) tamMods = ClientSize;
+        vista = cual;
         Marcar();
-        pJugar.Visible = !mods;
-        if (pMods == null && mods)
+        pJugar.Visible = !pagina;
+        if (pMods == null && pagina)
         {
             pMods = new PaginaMods();
             pMods.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
-            pMods.Fallo = delegate (string e) { Registro("webview2: " + e); VerMods(false, null); Msg("No pude mostrar la tienda aca adentro (" + e + "): la abri aparte."); AbrirTienda(); };
+            pMods.Fallo = delegate (string e)
+            {
+                bool mods = vista == "mods";
+                Registro("webview2: " + e); Ver("jugar", null);
+                Msg("No pude mostrar la pagina aca adentro (" + e + ")" + (mods ? ": la abri aparte." : "."));
+                if (mods) AbrirTienda();
+            };
             pMods.Mensaje = DeLaTienda;
             pMods.SetBounds(0, ALTO_TABS, ClientSize.Width, ClientSize.Height - ALTO_TABS);
             Controls.Add(pMods);
         }
-        if (pMods != null) pMods.Visible = mods;
-        FormBorderStyle = mods ? FormBorderStyle.Sizable : FormBorderStyle.FixedSingle; MaximizeBox = mods;
-        if (!mods) WindowState = FormWindowState.Normal;
-        Rectangle pantalla = Screen.FromControl(this).WorkingArea;
-        ClientSize = mods ? new Size(Math.Min(tamMods.Width, pantalla.Width - 40), Math.Min(tamMods.Height, pantalla.Height - 60)) : tamJugar;
-        if (Right > pantalla.Right || Bottom > pantalla.Bottom)
-            Location = new Point(Math.Max(pantalla.Left, pantalla.Right - Width - 10), Math.Max(pantalla.Top, pantalla.Bottom - Height - 10));
-        if (mods) pMods.Ir(Url("/") + "?dentro=1&mundo=" + Uri.EscapeDataString(mundo ?? (Sel() != null ? S(Sel(), "id") : "")));
+        if (pMods != null) pMods.Visible = pagina;
+        if (pagina != estaba)
+        {
+            FormBorderStyle = pagina ? FormBorderStyle.Sizable : FormBorderStyle.FixedSingle; MaximizeBox = pagina;
+            if (!pagina) WindowState = FormWindowState.Normal;
+            Rectangle pantalla = Screen.FromControl(this).WorkingArea;
+            ClientSize = pagina ? new Size(Math.Min(tamMods.Width, pantalla.Width - 40), Math.Min(tamMods.Height, pantalla.Height - 60)) : tamJugar;
+            if (Right > pantalla.Right || Bottom > pantalla.Bottom)
+                Location = new Point(Math.Max(pantalla.Left, pantalla.Right - Width - 10), Math.Max(pantalla.Top, pantalla.Bottom - Height - 10));
+        }
+        if (pagina) pMods.Ir(Url(cual == "mods" ? "/" : "/ajustes.html") + "?dentro=1&mundo=" + Uri.EscapeDataString(mundo ?? (Sel() != null ? S(Sel(), "id") : "")));
     }
 
     // La tienda avisa: 'jugar:<mundo>' (el boton del final) vuelve a Jugar con ese mundo elegido
     void DeLaTienda(string m)
     {
+        // BeginInvoke: un cuadro (elegir la skin) abierto adentro del aviso de WebView2 lo traba
+        if (m.StartsWith("ajustes:")) { string p = m.Substring(8); BeginInvoke((MethodInvoker)delegate { DeAjustes(p); }); return; }
         if (!m.StartsWith("jugar:")) return;
         string id = m.Substring(6);
-        VerMods(false, null);
+        Ver("jugar", null);
         ThreadPool.QueueUserWorkItem(delegate
         {
             Cargar(false);
             UI(delegate { int i = mundos.FindIndex(delegate (Dictionary<string, object> x) { return S(x, "id") == id; }); if (i >= 0 && i < cMundo.Items.Count) cMundo.SelectedIndex = i; });
         });
+    }
+
+    // ================= Ajustes: lo de esta maquina (docs/26; L1-65 a L1-68). Los archivos de la instancia, con el juego cerrado
+    static readonly Dictionary<string, string> OPCIONES = new Dictionary<string, string> {   // lo que la pagina puede tocar, y con que forma
+        { "lang", "^[a-z]{2,3}_[a-z]{2,4}$" }, { "renderDistance", "^([2-9]|[12][0-9]|3[0-2])$" }, { "maxFps", "^[1-9][0-9]{1,2}$" }, { "graphicsMode", "^[0-2]$" },
+        { "guiScale", "^[0-6]$" }, { "gamma", "^(0([.][0-9]+)?|1([.]0)?)$" }, { "fullscreen", "^(true|false)$" },
+        { "soundCategory_master", "^(0([.][0-9]+)?|1([.]0)?)$" }, { "soundCategory_music", "^(0([.][0-9]+)?|1([.]0)?)$" } };
+
+    void DeAjustes(string json)
+    {
+        Dictionary<string, object> p = Json(json); if (p == null) return;
+        Dictionary<string, object> r = new Dictionary<string, object>();
+        r["n"] = p["n"]; r["ok"] = true;
+        try
+        {
+            string id = S(p, "mundo"), que = S(p, "que");
+            Dictionary<string, object> m = mundos.Find(delegate (Dictionary<string, object> x) { return S(x, "id") == id; });
+            if (m == null) throw new Exception("Ese mundo no esta en la lista.");
+            Atender(Path.Combine(Instancia(m), ".minecraft"), que, p, r);
+            if (que == "guardar") Registro("ajustes " + id + ": " + json);
+        }
+        catch (Exception e) { r["ok"] = false; r["motivo"] = e.Message; }
+        pMods.Decir(new JavaScriptSerializer().Serialize(r));
+    }
+
+    void Atender(string mc, string que, Dictionary<string, object> p, Dictionary<string, object> r)
+    {
+        if (!File.Exists(Path.Combine(mc, "options.txt"))) throw new Exception("Este mundo todavia no se abrio en esta maquina: toca JUGAR una vez y volve.");
+        if (que == "leer") LeerJuego(mc, r);
+        else if (que == "guardar") { GuardarJuego(mc, p); r["motivo"] = "guardado."; }
+        else if (que == "skin") r["motivo"] = SumarSkin(mc);
+    }
+
+    // --ajustes <carpeta .minecraft> <pedido.json>: lo mismo que pide la pagina, sin ventana (probar_ajustes.py). La respuesta, en ajustes.txt
+    int AjustesATexto(string mc, string pedido)
+    {
+        Dictionary<string, object> r = new Dictionary<string, object>(); r["ok"] = true;
+        try { Dictionary<string, object> p = Json(File.ReadAllText(pedido)); Atender(mc, S(p, "que"), p, r); }
+        catch (Exception e) { r["ok"] = false; r["motivo"] = e.Message; }
+        Anotar("ajustes.txt", new JavaScriptSerializer().Serialize(r));
+        return (bool)r["ok"] ? 0 : 1;
+    }
+
+    static bool JuegoAbierto() { return Process.GetProcessesByName("javaw").Length > 0; }
+
+    static List<string> Zips(string dir)
+    {
+        List<string> l = new List<string>();
+        if (Directory.Exists(dir)) foreach (string f in Directory.GetFiles(dir, "*.zip")) l.Add(Path.GetFileName(f));
+        return l;
+    }
+
+    static List<object> PacksPrendidos(string[] ls)
+    {
+        foreach (string l in ls) if (l.StartsWith("resourcePacks:")) try { return new List<object>((object[])new JavaScriptSerializer().DeserializeObject(l.Substring(14))); } catch { }
+        return new List<object>();
+    }
+
+    void LeerJuego(string mc, Dictionary<string, object> r)
+    {
+        string[] ls = File.ReadAllLines(Path.Combine(mc, "options.txt"));
+        Dictionary<string, object> op = new Dictionary<string, object>();
+        foreach (string l in ls) { int i = l.IndexOf(':'); if (i > 0 && OPCIONES.ContainsKey(l.Substring(0, i))) op[l.Substring(0, i)] = l.Substring(i + 1); }
+        r["opciones"] = op; r["abierto"] = JuegoAbierto();
+        string shader = "", iris = Path.Combine(mc, @"config\iris.properties"); bool si = false;
+        if (File.Exists(iris)) foreach (string l in File.ReadAllLines(iris)) { if (l.StartsWith("shaderPack=")) shader = DeProperties(l.Substring(11)); if (l == "enableShaders=true") si = true; }
+        r["shaders"] = Zips(Path.Combine(mc, "shaderpacks")); r["shader"] = si ? shader : "";
+        List<object> prendidos = PacksPrendidos(ls), texturas = new List<object>();
+        foreach (string z in Zips(Path.Combine(mc, "resourcepacks")))
+        {
+            Dictionary<string, object> x = new Dictionary<string, object>(); x["archivo"] = z; x["si"] = prendidos.Contains("file/" + z); texturas.Add(x);
+        }
+        r["texturas"] = texturas;
+        string skins = Path.Combine(mc, @"quickskin\uploads\skins");
+        r["skins"] = Directory.Exists(Path.Combine(mc, "quickskin")) ? (object)(Directory.Exists(skins) ? Directory.GetFiles(skins, "*.png").Length : 0) : null;
+    }
+
+    // Cambia solo las lineas pedidas y deja las demas como estan; la primera vez guarda el archivo de antes al lado.
+    static void PonerLineas(string f, char sep, Dictionary<string, string> pon)
+    {
+        List<string> ls = new List<string>(File.Exists(f) ? File.ReadAllLines(f) : new string[0]);
+        if (File.Exists(f) && !File.Exists(f + ".antes-ajustes")) File.Copy(f, f + ".antes-ajustes");
+        foreach (KeyValuePair<string, string> kv in pon)
+        {
+            int i = ls.FindIndex(delegate (string l) { return l.StartsWith(kv.Key + sep); });
+            if (i >= 0) ls[i] = kv.Key + sep + kv.Value; else ls.Add(kv.Key + sep + kv.Value);
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(f));
+        File.WriteAllLines(f + ".nuevo", ls.ToArray()); File.Copy(f + ".nuevo", f, true); File.Delete(f + ".nuevo");
+    }
+
+    void GuardarJuego(string mc, Dictionary<string, object> p)
+    {
+        if (JuegoAbierto()) throw new Exception("el juego esta abierto: cerralo y toca Guardar de nuevo.");
+        string opciones = Path.Combine(mc, "options.txt");
+        Dictionary<string, string> pon = new Dictionary<string, string>();
+        Dictionary<string, object> op = p.ContainsKey("opciones") ? p["opciones"] as Dictionary<string, object> : null;
+        if (op != null) foreach (KeyValuePair<string, object> kv in op)
+        {
+            string v = kv.Value.ToString();
+            if (!OPCIONES.ContainsKey(kv.Key) || !System.Text.RegularExpressions.Regex.IsMatch(v, OPCIONES[kv.Key])) throw new Exception("no entiendo " + kv.Key + " = " + v);
+            pon[kv.Key] = v;
+        }
+        object[] tx = p.ContainsKey("texturas") ? p["texturas"] as object[] : null;
+        if (tx != null)
+        {
+            List<string> quiero = new List<string>(), hay = Zips(Path.Combine(mc, "resourcepacks"));
+            foreach (object o in tx) if (hay.Contains(o.ToString())) quiero.Add("file/" + o);
+            List<object> l = PacksPrendidos(File.ReadAllLines(opciones));
+            l.RemoveAll(delegate (object o) { return hay.Contains(o.ToString().Replace("file/", "")) && !quiero.Contains(o.ToString()); });
+            foreach (string q in quiero) if (!l.Contains(q)) l.Add(q);
+            pon["resourcePacks"] = new JavaScriptSerializer().Serialize(l);
+        }
+        if (pon.Count > 0) PonerLineas(opciones, ':', pon);
+        string shader = p.ContainsKey("shader") ? S(p, "shader") : null;
+        if (shader == null) return;
+        if (shader != "" && !Zips(Path.Combine(mc, "shaderpacks")).Contains(shader)) throw new Exception("no esta el shader " + shader);
+        Dictionary<string, string> ir = new Dictionary<string, string>();
+        ir["enableShaders"] = shader == "" ? "false" : "true"; if (shader != "") ir["shaderPack"] = AProperties(shader);
+        PonerLineas(Path.Combine(mc, @"config\iris.properties"), '=', ir);
+    }
+
+    // Un .properties de Java se lee en latin-1: lo que no es ASCII va como \\u00f1, y los simbolos pueden venir con una barra adelante
+    static string AProperties(string v)
+    {
+        StringBuilder b = new StringBuilder();
+        foreach (char c in v) if (c == '\\' || c == ':' || c == '=' || c == '#' || c == '!') b.Append('\\').Append(c); else if (c > '~') b.Append("\\u" + ((int)c).ToString("x4")); else b.Append(c);
+        return b.ToString();
+    }
+    static string DeProperties(string v)
+    {
+        v = System.Text.RegularExpressions.Regex.Replace(v, @"\\u([0-9a-fA-F]{4})", delegate (System.Text.RegularExpressions.Match m) { return ((char)Convert.ToInt32(m.Groups[1].Value, 16)).ToString(); });
+        return System.Text.RegularExpressions.Regex.Replace(v, @"\\(.)", "$1");
+    }
+
+    string SumarSkin(string mc)
+    {
+        using (OpenFileDialog f = new OpenFileDialog())
+        {
+            f.Title = "Elegi la imagen de la skin"; f.Filter = "Skin de Minecraft (*.png)|*.png";
+            if (f.ShowDialog(this) != DialogResult.OK) throw new Exception("No sume nada.");
+            using (Image i = Image.FromFile(f.FileName))
+                if (i.Width != 64 || (i.Height != 64 && i.Height != 32)) throw new Exception("Eso no es una skin: tiene que ser una imagen de 64 x 64 (esa es de " + i.Width + " x " + i.Height + ").");
+            string dir = Path.Combine(mc, @"quickskin\uploads\skins"), nombre = Path.GetFileNameWithoutExtension(f.FileName), d = Path.Combine(dir, nombre + ".png");
+            Directory.CreateDirectory(dir);
+            for (int k = 2; File.Exists(d); k++) d = Path.Combine(dir, nombre + " " + k + ".png");
+            File.Copy(f.FileName, d);
+            return "Skin sumada: " + Path.GetFileNameWithoutExtension(d) + ". La elegis adentro del juego.";
+        }
     }
 
     class Item { public string Id, Texto; public Item(string i, string t) { Id = i; Texto = t; } public override string ToString() { return Texto; } }
@@ -842,12 +1014,16 @@ class Lanzador : Form
         Dictionary<string, object> tg = m.ContainsKey("testigo") ? m["testigo"] as Dictionary<string, object> : null;
         string queCasa = casas.Count > 1 && tg != null ? S(m, "en") : null;
         if (prendido) lEstado.Text = "Server PRENDIDO" + (queCasa != null ? " en " + NombreCasa(queCasa) : "") + (js.Count > 0 ? "\nAdentro: " + string.Join(", ", js.ToArray()) : "\nNadie adentro");
-        else
+        // Drive (docs/25 §5): la Casa dice si la maquina que tiene el mundo ya se puede apagar
+        Dictionary<string, object> nube = m.ContainsKey("nube") ? m["nube"] as Dictionary<string, object> : null;
+        if (!prendido)
         {
             Dictionary<string, object> k = tg != null ? CasaDe(S(tg, "casa")) : null;
-            lEstado.Text = "Server apagado" + (casas.Count > 1 && k != null ? "\nEl mundo esta en " + S(k, "nombre") + (B(k, "contesta") ? "" : ", que esta apagada") : "\nJUGAR lo prende solo");
+            lEstado.Text = "Server apagado" + (nube != null ? "\n" + S(nube, "texto")
+                : casas.Count > 1 && k != null ? "\nEl mundo esta en " + S(k, "nombre") + (B(k, "contesta") ? "" : ", que esta apagada") : "\nJUGAR lo prende solo");
         }
-        lEstado.ForeColor = prendido ? Color.DarkGreen : Color.DimGray;
+        string fase = prendido ? null : S(nube, "fase");
+        lEstado.ForeColor = prendido ? Color.DarkGreen : fase == "subiendo" || fase == "pendiente" || fase == "partido" ? Color.FromArgb(190, 90, 0) : Color.DimGray;
         bServer.Text = prendido ? "Apagar server" : "Prender server";
         bServer.ForeColor = prendido ? Color.Firebrick : Color.DarkGreen;
         cDonde.Enabled = bPasar.Enabled = !ocupado && casas.Count > 1 && tg != null;
@@ -909,11 +1085,63 @@ class Lanzador : Form
     {
         try
         {
-            int code; string cuerpo = Post(Url("/api/server/" + id + "/prender"), "{\"en\":\"" + donde + "\"}", 900000, out code);
-            Dictionary<string, object> r = Json(cuerpo);
-            return code == 200 && B(r, "ok") ? null : S(r, "motivo") ?? ("la Casa contesto " + code);
+            string extra = "";
+            for (int vez = 0; ; vez++)
+            {
+                int code; string cuerpo = Post(Url("/api/server/" + id + "/prender"), "{\"en\":\"" + donde + "\"" + extra + "}", 900000, out code);
+                Dictionary<string, object> r = Json(cuerpo);
+                if (code == 200 && B(r, "ok")) return null;
+                string motivo = S(r, "motivo") ?? ("la Casa contesto " + code), que = S(r, "confirmar");
+                if (que == null || vez > 1) return motivo;
+                // lo que ninguna maquina puede saber sola lo dice la persona (docs/25 §5)
+                donde = S(r, "en") ?? donde;
+                string aca = NombreCasa(donde);
+                if (que == "ciegas")
+                {
+                    if (Elegir("No hay como preguntar", Mayuscula(motivo) + ".\n\nSi alguien jugo ahi despues de esa hora y lo abris aca, quedan dos mundos distintos.",
+                               "Nadie lo abrio: abrirlo en " + aca, "No estoy seguro: no abrir") != 0) return "no lo abri: cuando vuelva internet se arregla solo";
+                    extra = ",\"a_ciegas\":true";
+                }
+                else
+                {
+                    int con = Elegir("Hay dos versiones del mundo", "Se jugo en las dos maquinas mientras no habia internet. Elegi con cual seguir: la otra se guarda, no se borra.",
+                                     "Seguir con la de " + aca, "Seguir con la de la otra maquina", "Despues");
+                    if (con > 1) return "hay dos versiones del mundo: falta elegir con cual seguir";
+                    string host = casa;
+                    Dictionary<string, object> k = CasaDe(donde);
+                    if (donde != casaId && k != null) foreach (string h in Hosts(k)) if (Escucha(h, PUERTO_CASA)) { host = h; break; }
+                    Dictionary<string, object> r2 = Json(Post("http://" + host + ":" + PUERTO_CASA + "/api/relevo/" + id + "/resolver", "{\"con\":\"" + (con == 0 ? "aca" : "alla") + "\"}", 600000, out code));
+                    if (code != 200 || !B(r2, "ok")) return S(r2, "motivo") ?? ("la Casa contesto " + code);
+                    Registro("mundo " + id + " partido: " + S(r2, "motivo"));
+                }
+            }
         }
         catch (Exception e) { return e.Message; }
+    }
+
+    static string Mayuscula(string t) { return t.Length > 0 ? char.ToUpper(t[0]) + t.Substring(1) : t; }
+
+    // Una pregunta con botones que dicen lo que hacen. Devuelve cual (el ultimo si se cierra). Se puede llamar de cualquier hilo.
+    int Elegir(string titulo, string texto, params string[] botones)
+    {
+        if (InvokeRequired) return (int)Invoke((Func<int>)delegate { return Elegir(titulo, texto, botones); });
+        int elegido = botones.Length - 1;
+        using (Form f = new Form())
+        {
+            f.Text = titulo; f.Font = Font; f.Icon = Icon; f.FormBorderStyle = FormBorderStyle.FixedDialog; f.MaximizeBox = f.MinimizeBox = f.ShowInTaskbar = false;
+            f.StartPosition = FormStartPosition.CenterParent;
+            Label l = new Label(); l.Text = texto; l.SetBounds(20, 16, 420, TextRenderer.MeasureText(texto, Font, new Size(420, 2000), TextFormatFlags.WordBreak).Height + 6); f.Controls.Add(l);
+            int y = l.Bottom + 12;
+            for (int i = 0; i < botones.Length; i++)
+            {
+                Button b = new Button(); b.Text = botones[i]; b.FlatStyle = FlatStyle.Flat; b.SetBounds(20, y, 420, 38); y += 44; int k = i;
+                b.Click += delegate { elegido = k; f.Close(); };
+                f.Controls.Add(b);
+            }
+            f.ClientSize = new Size(460, y + 6);
+            f.ShowDialog(this);
+        }
+        return elegido;
     }
 
     // El Doctor v1 (doctor.py en la Casa): si fue un mod, cual; si fue otra cosa (memoria, la otra maquina apagada), el motivo

@@ -165,7 +165,7 @@ def respaldar(m, log=print, tipo="cambio"):
     se hace igual y queda marcada 'en caliente'. El diario (E2) va a 'diario-<fecha>' y no entra a 'volver al de ayer'."""
     stamp = time.strftime("%Y%m%d-%H%M%S")
     # el diario y el de antes de forzar un apagado trabado no entran a 'volver al de ayer'
-    dst = os.path.join(RESPALDOS, m["id"], {"diario": "diario-", "forzado": "forzado-"}.get(tipo, "") + stamp)
+    dst = os.path.join(RESPALDOS, m["id"], {"diario": "diario-", "forzado": "forzado-", "partido": "partido-"}.get(tipo, "") + stamp)
     os.makedirs(dst, exist_ok=True)
     if os.path.exists(lista_de(m["id"])):
         shutil.copy2(lista_de(m["id"]), os.path.join(dst, "lista.json"))
@@ -183,7 +183,7 @@ def respaldar(m, log=print, tipo="cambio"):
 def respaldos(mid):
     """Los de antes de cada cambio de mods (los que usa 'volver al de ayer'), del mas viejo al mas nuevo."""
     d = os.path.join(RESPALDOS, mid)
-    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith(("diario-", "forzado-"))) if os.path.isdir(d) else []
+    return sorted(os.path.join(d, x) for x in os.listdir(d) if not x.startswith(("diario-", "forzado-", "partido-"))) if os.path.isdir(d) else []
 
 
 def diarios(mid):
@@ -221,6 +221,12 @@ def respaldo_diario(m, log=print):
 def volver(mid, log=print):
     """Deja la lista y el mundo como estaban antes del ultimo cambio de mods. Lo de ahora se aparta, no se borra.
     Con el server prendido no se hace: el server pisaria el mundo devuelto al guardar."""
+    import relevo as R
+    with R.candado(mid):
+        return _volver(mid, log)
+
+
+def _volver(mid, log):
     import relevo as R
     m = uno(mid)
     if escucha(m["puerto"]):
@@ -366,6 +372,7 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
         return {"ok": False, "motivo": aviso}
     with R.candado(mid):   # desde que se mira el testigo hasta que el proceso existe, nadie lo puede ceder
         if R.activo(m):
+            R.retener(mid)      # prendido desde una consola: la Casa no lo sube mientras arranca
             R.traer(mid, log)   # si lo tiene la otra maquina, viene con el mundo; si no contesta, levanta y no se prende
             m = uno(mid)
         d = carpeta(m)

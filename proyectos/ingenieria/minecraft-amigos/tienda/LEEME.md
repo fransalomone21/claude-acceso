@@ -19,7 +19,8 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | `armar.py` | resolver (núcleo + cartas + dependencias), castigos, cache con SHA-1, server de prueba, publicar; `--server` pone al día el server de la tienda | L1-05, L1-06, L1-10 |
 | `mundos.py` (S2) | el registro `MinecraftServer\tienda\mundos.json`: un server por mundo, crear, respaldar y volver al de ayer, apartar, prender y apagar con aviso de memoria; `python mundos.py` los lista (detalle y API: `docs/14-mapa.md` §2) | L1-38, L1-49..L1-52 |
 | `relevo.py` + `casa_pc.pyw` | un mundo que se prende en la note o en la PC, en una sola a la vez: el testigo, el pase verificado por SHA-1, a cuál se le pide prender; la Casa de la PC (`docs/25-un-mundo-dos-casas.md`) | L1-16, L1-53..L1-57 |
-| `probar_relevo.py` | dos Casas de juguete con cortes de luz, respuestas perdidas y azar: el testigo nunca en dos y una sola historia; `--sabotaje` | L1-55..L1-57 |
+| `nube.py` | Drive como tercero: el mundo y su testigo quedan ahí cuando nadie lo usa (`python nube.py prender`, una vez; `docs/25` §5) | L1-58 |
+| `probar_relevo.py` | dos Casas de juguete con cortes de luz, respuestas perdidas, sin internet y azar, sin Drive y con Drive (una carpeta): el testigo nunca en dos y una sola historia; `--nube`, `--sabotaje` | L1-55..L1-58 |
 | `probar_jugar.py` | JUGAR de punta a punta con un Prism de mentira (no abre el juego ni toca las instancias) | L1-13, L1-59 |
 | `perfil.py` | las dos versiones: Minecraft, cargador, puertos, carpetas y nombre de la instancia | L1-01, L1-20 |
 | `catalogar.py` + `modrinth.py` | arma `catalogo.json` desde la base (1.21.1: la instancia Better MC 5; 1.21.4: «Nuevo 1.21.4»), por SHA-1, y los extras de `curado.json`; una dependencia de la base sin versión suelta queda en `deps_adentro` (viene dentro del mod) | L0-03 |

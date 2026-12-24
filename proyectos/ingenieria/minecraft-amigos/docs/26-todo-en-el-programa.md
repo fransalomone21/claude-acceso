@@ -29,6 +29,36 @@ volver al de ayer; compartir shaders y texturas; preparar la PC.
 
 Los combos con concepto (`13-concepto-sistema.md` §7) también siguen pendientes.
 
+## Lo medido en la note, 2026-12-24 (para no volver a mirarlo)
+
+| Qué | Cómo está hoy | Lo que obliga |
+|---|---|---|
+| Reglas del server de conejito | fácil, supervivencia, PvP prendido, visión 10, simulación 6, hasta 8 jugadores, sin lista blanca | `armar.preparar_server` **pisa en cada prendido** `max-players`, `simulation-distance`, `allow-flight`, `motd` y `spawn-protection`: lo que se cambie a mano ahí se pierde. La perilla va en la entrada del mundo de `mundos.json` y `preparar_server` la lee. En la PC no corre `preparar_server` sino `relevo.preparar_local`: las reglas ya viajan escritas en `server.properties` |
+| Quién puede usar comandos | `ops.json` vacío: nadie | se escribe con el server apagado; prendido, `op <nombre>` por la consola. Un nombre con «:» va entre comillas (Male es `malita:3`) |
+| Opciones del juego de Fran en conejito | **en inglés** (`lang:en_us`), visión 26, 120 cuadros, música en 0 | `options.txt` de cada instancia, en cada máquina: lo cambia el programa, no la Casa, y con el juego cerrado (Minecraft lo pisa al salir) |
+| Shader | Photon, prendido | `config\iris.properties` de la instancia (`enableShaders`, `shaderPack`), también local |
+| Consola | la Casa la escribe (`mundos.consola`), y sólo ella: el server lee de un caño | un aviso, sacar a alguien, dar permisos: por HTTP a la Casa donde corre el mundo |
+| Respaldos | 5 de conejito y 6 de Apretundo antes de cada cambio de mods, más los diarios y los `partido-` | `mundos.respaldos`, `diarios`; `volver` usa siempre el último: falta elegir cuál |
+
+## Diseño propuesto (sin construir)
+
+**Una tercera pestaña, «Ajustes», con una página de la Casa** (como «Mods», que ya anda en WebView2), partida en tres:
+
+- **El mundo**: dificultad, modo, PvP, cuántos entran, distancia; quién puede usar comandos; aviso y sacar a alguien; respaldos con
+  su fecha y «volver a éste»; nombre, ícono, apartar, compartir entre máquinas. Lo hace la Casa: vale para todos.
+- **Mi juego**: idioma, distancia de visión, cuadros, gráficos, volumen, shader, texturas y skin. Es de esta máquina: la página se
+  lo pide al programa por el mensaje de WebView2 que ya existe (`DeLaTienda`) y el programa escribe los archivos.
+- **Esta máquina**: el semáforo entero con «por qué» y qué hacer, las cuentas (hasta la puerta de Prism, R-01), conectar Drive,
+  preparar otra máquina.
+
+**Cuidados que salen de lo construido hoy.** El testigo de un mundo compartido vive en Drive cuando nadie lo usa: **cambiar una
+regla con el server apagado es traer el mundo, cambiar y soltarlo** (`with R.candado(mid): R.traer(mid)`, como «Compartir mis
+shaders»). El nombre y el ícono viven en `mundos.json` y viajan en el manifiesto: cambiarlos también pide el testigo.
+`tienda/capturar.py` saca la foto de la ventana para mostrarle a Fran sin publicar.
+
+**Orden:** primero «Mi juego» y las reglas del mundo (lo que más lo obliga a salir); foto a Fran; después respaldos y consola;
+después el resto.
+
 ## Reparto y límites
 
 - Fran maneja shaders, rendimiento y lo visual: el programa le da la perilla, la sesión no elige por él.

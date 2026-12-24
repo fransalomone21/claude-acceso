@@ -35,8 +35,8 @@ Cada mundo tiene **un solo testigo**. Sólo la máquina que lo tiene puede prend
   prender**. En el medio del pase puede no tenerlo nadie; nunca lo tienen dos.
 - **Con el server prendido no se cede.** Si ya está prendido en la otra, no se prende otro: se entra a ese.
 - **Si la otra no contesta y tiene el testigo, no se prende**, y se dice cuál lo tiene y desde cuándo.
-- **Con Drive** (pieza 2, apagada hasta el sí de Fran): al apagar el server, el mundo sube y el testigo queda en Drive;
-  la próxima máquina, cualquiera, lo toma de ahí con la otra apagada.
+- **Con Drive** (§5): al apagar el server, el mundo sube y el testigo queda en Drive; la próxima máquina, cualquiera, lo toma de
+  ahí con la otra apagada.
 
 ### Lo que viaja
 
@@ -78,36 +78,55 @@ la Casa). **Los mods se siguen cambiando sólo en la note**: un dueño.
 mentira. Se rompe cada fila de la tabla de arriba a propósito y se cuenta en cuántas máquinas quedó el testigo: **nunca más
 de una**. Después, una vez, el pase real de conejito note → PC → note comparando SHA-1.
 
-## 5. Drive como tercero (L1-58): aprobado por Fran el 2026-12-24 («Sí, usá mi Drive»), sin construir
+## 5. Drive como tercero (L1-58): construido el 2026-12-24
 
-Diseño de la sesión que hizo el testigo; **es un diseño, nada de esto está probado**.
+Fran lo autorizó dos veces ese día: «Sí, usá mi Drive» y, para esta herramienta, «Sí, escribí en mi Drive»: escribir y borrar
+versiones viejas **sólo** adentro de `Mi unidad/Minecraft/Mundos compartidos/`, y que la Casa suba conejito sola al apagar el
+server. Código: `tienda/nube.py` (hablar con Drive) y `tienda/relevo.py` (quién decide). Se prende con `python nube.py prender`,
+que anota `nube` en `casa.json`; sin eso nada cambia.
 
-**Medido el 2026-12-24:** `rclone` 1.75.1 en la note, config en `C:\Users\frans\.config\rclone\rclone.conf` (pasar siempre
-`--config`), remote `drive-personal` (la raíz de Mi unidad, privada; `drive-apuntes` es la PÚBLICA: nunca). Libres **6,9 GB** de
-15; conejito pesa 2,4 GB. Hay una carpeta `Minecraft/` en la raíz: el mundo va adentro, en `Minecraft/Mundos compartidos/<id>/`.
-`rclone` avisa que su `client_id` compartido deja de andar durante 2026: puede hacer falta uno propio (lo crea Fran).
+**Cuando nadie usa un mundo, su testigo vive en Drive** (`para: "nube"`): la Casa lo sube sola al apagar el server y lo dice.
 
-**Cómo se guarda.** `objetos/<sha1>` (cada archivo una vez, el nombre es su huella: no se pisa nada y se retoma si se corta),
-`manifiestos/<pase>.json` y `testigo/`, donde cada archivo dice en el nombre pase, dueño, turno y huella (un solo listado lo
-cuenta todo). Se suben enlaces duros nombrados por SHA-1 y se comparan contra el SHA-1 que informa Drive. Se guardan pocas
-versiones: el lugar es poco.
+### Cómo se guarda
 
-**Drive es un estacionamiento, no una máquina.** `para: "nube"` en el testigo:
-1. *Dejar* (server apagado): subir lo que falta **sin tomar el candado** (prender no espera a la subida; el testigo sigue acá);
-   después, con el candado, volver a mirar que el mundo no cambió, anotar acá `pase+1 → nube` y recién ahí escribirlo en Drive.
-   En ese orden, un corte deja el testigo sin dueño y se completa solo; al revés quedarían dos.
-2. *Tomar*: bajar lo que falta y verificarlo, escribir el reclamo `pase+1 → yo` y listar. Gana el reclamo **creado primero según
-   Drive** (`--drive-use-created-date`), no el último que escribió. Hay que probar dos reclamos simultáneos contra el Drive real.
-3. *Sin internet con las dos máquinas a la vista*: se ponen de acuerdo entre ellas (las dos son todas las que pueden reclamar).
-4. *Sola y sin internet*: no se puede saber. Que el programa le pregunte a la persona («¿lo abrieron en la otra desde el …?») y
-   lo anote; si igual se partió, al volver internet se detecta, no se pisa nada y se elige.
+`<mundo>/objetos/<sha1>` (cada archivo una vez), `<mundo>/manifiestos/<pase>-<huella>.json` y `<mundo>/testigo/`, donde cada archivo
+lleva en el nombre pase, dueño, turno y huella. Todo se compara contra el SHA-1 que calcula Drive. Quedan dos versiones; lo que
+sobra se borra de verdad (la papelera ocupa cupo), y sólo lo de `objetos/` y `manifiestos/` de ese mundo. Si al Drive le fueran a
+quedar menos de 1,5 GB, no sube y lo dice: un Drive lleno deja a Fran sin mails.
 
-**Lo que ve Fran:** «Subiendo el mundo a Drive: no apagues esta máquina» y después «Guardado en Drive 13:20: ya la podés apagar».
+### Dejar y tomar
 
-**La PC necesita entrar a Drive.** No copiarle la llave de la note: abre TODO el Drive de Fran a quien use esa PC. Alternativa a
-probar: un permiso `drive.file` (sólo ve lo que creó rclone), con un inicio de sesión de Fran en la PC, junto con el clic de «Que
-esta PC tambien abra los mundos». Hipótesis: con el mismo `client_id` ve lo que subió la note. Hasta que él esté en la PC, todo
-lo demás se prueba con una «PC» de juguete en la note (`instalar-casa-pc.ps1 -SinSistema`; el ensayo del 2026-12-24 lo hizo así).
+1. **Dejar.** Sube sin el candado (prender no espera: corta la subida); después, con el candado, mira que nada cambió, anota acá
+   `pase+1 → nube` y recién ahí en Drive. Un corte en el medio lo deja sin dueña y se completa solo.
+2. **Tomar.** Primero lo último acá (ya está, lo tiene la vecina prendida, o se baja de Drive), después el reclamo `pase+1 → yo`,
+   4 s de espera y un listado: gana el que **Drive creó primero**.
+3. **Sin internet, viéndose:** se arreglan entre las dos (`soltar`); son todas las que lo pueden reclamar.
+4. **Sola y sin internet, con el mundo en Drive:** no abre. El programa pregunta si alguien lo abrió en la otra; con el sí de la
+   persona abre «a ciegas», y al volver internet se comprueba. Si se partió, no se pisa nada: el programa pregunta con cuál seguir
+   y la otra versión se guarda (en `respaldos\<mundo>\partido-*` o en `conservados/` de Drive).
 
-**Pruebas:** sumarle a `probar_relevo.py` la nube con un remote local de rclone (una carpeta), los cortes en cada paso de dejar y
-tomar, y el azar con «sin internet»; con sus roturas en rojo. Después, una vez, contra Drive.
+### Lo que cambió del diseño al cuestionarlo
+
+| El diseño decía | Quedó | Por qué |
+|---|---|---|
+| la carpeta por su nombre | por su **id**, y las de adentro las crea sólo quien tiene el testigo | **medido contra Drive:** si dos máquinas crean la carpeta a la vez, Drive hace dos con el mismo nombre, cada una reclama en la suya y ganan las dos. Una carpeta local no lo muestra |
+| nada sobre scripts sueltos | un script que toca el mundo lo **retiene** (`relevo.exigir`) mientras viva; el candado vale entre procesos | ahora la Casa sube sola: podía llevarse el mundo en medio de un script |
+| — | el `.bat` viejo de conejito se niega y manda a `Minecraft.exe` | entre que prepara y prende, la Casa podía subirlo |
+| — | la note sin internet y sola no queda trabada | con el testigo siempre en Drive, jugar en casa sin internet dejaba de andar |
+
+### Lo medido
+
+- **Dos reclamos a la vez contra el Drive real: 10 carreras, un solo ganador en las 10** (separadas de 0 a 2 s).
+- La llave compartida de `rclone` a veces se satura: anotar tarda 3 s, y 35 a 45 s cuando se satura (4 de 10 carreras). Prender
+  espera, no falla.
+- Pase real de conejito, pruebas y roturas: `ESTADO_ACTUAL.md`, 2026-12-24.
+
+### Lo que falta, y es de Fran
+
+1. **Una llave propia de Google para `rclone`** (`client_id`). La compartida se retira «durante 2026» sin fecha
+   ([anuncio](https://forum.rclone.org/t/google-drive-and-google-photos-users-action-required/54005): al 19/9 Google seguía en
+   silencio) y es la que se satura. Cuando se corte, el mundo no se pierde: queda abrir «a ciegas» en la que tenga lo último.
+   Los pasos: [rclone.org](https://rclone.org/drive/#making-your-own-client-id).
+2. **Que la PC entre a Drive**, con él delante: permiso `drive.file` (sólo ve lo que creó `rclone`), con **la misma** llave que la
+   note: lo creado con otra no se ve (lo dice rclone.org; sin probar). Por eso (1) va antes. Hasta entonces la PC abre conejito
+   sólo con la note prendida: se lo pide a ella, y anda.

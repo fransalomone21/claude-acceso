@@ -24,6 +24,7 @@ Lo medido y lo de afuera: [`12-investigacion-sistema.md`](12-investigacion-siste
 | ¿Dónde están los jars bajados? | `C:\Users\frans\MinecraftServer\tienda\cache\` (note); copia por familia en `C:\Games\Minecraft-mods\` (PC) |
 | ¿Dónde está cada server y en qué puerto? | `C:\Users\frans\MinecraftServer\tienda\mundos.json` (desde S2; `python tienda/mundos.py` lo lista con el estado de cada server); el cuadro del §3 |
 | ¿En qué máquina se puede prender un mundo, y quién lo tiene? | `docs/25-un-mundo-dos-casas.md`; `tienda/relevo.py` (el testigo; `python tienda/relevo.py` lo muestra), `MinecraftServer\tienda\casa.json` (quién es cada Casa) y `tienda\relevo\<id>.json` (no se edita a mano). La Casa de la PC: `C:\Games\MinecraftCasa\`, la pone `paquete/instalar-casa-pc.ps1` (el botón del programa) y la mantiene igual a la note `tienda/casa_pc.pyw` |
+| ¿Se puede apagar la note? ¿Dónde está guardado un mundo compartido? | el renglón naranja o gris de `Minecraft.exe`; `docs/25` §5, `tienda/nube.py`, y `Mi unidad/Minecraft/Mundos compartidos/` (no se toca a mano) |
 | ¿Cómo se prueba el programa y el pase sin abrir el juego? | `tienda/probar_jugar.py` (JUGAR con un Prism de mentira), `tienda/probar_relevo.py` (dos Casas de juguete, cortes y azar; `--sabotaje`) |
 | ¿Cómo se crea, se cambia, se prende o se vuelve atrás un mundo? | `tienda/mundos.py` (registro, `nuevo`, `respaldar`, `volver`, `apartar`, `prender`/`apagar`, `aviso_memoria`) y `armar.py` `armar(mundo=<id>)` / `armar(nuevo={...})`; por consola `armar.py --mundo <id>`, `--nuevo "Nombre" --combo <c>`, `--server --mundo <id>` |
 | ¿Dónde están los respaldos y lo apartado? | `MinecraftServer\tienda\respaldos\<id>\<fecha>\` (lista.json + `mundo\` + `respaldo.json`), `MinecraftServer\tienda\apartados\` (nada se borra) |
@@ -78,7 +79,7 @@ el de prueba 25598 y el de control 25599), en `server-<id>`, con su lista en `pu
 | `/api/programa` y `/programa/Minecraft.exe` (**S3, hecho**) | `{"sha1", "bytes", "url"}` de `tienda/lanzador/Minecraft.exe`, y el archivo | L1-36 |
 | `/instalar` | el instalador para máquinas invitadas | L1-32 |
 | `POST /api/server/<id>/prender` con `{"en": "auto"\|"note"\|"pc"}` (**2026-12-24**) | lo prende la Casa que corresponda, trayendo el mundo si hace falta; `/apagar` lo apaga donde esté | L1-53, L1-54, L1-57 |
-| `/api/relevo`, `/api/relevo/<id>/manifiesto`, `/archivo`, `POST …/ceder`, `/copiar`, `/pasar` | el testigo entre las dos Casas (`relevo.py`) | L1-55, L1-56 |
+| `/api/relevo`, `/api/relevo/<id>/manifiesto`, `/archivo`, `POST …/ceder`, `/copiar`, `/pasar`, `/soltar`, `/resolver` | el testigo entre las dos Casas y Drive (`relevo.py`, `nube.py`) | L1-55, L1-56, L1-58 |
 | `/api/codigo`, `/casa/codigo.zip`, `/casa/casa_pc.pyw`, `/casa/instalar-casa-pc.ps1` | con lo que la PC arma su Casa y la mantiene igual | L1-16 |
 | `POST /api/mundos/<id>/estilo` | los shaders y texturas de la instancia de la note, para todos (`publicado\estilo-<id>.json`, se suma al servir la lista) | L0-20 |
 

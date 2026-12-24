@@ -3,9 +3,11 @@ propias y un server de mentira que toma session.lock, escucha su puerto y anota 
 
 Lo que se mide despues de cada paso: (a) el testigo esta en una Casa o en ninguna, nunca en dos; (b) hay un server prendido
 como mucho; (c) la historia guardada en el mundo del que tiene el testigo es la lista completa de arranques, en orden: si el
-mundo se partiera en dos, faltaria uno.
+mundo se partiera en dos, faltaria uno. Con Drive (L1-58; aca, una carpeta manejada por el mismo rclone) se mide ademas que
+lo guardado alla sea la historia entera; 'sin internet' es que rclone no conteste.
 
-  python probar_relevo.py             los casos y el azar
+  python probar_relevo.py             los casos y el azar, sin Drive y con Drive
+  python probar_relevo.py --nube      solo lo de Drive
   python probar_relevo.py --sabotaje  las mismas medidas con el testigo roto a proposito: tienen que dar ROJO
 """
 import json, os, random, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
@@ -40,10 +42,11 @@ CASA_FALSA = r'''
 import os, runpy, sys
 tienda, casa, puerto, mc, bitacora, mutante = sys.argv[1:7]
 sys.path.insert(0, tienda); os.chdir(tienda)
-import armar as A, mundos as M, relevo as R
+import armar as A, mundos as M, nube as N, relevo as R
 A.comando_server = lambda: [sys.executable, os.path.join(M.RAIZ, "server_falso.py"), casa, mc, "mundo", bitacora]
 A.sincronizar_server = lambda log=print, propio=None, mundo=None: R.exigir(mundo) if mutante != "sin-puerta" else None
 M.aviso_memoria = lambda m, libre=None: ""
+R._aprendidos = lambda: {}   # las IP de casa que publica la vecina llevan a la Casa DE VERDAD (:8765): aca no se usan (2026-12-24)
 uno, leer = M.uno, M.leer
 M.leer = lambda: [dict(m, puerto=int(mc)) for m in leer()]   # el puerto de esta "maquina"
 # cada rotura toca UNA cosa y deja andar el resto: si el mutante se traba solo, la medida no prueba nada (2026-12-24)
@@ -61,16 +64,58 @@ if mutante == "sin-puerta":           # prende sin mirar el testigo
 if mutante == "sin-huella":           # toma el testigo sin haber traido lo ultimo
     R._copiar = lambda host, mid, log: (R._pedir(host, f"/api/relevo/{mid}/manifiesto?para={casa}")[1]
                                         if os.path.exists(M.REGISTRO) else copiar(host, mid, log))
+d = os.path.dirname(bitacora)
+rclone, transferir = N._rclone, N._transferir
+def con_internet(f):
+    def g(*a, **k):
+        if os.path.exists(os.path.join(d, "sin-internet-" + casa)): raise N.SinNube("Drive no contesta (sin internet)")
+        return f(*a, **k)
+    return g
+N._rclone, N._transferir = con_internet(rclone), con_internet(transferir)
+R.REINTENTO_S = R.REINTENTO_ERROR_S = 1
+cuidar = R.cuidar_nube
+R.cuidar_nube = lambda log: cuidar(log, 1)
+if mutante == "nube-sin-carrera":     # reclama y no mira si otra gano
+    def reclamar(mid, visto, para):
+        n = N.anotar(mid, visto["pase"] + 1, para, visto["turno"], visto["huella"])
+        return {"pase": visto["pase"] + 1, "turno": visto["turno"], "nombre": n}
+    N.reclamar = reclamar
+if mutante == "nube-sin-anotar":      # deja el mundo en Drive y no lo anota aca
+    escribir = R.escribir
+    R.escribir = lambda mid, pase, para, *r, **k: None if para == "nube" else escribir(mid, pase, para, *r, **k)
+if mutante == "nube-sin-contenido":   # toma el testigo de Drive sin traer lo ultimo
+    contenido = R._contenido
+    R._contenido = lambda mid, *r: None if os.path.exists(M.REGISTRO) else contenido(mid, *r)
+if mutante == "nube-optimista":       # sin internet, abre igual sin preguntarle a nadie
+    prender = R.prender
+    R.prender = lambda mid, en="auto", log=print, a_ciegas=False: prender(mid, en, log, True)
+def cortable(donde, nombre):          # un corte de luz justo antes o justo despues de un paso
+    f = getattr(donde, nombre)
+    def g(*a, **k):
+        def corte(cuando):
+            c = os.path.join(d, "corte-" + casa)
+            if os.path.exists(c) and open(c).read() == nombre + ":" + cuando:
+                os.remove(c); os._exit(9)
+        corte("antes")
+        r = f(*a, **k)
+        corte("despues")
+        return r
+    setattr(donde, nombre, g)
+for n in ("subir", "bajar", "guardar_manifiesto", "limpiar", "anotar", "reclamar"): cortable(N, n)
+for n in ("escribir", "_aplicar", "_contenido"): cortable(R, n)
 sys.argv = ["tienda.py", puerto]
 runpy.run_path(os.path.join(tienda, "tienda.py"), run_name="__main__")
 '''
 
 
 class Banco:
-    def __init__(self, mutante="nada"):
+    def __init__(self, mutante="nada", nube=False):
+        # dos tandas a la vez usan los mismos puertos y se contestan entre ellas: da rojo por cualquier cosa (2026-12-24)
+        if [p for p in list(PUERTOS.values()) + list(MC.values()) if self.escucha(p)]:
+            sys.exit("NO CORRI: ya hay otra tanda de estas pruebas andando (o quedo una a medias)")
         self.d = tempfile.mkdtemp(prefix="mc-relevo-")
         self.bitacora = os.path.join(self.d, "bitacora.txt")
-        self.mutante, self.p = mutante, {}
+        self.mutante, self.p, self.nube = mutante, {}, os.path.join(self.d, "nube") if nube else None
         open(self.bitacora, "w").close()
         open(os.path.join(self.d, "casa.py"), "w", encoding="utf-8").write(CASA_FALSA)
         for c, otra in (("note", "pc"), ("pc", "note")):
@@ -79,7 +124,8 @@ class Banco:
             open(os.path.join(r, "server_falso.py"), "w", encoding="utf-8").write(SERVER_FALSO)
             json.dump({"casa": c, "nombre": {"note": "la notebook", "pc": "la PC"}[c], "publica": c == "note", "orden": int(c == "pc"),
                        "vecinas": [{"casa": otra, "nombre": {"note": "la notebook", "pc": "la PC"}[otra], "orden": int(otra == "pc"),
-                                    "hosts": [f"127.0.0.1:{PUERTOS[otra]}"]}]}, open(os.path.join(r, "casa.json"), "w"))
+                                    "hosts": [f"127.0.0.1:{PUERTOS[otra]}"]}],
+                       **({"nube": {"remoto": self.nube.replace(os.sep, "/"), "asentar": 0.6}} if nube else {})}, open(os.path.join(r, "casa.json"), "w"))
         r = self.raiz("note")
         m = {"id": "juguete", "nombre": "Juguete", "combo": None, "concepto": "", "version": "1.21.1-neoforge", "puerto": MC["note"],
              "carpeta": "server-juguete", "nivel": "mundo", "ram_gb": 1, "estado": "vivo", "instancia": None, "legado": [], "relevo": True}
@@ -97,6 +143,15 @@ class Banco:
         json.dump({"pase": 1, "para": "note", "turno": 0, "fecha": "2026-12-24 12:00:00"}, open(self.testigo("note"), "w"))
         for c in PUERTOS:
             self.subir(c)
+
+    @staticmethod
+    def escucha(puerto):
+        import socket
+        try:
+            socket.create_connection(("127.0.0.1", puerto), timeout=0.3).close()
+            return True
+        except OSError:
+            return False
 
     def raiz(self, c):
         return os.path.join(self.d, c)
@@ -120,6 +175,40 @@ class Banco:
         subprocess.run(["taskkill", "/PID", str(self.p[c].pid), "/T", "/F"], capture_output=True)
         self.p[c].wait()
 
+    def internet(self, c, hay):
+        f = os.path.join(self.d, "sin-internet-" + c)
+        if hay and os.path.exists(f):
+            os.remove(f)
+        elif not hay:
+            open(f, "w").close()
+
+    def cortar_en(self, c, donde):
+        open(os.path.join(self.d, "corte-" + c), "w").write(donde)
+
+    def murio(self, c, tope=60):
+        try:
+            self.p[c].wait(tope)
+            return True
+        except subprocess.TimeoutExpired:
+            return False
+
+    def en_nube(self):
+        """El testigo que vale en Drive (el pase mas alto) y la historia de esa version."""
+        try:
+            n = max(os.listdir(os.path.join(self.nube, "juguete", "testigo")))
+        except (OSError, ValueError):
+            return None, None
+        pase, para, _, h, _ = n.split(".")
+        if para != "nube":
+            return para, None
+        man = json.load(open(os.path.join(self.nube, "juguete", "manifiestos", f"{pase}-{h}.json"), encoding="utf-8"))
+        sha = next((a["sha1"] for a in man["archivos"] if a["ruta"] == "server/mundo/historia.txt"), None)
+        return para, open(os.path.join(self.nube, "juguete", "objetos", sha), encoding="utf-8").read().split("\n")[:-1] if sha else []
+
+    def guardado(self, tope=30):
+        """Espera a que el mundo quede en Drive, sin duena."""
+        return espera(lambda: self.en_nube()[0] == "nube" and not self.duenas(), tope)
+
     def pedir(self, c, ruta, cuerpo=None, tope=120):
         q = urllib.request.Request(f"http://127.0.0.1:{PUERTOS[c]}{ruta}", method="GET" if cuerpo is None else "POST",
                                    data=None if cuerpo is None else json.dumps(cuerpo).encode())
@@ -131,8 +220,8 @@ class Banco:
         except (OSError, ValueError) as e:
             return 0, {"motivo": str(e)}
 
-    def prender(self, a, en="auto"):
-        return self.pedir(a, "/api/server/juguete/prender", {"en": en})[1]
+    def prender(self, a, en="auto", **mas):
+        return self.pedir(a, "/api/server/juguete/prender", dict({"en": en}, **mas))[1]
 
     def apagar(self, a):
         return self.pedir(a, "/api/server/juguete/apagar", {})[1]
@@ -148,15 +237,7 @@ class Banco:
         return out
 
     def prendidos(self):
-        import socket
-        n = []
-        for c, p in MC.items():
-            try:
-                socket.create_connection(("127.0.0.1", p), timeout=0.3).close()
-                n.append(c)
-            except OSError:
-                pass
-        return n
+        return [c for c, p in MC.items() if self.escucha(p)]
 
     def historia(self, c):
         try:
@@ -171,10 +252,18 @@ class Banco:
             return f"el testigo esta en {d}"
         if len(p) > 1:
             return f"hay server prendido en {p}"
-        if d:
-            hechos = open(self.bitacora, encoding="utf-8").read().split("\n")[:-1]
+        if d and self.nube and self.en_nube()[0] == "nube":   # Drive tambien cuenta: dos lugares de donde abrirlo
+            alla = max(os.listdir(os.path.join(self.nube, "juguete", "testigo"))).split(".")[0]
+            if int(alla) > json.load(open(self.testigo(d[0])))["pase"]:
+                return f"el testigo esta en {d[0]} y tambien en Drive"
+        hechos = open(self.bitacora, encoding="utf-8").read().split("\n")[:-1]
+        if d and json.load(open(self.testigo(d[0]))).get("huella") is None:   # con huella: reclamado y a medio traer
             if self.historia(d[0]) != hechos:
                 return f"la historia de {d[0]} tiene {len(self.historia(d[0]))} arranques y hubo {len(hechos)}"
+        elif self.nube and not d:
+            para, h = self.en_nube()
+            if para == "nube" and h != hechos:
+                return f"la historia de Drive tiene {len(h)} arranques y hubo {len(hechos)}"
         return ""
 
     def cerrar(self):
@@ -281,6 +370,243 @@ def casos():
         b.cerrar()
 
 
+DEJAR = [f"{p}:{c}" for p in ("subir", "guardar_manifiesto", "limpiar", "escribir", "anotar") for c in ("antes", "despues")]
+TOMAR = [f"{p}:{c}" for p in ("bajar", "_aplicar", "_contenido", "anotar", "reclamar", "escribir") for c in ("antes", "despues")]
+
+
+def casos_nube():
+    b = Banco(nube=True)
+    try:
+        r = b.prender("pc", "note")
+        caso("N1 prende en la note", r.get("ok") and b.prendidos() == ["note"], r.get("motivo"), b)
+        b.apagar("note")
+        caso("N2 al apagar queda en Drive y sin duena", b.guardado(), str(b.en_nube()[0]), b)
+        ms = b.pedir("note", "/api/mundos")[1]["mundos"][0]
+        caso("N3 el programa dice que ya se puede apagar", "ya podés apagar la notebook" in (ms.get("nube") or {}).get("texto", ""), str(ms.get("nube")))
+        b.matar("note")
+        r = b.prender("pc")
+        caso("N4 la note apagada: lo abre la PC con lo ultimo", r.get("ok") and r.get("en") == "pc" and b.duenas() == ["pc"], r.get("motivo"), b)
+        s = os.path.join(b.raiz("pc"), "server-juguete")
+        caso("N5 viajo lo que va (nombres con enie, el jar propio) y nada mas", os.path.exists(os.path.join(s, "mundo", "data", "ñandú.dat"))
+             and os.path.exists(os.path.join(b.raiz("pc"), "publicado", "archivos", "propio uno.jar")) and not os.path.exists(os.path.join(s, "logs", "latest.log")))
+        b.subir("note")
+        time.sleep(1.5)
+        r = b.prender("note", "note")
+        caso("N6 prendido en la PC, lo piden en la note: no se prende otro", r.get("en") == "pc" and b.prendidos() == ["pc"], r.get("motivo"), b)
+        b.apagar("note")
+        b.guardado()
+        b.matar("pc")
+        r = b.prender("note")
+        caso("N7 al reves: la PC apagada, lo abre la note", r.get("ok") and b.duenas() == ["note"], r.get("motivo"), b)
+        b.apagar("note")
+        b.guardado()
+        b.subir("pc")
+        n = len(os.listdir(os.path.join(b.nube, "juguete", "manifiestos")))
+        caso("N8 en Drive quedan dos versiones, no todas", n == 2, f"{n} listas")
+
+        # dos reclamos a la vez, sin verse (cada una mira solo a Drive)
+        for i in range(4):
+            for c in PUERTOS:
+                b.pedir(c, "/api/relevo")
+            hosts = {c: open(os.path.join(b.raiz(c), "casa.json"), encoding="utf-8").read() for c in PUERTOS}
+            for c in PUERTOS:
+                open(os.path.join(b.raiz(c), "casa.json"), "w", encoding="utf-8").write(hosts[c].replace("127.0.0.1:87", "127.0.0.1:97"))
+            rs = {}
+            hs = [threading.Thread(target=lambda c=c: rs.__setitem__(c, b.prender(c, c))) for c in PUERTOS]
+            [h.start() for h in hs]; [h.join() for h in hs]
+            uno = b.prendidos()
+            caso(f"N9.{i} las dos lo piden a la vez sin verse: una sola", len(uno) == 1 and sum(bool(r.get("ok")) for r in rs.values()) == 1,
+                 " / ".join(f"{c}: {r.get('ok')} {(r.get('motivo') or '')[:70]}" for c, r in rs.items()), b)
+            for c in PUERTOS:
+                open(os.path.join(b.raiz(c), "casa.json"), "w", encoding="utf-8").write(hosts[c])
+            b.apagar(uno[0]) if uno else None
+            b.guardado()
+
+        # sin internet
+        b.internet("note", False); b.internet("pc", False)
+        r = b.prender("pc", "pc")
+        caso("I1 sin internet pero viendose: se arreglan entre las dos", r.get("ok") and b.duenas() == ["pc"], r.get("motivo"), b)
+        b.apagar("pc")
+        time.sleep(3)
+        ms = b.pedir("pc", "/api/mundos")[1]["mundos"][0]
+        caso("I2 sin internet no dice que se puede apagar", "no se abre en otra" in ms["nube"]["texto"] and b.duenas() == ["pc"], ms["nube"]["texto"], b)
+        b.matar("note")
+        r = b.prender("pc", "pc")
+        caso("I3 sola y sin internet, pero con el testigo: abre sin preguntar", r.get("ok"), r.get("motivo"), b)
+        b.apagar("pc")
+        b.internet("pc", True)
+        caso("I4 vuelve internet: se guarda solo", b.guardado(), "", b)
+        b.internet("pc", False)
+        r = b.prender("pc", "pc")
+        caso("I5 sola, sin internet y con el mundo en Drive: no abre, pregunta", not r.get("ok") and r.get("confirmar") == "ciegas" and not b.prendidos(), r.get("motivo"), b)
+        r = b.prender("pc", "pc", a_ciegas=True)
+        caso("I6 la persona dice que nadie lo abrio: abre", r.get("ok") and b.duenas() == ["pc"], r.get("motivo"))
+        b.internet("pc", True)
+        caso("I7 vuelve internet con el server prendido: queda en regla", espera(lambda: "ciegas" not in json.load(open(b.testigo("pc"))) and b.en_nube()[0] == "pc"), str(b.en_nube()[0]), b)
+        b.apagar("pc")
+        b.guardado()
+
+        # se parte de verdad: la PC a ciegas y la note por Drive
+        b.internet("pc", False)
+        b.prender("pc", "pc", a_ciegas=True)
+        b.apagar("pc")
+        b.matar("pc")
+        b.subir("note"); b.internet("note", True)
+        r = b.prender("note", "note")
+        b.apagar("note"); espera(lambda: b.en_nube()[0] == "nube")
+        caso("P1 la note lo abrio por Drive sin saber de la PC", r.get("ok"), r.get("motivo"))
+        b.matar("note")
+        antes = b.historia("pc")
+        b.subir("pc"); b.internet("pc", True)
+        caso("P2 al volver internet la PC ve que se partio", espera(lambda: json.load(open(b.testigo("pc"))).get("partido")), "")
+        r = b.prender("pc", "pc")
+        caso("P3 partido no se abre: pregunta cual, y no piso nada", r.get("confirmar") == "partido" and b.historia("pc") == antes and not b.prendidos(), r.get("motivo"))
+        r = b.pedir("pc", "/api/relevo/juguete/resolver", {"con": "alla"})[1]
+        guardados = [x for x in os.listdir(os.path.join(b.raiz("pc"), "respaldos", "juguete")) if x.startswith("partido-")]
+        r2 = b.prender("pc", "pc")
+        caso("P4 elige el otro: sigue ese, y el de aca quedo respaldado", r.get("ok") and r2.get("ok") and len(guardados) == 1 and b.historia("pc")[:-1] != antes,
+             f"{r.get('motivo')} / {r2.get('motivo')}")
+        b.apagar("pc"); b.guardado()
+        # y al reves: se queda con el de aca
+        b.internet("pc", False)
+        b.prender("pc", "pc", a_ciegas=True); b.apagar("pc"); b.matar("pc")
+        b.subir("note")
+        b.prender("note", "note"); b.apagar("note"); espera(lambda: b.en_nube()[0] == "nube"); b.matar("note")
+        antes = b.historia("pc")
+        b.subir("pc"); b.internet("pc", True)
+        espera(lambda: json.load(open(b.testigo("pc"))).get("partido"))
+        r = b.pedir("pc", "/api/relevo/juguete/resolver", {"con": "aca"})[1]
+        r2 = b.prender("pc", "pc")
+        caso("P5 elige el de aca: sigue ese, y el otro quedo conservado en Drive", r.get("ok") and r2.get("ok") and b.historia("pc")[:-1] == antes
+             and len(os.listdir(os.path.join(b.nube, "juguete", "conservados"))) == 1, f"{r.get('motivo')} / {r2.get('motivo')}")
+    finally:
+        b.cerrar()
+
+
+def casos_mixto():
+    """La PC todavia no entra a Drive (falta el inicio de sesion de Fran ahi) y la note si."""
+    b = Banco(nube=True)
+    try:
+        b.matar("pc")
+        f = os.path.join(b.raiz("pc"), "casa.json")
+        c = json.load(open(f)); del c["nube"]; json.dump(c, open(f, "w"))
+        b.subir("pc")
+        b.prender("note", "note"); b.apagar("note"); b.guardado()
+        r = b.prender("pc", "pc")
+        caso("X1 la PC sin Drive, con la note a la vista: se lo pide a ella", r.get("ok") and b.duenas() == ["pc"] and b.en_nube()[0] == "pc", r.get("motivo"), b)
+        b.apagar("pc")
+        time.sleep(3)
+        ms = b.pedir("pc", "/api/mundos")[1]["mundos"][0]
+        caso("X2 la PC sin Drive no promete que se puede apagar", b.duenas() == ["pc"] and "ya podés" not in str(ms.get("nube")), str(ms.get("nube")), b)
+        r = b.prender("note", "note")
+        caso("X3 vuelve a la note", r.get("ok") and b.duenas() == ["note"], r.get("motivo"), b)
+        b.apagar("note"); b.guardado(); b.matar("note")
+        r = b.prender("pc", "pc")
+        caso("X4 la PC sin Drive y la note apagada: no abre sola", not r.get("ok") and not b.prendidos(), r.get("motivo"), b)
+    finally:
+        b.cerrar()
+
+
+def cortes():
+    """Un corte de luz en cada paso de dejar y de tomar, y despues la otra lo pide sola y con la que se corto de vuelta."""
+    b = Banco(nube=True)
+    try:
+        for paso in DEJAR:
+            b.prender("note", "note")
+            b.cortar_en("note", paso)
+            b.apagar("note")
+            murio = b.murio("note")
+            medio = b.mal()
+            r = b.prender("pc", "pc")   # la note, muerta: abre si llego a quedar en Drive; si no, dice quien lo tiene
+            sola = b.mal() or ("" if r.get("ok") or "la notebook" in r.get("motivo", "") else f"motivo raro: {r}")
+            b.subir("note")
+            r2 = {} if r.get("ok") else b.prender("pc", "pc")
+            if not r.get("ok") and not r2.get("ok"):
+                b.guardado(); r2 = b.prender("pc", "pc")
+            caso(f"D {paso}", murio and not medio and not sola and (r.get("ok") or r2.get("ok")),
+                 f"sola: {'abre' if r.get('ok') else 'no abre'}" + (f" -- {medio or sola or r2.get('motivo')}" if medio or sola or not (r.get('ok') or r2.get('ok')) else ""), b)
+            b.apagar("pc")
+            if not b.guardado():
+                caso(f"D {paso}: al final no quedo en Drive", False, str(b.duenas()), b)
+        for paso in TOMAR:
+            b.matar("note")
+            # la PC con una copia vieja: hay algo que bajar
+            b.cortar_en("pc", paso)
+            hs = os.path.join(b.raiz("pc"), "server-juguete", "mundo", "region.mca")
+            open(hs, "ab").write(b"tocado")
+            r0 = b.prender("pc", "pc")
+            murio = b.murio("pc")
+            medio = b.mal()
+            b.subir("note")
+            r = b.prender("note", "note")
+            sola = b.mal() or ("" if r.get("ok") or "la PC" in r.get("motivo", "") else f"motivo raro: {r}")
+            b.subir("pc")
+            time.sleep(1)
+            r2 = {} if r.get("ok") else b.prender("note", "note")
+            caso(f"T {paso}", murio and not medio and not sola and (r.get("ok") or r2.get("ok")),
+                 f"sola: {'abre' if r.get('ok') else 'no abre'}" + (f" -- {medio or sola or r2.get('motivo') or r0}" if medio or sola or not (r.get('ok') or r2.get('ok')) or not murio else ""), b)
+            b.apagar("note")
+            if not b.guardado():
+                caso(f"T {paso}: al final no quedo en Drive", False, str(b.duenas()), b)
+    finally:
+        b.cerrar()
+
+
+def azar_nube(mutante="nada", pasos=40, semilla=None):
+    """Lo mismo que azar, con Drive, internet que va y viene y cortes en un paso cualquiera."""
+    rnd = random.Random(semilla)
+    b = Banco(mutante, nube=True)
+    try:
+        prendidas = 0
+        for i in range(pasos):
+            c, otra = rnd.sample(["note", "pc"], 2)
+            que = rnd.choices(["prender", "apagar", "corte", "dos", "internet", "paso", "esperar"], [5, 5, 2, 3, 3, 3, 2])[0]
+            if que == "prender":
+                prendidas += bool(b.prender(c, rnd.choice(["auto", "note", "pc"])).get("ok"))
+            elif que == "apagar":
+                b.apagar(c)
+            elif que == "corte":
+                b.matar(c)
+                b.prender(otra, rnd.choice(["auto", otra]))
+                roto = b.mal()
+                b.subir(c)
+                if roto:
+                    return f"paso {i} (corte de {c}): {roto}"
+            elif que == "internet":
+                b.internet(c, rnd.random() < 0.5)
+            elif que == "esperar":
+                time.sleep(rnd.uniform(0.5, 4))
+            elif que == "paso":
+                b.cortar_en(c, rnd.choice(DEJAR + TOMAR))
+                b.prender(c, c); b.apagar(c)
+                if not b.murio(c, 4):
+                    f = os.path.join(b.d, "corte-" + c)
+                    os.path.exists(f) and os.remove(f)
+                if b.p[c].poll() is not None:
+                    roto = b.mal()
+                    b.subir(c)
+                    if roto:
+                        return f"paso {i} (corte en un paso de {c}): {roto}"
+            else:
+                hs = [threading.Thread(target=b.prender, args=(x, x)) for x in PUERTOS]
+                [h.start() for h in hs]; [h.join() for h in hs]
+            roto = b.mal()
+            if roto:
+                return f"paso {i} ({que} {c}): {roto}"
+        for c in PUERTOS:
+            b.internet(c, True)
+            b.apagar(c)
+        if not b.guardado(40):
+            return f"al final no quedo en Drive: {b.duenas()} {b.en_nube()[0]} {b.mal()}"
+        fin = b.prender("note")
+        if not fin.get("ok") or b.mal() or not b.duenas():
+            return f"al final no se pudo prender: {fin.get('motivo')} {b.mal()}"
+        print(f"       {pasos} pasos, {prendidas} prendidas, {len(b.historia(b.duenas()[0]))} arranques en una sola historia", flush=True)
+        return ""
+    finally:
+        b.cerrar()
+
+
 def azar(mutante="nada", pasos=60, semilla=None):
     """Pedidos, cortes de luz y respuestas perdidas al azar; devuelve lo primero que se rompio, o ''."""
     rnd = random.Random(semilla)
@@ -327,10 +653,26 @@ if __name__ == "__main__":
         for mutante, debe in (("cede-sin-anotar", "el testigo esta en"), ("sin-puerta", "historia|prendido en"), ("sin-huella", "historia")):
             roto = azar(mutante, 40, 7)
             caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
+        for mutante, debe in (("nube-sin-carrera", "el testigo esta en|prendido en"), ("nube-sin-anotar", "el testigo esta en|historia|prendido en"),
+                              ("nube-sin-contenido", "historia"), ("nube-optimista", "el testigo esta en|historia|prendido en")):
+            for s in (7, 8, 9):
+                roto = azar_nube(mutante, 40, s)
+                if roto:
+                    break
+            caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
     else:
-        casos()
+        t0 = time.time()
+        if "--nube" not in sys.argv:
+            casos()
+            for s in (1, 2, 3):
+                roto = azar(semilla=s)
+                caso(f"A{s} azar con semilla {s}", not roto, roto)
+        casos_nube()
+        casos_mixto()
+        cortes()
         for s in (1, 2, 3):
-            roto = azar(semilla=s)
-            caso(f"A{s} azar con semilla {s}", not roto, roto)
+            roto = azar_nube(semilla=s)
+            caso(f"AN{s} azar con Drive, semilla {s}", not roto, roto)
+        print(f"{time.time() - t0:.0f} s")
     print("TODO BIEN" if not malos else f"{len(malos)} MAL: {', '.join(malos)}")
     sys.exit(1 if malos else 0)

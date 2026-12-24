@@ -14,18 +14,19 @@
   POST /api/armar {"nuevo": true, "nombre": "...", "combo": id, "ram_gb"?: n}   crea un mundo nuevo
   POST /api/server/<id>/prender | /apagar                      (prender avisa y no prende si no entra en memoria)
   POST /api/mundos/<id>/volver                                 vuelve al respaldo previo al ultimo cambio (L1-38)
+  /api/mundos/<id>/reglas, y POST                              las reglas del mundo y quien usa comandos (reglas.py, docs/26)
   POST /api/mundos/<id>/estilo                                 los shaders y texturas de la instancia de la note, para todos
   -- S3 (Minecraft.exe) --
   /api/programa, /programa/Minecraft.exe   la version publicada del programa (SHA-1) y el archivo (L1-36)
   -- dos Casas (relevo.py, docs/25) --
   /api/relevo                              quien es esta Casa y que testigos tiene
   /api/relevo/<id>/manifiesto, /archivo    el mundo, para la vecina que lo pide (con el server apagado)
-  POST /api/relevo/<id>/ceder | /copiar | /pasar
+  POST /api/relevo/<id>/ceder | /copiar | /pasar | /soltar | /resolver {"con": "aca"|"alla"}   (nube.py: Drive como tercero)
   POST /api/server/<id>/prender {"en": "auto"|"note"|"pc"}   en cualquiera de las dos; apagar, donde este prendido
   /api/codigo, /casa/codigo.zip            el codigo de la Casa, para que la otra maquina corra el mismo (casa_pc.pyw)
   /casa/instalar-casa-pc.ps1, /casa/casa_pc.pyw   con lo que la PC arma su Casa (el boton de Minecraft.exe)
 """
-import hashlib, json, math, os, re, shutil, sys, threading, urllib.parse
+import hashlib, json, math, os, re, shutil, sys, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 import armar as A
@@ -194,7 +195,7 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"motivo": "no existe"}, 404)
         try:
             if m.group(2) == "manifiesto":
-                return self._json(R.dar_manifiesto(m.group(1), q.get("para")))
+                return self._json(R.dar_manifiesto(m.group(1), q.get("para"), q.get("huella")))
             mundo = M.uno(m.group(1))
             if not R.activo(mundo) or not R._viaja(q.get("ruta", "")):
                 raise M.Error("ese archivo no viaja")
@@ -210,7 +211,7 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"motivo": f"no pude leerlo: {e}"}, 404)
 
     def _relevo_post(self):
-        m = re.match(r"^/api/relevo/([a-z0-9-]+)/(ceder|copiar|pasar)$", self.path.split("?")[0])
+        m = re.match(r"^/api/relevo/([a-z0-9-]+)/(ceder|copiar|pasar|soltar|resolver)$", self.path.split("?")[0])
         if not m:
             return self._json({"motivo": "no existe"}, 404)
         mid, que = m.groups()
@@ -218,6 +219,11 @@ class H(SimpleHTTPRequestHandler):
         try:
             if que == "ceder":
                 return self._json(R.ceder(mid, p.get("a"), int(p.get("pase", 0)), p.get("para"), int(p.get("turno", 0)), p.get("huella")))
+            if que == "soltar":
+                return self._json(R.soltar(mid, p.get("a"), int(p.get("pase", 0)), int(p.get("turno", 0)), p.get("huella")))
+            if que == "resolver":
+                R.resolver(mid, p.get("con"), log.append)
+                return self._json({"ok": True, "motivo": log[-1] if log else "", "log": log})
             if que == "copiar":   # la otra apago el server: me llevo una copia, sin hacerla esperar
                 threading.Thread(target=_copiar_callado, args=(mid,), daemon=True).start()
                 return self._json({"ok": True}, 202)
@@ -263,6 +269,13 @@ class H(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/estado"):
             with _lock:
                 return self._json(dict(_estado))
+        m = re.match(r"^/api/mundos/([a-z0-9-]+)/reglas$", self.path.split("?")[0])
+        if m:
+            import reglas
+            try:
+                return self._json(dict(reglas.leer_donde_este(m.group(1)), ok=True))
+            except M.Error as e:
+                return self._json({"ok": False, "motivo": str(e)}, 404)
         if self.path.startswith("/api/mundos"):
             try:
                 return self._json(dict(M.estado(), casa=R.yo(), casas=R.casas(ips_casa())))
@@ -291,7 +304,7 @@ class H(SimpleHTTPRequestHandler):
     def _mundo_accion(self):
         """POST /api/server/<id>/prender|apagar y /api/mundos/<id>/volver: corren en el pedido (prender espera el
         puerto, hasta 5 min) y no chocan con un armado en curso de OTRO mundo."""
-        m = re.match(r"^/api/(server|mundos)/([a-z0-9-]+)/(prender|apagar|volver|estilo)$", self.path.split("?")[0])
+        m = re.match(r"^/api/(server|mundos)/([a-z0-9-]+)/(prender|apagar|volver|estilo|reglas)$", self.path.split("?")[0])
         if not m:
             return self._json({"error": "no existe"}, 404)
         _, mid, accion = m.groups()
@@ -300,12 +313,16 @@ class H(SimpleHTTPRequestHandler):
             if accion == "volver":
                 M.volver(mid, log.append)
                 r = {"ok": True, "motivo": ""}
+            elif accion == "reglas":
+                import reglas
+                r = {"ok": True, "motivo": reglas.pedido(mid, pedido, log.append)}
             elif accion == "estilo":
-                R.exigir(mid)
-                n = len(M.publicar_estilo(mid, log.append)["mods"])
+                with R.candado(mid):   # viaja con el mundo: se cambia donde esta el testigo
+                    R.traer(mid, log.append) if R.activo(M.uno(mid)) else None
+                    n = len(M.publicar_estilo(mid, log.append)["mods"])
                 r = {"ok": True, "motivo": f"{n} shaders y texturas compartidos: a los demás les llegan al tocar JUGAR"}
             else:
-                r = R.prender(mid, pedido.get("en"), log.append) if accion == "prender" else R.apagar(mid, log.append)
+                r = R.prender(mid, pedido.get("en"), log.append, bool(pedido.get("a_ciegas"))) if accion == "prender" else R.apagar(mid, log.append)
         except M.Error as e:
             r = {"ok": False, "motivo": str(e)}
         return self._json(dict(r, log=log), 200 if r["ok"] else 409)
@@ -346,7 +363,7 @@ def codigo():
     repo, b = os.path.dirname(A.AQUI), io.BytesIO()
     quiero = [os.path.join("tienda", f) for f in os.listdir(A.AQUI) if f.endswith(".py") and not f.startswith(("probar_", "banco_"))]
     quiero += [os.path.join("herramientas", f) for f in ("escribir-en-consola.ps1", "ctrl-c.ps1")]
-    quiero += [os.path.join("tienda", "web", "index.html"), os.path.join("tienda", "casa_pc.pyw")]
+    quiero += [os.path.join("tienda", "web", "index.html"), os.path.join("tienda", "web", "ajustes.html"), os.path.join("tienda", "casa_pc.pyw")]
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in sorted(quiero):
             i = zipfile.ZipInfo(rel.replace(os.sep, "/"), (2026, 1, 1, 0, 0, 0))
@@ -382,9 +399,10 @@ if __name__ == "__main__":
     # quiera»); el exe avisa al abrir que servers estan prendidos. Se prende a mano con --cuidador.
     if VERSION == "1.21.1" and "--cuidador" in sys.argv:
         threading.Thread(target=_cuidador, daemon=True).start()
-    R.ocupado = lambda: _estado["ocupado"]
+    R.ocupado, R.es_casa = (lambda: _estado["ocupado"]), True
     if R.casa():
         threading.Thread(target=R.vigilar, daemon=True).start()
+        threading.Thread(target=R.cuidar_nube, args=(lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True),), daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
     # CASA_HOST=127.0.0.1 en las pruebas: un programa nuevo que atiende a toda la red hace saltar el cuadro del firewall de
     # Windows y queda esperando a Fran (2026-12-24)

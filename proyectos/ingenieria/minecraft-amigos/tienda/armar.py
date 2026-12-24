@@ -288,8 +288,9 @@ def lado_por_jar(es, log):
                     log(f"al cliente tambien: {d['archivo']} (lo pide {e['archivo']})")
 
 
-def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8):
-    """Deja un server (NeoForge o Fabric, segun la version) en dir_ con exactamente los mods de lado server/both."""
+def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8, reglas=None):
+    """Deja un server (NeoForge o Fabric, segun la version) en dir_ con exactamente los mods de lado server/both. reglas: las
+    del mundo (reglas.py), que mandan sobre las de aca (L1-64)."""
     os.makedirs(dir_, exist_ok=True)
     if CARGADOR == "neoforge":   # las librerias del NeoForge de la tienda, por union (no se copian)
         _union(os.path.join(dir_, "libraries"), NEOFORGE_LIBS)
@@ -320,6 +321,7 @@ def preparar_server(dir_, es, puerto, nivel, log, ram_gb=8):
            "simulation-distance": "6",
            # sin esto el server expulsa por «floating too long» al que cae atrasado o planea (Agus, 2026-12-16)
            "allow-flight": "true"}
+    pon.update(reglas or {})
     hechas = set()
     for i, l in enumerate(lineas):
         k = l.split("=", 1)[0]
@@ -492,13 +494,13 @@ def sincronizar_server(log=print, propio=None, mundo=None):
     Con propio=<combo> pone al dia el server propio de esa combinacion (iniciar-server-conejito.bat).
     Con mundo=<id> (S2): la carpeta, el puerto, el nivel y la memoria salen de mundos.json y la lista de mundo-<id>.json."""
     if mundo:
-        import mundos as M, relevo as R
+        import mundos as M, reglas, relevo as R
         R.exigir(mundo)   # docs/25: sin el testigo aca, el server no se prepara ni se prende (tampoco por los .bat)
         m = M.uno(mundo)
         d = json.load(open(M.lista_de(mundo), encoding="utf-8"))
         for e in d["mods"]:
             al_cache(e, log)
-        preparar_server(M.carpeta(m), d["mods"], m["puerto"], m["nivel"], log, m.get("ram_gb", 8))
+        preparar_server(M.carpeta(m), d["mods"], m["puerto"], m["nivel"], log, m.get("ram_gb", 8), reglas.para_server(m))
         # camino b (docs/22-camino-b.md), EN PAUSA por pedido de Fran (2026-12-05 22:45: va al final): doble bandera,
         # el mundo con "amp": true Y la Casa prendida con CASA_AMP=1. Sin las dos, el prender no lo toca.
         if m.get("amp") and os.environ.get("CASA_AMP") == "1":
@@ -514,6 +516,8 @@ def sincronizar_server(log=print, propio=None, mundo=None):
     import mundos as M, relevo as R
     for m in (M.leer() if os.path.exists(M.REGISTRO) else []):   # los .bat de antes: la misma puerta
         if os.path.normcase(M.carpeta(m)) == os.path.normcase(carpeta):
+            if R.activo(m) and R.casa().get("nube"):
+                raise M.Error(f"{m['nombre']} se comparte por Drive: prendelo desde Minecraft.exe")
             R.exigir(m["id"])
     preparar_server(carpeta, d["mods"], puerto, nivel, log)
     log(f"server de la tienda: '{d['nombre']}' ({d['publicado']}), mundo {nivel}")
