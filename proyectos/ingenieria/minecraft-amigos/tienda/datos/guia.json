@@ -1,0 +1,272 @@
+{
+ "_que_es": "A MANO, con fuente: cómo se entra a cada dimensión y cómo se empieza cada carta (docs/28 §5). Hasta 240 letras, ya con los nombres puestos. Las cosas van por id entre llaves y tienda/fichas.py pone el nombre que se ve en el juego. 'sellos' lo escribe `python fichas.py --sellar` después de REVISAR los textos: es la receta de ese día, y si cambia, el texto sale «a revisar». Revisado el 2026-12-24 contra las versiones de los mundos vivos.",
+ "dimensiones": {
+  "ad_astra:moon": {
+   "nombre": "la Luna",
+   "orden": 10,
+   "texto": "Poné el {ad_astra:tier_1_rocket} en una {ad_astra:launch_pad} con 3 baldes de combustible, subite y saltá. Llevá el traje espacial con oxígeno y, para volver, otra {ad_astra:launch_pad} y 3 baldes más. Al caer, frená con saltar.",
+   "fuente": "el mod (planets/moon.json: cohete 1, sin aire, -173 °C; receta del cohete; lander.onboard); config del server: 3000 mB por despegue y launchAnywhere=false; minecraft-guides.com/mod/ad-astra/wiki/tier-1-rocket",
+   "sellos": {
+    "ad_astra:launch_pad": "bf81b2dfb620",
+    "ad_astra:tier_1_rocket": "8900c68337b7"
+   }
+  },
+  "ad_astra:mars": {
+   "nombre": "Marte",
+   "orden": 20,
+   "texto": "Hace falta el {ad_astra:tier_2_rocket}, que se arma con {ad_astra:desh_ingot} de la Luna. Igual que a la Luna: {ad_astra:launch_pad}, 3 baldes de combustible, traje con oxígeno, y lo mismo de repuesto para volver.",
+   "fuente": "el mod (planets/mars.json: cohete 2, sin aire, -65 °C; receta tier_2_rocket con bloques de desh; moon_desh_ore)",
+   "sellos": {
+    "ad_astra:desh_ingot": "4c6f5dee3e4f",
+    "ad_astra:launch_pad": "bf81b2dfb620",
+    "ad_astra:tier_2_rocket": "e8c91ec1e3ec"
+   }
+  },
+  "pv_asteroid_belt:asteroid_belt": {
+   "nombre": "el cinturón de asteroides",
+   "orden": 30,
+   "texto": "Con el {ad_astra:tier_2_rocket}, el mismo de Marte, y el traje con oxígeno. Ojo al bajar: son piedras sueltas y es fácil no caer en ninguna. Si pasa, te bajás en pleno espacio y el cohete se va solo.",
+   "fuente": "el mod (planets/asteroid_belt.json: cohete 2, sin aire, -50 °C); su página en Modrinth (VKOed7MV) avisa lo de errarle al asteroide",
+   "sellos": {
+    "ad_astra:tier_2_rocket": "e8c91ec1e3ec"
+   }
+  },
+  "ad_astra:venus": {
+   "nombre": "Venus",
+   "orden": 40,
+   "texto": "Hace falta el {ad_astra:tier_3_rocket}, que se arma con {ad_astra:ostrum_ingot} de Marte. Hace 464 grados: el traje común no alcanza, va el de netherite ({ad_astra:netherite_space_suit}). Y combustible para volver.",
+   "fuente": "el mod (planets/venus.json: cohete 3, 464 °C; receta tier_3_rocket con bloques de ostrum; heat_resistant_armor = sólo el de netherite y el jet; mars_ostrum_ore)",
+   "sellos": {
+    "ad_astra:netherite_space_suit": "de686cd8521a",
+    "ad_astra:ostrum_ingot": "ec32e086c02c",
+    "ad_astra:tier_3_rocket": "e8d86a218fc5"
+   }
+  },
+  "ad_astra:mercury": {
+   "nombre": "Mercurio",
+   "orden": 50,
+   "texto": "Con el {ad_astra:tier_3_rocket}, el mismo de Venus. Hace 167 grados y no hay aire: va el traje de netherite ({ad_astra:netherite_space_suit}) con oxígeno, y {ad_astra:launch_pad} y 3 baldes para volver.",
+   "fuente": "el mod (planets/mercury.json: cohete 3, sin aire, 167 °C; heat_resistant_armor)",
+   "sellos": {
+    "ad_astra:launch_pad": "bf81b2dfb620",
+    "ad_astra:netherite_space_suit": "de686cd8521a",
+    "ad_astra:tier_3_rocket": "e8d86a218fc5"
+   }
+  },
+  "ad_astra:glacio": {
+   "nombre": "Glacio",
+   "orden": 60,
+   "texto": "El más lejano, en otra estrella. Hace falta el {ad_astra:tier_4_rocket}, que se arma con {ad_astra:calorite_ingot} de Venus. Es el único con aire para respirar, pero hace frío: 20 bajo cero. Llevá con qué volver.",
+   "fuente": "el mod (planets/glacio.json: cohete 4, con aire, -20 °C, proxima_centauri; receta tier_4_rocket con bloques de calorite; venus_calorite_ore)",
+   "sellos": {
+    "ad_astra:calorite_ingot": "214ae8bf584c",
+    "ad_astra:tier_4_rocket": "559873307036"
+   }
+  },
+  "ad_astra:earth_orbit": {
+   "nombre": "la órbita de la Tierra",
+   "orden": 70,
+   "texto": "Con el {ad_astra:tier_1_rocket}: en el mapa del cohete, armá una estación espacial. Llevá encima 64 {ad_astra:iron_plate}, 32 {ad_astra:steel_ingot}, 32 {ad_astra:desh_ingot} y 32 {ad_astra:desh_plate}. No hay aire.",
+   "fuente": "el mod (recipe/space_station/earth_orbit_space_station.json; planets/earth_orbit.json: cohete 1; textos «Space Stations» y «Construct» del mapa)",
+   "sellos": {
+    "ad_astra:desh_ingot": "4c6f5dee3e4f",
+    "ad_astra:desh_plate": "50c2caa1125f",
+    "ad_astra:iron_plate": "6f2fc4e73a3b",
+    "ad_astra:steel_ingot": "e619a6a40b54",
+    "ad_astra:tier_1_rocket": "8900c68337b7"
+   }
+  },
+  "ad_astra:moon_orbit": {
+   "nombre": "la órbita de la Luna",
+   "orden": 71,
+   "texto": "Con el {ad_astra:tier_1_rocket}: en el mapa del cohete, armá una estación espacial en la Luna. Pide 64 {ad_astra:iron_plate}, 32 {ad_astra:steel_ingot}, 32 {ad_astra:desh_ingot} y 32 {ad_astra:desh_plate}. No hay aire.",
+   "fuente": "el mod (recipe/space_station/moon_orbit_space_station.json; planets/moon_orbit.json: cohete 1)",
+   "sellos": {
+    "ad_astra:desh_ingot": "4c6f5dee3e4f",
+    "ad_astra:desh_plate": "50c2caa1125f",
+    "ad_astra:iron_plate": "6f2fc4e73a3b",
+    "ad_astra:steel_ingot": "e619a6a40b54",
+    "ad_astra:tier_1_rocket": "8900c68337b7"
+   }
+  },
+  "ad_astra:mars_orbit": {
+   "nombre": "la órbita de Marte",
+   "orden": 72,
+   "texto": "Con el {ad_astra:tier_2_rocket}: en el mapa del cohete, armá una estación en Marte. Pide 32 {ad_astra:steel_ingot}, 64 {ad_astra:steel_plate}, 32 {ad_astra:ostrum_ingot} y 32 {ad_astra:ostrum_plate}. No hay aire.",
+   "fuente": "el mod (recipe/space_station/mars_orbit_space_station.json; planets/mars_orbit.json: cohete 2)",
+   "sellos": {
+    "ad_astra:ostrum_ingot": "ec32e086c02c",
+    "ad_astra:ostrum_plate": "00f8a17e9795",
+    "ad_astra:steel_ingot": "e619a6a40b54",
+    "ad_astra:steel_plate": "3b1fd442a9f1",
+    "ad_astra:tier_2_rocket": "e8c91ec1e3ec"
+   }
+  },
+  "ad_astra:venus_orbit": {
+   "nombre": "la órbita de Venus",
+   "orden": 73,
+   "texto": "Con el {ad_astra:tier_3_rocket}: en el mapa del cohete, armá una estación en Venus. Pide 64 {ad_astra:steel_ingot}, 64 {ad_astra:steel_plate}, 32 {ad_astra:calorite_ingot} y 32 {ad_astra:calorite_plate}.",
+   "fuente": "el mod (recipe/space_station/venus_orbit_space_station.json; planets/venus_orbit.json: cohete 3)",
+   "sellos": {
+    "ad_astra:calorite_ingot": "214ae8bf584c",
+    "ad_astra:calorite_plate": "9640d51da46e",
+    "ad_astra:steel_ingot": "e619a6a40b54",
+    "ad_astra:steel_plate": "3b1fd442a9f1",
+    "ad_astra:tier_3_rocket": "e8d86a218fc5"
+   }
+  },
+  "ad_astra:mercury_orbit": {
+   "nombre": "la órbita de Mercurio",
+   "orden": 74,
+   "texto": "Con el {ad_astra:tier_3_rocket}: en el mapa del cohete, armá una estación en Mercurio. Pide 64 {ad_astra:steel_ingot}, 64 {ad_astra:steel_plate}, 32 {ad_astra:calorite_ingot} y 32 {ad_astra:calorite_plate}.",
+   "fuente": "el mod (recipe/space_station/mercury_orbit_space_station.json; planets/mercury_orbit.json: cohete 3)",
+   "sellos": {
+    "ad_astra:calorite_ingot": "214ae8bf584c",
+    "ad_astra:calorite_plate": "9640d51da46e",
+    "ad_astra:steel_ingot": "e619a6a40b54",
+    "ad_astra:steel_plate": "3b1fd442a9f1",
+    "ad_astra:tier_3_rocket": "e8d86a218fc5"
+   }
+  },
+  "ad_astra:glacio_orbit": {
+   "nombre": "la órbita de Glacio",
+   "orden": 75,
+   "texto": "Con el {ad_astra:tier_4_rocket}: en el mapa del cohete, armá una estación en Glacio. Pide 32 {ad_astra:steel_plate}, 32 {ad_astra:desh_ingot}, 32 {ad_astra:ostrum_plate} y 32 {ad_astra:calorite_plate}.",
+   "fuente": "el mod (recipe/space_station/glacio_orbit_space_station.json; planets/glacio_orbit.json: cohete 4)",
+   "sellos": {
+    "ad_astra:calorite_plate": "9640d51da46e",
+    "ad_astra:desh_ingot": "4c6f5dee3e4f",
+    "ad_astra:ostrum_plate": "00f8a17e9795",
+    "ad_astra:steel_plate": "3b1fd442a9f1",
+    "ad_astra:tier_4_rocket": "559873307036"
+   }
+  },
+  "pv_asteroid_belt:asteroid_belt_orbit": {
+   "nombre": "la órbita del cinturón de asteroides",
+   "orden": 76,
+   "texto": "No se sabe. A las otras órbitas se entra armando una estación espacial, y para ésta ningún mod de los que tenemos trae la receta.",
+   "fuente": "buscado en los archivos de las cartas ad-astra y espacio-extra: no hay recipe/space_station para asteroid_belt_orbit; la página del mod no lo dice",
+   "sellos": {}
+  },
+  "aether:the_aether": {
+   "nombre": "el Aether",
+   "orden": 100,
+   "texto": "Armá un marco como el del Nether, pero de {minecraft:glowstone}, y tirale un {minecraft:water_bucket} adentro. Se entra caminando. Es una isla en el cielo: cuidado con los bordes.",
+   "fuente": "la página del mod en Modrinth («Glowstone frame… water bucket»); el mod (tags/block/aether_portal_blocks = glowstone); config del server: el portal no está desactivado",
+   "sellos": {}
+  },
+  "undergarden:undergarden": {
+   "nombre": "el Undergarden",
+   "orden": 110,
+   "texto": "Armá un marco como el del Nether con {minecraft:stone_bricks} o {minecraft:deepslate_bricks}, y tocá el piso de adentro con el {undergarden:catalyst}: 4 lingotes de cobre, 4 piedras y una {minecraft:ender_pearl} al medio.",
+   "fuente": "la página del mod en Modrinth («How to enter»); el mod (recipe/catalyst.json, tags/block/portal_frame_blocks)",
+   "sellos": {
+    "undergarden:catalyst": "78bc0f072852"
+   }
+  },
+  "the_bumblezone:the_bumblezone": {
+   "nombre": "la colmena (Bumblezone)",
+   "orden": 120,
+   "texto": "Tirale una {minecraft:ender_pearl} a una {minecraft:bee_nest} o a un {minecraft:beehive}: cualquiera sirve. Para salir, tirate abajo de todo o subí hasta arriba de todo: no te morís, volvés. Adentro no les pegues a las abejas.",
+   "fuente": "el mod (logros teleport_to_bumblezone_pearl y teleport_out_of_bumblezone; tag required_blocks_under_beehive vacío: no pide bloque abajo)",
+   "sellos": {}
+  },
+  "deeperdarker:otherside": {
+   "nombre": "el Otherside",
+   "orden": 130,
+   "texto": "Matá al Warden: suelta el {deeperdarker:heart_of_the_deep}. Con eso tocá el marco de {minecraft:reinforced_deepslate} del centro de una ciudad antigua. Antes sacá la {minecraft:sculk_vein} que tenga adentro, o no prende.",
+   "fuente": "wiki oficial (github.com/KyaniteMods/DeeperAndDarker/wiki, The-Otherside y Heart-of-the-Deep); el mod (logros kill_warden y enter_otherside)",
+   "sellos": {
+    "deeperdarker:heart_of_the_deep": ""
+   }
+  },
+  "eternal_starlight:starlight": {
+   "nombre": "Eternal Starlight",
+   "orden": 140,
+   "texto": "Buscá en el mundo de siempre unas ruinas con un portal y ganale al guardián, The Gatekeeper: de ahí sale el {eternal_starlight:orb_of_prophecy}. Usalo sobre el marco de {eternal_starlight:chiseled_voidstone} y se abre.",
+   "fuente": "la página del mod en Modrinth («Seek out the Starlight Portal Ruins… face The Gatekeeper»); el mod (logros challenge_gatekeeper y obtain_orb_of_prophecy, libro del orbe, tags/block/portal_frame_blocks)",
+   "sellos": {
+    "eternal_starlight:chiseled_voidstone": "7560fd3b4370",
+    "eternal_starlight:orb_of_prophecy": "aa243cbc8c4a"
+   }
+  }
+ },
+ "cartas": {
+  "ad-astra": {
+   "texto": "Hacé acero: hierro y carbón en el {ad_astra:etrionic_blast_furnace}. Con eso salen {ad_astra:nasa_workbench}, cohete, traje y {ad_astra:fuel_refinery}; el petróleo está en pozos en el mar. Orden: Luna, Marte, Venus, Glacio.",
+   "fuente": "el mod (recipe/alloying/steel_ingot, nasa_workbench, fuel_refinery, tier_1 a tier_4_rocket; worldgen/structure/oil_well y sus biomas)",
+   "sellos": {
+    "ad_astra:etrionic_blast_furnace": "6a29cf37084b",
+    "ad_astra:fuel_refinery": "1a757d6d586d",
+    "ad_astra:nasa_workbench": "608fb29b6ee4"
+   }
+  },
+  "ayudas": {
+   "texto": "Hacé una {waystones:waystone}: 3 {minecraft:stone_bricks}, 3 {minecraft:obsidian} y una {waystones:warp_stone} (amatista, perlas de ender y esmeralda). Con dos puestas ya saltás de una a otra.",
+   "fuente": "el mod (recipe/waystone.json y warp_stone.json)",
+   "sellos": {
+    "waystones:warp_stone": "8e4eaaf6d565",
+    "waystones:waystone": "3ce59f0b1c70"
+   }
+  },
+  "comida": {
+   "texto": "Primero una {farmersdelight:cutting_board} (madera y palos) y un {farmersdelight:flint_knife} (un pedernal y un palo). Después la {farmersdelight:cooking_pot}, con ladrillos, hierro y un balde de agua.",
+   "fuente": "el mod (recipe/cutting_board, flint_knife, cooking_pot)",
+   "sellos": {
+    "farmersdelight:cooking_pot": "e15cda34a30d",
+    "farmersdelight:cutting_board": "36d24fc71ec0",
+    "farmersdelight:flint_knife": "adc9680d9ccd"
+   }
+  },
+  "conejos-mascota": {
+   "texto": "Los conejos se domestican con {minecraft:hay_block}; después te siguen y se sientan. El conejo asesino puede nacer al criar dos conejos comunes, y ataca: se amansa con una {minecraft:golden_carrot}.",
+   "fuente": "las páginas de Tameable Rabbits y Breedable Killer Rabbit en Modrinth",
+   "sellos": {}
+  },
+  "born-in-chaos": {
+   "texto": "No hay que hacer nada: aparecen solos. Lo que sueltan da el {born_in_chaos_v1:dark_metal_ingot}, y con eso se mejora la armadura de netherite. Si alguno molesta, se apaga de a uno en «Monstruos de los mods».",
+   "fuente": "el mod (45 biome_modifier add_spawns; recipe/dark_metalngot_k, armor_plate_from_dark_metal_k y la mesa de herrería; 43 reglas de juego); su página en Modrinth",
+   "sellos": {
+    "born_in_chaos_v1:dark_metal_ingot": "db9c23af7d44"
+   }
+  },
+  "bosses-rise": {
+   "texto": "Hay que encontrar las arenas: están repartidas por el mundo, en terreno sin explorar. El jefe espera adentro, así que entrá con buena armadura y comida. El botín es equipo suyo.",
+   "fuente": "la página del mod en Modrinth («bosses generate in their own hand-built structures across your world»); el mod (5 worldgen/structure, sin reglas de aparición)",
+   "sellos": {}
+  }
+ },
+ "materiales": {
+  "ad_astra:desh_ingot": {
+   "texto": "Está en la Luna. Con {ad_astra:desh_ingot} se arma el {ad_astra:tier_2_rocket}, el que llega a Marte. Con qué pico se saca, no se sabe.",
+   "fuente": "el mod (moon_desh_ore; receta tier_2_rocket; planets/mars.json)",
+   "sellos": {
+    "ad_astra:desh_ingot": "4c6f5dee3e4f",
+    "ad_astra:tier_2_rocket": "e8c91ec1e3ec"
+   }
+  },
+  "ad_astra:ostrum_ingot": {
+   "texto": "Está en Marte. Con {ad_astra:ostrum_ingot} se arma el {ad_astra:tier_3_rocket}, el que llega a Venus y Mercurio, y el traje de netherite que aguanta ese calor. Con qué pico se saca, no se sabe.",
+   "fuente": "el mod (mars_ostrum_ore; recetas tier_3_rocket y netherite_space_suit; planets/venus.json)",
+   "sellos": {
+    "ad_astra:ostrum_ingot": "ec32e086c02c",
+    "ad_astra:tier_3_rocket": "e8d86a218fc5"
+   }
+  },
+  "ad_astra:calorite_ingot": {
+   "texto": "Está en Venus. Con {ad_astra:calorite_ingot} se arma el {ad_astra:tier_4_rocket}, el que llega a Glacio. Con qué pico se saca, no se sabe.",
+   "fuente": "el mod (venus_calorite_ore; receta tier_4_rocket; planets/glacio.json)",
+   "sellos": {
+    "ad_astra:calorite_ingot": "214ae8bf584c",
+    "ad_astra:tier_4_rocket": "559873307036"
+   }
+  },
+  "born_in_chaos_v1:dark_metal_ingot": {
+   "texto": "Sale de fundir {born_in_chaos_v1:pileof_dark_metal} en el alto horno. Da herramientas y espada, y con eso y piel de monstruo se hace la placa que mejora la armadura de netherite. En qué escalón va, no se sabe.",
+   "fuente": "el mod (recipe/dark_metalngot_k.json y armor_plate_from_dark_metal_k.json)",
+   "sellos": {
+    "born_in_chaos_v1:pileof_dark_metal": "b4778129c147"
+   }
+  }
+ }
+}
