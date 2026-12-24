@@ -12,6 +12,9 @@ Intel AX201), con «Agresividad de itinerancia» en **5, Máximo**. Sin interven
 - **22:05, la notebook de Male al día con todo lo de hoy (L1-03, L1-04, L1-13):** 100 mods (faltaba Quick Skin), 115 skins y Photon v1.4, iguales por SHA-1 a
   la note, y conejito visible en su lista de Multijugador por la dirección de ZeroTier (anda fuera de casa). Semáforo suyo todo verde, la Casa por
   ZeroTier. Sin medir: entrar desde otra casa. Photon en su Iris Xe (sin placa de video) va a ir pesado: queda en la lista, sin activar.
+  **22:06:50, `male joined the game` desde su notebook** por ZeroTier, abierto por la sesión, con fran adentro. **Después, 5 shaders más** en la suya, a
+  mano y con el juego abierto (pedido de Fran): MakeUp UltraFast 9.6b, BSL 10.1.8, Complementary Reimagined y Unbound r5.10, Bliss 2.1.2, iguales por
+  SHA-1. La note y la PC siguen sólo con Photon. Sin medir: cómo rinde cada uno en la Iris Xe.
 - **18:18, 57 skins de creadoras más** (pedido de Fran), 115 en total, iguales por SHA-1 en la note y la PC, copiadas con los dos jugando y sin cortar
   la partida (los dos conectados desde las 16:28 y 16:32). 18 cuentas las dan las wikis de QSMP, TortillaLand y Hermitcraft; el resto, nombre y aspecto.
   El menú de Quick Skin 5.0.3 relee la carpeta solo mientras está abierto (leído en el jar: `pollLocalAssetFolder` en `tick`; el efecto, sin ver).
