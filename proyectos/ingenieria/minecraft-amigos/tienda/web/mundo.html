@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  .escala { display:grid; grid-template-columns:30px 1fr; gap:0 14px; } .escala .via { position:relative; } .escala .via::before { content:''; position:absolute; left:13px; top:14px; bottom:-14px; width:4px; background:var(--borde); } .escalon:last-child .via::before { display:none; }
+  .escalon { display:contents; } .escala .bola { position:relative; width:30px; height:30px; border-radius:7px; background:var(--mundo); color:var(--tinta); font:700 15px/30px var(--titulo); text-align:center; } .escala .bola.suya { background:var(--hueco); color:var(--suave); border:2px solid var(--borde); line-height:26px; }
+  .escala .que { padding:3px 0 20px; min-width:0; } .escala h3 { line-height:26px; } .material { margin-top:9px; } .material p { font-size:13px; color:var(--suave); }
+  .lugar { padding:12px 0; border-top:1px solid var(--fino); } .lugar:first-child { border-top:0; } .lugar p { margin-top:3px; max-width:74ch; }
+  .numeros { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin-top:12px; } .numeros b { display:block; font:600 23px var(--titulo); } .numeros span { font-size:12px; color:var(--suave); }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px; } .foto { margin:0; background:var(--panel); border-radius:8px; overflow:hidden; border:1px solid var(--borde); } .foto img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; cursor:zoom-in; } .foto figcaption { display:flex; justify-content:space-between; align-items:center; padding:7px 10px; font-size:13px; }
+  .caras { display:grid; grid-template-columns:repeat(3, 1fr); gap:9px; } .caras button { position:relative; height:74px; overflow:hidden; padding:8px 10px; display:flex; align-items:flex-end; } .caras button svg.dibujo { position:absolute; inset:0; width:100%; height:100%; } .caras button span { position:relative; background:#0009; border-radius:5px; padding:0 7px; font-size:12px; } .caras button.si { outline:3px solid var(--oro); }
+  dialog.foto-grande { width:auto; max-width:94vw; padding:0; } dialog.foto-grande img { display:block; max-width:94vw; max-height:86vh; }
+</style>
+</head>
+<body>
+<div class="cara" id="cara"></div>
+<div class="conindice"><nav class="indice" id="indice" aria-label="Partes del mundo"></nav><main id="aca"></main></div>
+<script src="caras.js"></script><script src="casa.js"></script>
+<script>
+let R = null, ver = '';   // R: las reglas de hoy (una sola lectura para las secciones que las usan)
+const A = () => $('aca'), api = (que, cuerpo) => casa(`/api/app/${App.m.id}/${que}`, cuerpo), seccion = id => App.op.mundo.find(s => s.id === id);
+const cabeza = (t, d, quien = 'Para todos') => `<div class="cabeza"><h2>${t}<span class="quien">${quien}</span></h2><p>${d}</p></div>`;
+const mal = r => `<div class="aviso rojo">${esc(r.motivo || 'No pude leerlo.')}</div>`;
+const espera = t => A().innerHTML = t + '<p class="vacio">Leyendo…</p>';
+
+async function reglas(otra) { if (!R || otra) R = await api('reglas'); return R; }
+const valorDe = o => Borrador.tiene(o.id) ? Borrador.d[o.id] : leerOp(o, R.crudo);
+const cambio = o => v => { Borrador.poner(o.id, o.valores ? v : +v, leerOp(o, R.crudo)); const f = document.querySelector(`[id="r-${o.id}"]`).parentElement; f.classList.toggle('cambio', Borrador.tiene(o.id)); if (ver === 'juega') contarFacil(); };
+function una(o) {
+  if (o.si_mod && !(R.mods || []).includes(o.si_mod)) return null;
+  if (o.tipo !== 'fijo' && leerOp(o, R.crudo) === undefined) return null;
+  const cfg = { valor: valorDe(o), cambiado: Borrador.tiene(o.id), leer: !App.duenio || R.congelado };
+  if (o.avisa) cfg.nota = v => +v >= o.avisa_desde ? o.avisa : '';
+  if (o.id === 'ram') { cfg.max = Math.max(o.min, Math.min(o.max, R.ram_max)); cfg.nota = () => `Quedan ${Math.round(R.libre_gb)} GB libres en ${R.donde}.` + (R.ram_pc ? ` En la PC va a usar ${R.ram_pc} GB.` : ''); }
+  return fila(o, cfg, cambio(o));
+}
+function panel(s, cual) {
+  const cont = nodo(s.cerrado ? `<details class="panel"><summary><span>${s.titulo}</span><span class="de" id="cuenta-${s.id}"></span></summary></details>` : `<section class="panel">${s.id === cual ? '' : `<h3>${s.titulo}</h3>`}</section>`);
+  s.ops.map(una).filter(Boolean).forEach(f => cont.append(f)); return cont;
+}
+function contarFacil() { const c = $('cuenta-facil'); if (!c) return; const n = seccion('facil').ops.filter(o => valorDe(o) === 'si').length; c.textContent = n ? `${n} prendida${n > 1 ? 's' : ''}, desde el primer día` : 'todo apagado'; }
+const estadoServer = () => R.congelado ? '<div class="aviso">Este mundo está congelado: se juega como está.</div>' : !App.duenio ? '' : R.prendido ? '' : '<div class="aviso">El server está apagado: lo que cambies se guarda y se pone solo cuando se prenda.</div>';
+
+const SECCIONES = {
+  async comoes() {
+    espera(cabeza('Cómo es', 'Sale de sus mods. Tocá una barra para ver cuáles la mueven.'));
+    const r = await api('comoes'); if (ver !== 'comoes') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = cabeza('Cómo es', 'Sale de sus mods. Tocá una barra para ver cuáles la mueven.') + '<section class="panel" id="barras"></section>';
+    verBarras($('barras'), r.barras);
+    const l = d => r.ayudas.filter(a => a.desde === d), lista = (t, x, c) => x.length ? `<h3>${t} <span class="chip ${c}">${x.length}</span></h3>` + x.map(a => `<div class="renglon"><span class="crece"><b>${esc(a.nombre)}</b>: ${esc(a.que)}.<br><span class="de">${esc(a.como)}</span></span></div>`).join('') : '';
+    const g = l('gratis'), w = l('ganada');
+    A().append(nodo(`<details class="panel"><summary><span>Lo que lo hace más fácil</span><span class="de">${g.length || w.length ? `${g.length} desde el primer día, ${w.length} que te ganás` : 'nada'}</span></summary><div>${lista('Desde el primer día', g, 'facil')}${lista('Te lo ganás', w, 'bien')}</div></details>`));
+  },
+  async juega() {
+    espera(cabeza('Cómo se juega', 'Las reglas del mundo.')); const r = await reglas(); if (ver !== 'juega') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = cabeza('Cómo se juega', 'Las reglas del mundo.') + estadoServer(); for (const id of ['juega', 'dificil', 'facil']) A().append(panel(seccion(id), 'juega')); contarFacil();
+  },
+  async monstruos() {
+    const t = cabeza('Monstruos de los mods', 'Cuáles aparecen solos por el mundo. El nombre es el que se ve en el juego.');
+    espera(t); const r = await reglas(); if (ver !== 'monstruos') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = t + estadoServer(); if (!r.monstruos.length) return A().append(nodo('<p class="vacio">Los mods de este mundo no dejan elegir sus monstruos.</p>'));
+    for (const mod of [...new Set(r.monstruos.map(m => m.mod))]) {
+      const p = nodo(`<section class="panel aire"><h3>${esc(mod)}</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:0 18px"></div></section>`);
+      for (const m of r.monstruos.filter(x => x.mod === mod)) {
+        const k = 'monstruo:' + m.id, si = Borrador.tiene(k) ? Borrador.d[k] : m.si;
+        const l = nodo(`<label class="tilde"${cosa('monstruo', { t: m.nombre })}><input type="checkbox"${si ? ' checked' : ''}${App.duenio ? '' : ' disabled'}><span>${esc(m.nombre)}</span></label>`);
+        l.firstChild.onchange = e => Borrador.poner(k, e.target.checked, m.si); p.lastElementChild.append(l);
+      }
+      A().append(p);
+    }
+  },
+  async server() {
+    const t = cabeza('El server', 'Lo que aguanta la compu donde corre el mundo.');
+    espera(t); const r = await reglas(); if (ver !== 'server') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = t + estadoServer(); A().append(panel(seccion('server'), 'server'));
+  },
+  async guia() {
+    const t = cabeza('Guía', 'Sale de los mods de este mundo, así que sigue siendo cierta cuando cambian.', 'Para mirar');
+    espera(t); const r = await api('guia'); if (ver !== 'guia') return; if (r.ok === false) return A().innerHTML = mal(r);
+    const rev = x => x.revisar ? ` <span class="chip ojo" title="">a revisar</span>` : '';
+    const mat = m => `<div class="material"><b>${esc(m.nombre)}</b> <span class="chip">${esc(m.mod)}</span>${rev(m)}<p>${[m.como, m.que_da, m.cuanto].filter(Boolean).map(esc).join(' ')}</p></div>`;
+    const claros = r.linea.filter(n => n.nivel != null), resto = r.linea.filter(n => n.nivel == null).flatMap(n => n.materiales);
+    A().innerHTML = t + `<section class="panel aire"><h3 style="margin-bottom:14px">Qué material sigue</h3><div class="escala">${claros.map(n => `<div class="escalon"><div class="via"><div class="bola${n.materiales.length || n.de !== 'Minecraft' ? '' : ' suya'}">${n.nivel}</div></div><div class="que"><h3>${esc(n.nombre)}</h3>${n.materiales.map(mat).join('')}</div></div>`).join('')}</div></section>`
+      + (resto.length ? `<details class="panel"><summary><span>Sin lugar claro</span><span class="de">${resto.length} ${resto.length === 1 ? 'material' : 'materiales'}</span></summary>${resto.map(mat).join('')}<p>&nbsp;</p></details>` : '')
+      + `<section class="panel aire"><h3 style="margin-bottom:4px">Cómo se entra a cada lugar</h3>${r.dimensiones.length ? r.dimensiones.map(d => `<div class="lugar"><b>${esc(d.nombre)}</b> <span class="chip">${esc(d.mod)}</span>${rev(d)}<p>${esc(d.texto || 'No se sabe todavía cómo se entra.')}</p></div>`).join('') : '<p class="vacio">Este mundo tiene sólo el Nether y el End de siempre.</p>'}</section>`;
+  },
+  async jugadores() {
+    const t = cabeza('Jugadores', 'Los que entraron alguna vez a este mundo.');
+    espera(t); const r = await reglas(true); if (ver !== 'jugadores') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = t + `<section class="panel aire">${r.jugadores.map(p => `<div class="renglon" data-j="${esc(p.nombre)}"><span class="punto${p.adentro ? ' si' : ''}"></span><span class="crece"><b>${esc(p.nombre)}</b> <span class="de">${p.adentro ? 'adentro' : 'afuera'}${p.comandos ? ', puede usar comandos' : ''}</span></span>
+      ${App.duenio && !r.congelado ? `<label class="llave"${cosa('comandos')}><input type="checkbox"${p.comandos ? ' checked' : ''}>Puede usar comandos</label>${p.adentro ? `<button class="chico"${cosa('sacar-jugador')}>Sacar</button>` : ''}` : ''}</div>`).join('') || '<p class="vacio">Todavía no entró nadie.</p>'}</section>
+      <section class="panel aire"><div class="linea"><button id="invitar"${cosa('invitar')}>Invitar a jugar</button><span class="de">Les sale un cartel a los que tienen esta app abierta.</span></div>
+      ${App.duenio && r.prendido ? `<div class="linea" style="flex-wrap:nowrap;margin-top:12px"><input type="text" id="texto" maxlength="200" aria-label="Aviso para los que están adentro" placeholder="Un aviso para los que están adentro"><button id="avisar"${cosa('avisar')}>Avisar</button></div>` : ''}</section>`;
+    A().querySelectorAll('[data-j]').forEach(f => {
+      const n = f.dataset.j, c = f.querySelector('input'), b = f.querySelector('button');
+      if (c) c.onchange = async () => { await mientras('Un segundo…', () => api('reglas', { comandos: n, puede: c.checked })); SECCIONES.jugadores(); };
+      if (b) b.onclick = async () => { if (await confirmar(`¿Sacar a ${n}?`, 'Se desconecta ahora. Sus cosas quedan guardadas y puede volver a entrar.', 'Sacar', true)) { await mientras('Sacándolo…', () => api('reglas', { sacar: n })); setTimeout(() => ver === 'jugadores' && SECCIONES.jugadores(), 1500); } };
+    });
+    $('invitar').onclick = () => mientras('Avisando…', () => api('invitar', {}));
+    if ($('avisar')) $('avisar').onclick = async () => { if (!$('texto').value.trim()) return $('texto').focus(); const x = await mientras('Avisando…', () => api('reglas', { aviso: $('texto').value })); if (x.ok !== false) $('texto').value = ''; };
+  },
+  async respaldos() {
+    const t = cabeza('Respaldos', 'Copias del mundo entero. Las del día se renuevan solas; las que hacés vos quedan.');
+    espera(t); const [r, x] = await Promise.all([api('respaldos'), reglas()]); if (ver !== 'respaldos') return; if (r.ok === false) return A().innerHTML = mal(r);
+    A().innerHTML = t + `<section class="panel aire"><div class="linea" style="flex-wrap:nowrap"><input type="text" id="nombre" maxlength="40" aria-label="Nombre del respaldo" placeholder="Un nombre: «antes de ir a la Luna»"><button class="va" id="respaldar" style="white-space:nowrap"${cosa('respaldar')}>Guardar ahora</button></div></section>`
+      + (x.prendido && r.lista.length ? '<div class="aviso oro">Para volver a una copia hay que apagar el server primero.</div>' : '')
+      + `<section class="panel aire">${r.lista.map(c => `<div class="renglon" data-r="${esc(c.id)}"><span class="crece"><b>${esc(c.motivo)}</b><br><span class="de">${cuando(c.fecha)}, ${c.mb >= 1000 ? (c.mb / 1000).toFixed(1).replace('.', ',') + ' GB' : c.mb + ' MB'}</span></span><button class="chico"${x.prendido || !c.sirve ? ' disabled' : ''}${cosa('volver')}>Volver a éste</button></div>`).join('') || '<p class="vacio">Todavía no hay copias de este mundo.</p>'}</section><p class="de">Volver a una copia cambia el mundo para todos: lo jugado desde esa fecha se aparta, no se borra.</p>`;
+    $('respaldar').onclick = async () => { await mientras('Copiando el mundo…', () => api('respaldos', { guardar: $('nombre').value })); if (ver === 'respaldos') SECCIONES.respaldos(); };
+    A().querySelectorAll('[data-r]').forEach(f => f.querySelector('button').onclick = async () => {
+      const c = r.lista.find(y => y.id === f.dataset.r);
+      if (!await confirmar('¿Volver a esta copia?', `${App.m.nombre} y sus mods quedan como estaban el ${cuando(c.fecha)}. Lo que jugaron todos desde entonces sale del mundo. Se aparta en la notebook, no se borra.`, 'Volver a éste', true)) return;
+      await mientras('Volviendo… (puede tardar un par de minutos)', () => api('respaldos', { volver: c.id })); R = null; if (ver === 'respaldos') SECCIONES.respaldos();
+    });
+  },
+  async diario() {
+    const t = cabeza('Diario', 'Lo que hizo cada uno, contado por el juego.', 'Para mirar');
+    espera(t); const r = await api('diario'); if (ver !== 'diario') return; if (r.ok === false) return A().innerHTML = mal(r);
+    const n = (v, q) => `<div><b>${v == null ? 'no se sabe' : v}</b><span>${q}</span></div>`;
+    A().innerHTML = t + (r.jugadores.map(p => `<section class="panel aire"><div class="linea" style="justify-content:space-between"><h3>${esc(p.nombre)}</h3><span class="de">última vez: ${cuando(p.ultima)}</span></div><div class="numeros">${n(p.horas, 'horas jugadas')}${n(p.muertes, p.muertes === 1 ? 'muerte' : 'muertes')}${n(p.bichos, 'bichos vencidos')}${n(p.km, 'kilómetros')}${n(p.logros, 'logros')}</div>${p.ultimos.length ? `<p class="de" style="margin-top:12px">Últimos logros: ${p.ultimos.map(esc).join(', ')}.</p>` : ''}</section>`).join('') || '<p class="vacio">Todavía no jugó nadie.</p>');
+  },
+  async album() {
+    const t = cabeza('Álbum', 'Las fotos que sacan con F2 y deciden sumar.');
+    espera(t); const [r, f] = await Promise.all([api('album'), exe('fotos')]); if (ver !== 'album') return; if (r.ok === false) return A().innerHTML = mal(r);
+    const url = x => `/api/app/${App.m.id}/foto?id=${encodeURIComponent(x.id)}`;
+    A().innerHTML = t + `<section class="panel aire"><div class="linea"><button class="va" id="sumar"${f.nuevas ? '' : ' disabled'}${cosa('sumar-fotos')}>Sumar mis fotos</button><span class="de">${f.ok === false ? esc(f.motivo) : f.nuevas ? `Tenés ${f.nuevas} en esta compu que no están en el álbum.` : 'No hay fotos tuyas sin sumar. Se sacan con F2, adentro del juego.'}</span></div></section>
+      <div class="fotos">${r.fotos.map(x => `<figure class="foto"><img src="${url(x)}" alt="Foto de ${esc(x.quien)}" loading="lazy" data-id="${esc(x.id)}"><figcaption><span><b>${esc(x.quien)}</b> <span class="de">${cuando(x.cuando)}</span></span>${App.duenio ? `<button class="chico" data-b="${esc(x.id)}"${cosa('borrar-foto')}>Sacar</button>` : ''}</figcaption></figure>`).join('')}</div>${r.fotos.length ? '' : '<p class="vacio">El álbum está vacío.</p>'}`;
+    $('sumar').onclick = async () => { await mientras('Mandando las fotos…', () => exe('sumar-fotos')); if (ver === 'album') SECCIONES.album(); };
+    A().onclick = async e => {
+      if (e.target.dataset.id) { const d = nodo(`<dialog class="foto-grande"><img src="${e.target.src}" alt=""></dialog>`); d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); }
+      if (e.target.dataset.b && await confirmar('¿Sacarla del álbum?', 'Deja de verla todo el mundo. En la compu del que la sacó, la foto queda.', 'Sacar', true)) { await mientras('Sacándola…', () => api('album', { borrar: e.target.dataset.b })); SECCIONES.album(); }
+    };
+  },
+  async este() {
+    const m = App.m, c = Borrador.tiene('cara') ? Borrador.d.cara : caraDe(m), n = Borrador.tiene('nombre') ? Borrador.d.nombre : m.nombre, d = Borrador.tiene('donde') ? Borrador.d.donde : m.relevo ? 'dos' : 'note', hayPC = App.casas.length > 1;
+    const boton = (v, t) => `<button data-d="${v}" class="${d === v ? 'si' : ''}"${v === 'note' && m.relevo ? ' disabled' : ''}${v === 'dos' && !hayPC ? ' disabled' : ''}${cosa('donde-' + v)}>${t}</button>`;
+    A().innerHTML = cabeza('Este mundo', 'Su nombre, su dibujo y dónde vive.') + `<section class="panel"><div class="fila"${cosa('nombre')}><span class="rotulo">Nombre</span><input type="text" id="nombre" maxlength="30" aria-label="Nombre" value="${esc(n)}"><span class="vale">vale ya</span></div>
+      <div class="fila" style="align-items:start"${cosa('cara')}><span class="rotulo">Cara</span><div class="caras">${Object.keys(CARAS).map(k => `<button data-c="${k}" class="${k === c ? 'si' : ''}" style="background:${CARAS[k].mundo2}">${dibujo(k)}<span>${CARAS[k].t}</span></button>`).join('')}</div><span class="vale">vale ya</span></div>
+      <div class="fila"${cosa('donde-puede')}><span class="rotulo">Dónde se puede abrir</span><div class="opciones">${boton('note', 'Sólo la notebook')}${boton('dos', 'La notebook o la PC')}</div><span class="vale">vale al prender el server</span>${m.relevo ? '<div class="nota">Ya se guarda en Drive para las dos. Volver atrás lo hace una sesión, no la app.</div>' : hayPC ? '' : '<div class="nota">La PC todavía no está preparada: Máquinas, en la PC.</div>'}</div></section>
+      <section class="panel aire"><div class="linea"><button class="peligro" id="apartar"${m.prendido ? ' disabled' : ''}${cosa('apartar')}>Apartar este mundo</button><span class="de">${m.prendido ? 'Hay que apagar el server primero.' : 'Sale de la lista de todos. Los archivos quedan en la notebook.'}</span></div></section>`;
+    $('nombre').oninput = e => Borrador.poner('nombre', e.target.value.trim(), m.nombre);
+    A().querySelector('.caras').onclick = e => { const b = e.target.closest('button'); if (b) { Borrador.poner('cara', b.dataset.c, caraDe(m)); SECCIONES.este(); } };
+    A().querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Borrador.poner('donde', b.dataset.d, m.relevo ? 'dos' : 'note'); SECCIONES.este(); });
+    $('apartar').onclick = async () => { if (await confirmar(`¿Apartar ${m.nombre}?`, 'Desaparece de la lista de todos y nadie puede jugarlo. No se borra: el mundo, sus mods y sus respaldos quedan guardados en la notebook.', 'Apartarlo', true)) { const r = await mientras('Apartándolo…', () => api('entrada', { apartar: true })); if (r.ok !== false) setTimeout(() => irA('jugar', App.mundos.find(x => x.id !== m.id)?.id), 1200); } };
+  }
+};
+
+async function guardar() {
+  const d = Borrador.d, op = {}, mo = {}, en = {};
+  for (const [k, v] of Object.entries(d)) if (k.startsWith('monstruo:')) mo[k.slice(9)] = v; else if (['nombre', 'cara', 'donde'].includes(k)) en[k] = v; else op[k] = v;
+  if ('nombre' in en && !en.nombre) return decir('Ponele un nombre.', 'mal');
+  const r = await mientras(App.m.nube && !App.m.prendido ? 'Guardando… (busco el mundo en Drive: unos 15 segundos)' : 'Guardando…', async () => {
+    const dicho = [];
+    if (Object.keys(op).length || Object.keys(mo).length) { const x = await api('reglas', { opciones: op, monstruos: mo }); if (x.ok === false) return x; dicho.push(x.motivo); for (const k of Object.keys(d)) if (k in op || k.startsWith('monstruo:')) delete d[k]; }
+    if (Object.keys(en).length) { const x = await api('entrada', en); if (x.ok === false) return x; dicho.push(x.motivo); for (const k of Object.keys(en)) delete d[k]; }
+    return { ok: true, motivo: dicho.join(' ') };
+  });
+  sessionStorage[Borrador.clave] = JSON.stringify(d);
+  if (r.ok === false) return;
+  R = null; const x = await casa('/api/mundos'); if (x.mundos) App.m = x.mundos.find(m => m.id === App.m.id) || App.m;
+  if (Object.keys(en).length) { pintarCara(caraDe(App.m)); $('cara').innerHTML = dibujo(caraDe(App.m)) + `<h1>${esc(App.m.nombre)}</h1><p>${esc(App.m.concepto)}</p>`; if (web) web.postMessage('mundos:'); }
+  SECCIONES[ver]();
+}
+(async () => {
+  if (!await abrirPagina('mundo', true)) return;
+  Borrador.abrir('mundo', guardar); $('deshacer').onclick = () => { Borrador.vaciar(); SECCIONES[ver](); };
+  const s = [['comoes', 'Cómo es'], ['juega', 'Cómo se juega'], ['monstruos', 'Monstruos de los mods'], ['server', 'El server'], ['guia', 'Guía'], ['jugadores', 'Jugadores']];
+  if (App.duenio) s.push(['respaldos', 'Respaldos']); s.push(['diario', 'Diario'], ['album', 'Álbum']); if (App.duenio) s.push(['este', 'Este mundo']);
+  const congelado = App.m.estado !== 'vivo' ? ['comoes', 'monstruos', 'guia', 'respaldos', 'este'] : [];
+  if (Q.get('seccion')) sessionStorage['seccion:' + location.pathname] = Q.get('seccion');
+  indice(s.filter(x => !congelado.includes(x[0])), id => { ver = id; A().onclick = null; SECCIONES[id](); });
+})();
+</script>
+</body>
+</html>

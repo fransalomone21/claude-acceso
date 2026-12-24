@@ -3,7 +3,39 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 16:30: EN CURSO (manda sobre los de abajo)
+## 2026-12-24 17:25: RETOME DE LA APP NUEVA (pieza B; manda sobre los de abajo)
+
+Cortado por contexto (67 %). Manda `docs/28` (corregida a las 17 por `docs/29`). **Nada de esto está puesto: la app de Fran es la de hoy, intacta.**
+
+**Primer comando** (después de las 17:30, con la Casa desocupada y sin otra prueba corriendo): `python herramientas/app-nueva/aplicar.py`, después
+`python tienda/opciones.py --textos` y `python tienda/probar_app.py`. `aplicar.py` pone todo de una vez en `tienda/` y corta sin escribir si algo cambió en el medio; no
+publica ni reinicia la Casa. Cuando ande, `herramientas/app-nueva/` se borra (sus archivos ya viven en `tienda/`).
+
+| Pieza | Cómo está |
+|---|---|
+| `docs/29`, y la especificación corregida | hecho |
+| Caras (6 mundos) e íconos (10 tipos), `web/caras.js` | vistos en foto y mandados a Fran; falta su opinión |
+| Textos: `web/opciones.json` (43 opciones, 57 botones) y `web/juego_es.json` | `opciones.py` en verde: ninguno sin «Qué hace» ni «Tené en cuenta». **Que lo que afirman del juego sea cierto está sin medir**: escritos de memoria, salvo los oficiales |
+| `web/casa.css`, `casa.js`, `mundo.html`, `estilo.html`, `jugar.html` | escritos, sin error de sintaxis. **Nunca abiertos en una ventana** |
+| `app.py`, `reglas_mas.py`, cambios en `mundos.py`, `tienda.py`, `reglas.py` | escritos; aplican limpio sobre una copia. **`probar_app.py` (26 casos y 4 roturas) todavía no dio ni un verde**: su única corrida chocó con otra prueba en :8781. Ahora usa :8791 y :25594 |
+| La ventana (`ventana.py` sobre `Lanzador.cs`) | compila sobre una copia. **Nunca abierta** |
+| `mods.html`, `maquinas.html` | sin empezar |
+
+**Orden:** aplicar → `probar_app.py` y su `--sabotaje` → `probar_app.py --servir` para mirar las páginas → foto de la ventana con `capturar.py` (acepta la pestaña; hay que
+darle `/api/app/` al Casa de mentira) → commit de Mundo, Estilo y Jugar con foto a Fran → Mods → Máquinas → requisitos v0.7 → pruebas de cierre → publicar.
+
+**Lo que hay que saber:**
+- `ventana.py` saca de `Lanzador.cs` lo de «Avanzado». «Pasar el mundo» y «Que esta PC también abra los mundos» **se quedan sin botón hasta que exista `maquinas.html`**: su código
+  está en git (`Pasar`, `InstalarCasaPC`) y vuelve como pedidos de `Atender`. No publicar antes.
+- Mods: lo que se trae va a un archivo aparte (`datos/traidas.json`, sumado en `armar.cargar`), porque `curado.json` está escrito a mano. De los 49 candidatos, los de
+  CurseForge necesitan la clave de `MinecraftServer\tienda\curseforge-clave.txt`. Las barras en vivo ya están (`contarBarras` en `casa.js`); falta la prueba que las compara con `aspectos.py`.
+- **La Casa todavía no niega por las rutas viejas** (`/api/armar`, `/api/mundos/<id>/volver` y `/reglas`): las usa la app de hoy. Al publicar tienen que pedir dueño, y
+  `operar.py` mandar `quien`. Sin eso, el 403 se saltea.
+- `duenios` va en `casa.json` de la note y de la PC (sin él, vale «fran»). `datos/contrato.json` necesita los campos nuevos que lee el programa.
+- **Sin construir:** volver de «la notebook o la PC» a «sólo la notebook» (el botón queda apagado y lo dice); quitar el testigo toca Drive y la otra Casa.
+- Novedades sale de comparar las listas de los respaldos: no hay nota aparte que se desactualice.
+
+## 2026-12-24 16:30: EN CURSO 
 
 - **Hecho:** conejito en la PC de verdad con la note apagada (1513 de 1513 iguales); la copia vieja de Drive, borrada con el sí de Fran.
 - **Hecho:** programa publicado, mods que facilitaban afuera, shaders y texturas para todos, hueco de Drive arreglado (detalle en `ESTADO_ACTUAL.md`, 17:15).

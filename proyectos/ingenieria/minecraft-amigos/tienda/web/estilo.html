@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estilo</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  .perfiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:14px; }
+  .perfiles button { background:var(--panel); border:2px solid var(--borde); text-align:left; padding:11px 13px; display:flex; flex-direction:column; gap:3px; align-items:flex-start; } .perfiles button.si { border-color:var(--mundo); }
+  .perfiles b { font:600 17px var(--titulo); } .perfiles small { font-weight:400; line-height:1.3; } .perfiles .chip { margin:4px 0 0; }
+  .shader { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--fino); } .shader:first-child { border-top:0; } .shader label { display:flex; gap:12px; flex:1; cursor:pointer; min-width:0; } .shader input { width:18px; height:18px; margin:2px 0 0; accent-color:var(--mundo); flex:none; } .shader b { margin-right:8px; } .shader p { color:var(--suave); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="cara" id="cara"></div>
+<div class="conindice"><nav class="indice" id="indice" aria-label="Partes de tu estilo"></nav><main id="aca"></main></div>
+<script src="caras.js"></script><script src="casa.js"></script>
+<script>
+let J = null, S = {}, ver = '', traba = '';   // J: lo de esta compu, que lee Minecraft.exe; S: lo que manda el server y lo medido
+const A = () => $('aca'), sec = id => App.op.estilo.find(s => s.id === id), todas = () => App.op.estilo.flatMap(s => s.ops);
+const cabeza = (t, d) => `<div class="cabeza"><h2>${t}<span class="quien">Sólo vos, en esta compu</span></h2><p>${d}</p></div>` + (traba ? `<div class="aviso oro">${esc(traba)}</div>` : '');
+const hoy = o => leerOp(o, J.opciones), valorDe = o => Borrador.tiene(o.id) ? Borrador.d[o.id] : hoy(o);
+const deLista = (lista, archivo) => lista.find(x => x.archivo && archivo.replace(/ /g, '').startsWith(x.archivo.replace(/ /g, ''))) || { t: archivo.replace(/\.zip$/, '').replace(/§./g, ''), que: 'Lo sumaron ustedes: no tiene descripción.', ojo: 'Probalo: si va pesado o se ve raro, sacalo.', peso: '' };
+const shaderDe = pref => pref ? J.shaders.find(a => a.startsWith(pref)) : '', shaderHoy = () => Borrador.tiene('shader') ? Borrador.d.shader : J.shader;
+const parecidos = (a, b) => typeof a === 'number' ? Math.abs(a - b) < .01 : a === b;
+
+function una(o) {
+  if (hoy(o) === undefined) return null;
+  const cfg = { valor: valorDe(o), cambiado: Borrador.tiene(o.id) };
+  if (o.id === 'distancia' && S.distancia) { cfg.marca = { en: S.distancia }; cfg.nota = v => +v > S.distancia ? `El server manda ${S.distancia * 16} bloques: más no se nota.` : ''; }
+  const f = fila(o, cfg, v => { Borrador.poner(o.id, o.valores ? v : +v, hoy(o)); f.classList.toggle('cambio', Borrador.tiene(o.id)); if (ver === 'graficos') marcarPerfil(); });
+  if (traba) f.querySelectorAll('input, select, button').forEach(x => x.disabled = true); return f;
+}
+function panel(s) { const c = nodo(s.cerrado ? `<details class="panel"><summary><span>${s.titulo}</span></summary></details>` : '<section class="panel"></section>'); s.ops.map(una).filter(Boolean).forEach(f => c.append(f)); return c; }
+const op = id => todas().find(o => o.id === id);
+// un perfil nunca pide mas distancia que la del server
+const delPerfil = p => Object.entries(p.ops).map(([k, v]) => [op(k), k === 'distancia' && S.distancia ? Math.min(v, S.distancia) : v]).filter(([o]) => hoy(o) !== undefined);
+const perfilAhora = () => App.op.perfiles.find(p => delPerfil(p).every(([o, v]) => parecidos(valorDe(o), v)) && (p.shader ? (shaderHoy() || '').startsWith(p.shader) : !shaderHoy()));
+function marcarPerfil() { const p = perfilAhora(); document.querySelectorAll('.perfiles button').forEach(b => b.classList.toggle('si', !!p && b.dataset.p === p.id)); $('agusto').textContent = p ? '' : 'Hoy está a tu gusto: no coincide con ninguno.'; }
+const recomendado = placa => /RTX|\bRX\b/i.test(placa || '') ? 'lindo' : /Iris|UHD|HD Graphics|Radeon(\(TM\))? Graphics|Vega \d/i.test(placa || '') ? 'fluido' : 'equilibrado';
+
+const SECCIONES = {
+  graficos() {
+    const r = recomendado(J.placa);
+    A().innerHTML = cabeza('Gráficos', `Vale al abrir el juego. Tu placa: ${esc(J.placa || 'no se sabe')}.`) + `<div class="perfiles">${App.op.perfiles.map(p => {
+      const m = S.medido && S.medido[p.id];
+      return `<button data-p="${p.id}"${traba ? ' disabled' : ''}${globo(p)}><b>${p.t}</b><small class="de">${esc(p.que)}</small><span class="chip">${m ? `medido: ${m.cuadros} cuadros, ${m.fecha}` : 'sin medir'}</span>${p.id === r ? '<span class="chip bien">para esta compu</span>' : ''}</button>`;
+    }).join('')}</div><p class="de" id="agusto" style="margin:-6px 0 12px"></p>`;
+    A().querySelector('.perfiles').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return; const p = App.op.perfiles.find(x => x.id === b.dataset.p);
+      delPerfil(p).forEach(([o, v]) => Borrador.poner(o.id, v, hoy(o)));
+      const s = shaderDe(p.shader); if (s !== undefined) Borrador.poner('shader', s, J.shader); SECCIONES.graficos();
+      if (s === undefined) decir('Ese perfil usa un shader que todavía no llegó a esta compu: puse lo demás.', 'mal');
+    };
+    A().append(panel(sec('graficos')), panel(sec('detalles'))); marcarPerfil();
+  },
+  shader() {
+    const h = shaderHoy();
+    A().innerHTML = cabeza('Shader', 'Las luces, las sombras y el agua. Están los mismos en todas las compus, y cada uno elige.') + `<section class="panel">${['', ...J.shaders].map(a => {
+      const i = a ? deLista(App.op.shaders, a) : App.op.shaders[0];
+      return `<div class="shader"${globo(i)}><label><input type="radio" name="s" value="${esc(a)}"${a === h ? ' checked' : ''}${traba ? ' disabled' : ''}><span><b>${esc(i.t)}</b>${i.peso ? `<span class="chip ${i.peso === 'Pesado' ? 'ojo' : i.peso === 'Liviano' ? 'bien' : ''}">${i.peso}</span>` : ''}<p>${esc(i.que)}</p></span></label>${a && App.duenio && S.publica ? `<button class="chico" data-x="${esc(a)}"${cosa('sacar-estilo')}>Sacar de todas</button>` : ''}</div>`;
+    }).join('')}</section>` + sumar('shader');
+    A().querySelectorAll('input').forEach(i => i.onchange = () => Borrador.poner('shader', i.value, J.shader)); acciones('shader', App.op.shaders);
+  },
+  texturas() {
+    const antes = J.texturas.filter(t => t.si).map(t => t.archivo), d = Borrador.tiene('texturas') ? Borrador.d.texturas : antes;
+    A().innerHTML = cabeza('Texturas', 'Cambian cómo se ven las cosas, no cómo funcionan. Se pueden usar varias juntas.') + `<section class="panel">${J.texturas.map(t => {
+      const i = deLista(App.op.texturas, t.archivo);
+      return `<div class="shader"${globo(i)}><label><input type="checkbox" value="${esc(t.archivo)}"${d.includes(t.archivo) ? ' checked' : ''}${traba ? ' disabled' : ''}><span><b>${esc(i.t)}</b>${i.facilita ? '<span class="chip facil">Lo hace más fácil, desde el primer día</span>' : ''}<p>${esc(i.que)}</p></span></label>${App.duenio && S.publica ? `<button class="chico" data-x="${esc(t.archivo)}"${cosa('sacar-estilo')}>Sacar de todas</button>` : ''}</div>`;
+    }).join('') || '<p class="vacio">Todavía no llegó ninguna a esta compu.</p>'}</section>` + sumar('textura');
+    A().querySelectorAll('input').forEach(x => x.onchange = () => Borrador.poner('texturas', J.texturas.map(t => t.archivo).filter(a => [...A().querySelectorAll('input:checked')].some(y => y.value === a)), antes)); acciones('textura', App.op.texturas);
+  },
+  sonido() { A().innerHTML = cabeza('Sonido', 'Vale al abrir el juego.'); A().append(panel(sec('sonido'))); },
+  manejo() { A().innerHTML = cabeza('Manejo', 'Mouse y teclas. Vale al abrir el juego.'); A().append(panel(sec('manejo'))); },
+  idioma() {
+    A().innerHTML = cabeza('Idioma y skin', 'Vale al abrir el juego.'); A().append(panel(sec('idioma')));
+    if (J.skins == null) return;   // sin el mod de skins no hace nada: no se ofrece
+    A().append(nodo(`<section class="panel aire"><h3>Skin</h3><p class="de" style="margin:3px 0 10px">Tenés ${J.skins} en tu biblioteca. Se eligen adentro del juego, en el menú de Quick Skin.</p><button id="skin"${cosa('skin')}>Sumar una skin…</button></section>`));
+    $('skin').onclick = async () => { const r = await mientras('Elegí la imagen…', () => exe('skin')); if (r.ok !== false) { J = await exe('leer'); SECCIONES.idioma(); } };
+  }
+};
+const sumar = tipo => App.duenio && S.publica ? `<div class="linea"><button id="sumar"${cosa('sumar-estilo')}>${tipo === 'shader' ? 'Sumar un shader…' : 'Sumar una textura…'}</button><span class="de">Le llega a todas las compus, apagado.</span></div>` : '';
+function acciones(tipo, lista) {
+  if ($('sumar')) $('sumar').onclick = async () => { await mientras('Elegí el archivo .zip…', () => exe('sumar-estilo', { tipo })); await recargar(); };
+  A().querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
+    const i = deLista(lista, b.dataset.x); if (!await confirmar(`¿Sacar ${i.t} de todas las compus?`, 'Deja de estar en la lista de todos, y al que lo esté usando se le apaga. El archivo se aparta en la notebook, no se borra.', 'Sacar de todas', true)) return;
+    await mientras('Sacándolo…', () => casa(`/api/app/${App.m.id}/estilo`, { tipo, sacar: b.dataset.x })); await recargar();
+  });
+}
+async function recargar() {
+  const [j, s] = await Promise.all([exe('leer'), casa(`/api/app/${App.m.id}/estilo`)]); S = s.ok === false ? {} : s;
+  if (j.ok === false) { A().innerHTML = `<div class="aviso oro">${esc(j.motivo)}</div>`; $('indice').innerHTML = ''; return false; }
+  J = j; traba = j.abierto ? 'El juego está abierto: podés mirar, pero para cambiar algo hay que cerrarlo (al salir, Minecraft escribe encima).' : ''; if (ver) SECCIONES[ver](); return true;
+}
+async function guardar() {
+  const d = Borrador.d, opciones = {};
+  for (const o of todas()) if (o.id in d) Object.assign(opciones, escribirOp(o, d[o.id]));
+  const r = await mientras('Guardando…', () => exe('guardar', { opciones: Object.keys(opciones).length ? opciones : null, shader: d.shader, texturas: d.texturas }));
+  if (r.ok === false) return; Borrador.vaciar(); decir('Guardado: lo ves la próxima vez que abras el juego.', 'ok'); await recargar();
+}
+(async () => {
+  if (!await abrirPagina('estilo', 'Cómo lo ves y lo escuchás vos')) return;
+  Borrador.abrir('estilo', guardar); $('deshacer').onclick = () => { Borrador.vaciar(); SECCIONES[ver](); };
+  if (await recargar()) indice([['graficos', 'Gráficos'], ['shader', 'Shader'], ['texturas', 'Texturas'], ['sonido', 'Sonido'], ['manejo', 'Manejo'], ['idioma', 'Idioma y skin']], id => { ver = id; SECCIONES[id](); });
+})();
+</script>
+</body>
+</html>

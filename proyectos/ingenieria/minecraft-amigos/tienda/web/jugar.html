@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jugar</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  .cara { height:min(38vh, 260px); min-height:196px; } .cara h1 { font-size:36px; } .cara p { max-width:46%; }
+  main { padding:16px 22px 80px; }
+  .nov { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--fino); } .nov > div { min-width:0; } .nov p { margin-top:2px; } .nov p.de { max-width:70ch; }
+</style>
+</head>
+<body>
+<div class="cara" id="cara"></div>
+<main id="aca"></main>
+<script src="caras.js"></script><script src="casa.js"></script>
+<script>
+const api = (que, cuerpo) => casa(`/api/app/${App.m.id}/${que}`, cuerpo);
+const vistoK = () => `visto:${App.m.id}:${App.quien.toLowerCase()}`, visto = () => localStorage[vistoK()] || '';   // por jugador y por compu
+let N = null;
+function adentro() {
+  const m = App.m, js = m.jugadores || [];
+  $('gente').innerHTML = `<div class="linea" style="justify-content:space-between"><div class="linea"><span class="punto${m.prendido ? js.length ? ' si' : ' ojo' : ''}"></span><b>${!m.prendido ? 'El server está apagado' : js.length ? `${js.map(esc).join(' y ')} ${js.length === 1 ? 'está adentro' : 'están adentro'}` : 'Prendido, sin nadie adentro'}</b></div><button id="invitar"${cosa('invitar')}>Invitar</button></div>`;
+  $('invitar').onclick = () => mientras('Avisando…', () => api('invitar', {}));
+}
+function novedades() {
+  const l = (N && N.novedades || []).filter(n => n.fecha > visto());
+  $('novedades').innerHTML = !N || N.ok === false ? '' : !l.length ? `<section class="panel aire"><h3>Novedades</h3><p class="de" style="margin-top:4px">Nada nuevo desde tu última vez.${N.novedades.length ? ' <button class="liso" id="todas">Ver los últimos cambios</button>' : ''}</p></section>`
+    : dibujar(l, 'Nuevo desde tu última vez', true);
+  if ($('visto')) $('visto').onclick = () => { localStorage[vistoK()] = l[0].fecha; novedades(); };
+  if ($('todas')) $('todas').onclick = () => { $('novedades').innerHTML = dibujar(N.novedades, 'Los últimos cambios', false); };
+}
+const parrafo = (t, x) => x ? `<p class="de"><b>${t}</b> ${esc(x)}</p>` : '';
+const dibujar = (l, titulo, boton) => `<section class="panel aire"><div class="linea" style="justify-content:space-between;margin-bottom:8px"><h3>${titulo}</h3>${boton ? `<button class="chico" id="visto"${cosa('visto')}>Visto</button>` : ''}</div>${l.map(n =>
+  n.sumo.map(c => `<div class="nov">${icono(c.impacto || c.familia)}<div><b>${esc(c.nombre)}</b> <span class="chip bien">se sumó</span> <span class="de">${cuando(n.fecha)}</span><p>${esc(c.desc)}</p>${parrafo('Dónde está:', c.donde)}${parrafo('Cómo se empieza:', c.empieza)}</div></div>`).join('')
+  + (n.saco.length ? `<div class="nov">${icono('mecanismos')}<div><b>Se sacó: ${n.saco.map(c => esc(c.nombre)).join(', ')}</b> <span class="de">${cuando(n.fecha)}</span>${n.saco.map(c => c.desc ? `<p class="de">${esc(c.nombre)}: ${esc(c.desc)}</p>` : '').join('')}</div></div>` : '')).join('')}</section>`;
+(async () => {
+  if (!await abrirPagina('jugar', true)) return;
+  $('aca').innerHTML = '<section class="panel aire" id="gente"></section><div id="novedades"></div>'; adentro();
+  N = await api('novedades'); novedades();
+  const foto = m => JSON.stringify([m.prendido, m.jugadores]);
+  setInterval(async () => { const r = await casa('/api/mundos'), m = r.mundos && r.mundos.find(x => x.id === App.m.id); if (m && foto(m) !== foto(App.m)) { App.m = m; adentro(); } }, 5000);
+})();
+</script>
+</body>
+</html>
