@@ -1,5 +1,8 @@
 # Requisitos — fase 2: el pack nuevo y la tienda de mods
 
+**Versión 0.5, 24 de diciembre de 2026: el server en dos máquinas** (pedido de Fran del día; N-19, N-20, L0-21, L0-22 y
+L1-53 a L1-60; cambian N-08, L0-08, L1-16 y L1-30). Diseño: [`25-un-mundo-dos-casas.md`](25-un-mundo-dos-casas.md).
+
 **Versión 0.4, 30 de noviembre de 2026** (0.1 del 24; la 0.2 suma L1-18 y L1-19 por el pedido de Fran del 25; la
 0.3 suma la versión del mundo con Agus —N-09, L0-09 y L1-20— y acota L1-01, con el sí de Fran del 27; **la 0.4** es el
 repienso como sistema del 30: una sola versión para lo nuevo, Vegeta congelado, independencia sin internet,
@@ -39,6 +42,9 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | **concepto de una combinación** | lo que la combinación contiene, lo que excluye y su balance, escrito antes de elegir los mods |
 | **balance Vanilla+** | minerales con la frecuencia de Minecraft 1.21.1 sin mods; mobs hostiles que con armadura completa de hierro necesitan dos golpes o más para matar a un jugador con la vida llena; jefes que aparecen únicamente por acción del jugador |
 | **lista de choques** | los pares de mods que fallan juntos, cada uno con su motivo, la fecha y la evidencia |
+| **máquina anfitriona** | la máquina de la casa donde corre el server de un mundo |
+| **testigo** | el permiso de prender el server de un mundo: hay uno por mundo y lo tiene una sola máquina |
+| **turno** | el número que sube cada vez que se prende el server de un mundo |
 | **prueba de cliente** | abrir una instancia de la selección en la Casa hasta el menú principal, sin jugador |
 
 ## 2. Necesidades de Fran
@@ -52,7 +58,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-05 | Varias combinaciones de mods, cada una con su descripción. |
 | N-06 | La versión más nueva entre las que tienen más mods. |
 | N-07 | Que sea sencillo y que esté probado. |
-| N-08 | El server en la notebook, que tiene más memoria. |
+| N-08 | El server en la notebook, que tiene más memoria; si la notebook no está, en la PC (Fran, 2026-12-24). |
 | N-09 | Seguir jugando el mundo 1.21.4 con Agus como está (desde el 2026-11-30 no recibe mods nuevos). |
 | N-10 | Armar mundos, poner y sacar mods y poner al día las máquinas él solo, sin internet y sin pedirle a una sesión. |
 | N-11 | Que al poner un mod entren solas sus dependencias y que ande. |
@@ -63,6 +69,8 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-16 | Un solo programa, todo local, con pocos accesos directos. |
 | N-17 | Que un mod o un datapack no trabe el server. |
 | N-18 | Ver cómo va a ser un pack —aventurero, difícil y demás aspectos— con indicadores que cambian mientras lo arma, subir o bajar la dificultad con mods de dificultad, y que los texture y resource packs entren con la misma lógica. |
+| N-19 | Prender y apagar el server desde el programa, en cualquier máquina, para que cualquiera juegue a la distancia. |
+| N-20 | Abrir el mismo mundo desde la notebook o desde la PC, sin depender una de la otra y sin que el mundo se parta en dos. |
 
 ## 3. Restricciones
 
@@ -86,7 +94,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-05 | N-05 | El sistema deberá presentar combinaciones de mods con una descripción de cada combinación. | funcional | inspección |
 | L0-06 | N-06 | El sistema deberá correr en la versión de Minecraft más nueva entre las versiones con mayor cantidad de mods publicados. | restricción | análisis |
 | L0-07 | N-07 | El sistema deberá probar cada selección antes de entregarla a los jugadores. | funcional | ensayo |
-| L0-08 | N-08 | El sistema deberá alojar el server en la máquina de la casa con más memoria. | restricción | inspección |
+| L0-08 | N-08 | El sistema deberá alojar el server en una máquina de la casa. | restricción | inspección |
 | L0-09 | N-09, R-05 | El sistema deberá conservar jugable el mundo Vegeta con la lista de mods del mundo Vegeta del 2026-11-30. | funcional | demostración |
 | L0-10 | N-10 | El sistema deberá permitir que Fran arme un mundo, ponga y saque mods y ponga al día cada máquina sin una sesión de Claude. | funcional | demostración |
 | L0-11 | N-10 | Sin conexión a internet, el sistema deberá ejecutar cada operación que use mods de la biblioteca. | funcional | ensayo |
@@ -99,6 +107,8 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-18 | N-16 | El sistema deberá ofrecer en cada máquina un único programa de entrada. | restricción | inspección |
 | L0-19 | N-17 | El sistema deberá medir el costo por tick del server de cada selección antes de publicarla. | funcional | ensayo |
 | L0-20 | N-18 | El sistema deberá mostrar el perfil por aspecto de cada selección. | funcional | demostración |
+| L0-21 | N-19 | El sistema deberá prender y apagar el server de un mundo por pedido de cada máquina de los jugadores. | funcional | demostración |
+| L0-22 | N-20 | El sistema deberá conservar una única historia de cada mundo. | funcional | ensayo |
 
 ## 5. Nivel 1
 
@@ -122,7 +132,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-13 | L0-01 | El server deberá aceptar conexiones desde ZeroTier. | interfaz | demostración |
 | L1-14 | L0-01 | Con dos jugadores conectados, el server deberá sostener entre 18 y 20 ticks por segundo medidos con spark. | desempeño | ensayo |
 | L1-15 | L0-01 | El cliente de la combinación más pesada deberá llegar al menú principal con 8 GB de memoria asignada. | desempeño | ensayo |
-| L1-16 | L0-08 | El sistema deberá alojar el server en la notebook de Fran. | restricción | inspección |
+| L1-16 | L0-08 | El sistema deberá alojar el server en la notebook de Fran o en la PC de casa. | restricción | inspección |
 | L1-17 | L0-02 | El sistema deberá dejar listo un paquete de instalación para la notebook de Kevin. | funcional | inspección |
 | L1-21 | L0-12 | El sistema deberá leer las dependencias obligatorias declaradas dentro del archivo de cada mod de la selección. | funcional | ensayo (sabotaje: un mod con una dependencia que Modrinth no declara) |
 | L1-22 | L0-13 | El sistema deberá bloquear la publicación de una selección que contenga un par de la lista de choques. | funcional | ensayo (sabotaje: Cosmicore con Galosphere) |
@@ -133,7 +143,7 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-27 | L0-17 | En la red de la casa, el programa deberá traer a la PC un mod nuevo de 100 MB dentro de los 60 s [TBR]. | desempeño | ensayo (cronómetro) |
 | L1-28 | L0-14 | La tienda deberá mostrar para cada combinación el contenido, las exclusiones y el balance de la combinación. | funcional | inspección |
 | L1-29 | L0-14 | La combinación Full Minecrafty deberá generar cada bioma de superficie de Minecraft 1.21.1 sin mods. | funcional | ensayo (`/locate biome` de seis biomas en el server de prueba) |
-| L1-30 | L0-15 | La vista principal del programa deberá contener cuatro controles: mundo, jugadores, memoria y Jugar. | funcional | inspección |
+| L1-30 | L0-15 | La vista principal del programa deberá contener cinco controles: mundo, jugadores, memoria, Jugar y server. | funcional | inspección |
 | L1-31 | L0-15 | El programa deberá agrupar los demás ajustes en una sección Avanzado cerrada al abrir. | funcional | inspección |
 | L1-32 | L0-16 | El instalador deberá dejar lista una máquina invitada con Windows 10 u 11 dentro de los 20 min posteriores a ejecutarlo [TBR]. | desempeño | ensayo (cronómetro) |
 | L1-33 | L0-11 | Sin conexión a internet, el sistema deberá publicar una selección formada por mods de la biblioteca. | funcional | ensayo (cable de internet sacado) |
@@ -155,6 +165,14 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-50 | L0-17, R-06 | Al apretar Jugar, el programa deberá traer a la máquina los mods del mundo elegido sin traer los mods de los demás mundos. | funcional | ensayo |
 | L1-51 | L0-10, R-06 | El programa deberá crear un mundo nuevo con server, carpeta y puerto propios a partir de un combo y un nombre elegidos por Fran. | funcional | demostración |
 | L1-52 | L0-08, R-06 | Antes de prender un server, el programa deberá avisar si la memoria libre de la notebook queda por debajo de la memoria del server más 2 GB [TBR]. | funcional | ensayo |
+| L1-53 | L0-21 | El programa deberá prender el server del mundo elegido con el juego cerrado. | funcional | demostración |
+| L1-54 | L0-21 | El programa deberá apagar el server del mundo elegido con el mundo guardado en el disco de la máquina anfitriona. | funcional | ensayo |
+| L1-55 | L0-22 | El sistema deberá asignar el testigo de cada mundo a una única máquina a la vez. | funcional | ensayo (sabotaje: el corte en cada paso del pase) |
+| L1-56 | L0-22 | Antes de prender el server, la máquina anfitriona deberá igualar la copia del mundo a la copia del último turno, comparada por hash SHA-1. | funcional | ensayo |
+| L1-57 | L0-22 | Cuando la máquina que tiene el testigo está sin contestar, el sistema deberá rechazar el arranque con el nombre de la máquina que tiene el testigo. | funcional | ensayo |
+| L1-58 | L0-22 | Con la notebook de Fran o la PC de casa apagada, el sistema deberá prender el server en la máquina de la casa encendida. | funcional | ensayo |
+| L1-59 | L0-21 | Al apretar Jugar, el programa deberá conectar el juego a la máquina anfitriona del mundo elegido. | interfaz | demostración |
+| L1-60 | L0-18 | El programa deberá mostrar la tienda dentro de la ventana del programa. | funcional | inspección |
 | L1-38 | L0-10 | Ante el pedido de Fran, el sistema deberá devolver el mundo elegido y la lista de mods del mundo al respaldo previo al último cambio de mods. | funcional | ensayo |
 
 ## 6. Rationale
@@ -216,6 +234,17 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
   Fran, TBR).
 - **L1-38 (volver al de ayer).** Idea de la sesión (`13-concepto-sistema.md` §6, idea 3), derivada de N-10: sin una
   vuelta atrás, probar un mod nuevo sin la sesión es un riesgo que Fran no va a correr. Entra con su sí.
+- **N-19 y N-20 (v0.5).** Fran, 2026-12-24: «agregá esa opción de prender y apagar desde el .exe […] así cualquiera puede
+  jugar a la distancia» y «que esta note o la PC puedan abrir el mismo server sin divergencias independientemente».
+  «Integrá la página de mods al .exe así todo se maneja desde ahí» es N-16, y su requisito, L1-60.
+- **L0-08 y L1-16 (v0.5).** Fijaban la notebook; N-20 pide las dos. La notebook sigue siendo la primera opción por memoria
+  (23,8 GB contra 15,3): es la regla de elección del diseño (`25-un-mundo-dos-casas.md` §2), no un requisito. L1-52
+  rige en la máquina que aloja: el 2026-11-27 un server en la PC se quedó sin memoria.
+- **L1-55 a L1-57 (una única historia).** El método —un testigo con número de turno— lo fija el estudio de
+  `25-un-mundo-dos-casas.md` §1 (SEH p. 60): un candado solo, o sincronizar la carpeta, dejan dos copias vivas. L1-57
+  prefiere no abrir antes que abrir viejo: la consecuencia de abrir viejo es perder una de las dos partidas.
+- **L1-58 (la otra apagada).** Necesita un lugar siempre prendido que guarde el testigo y la última copia. El diseño usa el
+  Drive privado de Fran, y **queda sin cumplir hasta su sí**: es subir el mundo a un servicio de afuera.
 - **L1-06 y L1-10** son lo «probado» de N-07: la tienda no puede publicar lo que no arranca ni lo que trae
   un castigo. Cada uno nace con su sabotaje.
 - **L1-14, 18 a 20 TPS.** 20 es el máximo del juego; 18 deja el margen que spark muestra sin que se note.

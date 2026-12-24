@@ -492,7 +492,8 @@ def sincronizar_server(log=print, propio=None, mundo=None):
     Con propio=<combo> pone al dia el server propio de esa combinacion (iniciar-server-conejito.bat).
     Con mundo=<id> (S2): la carpeta, el puerto, el nivel y la memoria salen de mundos.json y la lista de mundo-<id>.json."""
     if mundo:
-        import mundos as M
+        import mundos as M, relevo as R
+        R.exigir(mundo)   # docs/25: sin el testigo aca, el server no se prepara ni se prende (tampoco por los .bat)
         m = M.uno(mundo)
         d = json.load(open(M.lista_de(mundo), encoding="utf-8"))
         for e in d["mods"]:
@@ -510,6 +511,10 @@ def sincronizar_server(log=print, propio=None, mundo=None):
         al_cache(e, log)
     nivel = "mundo-" + (d.get("combo") or "seleccion-" + "".join(ch for ch in d["nombre"].lower() if ch.isalnum()))
     carpeta, puerto = (os.path.join(RAIZ, PROPIOS[propio][0]), PROPIOS[propio][1]) if propio else (SERVER, PUERTO_SERVER)
+    import mundos as M, relevo as R
+    for m in (M.leer() if os.path.exists(M.REGISTRO) else []):   # los .bat de antes: la misma puerta
+        if os.path.normcase(M.carpeta(m)) == os.path.normcase(carpeta):
+            R.exigir(m["id"])
     preparar_server(carpeta, d["mods"], puerto, nivel, log)
     log(f"server de la tienda: '{d['nombre']}' ({d['publicado']}), mundo {nivel}")
 

@@ -139,6 +139,10 @@ def publicar(mid, cartas=None, reemplazar=False, sumar=(), sacar=(), log=print, 
         m = M.uno(mid)
         if m["estado"] != "vivo":
             return fin(False, f"{m['nombre']} esta congelado: se juega como esta, no recibe mods (R-05)")
+        import relevo as R
+        if R.activo(m) and not R.tiene(mid):   # el mundo esta en la otra maquina: primero vuelve (docs/25)
+            R.traer(mid, dicho)
+            m = M.uno(mid)
         cat, cur = A.cargar()
         ids = {c["id"] for c in cur["cartas"]}
         malas = [c for c in list(sumar) + list(sacar) + list(cartas or []) if c not in ids]

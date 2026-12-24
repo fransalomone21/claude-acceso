@@ -1,0 +1,336 @@
+"""El testigo (relevo.py, docs/25; L1-55, L1-56, L1-57), con dos Casas de verdad en esta maquina (:8781 y :8782), carpetas
+propias y un server de mentira que toma session.lock, escucha su puerto y anota cada arranque ADENTRO del mundo.
+
+Lo que se mide despues de cada paso: (a) el testigo esta en una Casa o en ninguna, nunca en dos; (b) hay un server prendido
+como mucho; (c) la historia guardada en el mundo del que tiene el testigo es la lista completa de arranques, en orden: si el
+mundo se partiera en dos, faltaria uno.
+
+  python probar_relevo.py             los casos y el azar
+  python probar_relevo.py --sabotaje  las mismas medidas con el testigo roto a proposito: tienen que dar ROJO
+"""
+import json, os, random, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PUERTOS = {"note": 8781, "pc": 8782}
+MC = {"note": 25591, "pc": 25592}   # en la vida real es el mismo puerto en dos maquinas; aca, una sola maquina
+
+SERVER_FALSO = r'''
+import msvcrt, os, socket, sys, threading, uuid
+casa, puerto, nivel, bitacora = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+os.makedirs(nivel, exist_ok=True)
+lock = open(os.path.join(nivel, "session.lock"), "a+b"); lock.write(b"x"); lock.flush(); lock.seek(0)
+msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+marca = casa + " " + uuid.uuid4().hex[:8]
+for f in (os.path.join(nivel, "historia.txt"), bitacora):
+    with open(f, "a", encoding="utf-8") as h: h.write(marca + "\n")
+with open(os.path.join(nivel, "region.mca"), "wb") as f: f.write(os.urandom(200000))
+s = socket.socket(); s.bind(("127.0.0.1", puerto)); s.listen(8)
+def aceptar():
+    while True:
+        try: s.accept()[0].close()
+        except OSError: return
+threading.Thread(target=aceptar, daemon=True).start()
+for l in sys.stdin:
+    if l.strip() == "stop": break
+with open(os.path.join(nivel, "level.dat"), "w") as f: f.write(marca)
+os._exit(0)
+'''
+
+CASA_FALSA = r'''
+import os, runpy, sys
+tienda, casa, puerto, mc, bitacora, mutante = sys.argv[1:7]
+sys.path.insert(0, tienda); os.chdir(tienda)
+import armar as A, mundos as M, relevo as R
+A.comando_server = lambda: [sys.executable, os.path.join(M.RAIZ, "server_falso.py"), casa, mc, "mundo", bitacora]
+A.sincronizar_server = lambda log=print, propio=None, mundo=None: R.exigir(mundo) if mutante != "sin-puerta" else None
+M.aviso_memoria = lambda m, libre=None: ""
+uno, leer = M.uno, M.leer
+M.leer = lambda: [dict(m, puerto=int(mc)) for m in leer()]   # el puerto de esta "maquina"
+# cada rotura toca UNA cosa y deja andar el resto: si el mutante se traba solo, la medida no prueba nada (2026-12-24)
+ceder, traer, copiar = R.ceder, R.traer, R._copiar
+if mutante == "cede-sin-anotar":      # la que cede no anota que cedio
+    def sin_anotar(mid, *resto):
+        antes = open(R._ruta(mid)).read()
+        r = ceder(mid, *resto)
+        open(R._ruta(mid), "w").write(antes)
+        return r
+    R.ceder = sin_anotar
+if mutante == "sin-puerta":           # prende sin mirar el testigo
+    R.traer = lambda mid, log=print, tomar=True: None if tomar else traer(mid, log, tomar=False)
+    R._vecina_prendida = lambda *a, **k: (None, None)
+if mutante == "sin-huella":           # toma el testigo sin haber traido lo ultimo
+    R._copiar = lambda host, mid, log: (R._pedir(host, f"/api/relevo/{mid}/manifiesto?para={casa}")[1]
+                                        if os.path.exists(M.REGISTRO) else copiar(host, mid, log))
+sys.argv = ["tienda.py", puerto]
+runpy.run_path(os.path.join(tienda, "tienda.py"), run_name="__main__")
+'''
+
+
+class Banco:
+    def __init__(self, mutante="nada"):
+        self.d = tempfile.mkdtemp(prefix="mc-relevo-")
+        self.bitacora = os.path.join(self.d, "bitacora.txt")
+        self.mutante, self.p = mutante, {}
+        open(self.bitacora, "w").close()
+        open(os.path.join(self.d, "casa.py"), "w", encoding="utf-8").write(CASA_FALSA)
+        for c, otra in (("note", "pc"), ("pc", "note")):
+            r = self.raiz(c)
+            os.makedirs(os.path.join(r, "publicado"))
+            open(os.path.join(r, "server_falso.py"), "w", encoding="utf-8").write(SERVER_FALSO)
+            json.dump({"casa": c, "nombre": {"note": "la notebook", "pc": "la PC"}[c], "publica": c == "note", "orden": int(c == "pc"),
+                       "vecinas": [{"casa": otra, "nombre": {"note": "la notebook", "pc": "la PC"}[otra], "orden": int(otra == "pc"),
+                                    "hosts": [f"127.0.0.1:{PUERTOS[otra]}"]}]}, open(os.path.join(r, "casa.json"), "w"))
+        r = self.raiz("note")
+        m = {"id": "juguete", "nombre": "Juguete", "combo": None, "concepto": "", "version": "1.21.1-neoforge", "puerto": MC["note"],
+             "carpeta": "server-juguete", "nivel": "mundo", "ram_gb": 1, "estado": "vivo", "instancia": None, "legado": [], "relevo": True}
+        json.dump([m], open(os.path.join(r, "mundos.json"), "w"))
+        json.dump({"nombre": "Juguete", "publicado": "x", "mods": [{"url": "archivos/propio%20uno.jar"}, {"url": "https://x/y.jar"}]},
+                  open(os.path.join(r, "publicado", "mundo-juguete.json"), "w"))
+        os.makedirs(os.path.join(r, "publicado", "archivos"))
+        open(os.path.join(r, "publicado", "archivos", "propio uno.jar"), "wb").write(b"jar propio")
+        s = os.path.join(r, "server-juguete")
+        for f, b in (("mods/a.jar", b"a" * 5000), ("mods/b.jar", b"b"), ("mundo/data/ñandú.dat", b"n"), ("mundo/viejo.mca", b"v"),
+                     ("libraries/l.jar", b"l"), ("logs/latest.log", b"no viaja"), ("server.properties", b"x=1")):
+            os.makedirs(os.path.dirname(os.path.join(s, f)), exist_ok=True)
+            open(os.path.join(s, f), "wb").write(b)
+        os.makedirs(os.path.join(r, "relevo"))
+        json.dump({"pase": 1, "para": "note", "turno": 0, "fecha": "2026-12-24 12:00:00"}, open(self.testigo("note"), "w"))
+        for c in PUERTOS:
+            self.subir(c)
+
+    def raiz(self, c):
+        return os.path.join(self.d, c)
+
+    def testigo(self, c):
+        return os.path.join(self.raiz(c), "relevo", "juguete.json")
+
+    def subir(self, c):
+        env = dict(os.environ, TIENDA_RAIZ=self.raiz(c), PYTHONUTF8="1")
+        log = open(os.path.join(self.d, f"{c}.log"), "a", encoding="utf-8")
+        self.p[c] = subprocess.Popen([sys.executable, os.path.join(self.d, "casa.py"), AQUI, c, str(PUERTOS[c]), str(MC[c]),
+                                      self.bitacora, self.mutante], env=env, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
+        for _ in range(100):
+            if self.pedir(c, "/api/relevo")[0] == 200:
+                return
+            time.sleep(0.1)
+        raise RuntimeError(f"la Casa {c} no subio: {open(os.path.join(self.d, c + '.log'), encoding='utf-8').read()[-1500:]}")
+
+    def matar(self, c):
+        """Un corte de luz: la Casa y su server mueren sin guardar."""
+        subprocess.run(["taskkill", "/PID", str(self.p[c].pid), "/T", "/F"], capture_output=True)
+        self.p[c].wait()
+
+    def pedir(self, c, ruta, cuerpo=None, tope=120):
+        q = urllib.request.Request(f"http://127.0.0.1:{PUERTOS[c]}{ruta}", method="GET" if cuerpo is None else "POST",
+                                   data=None if cuerpo is None else json.dumps(cuerpo).encode())
+        try:
+            with urllib.request.urlopen(q, timeout=tope) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+        except (OSError, ValueError) as e:
+            return 0, {"motivo": str(e)}
+
+    def prender(self, a, en="auto"):
+        return self.pedir(a, "/api/server/juguete/prender", {"en": en})[1]
+
+    def apagar(self, a):
+        return self.pedir(a, "/api/server/juguete/apagar", {})[1]
+
+    def duenas(self):
+        out = []
+        for c in PUERTOS:
+            try:
+                if json.load(open(self.testigo(c)))["para"] == c:
+                    out.append(c)
+            except (OSError, ValueError, KeyError):
+                pass
+        return out
+
+    def prendidos(self):
+        import socket
+        n = []
+        for c, p in MC.items():
+            try:
+                socket.create_connection(("127.0.0.1", p), timeout=0.3).close()
+                n.append(c)
+            except OSError:
+                pass
+        return n
+
+    def historia(self, c):
+        try:
+            return open(os.path.join(self.raiz(c), "server-juguete", "mundo", "historia.txt"), encoding="utf-8").read().split("\n")[:-1]
+        except OSError:
+            return []
+
+    def mal(self):
+        """'' si el mundo sigue siendo uno solo; si no, que se partio."""
+        d, p = self.duenas(), self.prendidos()
+        if len(d) > 1:
+            return f"el testigo esta en {d}"
+        if len(p) > 1:
+            return f"hay server prendido en {p}"
+        if d:
+            hechos = open(self.bitacora, encoding="utf-8").read().split("\n")[:-1]
+            if self.historia(d[0]) != hechos:
+                return f"la historia de {d[0]} tiene {len(self.historia(d[0]))} arranques y hubo {len(hechos)}"
+        return ""
+
+    def cerrar(self):
+        for c in self.p:
+            self.matar(c)
+        shutil.rmtree(self.d, ignore_errors=True)
+
+
+malos = []
+
+
+def caso(nombre, bien, detalle="", b=None):
+    roto = b.mal() if b else ""
+    ok = bool(bien) and not roto
+    print(f"[{'BIEN' if ok else 'MAL'}] {nombre}" + (f": {detalle}" if detalle else "") + (f" -- {roto}" if roto else ""), flush=True)
+    if not ok:
+        malos.append(nombre)
+
+
+def espera(cond, tope=15):
+    t0 = time.time()
+    while time.time() - t0 < tope:
+        if cond():
+            return True
+        time.sleep(0.2)
+    return False
+
+
+def casos():
+    b = Banco()
+    try:
+        r = b.prender("pc")
+        caso("C1 desde la PC, automatico: lo prende la note", r.get("ok") and r.get("en") == "note" and b.prendidos() == ["note"], r.get("motivo"), b)
+        r = b.prender("pc", "pc")
+        caso("C2 prendido en la note, lo piden en la PC: no se prende otro", r.get("ok") and r.get("en") == "note" and b.prendidos() == ["note"], r.get("motivo"), b)
+        time.sleep(5.5)
+        m = b.pedir("pc", "/api/relevo")[1]
+        ms = b.pedir("note", "/api/mundos")[1]["mundos"][0]
+        caso("C3 /api/mundos dice donde corre", ms["en"] == "note" and ms["testigo"]["casa"] == "note", json.dumps(ms["testigo"]), b)
+        r = b.apagar("pc")
+        caso("C4 lo apaga la PC aunque corra en la note", r.get("ok") and b.prendidos() == [], r.get("motivo"), b)
+        caso("C5 al apagar, la PC se lleva una copia sin el testigo", espera(lambda: b.historia("pc") == b.historia("note") and os.path.exists(b.testigo("pc")))
+             and b.duenas() == ["note"], f"testigo en {b.duenas()}", b)
+        os.remove(os.path.join(b.raiz("note"), "server-juguete", "mundo", "viejo.mca"))
+        r = b.prender("note", "pc")
+        s = os.path.join(b.raiz("pc"), "server-juguete")
+        caso("C6 el pase a la PC", r.get("ok") and b.duenas() == ["pc"] and b.prendidos() == ["pc"], r.get("motivo"), b)
+        caso("C7 viajo lo que va y nada mas", os.path.exists(os.path.join(s, "mundo", "data", "ñandú.dat")) and os.path.exists(os.path.join(s, "libraries", "l.jar"))
+             and not os.path.exists(os.path.join(s, "logs", "latest.log")) and not os.path.exists(os.path.join(s, "mundo", "viejo.mca"))
+             and os.path.exists(os.path.join(b.raiz("pc"), "publicado", "archivos", "propio uno.jar")), "", b)
+        time.sleep(5.5)
+        ms = b.pedir("note", "/api/mundos")[1]["mundos"][0]
+        caso("C8 la note ve que corre en la PC", ms["prendido"] and ms["en"] == "pc", ms["en"], b)
+
+        b.matar("pc")
+        n = len(b.historia("pc"))
+        r = b.prender("note")
+        caso("S1 la PC se apago de golpe con el testigo: la note NO prende y la nombra", not r.get("ok") and "la PC" in r.get("motivo", "") and not b.prendidos(), r.get("motivo"), b)
+        b.subir("pc")
+        r = b.prender("note")
+        caso("C9 vuelve la PC: el mundo pasa a la note con lo ultimo", r.get("ok") and b.duenas() == ["note"] and len(b.historia("note")) == n + 1, r.get("motivo"), b)
+        b.apagar("note")
+
+        # S2: la note cede y la respuesta se pierde (la PC no llega a anotar)
+        time.sleep(2)
+        man = b.pedir("note", "/api/relevo/juguete/manifiesto?para=pc")[1]
+        code, r = b.pedir("note", "/api/relevo/juguete/ceder", {"a": "pc", "pase": 0, "para": None, "turno": man["turno"], "huella": man["huella"]})
+        caso("S2 cedido y perdido en el camino: no lo tiene nadie", code == 200 and b.duenas() == [], json.dumps(r), b)
+        r2 = b.pedir("note", "/api/relevo/juguete/ceder", {"a": "pc", "pase": 0, "para": None, "turno": man["turno"], "huella": man["huella"]})[1]
+        caso("S3 pedirlo de nuevo da el mismo pase", r2 == r, json.dumps(r2), b)
+        x = b.prender("note", "note")
+        caso("S4 la note lo recupera (la PC nunca lo tomo) con un pase mas alto", x.get("ok") and b.duenas() == ["note"] and
+             json.load(open(b.testigo("note")))["pase"] == r["pase"] + 1, x.get("motivo"), b)
+        b.apagar("note")
+        time.sleep(1)
+        code, r = b.pedir("note", "/api/relevo/juguete/ceder", {"a": "pc", "pase": 0, "para": None, "turno": 0, "huella": "vieja"})
+        caso("S5 cedersela con una copia vieja: rechazado", code == 409 and "cambió" in r["motivo"], r.get("motivo"), b)
+        code, r = b.pedir("note", "/api/relevo/juguete/ceder", {"a": "intruso", "pase": 0, "para": None, "turno": 0, "huella": ""})
+        caso("S6 una maquina que nadie declaro: rechazada", code == 409, r.get("motivo"), b)
+        for ruta in ("server/../../casa.json", "server/logs/latest.log", "pack/../casa.json", "otra/x", "server/C:/Windows/win.ini"):
+            code = b.pedir("note", "/api/relevo/juguete/archivo?ruta=" + ruta)[0]
+            caso(f"S7 pedir {ruta}: negado", code == 409, str(code))
+        r = b.pedir("note", "/api/relevo/juguete/pasar", {"a": "pc"})[1]
+        caso("C10 pasarlo sin prender", r.get("ok") and b.duenas() == ["pc"] and not b.prendidos(), r.get("motivo"), b)
+        p = subprocess.run([sys.executable, "-c", "import relevo as R; R.exigir('juguete')"], cwd=AQUI, capture_output=True, text=True,
+                           encoding="utf-8", env=dict(os.environ, TIENDA_RAIZ=b.raiz("note"), PYTHONUTF8="1"))
+        caso("S8 la puerta de los .bat en la que no lo tiene", p.returncode != 0 and "lo tiene la PC" in p.stderr, p.stderr.strip().split("\n")[-1], b)
+
+        guardado = open(b.testigo("pc"), encoding="utf-8").read()
+        open(b.testigo("pc"), "w").write('{"pase": 9')
+        r = b.prender("pc", "pc")
+        caso("S9 testigo roto: no se prende", not r.get("ok") and "roto" in r.get("motivo", ""), r.get("motivo"))
+        os.remove(b.testigo("pc"))
+        r = b.prender("pc", "pc")
+        caso("S10 testigo borrado: no se prende", not r.get("ok") and "falta el testigo" in r.get("motivo", ""), r.get("motivo"))
+        open(b.testigo("pc"), "w", encoding="utf-8").write(guardado)
+
+        rs = {}
+        hs = [threading.Thread(target=lambda c=c: rs.__setitem__(c, b.prender(c, c))) for c in PUERTOS]
+        [h.start() for h in hs]; [h.join() for h in hs]
+        caso("S11 las dos piden prenderlo a la vez", len(b.prendidos()) == 1, " / ".join(f"{c}: {r.get('ok')} {r.get('motivo', '')[:60]}" for c, r in rs.items()), b)
+        b.apagar("note")
+    finally:
+        b.cerrar()
+
+
+def azar(mutante="nada", pasos=60, semilla=None):
+    """Pedidos, cortes de luz y respuestas perdidas al azar; devuelve lo primero que se rompio, o ''."""
+    rnd = random.Random(semilla)
+    b = Banco(mutante)
+    try:
+        prendidas = 0
+        for i in range(pasos):
+            c, otra = rnd.sample(["note", "pc"], 2)
+            que = rnd.choices(["prender", "apagar", "corte", "perdida", "dos"], [5, 5, 2, 1, 2])[0]
+            if que == "prender":
+                prendidas += bool(b.prender(c, rnd.choice(["auto", "note", "pc"])).get("ok"))
+            elif que == "apagar":
+                b.apagar(c)
+            elif que == "corte":
+                b.matar(c)
+                b.prender(otra, rnd.choice(["auto", otra]))
+                roto = b.mal()
+                b.subir(c)
+                if roto:
+                    return f"paso {i} (corte de {c}): {roto}"
+            elif que == "perdida":
+                code, man = b.pedir(c, f"/api/relevo/juguete/manifiesto?para={otra}")
+                if code == 200:
+                    b.pedir(c, "/api/relevo/juguete/ceder", {"a": otra, "pase": 0, "para": None, "turno": man["turno"], "huella": man["huella"]})
+            else:
+                hs = [threading.Thread(target=b.prender, args=(x, x)) for x in PUERTOS]
+                [h.start() for h in hs]; [h.join() for h in hs]
+            roto = b.mal()
+            if roto:
+                return f"paso {i} ({que} {c}): {roto}"
+        for c in PUERTOS:
+            b.apagar(c)
+        fin = b.prender("note")
+        if not fin.get("ok") or b.mal() or not b.duenas():
+            return f"al final no se pudo prender: {fin.get('motivo')} {b.mal()}"
+        print(f"       {pasos} pasos, {prendidas} prendidas, {len(b.historia(b.duenas()[0]))} arranques en una sola historia", flush=True)
+        return ""
+    finally:
+        b.cerrar()
+
+
+if __name__ == "__main__":
+    if "--sabotaje" in sys.argv:
+        for mutante, debe in (("cede-sin-anotar", "el testigo esta en"), ("sin-puerta", "historia|prendido en"), ("sin-huella", "historia")):
+            roto = azar(mutante, 40, 7)
+            caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
+    else:
+        casos()
+        for s in (1, 2, 3):
+            roto = azar(semilla=s)
+            caso(f"A{s} azar con semilla {s}", not roto, roto)
+    print("TODO BIEN" if not malos else f"{len(malos)} MAL: {', '.join(malos)}")
+    sys.exit(1 if malos else 0)

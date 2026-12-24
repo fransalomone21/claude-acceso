@@ -78,6 +78,19 @@ def lista_de(mid):
     return os.path.join(PUBLICADO, f"mundo-{mid}.json")
 
 
+def estilo_de(mid):
+    return os.path.join(PUBLICADO, f"estilo-{mid}.json")
+
+
+def lista_servida(mid):
+    """La lista que baja cada maquina: el pack del mundo mas los shaders y texturas que compartio Fran."""
+    d = json.load(open(lista_de(mid), encoding="utf-8"))
+    if os.path.exists(estilo_de(mid)):
+        tiene = {e["archivo"].lower() for e in d["mods"]}
+        d["mods"] = d["mods"] + [e for e in json.load(open(estilo_de(mid), encoding="utf-8"))["mods"] if e["archivo"].lower() not in tiene]
+    return d
+
+
 def migrar(log=print):
     """Crea mundos.json y las listas mundo-<id>.json de los vivos, copiando lo publicado de hoy (mismo SHA-1)."""
     if os.path.exists(REGISTRO):
@@ -208,9 +221,11 @@ def respaldo_diario(m, log=print):
 def volver(mid, log=print):
     """Deja la lista y el mundo como estaban antes del ultimo cambio de mods. Lo de ahora se aparta, no se borra.
     Con el server prendido no se hace: el server pisaria el mundo devuelto al guardar."""
+    import relevo as R
     m = uno(mid)
     if escucha(m["puerto"]):
         raise Error(f"el server de {m['nombre']} esta prendido (:{m['puerto']}): apagarlo antes de volver al de ayer")
+    R.traer(mid, log) if R.activo(m) else None   # docs/25: solo se toca el mundo donde esta el testigo
     rs = [r for r in respaldos(mid) if os.path.exists(os.path.join(r, "lista.json"))]
     if not rs:
         raise Error(f"{m['nombre']} no tiene respaldos")
@@ -235,9 +250,11 @@ def volver(mid, log=print):
 def apartar(mid, log=print):
     """Saca un mundo del registro sin borrar nada: carpeta, lista y respaldos van a apartados\\."""
     ms = leer()
+    import relevo as R
     m = uno(mid, ms)
     if escucha(m["puerto"]):
         raise Error(f"el server de {m['nombre']} esta prendido: apagarlo antes de apartarlo")
+    R.exigir(mid)
     aparte = os.path.join(APARTADOS, f"{mid}-{time.strftime('%Y%m%d-%H%M%S')}")
     os.makedirs(aparte)
     for src in (carpeta(m) if not os.path.isabs(m["carpeta"]) else None, lista_de(mid), os.path.join(RESPALDOS, mid)):
@@ -264,10 +281,11 @@ def libre_gb():
 
 def aviso_memoria(m, libre=None):
     """L1-52: '' si entra; el aviso si la memoria libre queda debajo de la del server mas MARGEN_GB."""
-    libre = libre_gb() if libre is None else libre
-    falta = m["ram_gb"] + MARGEN_GB
+    import relevo as R
+    libre, ram = libre_gb() if libre is None else libre, R.ram_gb(m)
+    falta = ram + MARGEN_GB
     if libre < falta:
-        return (f"no entra: el server de {m['nombre']} pide {m['ram_gb']} GB y quedan {libre:.1f} GB libres "
+        return (f"no entra: el server de {m['nombre']} pide {ram} GB y quedan {libre:.1f} GB libres "
                 f"(hacen falta {falta} GB con el margen de {MARGEN_GB} GB): apaga otro server o cerra programas")
     return ""
 
@@ -317,13 +335,15 @@ def estado():
         out.append(dict(m, prendido=prendido, jugadores=jugadores(m) if prendido else [],
                         lista=os.path.exists(lista_de(m["id"])), respaldos=len(respaldos(m["id"])),
                         ultimo_respaldo=ultimo_respaldo(m["id"])))
+    import relevo as R
+    R.completar(out)   # donde esta prendido y quien tiene el testigo, si hay mas de una Casa (docs/25)
     return {"mundos": out, "libre_gb": round(libre_gb(), 1), "margen_gb": MARGEN_GB}
 
 
 def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
     """Pone al dia el server del mundo (los vivos) y lo prende sin ventana; avisa y no prende si no entra en memoria.
     extras: jars que van a mods/ solo esta vez (Chunky al pregenerar); el proximo prender los saca."""
-    import armar as A
+    import armar as A, relevo as R
     m = uno(mid)
     if escucha(m["puerto"]):
         return {"ok": True, "motivo": "ya estaba prendido"}
@@ -344,22 +364,30 @@ def prender(mid, log=print, libre=None, forzar=False, esperar=True, extras=()):
     if aviso and not forzar:
         log(f"AVISO: {aviso}")
         return {"ok": False, "motivo": aviso}
-    d = carpeta(m)
-    if m["estado"] == "vivo":
-        A.sincronizar_server(log, mundo=mid)
-        for j in extras:
-            shutil.copy2(j, os.path.join(d, "mods", os.path.basename(j)))
-        cmd, cwd = A.comando_server(), d
-    else:   # los congelados se prenden con lo suyo, sin tocarles los mods
-        bat = next((os.path.join(d, b) for b in ("start.bat", "iniciar-server.bat", "run.bat") if os.path.exists(os.path.join(d, b))), None)
-        if not bat:
-            return {"ok": False, "motivo": f"{m['nombre']} no tiene start.bat en {d}"}
-        cmd, cwd = ["cmd", "/c", bat], d
-    salida = open(os.path.join(d, "server-prendido-por-la-casa.log"), "w", encoding="utf-8")
-    p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=salida, stderr=subprocess.STDOUT, text=True,
-                         # prioridad normal explicita: sin esto hereda la de la Casa, y baja lo traba (2026-12-17)
-                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "NORMAL_PRIORITY_CLASS", 0))
-    _procesos[mid] = p
+    with R.candado(mid):   # desde que se mira el testigo hasta que el proceso existe, nadie lo puede ceder
+        if R.activo(m):
+            R.traer(mid, log)   # si lo tiene la otra maquina, viene con el mundo; si no contesta, levanta y no se prende
+            m = uno(mid)
+        d = carpeta(m)
+        if m["estado"] == "vivo":
+            if R.publica():
+                A.sincronizar_server(log, mundo=mid)
+            else:
+                R.preparar_local(m)
+            for j in extras:
+                shutil.copy2(j, os.path.join(d, "mods", os.path.basename(j)))
+            cmd, cwd = A.comando_server(), d
+        else:   # los congelados se prenden con lo suyo, sin tocarles los mods
+            bat = next((os.path.join(d, b) for b in ("start.bat", "iniciar-server.bat", "run.bat") if os.path.exists(os.path.join(d, b))), None)
+            if not bat:
+                return {"ok": False, "motivo": f"{m['nombre']} no tiene start.bat en {d}"}
+            cmd, cwd = ["cmd", "/c", bat], d
+        R.nuevo_turno(mid)
+        salida = open(os.path.join(d, "server-prendido-por-la-casa.log"), "w", encoding="utf-8")
+        p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=salida, stderr=subprocess.STDOUT, text=True,
+                             # prioridad normal explicita: sin esto hereda la de la Casa, y baja lo traba (2026-12-17)
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "NORMAL_PRIORITY_CLASS", 0))
+        _procesos[mid] = p
     log(f"prendiendo {m['nombre']} en :{m['puerto']}")
     if not esperar:
         return {"ok": True, "motivo": ""}
@@ -512,10 +540,12 @@ def publicar_estilo(mid, log=print):
     """Shaders y packs de texturas de un mundo congelado (Fran, 2026-12-05: «quiero que el exe tenga lo de los shader y
     texture packs»): los de su instancia en la note, publicados para que el exe los ponga en cada maquina al JUGAR.
     'solo_estilo': el exe no mira mods/ ni prende nada; cada uno elige shader y texturas en el juego. Los archivos se
-    publican por su SHA-1 (nombres con espacios y simbolos no viajan bien en una URL). python mundos.py --estilo vegeta"""
+    publican por su SHA-1 (nombres con espacios y simbolos no viajan bien en una URL). python mundos.py --estilo vegeta
+    En un mundo vivo van a estilo-<id>.json, aparte del pack (publicar mods no los borra); la Casa los suma al servir la
+    lista y el exe los baja sin prenderlos ('opcional'): cada uno elige."""
     import hashlib
     m = uno(mid)
-    mc = os.path.join(os.environ["APPDATA"], "PrismLauncher", "instances", m["instancia"], ".minecraft")
+    mc = os.path.join(os.environ["APPDATA"], "PrismLauncher", "instances", m["instancia"] or m["nombre"], ".minecraft")
     destino = os.path.join(PUBLICADO, f"estilo-{mid}")
     os.makedirs(destino, exist_ok=True)
     entradas = []
@@ -530,10 +560,14 @@ def publicar_estilo(mid, log=print):
             if not os.path.exists(os.path.join(destino, sha + ".zip")):
                 shutil.copy2(f, os.path.join(destino, sha + ".zip"))
             entradas.append({"tipo": tipo, "archivo": n, "sha1": sha, "url": f"estilo-{mid}/{sha}.zip", "lado": "client"})
-    lista = {"nombre": m["nombre"], "publicado": time.strftime("%Y-%m-%d %H:%M:%S"), "solo_estilo": True, "mods": entradas}
-    with open(lista_de(mid), "w", encoding="utf-8") as f:
+    vivo = m["estado"] == "vivo"
+    if vivo:   # solo lo que el pack del mundo no trae ya
+        pack = {e["archivo"].lower() for e in json.load(open(lista_de(mid), encoding="utf-8"))["mods"]}
+        entradas = [dict(e, opcional=True) for e in entradas if e["archivo"].lower() not in pack]
+    lista = {"nombre": m["nombre"], "publicado": time.strftime("%Y-%m-%d %H:%M:%S"), "solo_estilo": not vivo, "mods": entradas}
+    with open(estilo_de(mid) if vivo else lista_de(mid), "w", encoding="utf-8") as f:
         json.dump(lista, f, indent=1)   # ASCII: el exe lee nombres con simbolos sin depender de la codificacion
-    log(f"estilo de {m['nombre']}: {len(entradas)} shaders y texturas publicados en {lista_de(mid)}")
+    log(f"estilo de {m['nombre']}: {len(entradas)} shaders y texturas publicados")
     return lista
 
 
