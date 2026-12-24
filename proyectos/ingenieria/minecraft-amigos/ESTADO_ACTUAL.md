@@ -8,7 +8,10 @@ Intel AX201), con «Agresividad de itinerancia» en **5, Máximo**. Sin interven
 (corta la partida). Un cable de red en la note evita el problema entero. Encaja con el pico de ~1 s cada ~15 s medido desde la de Male.
 - **Lista de Multijugador, hecho en la note y la PC:** «Mundo conejito» visible y primero (`herramientas/lista_servers.py`, copia en
   `servers.dat.antes-lista`). El juego lo tenía guardado como oculto porque se entra directo con `--server`. Pasa con todo mundo que abre el programa:
-  falta que `Minecraft.exe` lo haga solo; la notebook de Male no lo tiene.
+  falta que `Minecraft.exe` lo haga solo.
+- **22:05, la notebook de Male al día con todo lo de hoy (L1-03, L1-04, L1-13):** 100 mods (faltaba Quick Skin), 115 skins y Photon v1.4, iguales por SHA-1 a
+  la note, y conejito visible en su lista de Multijugador por la dirección de ZeroTier (anda fuera de casa). Semáforo suyo todo verde, la Casa por
+  ZeroTier. Sin medir: entrar desde otra casa. Photon en su Iris Xe (sin placa de video) va a ir pesado: queda en la lista, sin activar.
 - **18:18, 57 skins de creadoras más** (pedido de Fran), 115 en total, iguales por SHA-1 en la note y la PC, copiadas con los dos jugando y sin cortar
   la partida (los dos conectados desde las 16:28 y 16:32). 18 cuentas las dan las wikis de QSMP, TortillaLand y Hermitcraft; el resto, nombre y aspecto.
   El menú de Quick Skin 5.0.3 relee la carpeta solo mientras está abierto (leído en el jar: `pollLocalAssetFolder` en `tick`; el efecto, sin ver).
