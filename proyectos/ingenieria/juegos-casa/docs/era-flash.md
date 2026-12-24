@@ -255,3 +255,21 @@ el mismo teclado»: deportes 207, carreras 54, peleas 248, tiros 155, plataforma
 - **El servidor tarda ~10 s en contestar cada pedido** (`curl -I`: 12 s por IPv4, 3 s por IPv6, 2026-12-03): de a
   uno, 1.390 juegos eran horas. `era-flash.py bajar --hilos 12` e `iconos` bajan de a 12.
 - Algunos dan 404 en el servidor (p. ej. «Fart King Brother 2»): quedan con su acceso y se bajan si el archivo vuelve.
+
+## 9. Angry Birds, tirar la base del otro y Bad Piggies (2026-12-24, pedido de Fran)
+
+56 juegos nuevos y 7 cambiados de grupo, en tres grupos: `dos-base` (13), `angry` (37) y `construir` (13). Fuente: la
+base de Flashpoint, por título, etiquetas y descripción, y dos búsquedas web.
+
+- **Avatar Fortress Fight 1 y 2 figuran como «Single Player» en Flashpoint y son de a dos**: el `.swf` trae «Two Player
+  Versus Battle» y «Player 2 choose your fortress» (leído adentro; sin jugar). La etiqueta del curador falla también
+  por omisión: el megapack de §8 se los había perdido.
+- **Bad Piggies de Rovio** (el de armar vehículos) no está en Flashpoint. Lo más parecido es el clon chino
+  `BadPiggiesOnline 2018`; «Bad Piggies Build» es el de Facebook, de armar niveles, y va parcial (la tienda no anda).
+- **Cargadores:** Sieger 2, Sieger Rebuilt, Siege Hero Pirate y Fantastic Contraption 1 bajan como una página de ~2 KB
+  que pide el juego aparte, y `medir` los da OK igual. En la note se bajó la segunda pieza. A Fantastic Contraption 1
+  le falta además `i.adultswim.com/swfobject.js` (404): `probable` que no abra. A Crush the Castle Adventures le
+  falta `CTC3_SoundMusic.swf` (404): puede ir sin música.
+- **Afuera de Flash:** Hedgewars (ya instalado) tiene modo de fuertes. Principia (código abierto) es lo más parecido a
+  Bad Piggies en PC; no se instaló.
+- Ninguno se abrió: estado «sin probar».

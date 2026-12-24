@@ -2,6 +2,9 @@
 
 **Última actualización:** 2026-12-21 (GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
 
+**Friv (2026-12-24), en la notebook:** 56 juegos mas en tres carpetas (Angry Birds y tirar castillos, Bad Piggies y armar
+tu maquina, De a dos \ Tirar abajo la base del otro), bajados, indice VERDE, sin probar. La PC, pendiente (HANDOFF).
+
 **Notebook (2026-12-14, madrugada):** los tres God of War de PS3 traídos de la PC por ZeroTier (2106 archivos,
 78,9 GB, SHA-256), God of War III arrancado en el RPCS3 de la note (51 FPS, medido); TLOU 2 borrado con el guardado
 respaldado antes (28 archivos, MD5): C: con 111,8 GB libres; índice VERDE con 56 juegos. Después, con el sí de Fran:

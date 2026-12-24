@@ -44,6 +44,22 @@ De a dos en el mismo teclado (uno con flechas, el otro con WASD)
     los probé uno por uno. Unos diez (Bomb It 7, Basketball Legends 2020, entre otros) no están en el
     servidor de Flashpoint: tienen acceso pero no abren.
 
+      Tirar abajo la base del otro             ( 13, desde el 24/12/2026: Avatar Fortress Fight 1 y 2,
+                                               catapulta contra catapulta; Castle Wars; Miragine War; Cannon
+                                               Wars; Child's War; Janissary Tower y Battles; Bowman 2...)
+    Fuera de Friv, el que más se parece a «Angry Birds uno contra otro» es Hedgewars (en Juegos de PC):
+    por turnos, y tiene un modo en que cada uno defiende su fuerte.
+
+Angry Birds y tirar castillos (desde el 24/12/2026)
+    Angry Birds de Chrome, Friends, Star Wars, Rio y otros cuatro; Crush the Castle 1 y 2 con sus packs,
+    Castle Clout 1 a 3, Sieger, Siege Hero, Angry Animals 1 a 3, Raft Wars 1 y 2, Ragdoll Cannon 1 a 4,
+    Roly-Poly Cannon 1 a 3, Demolition City y Building Blaster 1 y 2.
+
+Bad Piggies y armar tu máquina (desde el 24/12/2026)
+    Bad Piggies Online 2018 (armás el vehículo; el idioma sale del de Windows), Bad Piggies 2, Bad Piggies
+    Build, Fantastic Contraption 1 y 2, IncrediBots 1 a 3, Dream Car Racing 1, 2 y Evo, Cargo Bridge 1 y 2.
+    Fantastic Contraption 1 puede no abrir (le falta una pieza que Flashpoint no tiene): usá el 2.
+
 Tiburones - comer y destruir
     Miami, Sydney y New York Shark, Mad Shark, Feeding Frenzy y un Hungry Shark web (no es el de celular: los
     Hungry Shark originales fueron de iPhone y Android, no hubo Flash).
@@ -55,7 +71,7 @@ Bartender - preparar tragos
     The Bartender, The Right Mix 2, Perfect Mix, The Wedding y The Celebs Mix.
 
 Autos, vuelo y física
-    Earn to Die 1 a 4, Learn to Fly 1, 2 y 3, Shopping Cart Hero, Crush the Castle, Robot Unicorn Attack,
+    Earn to Die 1 a 4, Learn to Fly 1, 2 y 3, Shopping Cart Hero, Robot Unicorn Attack,
     Effing Worms
 
 Ingenio y cocina
