@@ -72,8 +72,19 @@ la Casa). **Los mods se siguen cambiando sólo en la note**: un dueño.
 | Las dos piden a la vez | cada Casa atiende de a un pedido por mundo; la que no tiene el testigo tiene que pedírselo a la otra |
 | Se cambian los mods con el mundo en la PC | la note se trae el mundo antes; si la PC está apagada, no publica |
 
-## 4. Verificación
+## 4. Verificación (hecha el 2026-12-24: resultados en `ESTADO_ACTUAL.md`)
 
 `tienda/probar_relevo.py`: dos Casas de juguete en la note (puertos y carpetas propios) con un mundo chico y un server de
 mentira. Se rompe cada fila de la tabla de arriba a propósito y se cuenta en cuántas máquinas quedó el testigo: **nunca más
 de una**. Después, una vez, el pase real de conejito note → PC → note comparando SHA-1.
+
+## 5. La pieza que falta: Drive como tercero (L1-58, espera el sí de Fran)
+
+Con dos máquinas solas, la que quedó sin testigo no puede saber si la otra, apagada, avanzó: por eso hoy se niega. Con un
+tercero siempre prendido alcanza la **mayoría de tres** (note, PC, Drive): para tomar el testigo hacen falta dos de los tres.
+- Al apagar el server, se sube lo que cambió (12 MB en el ensayo; la primera vez, 2,4 GB) y el testigo queda en Drive.
+- Para prender con la otra apagada, se lo toma de Drive. En casa sin internet, alcanza con que las dos máquinas se vean.
+- Solo y sin internet no se puede prender: es el único caso que queda afuera, y es el que partiría el mundo.
+- **Riesgo a medir antes:** Drive no tiene «cambiar sólo si nadie lo cambió». Se toma renombrando un único archivo, se espera
+  y se vuelve a leer; hay que probar dos tomas simultáneas contra el Drive real.
+- Pide de Fran: subir el mundo a su Drive privado y darle a la PC acceso a esa carpeta.

@@ -153,7 +153,7 @@ function elegirMundo() {
     const cb = C.combos.find(x => x.id === m.combo);
     carrito = new Set([...(cb ? cb.cartas : []), ...(m.cartas || [])]);   // el mundo = su combo + sus cartas (armar.cartas_de)
     combo = null; $('nombre').value = m.nombre;
-    $('mundoinfo').innerHTML = `Tiene hoy: <b>${cb ? cb.nombre : 'su selección'}${m.cartas && m.cartas.length ? ' + ' + m.cartas.length + ' cartas' : ''}</b> (${carrito.size} cartas)${m.prendido ? ' · <b>server prendido</b>: al publicar se avisa a los que estén adentro, se reinicia y vuelve a quedar prendido' : ''}. Tildá o destildá y confirmá: se prueba y se publica sólo este mundo.`;
+    $('mundoinfo').innerHTML = `Tiene hoy: <b>${cb ? cb.nombre + (m.cartas && m.cartas.length ? ' + ' + m.cartas.length + ' cartas' : '') : 'una selección propia'}</b> (${carrito.size} cartas)${m.prendido ? ' · <b>server prendido</b>: al publicar se avisa a los que estén adentro, se reinicia y vuelve a quedar prendido' : ''}. Tildá o destildá y confirmá: se prueba y se publica sólo este mundo.`;
   } else {
     carrito = new Set(); combo = null; $('nombre').value = '';
     $('mundoinfo').textContent = 'Elegí una combinación o armala vos, ponele nombre y confirmá: se crea con su server propio.';

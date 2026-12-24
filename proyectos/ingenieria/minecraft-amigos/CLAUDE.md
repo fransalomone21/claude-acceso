@@ -20,6 +20,7 @@ andando para jugar con el hermano.
 | sumar o sacar mods | `pack/agregar.txt` → `herramientas/armar_pack.py` → copiar al server los que no son `servidor: unsupported` |
 | **Vegeta se atrasa al explorar / qué mods sacar** | `docs/24-vegeta-sospechosos.md` |
 | **un mundo se traba, o probarlo con los dos juegos** | `herramientas/diagnostico/LEEME.md` (paso 0: la prioridad del server) |
+| **prender un mundo en la note o en la PC, o tocar el testigo** | `docs/25-un-mundo-dos-casas.md` y `tienda/relevo.py` (su cabecera) |
 | tocar el server | `servidor/` (plantillas) y `herramientas/rcon.py` |
 | tocar el instalador de los amigos | `paquete/instalar-juntada.ps1` |
 | poner la PC de Fran (instancia + su server, puerto 25566) al día con el pack | `docs/actualizar-instancia-pc.md` (pasos 1-6, mecánico) |

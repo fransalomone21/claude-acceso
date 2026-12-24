@@ -1,6 +1,27 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-23 (conejito en la lista de Multijugador; skins de youtubers; la causa probable del corte de Male)
+**Última actualización:** 2026-12-24 (el server desde el programa, la tienda adentro, y un mundo en la note o en la PC sin partirse)
+
+**2026-12-24 13:20 — Prender y apagar desde Minecraft.exe, la página de mods adentro y el testigo note ↔ PC (L1-53 a L1-60;
+requisitos v0.5).** Diseño e investigación: `docs/25-un-mundo-dos-casas.md`.
+- **Server desde el programa, confirmado en la note:** «Prender server» en la vista principal prendió conejito en :25570 sin
+  abrir el juego (13:04:36); lo puede tocar cualquiera desde su máquina y queda prendido al cerrar el programa.
+- **Pestaña «Mods», confirmado:** la tienda corre adentro de la ventana (WebView2, embebido en el exe). Suma: cartas que
+  chocan trabadas con el motivo, ícono del mundo nuevo, avance que sigue aunque se cierre. «Mundo nuevo» va ahí.
+- **Un mundo, dos máquinas:** conejito tiene **un testigo**; sólo la máquina que lo tiene prende el server, y pasarlo es pasar
+  el mundo verificado por SHA-1. `probar_relevo.py`: 21 casos bien (cortes de luz, respuestas perdidas, las dos a la vez) y 180
+  pasos al azar con una sola historia; `--sabotaje`: las 3 roturas en rojo por su motivo. **Con el conejito real** y una «PC» de
+  juguete instalada en la note con el instalador de verdad: ida 2,4 GB en 41 s con el server prendido incluido; vuelta 12 MB en 4 s.
+- **Sin medir:** la PC de verdad y la notebook de Male (las dos apagadas hoy). El programa se actualiza solo al abrirlo; la
+  PC además necesita un clic: Avanzado → «Que esta PC tambien abra los mundos» (Windows pide permiso una vez).
+- **Sin cumplir, L1-58:** abrir en una con la otra **apagada** sin haber pasado el mundo antes. Pide guardar el testigo y la
+  copia en el Drive privado de Fran: espera su sí. Hoy, sin eso, el programa se niega y dice cuál lo tiene.
+- **JUGAR:** entra al server esté donde esté y pone el mundo visible en Multijugador. `probar_jugar.py` 3 de 3 con un Prism de
+  mentira; con el juego de verdad, sin medir (Fran pidió no abrirlo).
+- «Compartir mis shaders y texturas» (note): Photon de conejito ya viaja a las demás máquinas, sin prenderlo.
+- **Defecto arreglado:** correr una copia de prueba del exe dejaba el comando previo de las instancias apuntando a esa copia.
+- Respaldo en frío: `respaldos\conejito\diario-20261224-125952`. Exe publicado `3BA9DDD315…` (antes `D8B5E58CE7…`). La «PC» de
+  juguete quedó en `tienda\apartados\prueba-casa-pc-20261224` (2,4 GB: se puede borrar).
 
 **2026-12-23 16:35 — A Male se le cortó conejito: el wifi de la note, probable (L0-01, L1-12, L1-13).** 16:05:33, `male lost connection: Timed out`
 tras 2 h. La PC va por cable. La note saltó de antena a las 16:05:10 y 16:05:20, y **38 veces entre las 14:35 y las 16:32** (evento 7003 de la placa

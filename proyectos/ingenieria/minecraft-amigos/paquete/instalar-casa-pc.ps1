@@ -83,7 +83,8 @@ if (-not $SinSistema) {
 # 6. prenderla. Desde una ventana de administrador se lanza por el explorador: el server no tiene por que ser administrador
 if (-not (Contesta)) {
     if ($admin -and -not $SinSistema) { Start-Process explorer.exe "`"$acceso`"" }
-    else { $env:CASA_PUERTO = "$Puerto"; Start-Process -FilePath $python -ArgumentList "`"$Destino\casa_pc.pyw`"" -WorkingDirectory $Destino }
+    else { $env:CASA_PUERTO = "$Puerto"; if ($SinSistema) { $env:CASA_HOST = '127.0.0.1' }   # de prueba: sin cuadro del firewall
+           Start-Process -FilePath $python -ArgumentList "`"$Destino\casa_pc.pyw`"" -WorkingDirectory $Destino }
     for ($i = 0; $i -lt 60 -and -not (Contesta); $i++) { Start-Sleep 1 }
 }
 Medir-Todo

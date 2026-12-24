@@ -20,7 +20,7 @@ import mundos as M
 
 DIR = os.path.join(M.RAIZ, "relevo")
 CASA_JSON = os.path.join(M.RAIZ, "casa.json")
-PUERTO = int(os.environ.get("CASA_PUERTO", "8765"))
+PUERTO = 8765   # el de toda Casa; un host de prueba lleva el suyo (127.0.0.1:8782)
 # lo que no viaja: registros, candados y la memoria del java (es de cada maquina)
 CARPETAS_FUERA = {"logs", "crash-reports", ".mixin.out", "debug"}
 ARCHIVOS_FUERA = {"session.lock", "user_jvm_args.txt", "server-prendido-por-la-casa.log"}

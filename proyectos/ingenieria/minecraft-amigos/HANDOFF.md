@@ -3,11 +3,27 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-24: el server desde el programa y un mundo en dos máquinas (detalle en `ESTADO_ACTUAL.md`, diseño en `docs/25-un-mundo-dos-casas.md`)
+
+**Lo primero, cuando la PC esté prendida:** abrir Minecraft ahí (se actualiza solo), Avanzado → «Que esta PC tambien abra los
+mundos», aceptar el permiso de Windows. Desde la note se mide con `python tienda/relevo.py` (la vecina contesta) y en la PC con
+`instalar-casa-pc.ps1 -Medir`. Después, un pase real: «Donde corre el server» = la PC, Prender. **La Casa de la PC se iguala sola
+al código de la note**: no se le copia nada a mano. Ojo: el server en la PC va con 6 GB (`ram_max_gb` de su `casa.json`).
+
+**Espera el sí de Fran (L1-58):** guardar el testigo y la copia del mundo en su Drive privado, para abrir en una con la otra
+apagada. Diseño en `docs/25-un-mundo-dos-casas.md` §2 y §5. Hasta entonces, antes de apagar la note: «Pasar el mundo ahi».
+
+**Reglas nuevas:** el testigo no se edita a mano; un script que toque el mundo llama antes a `relevo.exigir(<id>)`; para compartir
+otro mundo, `python tienda/relevo.py activar <id>` en la note, una vez. Antes de publicar un exe: `probar_jugar.py`,
+`probar_relevo.py`, `probar_previo.py` y volver a correr el instalado con `--semaforo`.
+
+**Queda de lo pedido antes:** los combos con concepto (Full Minecrafty, Difícil, Tranqui para Male, Mega pack; `docs/13` §7).
+
 ## 2026-12-23: skins en conejito (detalle en `ESTADO_ACTUAL.md`)
 
 **Lo primero:** el wifi de la note salta de antena (38 veces en 2 h) y es la causa probable del corte de Male; con el sí de Fran, bajar la
-«Agresividad de itinerancia» a 1 con nadie jugando, y contar los eventos 7003 en 2 h de juego. Falta que `Minecraft.exe` ponga solo cada mundo en la
-lista de Multijugador (`herramientas/lista_servers.py` es la receta). Falta que Fran y Male digan si se ven la skin uno al otro. Para sacarlo: `python tienda/operar.py publicar conejito --sacar skins`.
+«Agresividad de itinerancia» a 1 con nadie jugando, y contar los eventos 7003 en 2 h de juego. (La lista de Multijugador
+ya la arma `Minecraft.exe`, 2026-12-24.) Falta que Fran y Male digan si se ven la skin uno al otro. Para sacarlo: `python tienda/operar.py publicar conejito --sacar skins`.
 
 ## 2026-12-23: la notebook de Male (detalle en `ESTADO_ACTUAL.md`)
 

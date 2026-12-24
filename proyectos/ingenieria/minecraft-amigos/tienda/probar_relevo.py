@@ -105,7 +105,7 @@ class Banco:
         return os.path.join(self.raiz(c), "relevo", "juguete.json")
 
     def subir(self, c):
-        env = dict(os.environ, TIENDA_RAIZ=self.raiz(c), PYTHONUTF8="1")
+        env = dict(os.environ, TIENDA_RAIZ=self.raiz(c), PYTHONUTF8="1", CASA_HOST="127.0.0.1")
         log = open(os.path.join(self.d, f"{c}.log"), "a", encoding="utf-8")
         self.p[c] = subprocess.Popen([sys.executable, os.path.join(self.d, "casa.py"), AQUI, c, str(PUERTOS[c]), str(MC[c]),
                                       self.bitacora, self.mutante], env=env, stdout=log, stderr=log, stdin=subprocess.DEVNULL)

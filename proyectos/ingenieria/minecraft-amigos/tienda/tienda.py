@@ -382,8 +382,10 @@ if __name__ == "__main__":
     # quiera»); el exe avisa al abrir que servers estan prendidos. Se prende a mano con --cuidador.
     if VERSION == "1.21.1" and "--cuidador" in sys.argv:
         threading.Thread(target=_cuidador, daemon=True).start()
-    R.PUERTO, R.ocupado = puerto, lambda: _estado["ocupado"]
+    R.ocupado = lambda: _estado["ocupado"]
     if R.casa():
         threading.Thread(target=R.vigilar, daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
-    ThreadingHTTPServer(("0.0.0.0", puerto), H).serve_forever()
+    # CASA_HOST=127.0.0.1 en las pruebas: un programa nuevo que atiende a toda la red hace saltar el cuadro del firewall de
+    # Windows y queda esperando a Fran (2026-12-24)
+    ThreadingHTTPServer((os.environ.get("CASA_HOST", "0.0.0.0"), puerto), H).serve_forever()
