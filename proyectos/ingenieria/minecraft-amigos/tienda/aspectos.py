@@ -3,6 +3,8 @@
 Cada carta aporta -3..+3 por aspecto: la base por las categorias de Modrinth de sus proyectos (una vez por carta) y por
 el tipo (shader, texturas), mas lo curado en datos/aspectos.json con su motivo. El puntaje 0-10 lleva rendimiento
 decreciente: 10 * (1 - e^(-suma/k)); minecraftidad arranca en 10 y baja: 10 * e^(-resta/k). El peso suma ademas cada mod.
+Variado no lo aporta ninguna carta sola: cuenta los tipos distintos (subfamilias) que hay. La pagina hace la misma cuenta en vivo
+con lo que manda para_pagina() (web/casa.js, barras); probar_paginas.py mide que den igual.
 
   python aspectos.py --combos       el perfil de cada combo (L1-44)
   python aspectos.py --verificar    toda carta con aporte y motivo (L1-41); sale 1 nombrando las que no
@@ -54,6 +56,7 @@ def puntajes(ids, tabla=None, curado=None, catalogo=None):
         for a, (v, _) in aporte_carta(c, tabla, catalogo).items():
             suma[a] += v; quien[a].append((c["nombre"], v))
     suma["peso"] += tabla["peso_por_mod"] * len(mods)
+    suma["diversidad"] = len({(cartas[i]["familia"], cartas[i].get("sub")) for i in ids})
     r = {}
     for a in tabla["aspectos"]:
         k = tabla["k"][a]
@@ -64,6 +67,27 @@ def puntajes(ids, tabla=None, curado=None, catalogo=None):
         orden = sorted(quien[a], key=lambda x: -abs(x[1]))
         r[a] = {"puntaje": round(p, 1), "suben": [x for x in orden if x[1] > 0][:3], "bajan": [x for x in orden if x[1] < 0][:3]}
     return r
+
+
+OJO = [("dificultad", lambda v: v >= 3, "Aumenta mucho la dificultad"), ("dificultad", lambda v: v == 2, "Aumenta la dificultad"),
+       ("ternura", lambda v: v <= -2, "Da miedo"), ("minecraftidad", lambda v: v <= -3, "Se aleja mucho del Minecraft de siempre"),
+       ("peso", lambda v: v >= 2, "Le pide bastante a la compu")]
+
+
+def ojo(aporte):
+    """Los avisos de una carta o de un candidato, a partir de lo que aporta ({aspecto: -3..+3})."""
+    return [t for a, va, t in OJO if va(aporte.get(a, 0))]
+
+
+def de_carta(carta, tabla, catalogo):
+    ap = {a: v for a, (v, _) in aporte_carta(carta, tabla, catalogo).items()}
+    return {"aporte": ap, "ojo": ojo(ap), "motivo": tabla["cartas"].get(carta["id"], {}).get("_motivo", "")}
+
+
+def para_pagina(tabla, curado):
+    """Con que se dibujan las barras: orden, nombre, que es y la constante de cada una."""
+    return {"barras": [{"id": a, "nombre": tabla["nombres"][a], "que_es": tabla["que_es"][a], "k": tabla["k"][a]} for a in tabla["aspectos"]],
+            "peso_por_mod": tabla["peso_por_mod"], "nucleo": sorted(curado.get("nucleo", []))}
 
 
 def verificar(tabla, curado, catalogo):

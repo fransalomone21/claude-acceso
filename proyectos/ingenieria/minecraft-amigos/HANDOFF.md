@@ -3,6 +3,21 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-24 15:55: RETOME (manda sobre el de abajo). La llave propia anda y la PC ya entró a Drive; falta publicar y las pestañas
+
+Cortado por el límite de 5 horas del plan (96 %), con el sí de Fran: «lo que reste en otro momento lo retomamos».
+- **Hecho:** proyecto «Minecraft Casa» en Google Cloud, app «En producción» (el permiso no vence a los 7 días), llave de escritorio y permiso
+  `drive.file`, con el sí de Fran a cada condición. Todo en `~/.config/rclone/minecraft-casa*` (fuera del repo); se maneja con `tienda/llave.py`.
+  Carpeta nueva «Mundos (llave propia)» **adentro** de `Minecraft/Mundos compartidos`, medida sólo de Fran antes de subir. La Casa de la note ya
+  la usa y corre el código último. En la PC, Fran entró con «Conectar Drive» a las 15:45 y ve a conejito. Volver atrás: `casa.json.antes-llave-propia`.
+- **Sin hacer:** conejito prendido en la PC de verdad con la Casa de la note apagada, y su SHA-1. Es lo primero.
+- **Pruebas:** `probar_relevo.py` venía todo en BIEN al cortar (ver el commit); `--sabotaje` y las demás, sin repetir. **El programa nuevo sigue
+  sin publicar:** se juega con el de antes.
+- **Pestañas, empezado sin conectar:** `aspectos.py` y `datos/aspectos.json` con barras nuevas (tierno, variado) y los avisos «ojo» (conejito:
+  difícil 5,8, tierno 8,1; antes decía difícil 0 con tres mods de jefes adentro); `web/casa.css`, el estilo común. Plan: `web/casa.js`, `mundo.html`,
+  `estilo.html`, `maquinas.html`; la lista de pestañas la manda la Casa; sumarlas a `codigo()` de `tienda.py`. Falta en requisitos: tierno y variado en L1-39.
+- **Pedirle a Fran:** el sí para borrar la carpeta vieja (`Mundos compartidos/conejito`, 2,2 GB; quedan ~2,4 GB libres en Drive).
+
 ## 2026-12-24 15:35: RETOME. Drive anda, la PC está lista, falta la llave de Google, publicar y las pestañas
 
 **Leer y nada más:** este bloque, `docs/25` §5, `docs/26` entero, y el código que se toque. Fran está presente y contesta rápido.
