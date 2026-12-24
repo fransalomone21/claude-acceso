@@ -1,7 +1,7 @@
 FRIV 2010 — los juegos Flash y de Facebook de 2008 a 2015
 ==========================================================
-Armado el 29/11/2026. Está igual en la notebook y en la PC: 55 juegos y 16 versiones modificadas, y desde
-el 3/12/2026 el megapack de a dos (1.390 juegos más, sección 2).
+Armado el 29/11/2026 y limpiado el 24/12/2026: 447 juegos, sólo los populares. Está así en la notebook; la
+PC sigue con la lista vieja.
 La investigación completa, con las fuentes: juegos-casa/docs/era-flash.md (en el repo).
 
 
@@ -16,83 +16,35 @@ La investigación completa, con las fuentes: juegos-casa/docs/era-flash.md (en e
 
 2. QUÉ HAY EN CADA CARPETA
 --------------------------
-Tower defense y estrategia
-    Kingdom Rush 1 y 2 (Frontiers), Plants vs Zombies (la versión web de PopCap, también en castellano),
-    Zombie Trailer Park, Cursed Treasure 1 y 2, Age of War 1 y 2, Stick War, Rebuild
+Desde el 24/12/2026 quedan sólo los populares y que se ven bien: 447 (antes eran 1.736). El número de adelante
+es el orden: el 01 es el más jugado de esa carpeta.
 
-Acción, tiros y zombies
-    Zombotron 1, 2 y 3, Zombudoy 1, 2 y 3, Strike Force Heroes 1, 2 y 3, Raze 1, 2 y 3,
-    The Last Stand 1, 2 y 3, Boxhead The Zombie Wars, SAS Zombie Assault 3, Sonny 2, Super Mario 63
+01 - De a dos en el mismo teclado (uno con flechas, el otro con WASD)
+    00 - LOS MÁS JUGADOS (40)      Fireboy and Watergirl 1 a 6, Gun Mayhem 1 a 3, Superfighters, Boxhead...
+    01 - Stickman de a dos (15)    Combat Tournament Legends, Stick Figure Badminton 1 a 3, Territory War...
+    02 - Peleas (42)               Superfighters, Getaway Shootout, Bleach vs Naruto, King of Fighters Wing...
+    03 - Plataformas (42)          Money Movers 1 a 3, Zombie Mission, Dino Meat Hunt, Super Mario Bros. X...
+    04 - Deportes (40)             Sports Heads, Puppet Soccer, Basketball Legends, Football Legends...
+    05 - Carreras y autos (26)     City Car Stunt 2 a 4, Fly Car Stunt 2 a 5, Night City Racing, Logan Kart 8...
+    06 - Arcade (35)               Bomb It 1 a 6, 12 MiniBattles, House of Hazards, G-Switch 1 a 3...
+    07 - Tiros y tanques (26)      TankTrouble, GunBlood, Bubble Struggle, Dino Squad Adventure 1 a 3...
+    08 - Tirar abajo la base (9)   Avatar Fortress Fight 1 y 2, Warlords 2, Miragine War, Bowman 2...
+02 - Stickman - los famosos (55)   Electricman 2, Sift Heads, Fancy Pants, Vex, Henry Stickmin, Stick War...
+03 - Tower defense y estrategia    Kingdom Rush 1 y 2, Plants vs Zombies, Bloons TD 4 y 5, Age of War...
+04 - Acción, tiros y zombies       Zombotron, Strike Force Heroes, Raze, The Last Stand, Super Mario 63...
+05 - Angry Birds y tirar castillos Angry Birds de Chrome, Friends y Star Wars, Crush the Castle, Raft Wars...
+06 - Bad Piggies y armar tu máquina
+07 - Autos, vuelo y física         Earn to Die 1 a 4, Learn to Fly 1 a 3...
+08 - Rol, gladiadores y builds     Swords and Sandals 1 a 4, Epic Battle Fantasy, Sonny...
+09 - Tiburones / 10 - Bartender / 11 - Ingenio, cocina y minería / 12 - La bola de nieve
+13 - Facebook, sin internet        Dragon City y Social Empires. Son copias modificadas para jugar solo. Dragon
+    City: para poner un edificio hay que comprar primero las ampliaciones de la primera isla, y para comprar
+    huevos, la Incubadora de la tienda; la cría no anda.
+14 - Versiones modificadas         premium, trucos y extras; las teclas de cada truco están en el nombre.
 
-De a dos en el mismo teclado (uno con flechas, el otro con WASD)
-    Primero, la carpeta «00 - LOS MÁS JUGADOS» (40): Fireboy and Watergirl 1 a 6, Gun Mayhem 1 a 3,
-    Superfighters, Boxhead, Getaway Shootout, Rooftop Snipers, Bomb It 4, TankTrouble, Money Movers...
-    Después, «01 - Stickman de a dos» (18): Combat Tournament Legends, Stick Figure Badminton 1 a 3...
-    Y en cada carpeta de abajo, los que llevan número adelante (01, 02...) son los mejores de ese tipo.
-    Y desde el 3/12/2026, EL MEGAPACK: 1.390 juegos más de dos jugadores, todos los de acción, peleas,
-    deportes y carreras que tiene Flashpoint (sacados los de ta-te-ti, ajedrez, preguntas y los de solo
-    mouse). Van en seis subcarpetas, cada una en orden alfabético:
-      Peleas - anime, palitos y luchadores    (248: Dragon Ball Fierce Fighting, Anime Battle, Bleach vs
-                                               Naruto, Super Smash Flash 1, Stick Fighter...)
-      Plataformas en equipo                    (391: todos los Fireboy y Watergirl, Icegirl, Pixel Us...)
-      Deportes - fútbol, básquet, tenis        (207: Sports Heads, Football Legends, Head Soccer, Soccer,
-                                               Volley y Boxing Random...)
-      Tiros, tanques y artillería              (155: TankTrouble, Territory War 3, Tank Wars...)
-      Carreras y autos                         ( 54)
-      Arcade - bombas, laberintos y acción     (335: Bomb It 1 a 7, Achtung die Kurve...)
-    En la notebook están bajados los que pesan hasta 15 MB (casi todos); los 101 más pesados se bajan
-    solos la primera vez que los abrís (hace falta internet esa vez). En la PC están todos bajados.
-    Hay de todo: si uno no te gusta o no arranca, probá el siguiente; la lista sale de Flashpoint, no
-    los probé uno por uno. Unos diez (Bomb It 7, Basketball Legends 2020, entre otros) no están en el
-    servidor de Flashpoint: tienen acceso pero no abren.
-
-      Tirar abajo la base del otro             ( 13, desde el 24/12/2026: Avatar Fortress Fight 1 y 2,
-                                               catapulta contra catapulta; Castle Wars; Miragine War; Cannon
-                                               Wars; Child's War; Janissary Tower y Battles; Bowman 2...)
-    Fuera de Friv, el que más se parece a «Angry Birds uno contra otro» es Hedgewars (en Juegos de PC):
-    por turnos, y tiene un modo en que cada uno defiende su fuerte.
-
-Stickman - los famosos (de a uno, desde el 24/12/2026)
-    66: Sift Heads (casi toda la saga), Electricman 2, Fancy Pants 1 a 3, Vex 1 a 3, 5 y 7, los cinco de
-    Henry Stickmin, Madness, Stick RPG 1 y 2, Tactical Assassin, Clear Vision, Stick War 1 y 2...
-
-Angry Birds y tirar castillos (desde el 24/12/2026)
-    Angry Birds de Chrome, Friends, Star Wars, Rio y otros cuatro; Crush the Castle 1 y 2 con sus packs,
-    Castle Clout 1 a 3, Sieger, Siege Hero, Angry Animals 1 a 3, Raft Wars 1 y 2, Ragdoll Cannon 1 a 4,
-    Roly-Poly Cannon 1 a 3, Demolition City y Building Blaster 1 y 2.
-
-Bad Piggies y armar tu máquina (desde el 24/12/2026)
-    Bad Piggies Online 2018 (armás el vehículo; el idioma sale del de Windows), Bad Piggies 2, Bad Piggies
-    Build, Fantastic Contraption 1 y 2, IncrediBots 1 a 3, Dream Car Racing 1, 2 y Evo, Cargo Bridge 1 y 2.
-    Fantastic Contraption 1 puede no abrir (le falta una pieza que Flashpoint no tiene): usá el 2.
-
-Tiburones - comer y destruir
-    Miami, Sydney y New York Shark, Mad Shark, Feeding Frenzy y un Hungry Shark web (no es el de celular: los
-    Hungry Shark originales fueron de iPhone y Android, no hubo Flash).
-
-La bola de nieve y parecidos
-    Snowball 2007 y 2008 de Armor Games y otros 10 de bolas de nieve.
-
-Bartender - preparar tragos
-    The Bartender, The Right Mix 2, Perfect Mix, The Wedding y The Celebs Mix.
-
-Autos, vuelo y física
-    Earn to Die 1 a 4, Learn to Fly 1, 2 y 3, Shopping Cart Hero, Robot Unicorn Attack,
-    Effing Worms
-
-Ingenio y cocina
-    Doodle God, Papa's Pizzeria
-
-Facebook - versiones sin internet
-    Dragon City y Social Empires. Los servidores de Facebook ya no existen: son copias modificadas para jugar
-    solo. Dragon City: para poner un edificio hay que comprar primero las ampliaciones de la primera isla, y
-    para comprar huevos, la Incubadora de la tienda; la cría no anda.
-
-Versiones modificadas - premium, trucos y extras
-    Kingdom Rush 1 y 2 con lo premium desbloqueado (héroes y poderes pagos), Stick War en modo Insane,
-    Super Mario 63 con editor de niveles, Sonny 2 con objetos raros garantizados, y versiones con trucos de
-    Plants vs Zombies, Zombotron 1 y 2, Strike Force Heroes 1 a 3, Gun Mayhem 2, Age of War 2, Learn to Fly 2
-    y Crush the Castle. Las teclas de cada truco están en el nombre del acceso.
+Fantastic Contraption 1 puede no abrir (le falta una pieza que Flashpoint no tiene): usá el 2.
+Fuera de Friv, el que más se parece a «Angry Birds uno contra otro» es Hedgewars (en Juegos de PC).
+Los que salieron están guardados aparte y se pueden devolver todos o alguno: pedíselo a la sesión.
 
 
 3. EL PLANTS VS ZOMBIES DE FACEBOOK

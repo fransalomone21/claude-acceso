@@ -300,3 +300,18 @@ base de Flashpoint, por título, etiquetas y descripción, y dos búsquedas web.
   Entraron sin poder leerlo, por figurar en esos rankings o en la etiqueta: GunBlood, Anime Battle 4, Crazy Zombie, Contra Twins,
   Red and Blue Huggy y los HTML5.
 - Ninguno se abrió.
+
+## 12. La limpieza: sólo lo popular (2026-12-24)
+
+Fran: «borra todos los juegos feos y antiguos, solo deja los populares de juegos friv y páginas populares, ordena todo».
+
+- **Quedan 447 de 1.736.** Salieron 1.289: casi todo el megapack de §8 (elegido por etiqueta, sin mirar ninguno).
+- **Con qué se eligió:** evidencia de popularidad (la lista vigente de [friv.com](https://www.friv.com/), 921 juegos leídos de
+  su portada; Y8 y Miniplay por ranking; Kongregate, Flash Legacy, twoplayergames.org y juegosfriv2015.com) **y** la captura.
+  Unos pocos sin evidencia por título quedaron por ser de una saga popular o por verse bien (Avatar Fortress Fight, One Piece,
+  los Mario & Luigi). Lo que Fran pidió por su nombre (tower defense, zombies, rol, tiburones, bartender) no se tocó.
+- **Orden:** carpetas numeradas 01 a 14, y adentro de las de a dos 00 a 08; cada juego lleva su puesto.
+- **No se borró: se apartó** (R-02) en `C:\Games\_deshacer\friv-1224` de la note, 6,96 GB, con `scripts/friv-retirar.py`.
+  Probado: `deshacer` devolvió los 2.565 archivos idénticos y la lista vieja volvió a medir 1724 de 1736. La lista vieja es
+  `git show d5af21f8:proyectos/ingenieria/juegos-casa/scripts/era-flash.json`. Vaciar esa carpeta pide el sí de Fran.
+- **Ojo, la PC:** comparte esta lista. Si alguien corre `indice.py generar --maquina pc` o `friv-pc.ps1`, la PC pasa a esta forma.
