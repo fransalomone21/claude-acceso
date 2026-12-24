@@ -25,8 +25,9 @@ Acción, tiros y zombies
     The Last Stand 1, 2 y 3, Boxhead The Zombie Wars, SAS Zombie Assault 3, Sonny 2, Super Mario 63
 
 De a dos en el mismo teclado (uno con flechas, el otro con WASD)
-    Arriba de todo, los clásicos: Fireboy and Watergirl 1 a 6, Gun Mayhem 1, 2 y 3, Boxhead 2Play Rooms,
-    Territory War.
+    Primero, la carpeta «00 - LOS MÁS JUGADOS» (28): Fireboy and Watergirl 1 a 6, Gun Mayhem 1 a 3,
+    Superfighters, Boxhead, Getaway Shootout, Rooftop Snipers, Bomb It 4, TankTrouble, Money Movers...
+    Y en cada carpeta de abajo, los que llevan número adelante (01, 02...) son los mejores de ese tipo.
     Y desde el 3/12/2026, EL MEGAPACK: 1.390 juegos más de dos jugadores, todos los de acción, peleas,
     deportes y carreras que tiene Flashpoint (sacados los de ta-te-ti, ajedrez, preguntas y los de solo
     mouse). Van en seis subcarpetas, cada una en orden alfabético:

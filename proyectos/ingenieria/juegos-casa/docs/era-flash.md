@@ -273,3 +273,17 @@ base de Flashpoint, por título, etiquetas y descripción, y dos búsquedas web.
 - **Afuera de Flash:** Hedgewars (ya instalado) tiene modo de fuertes. Principia (código abierto) es lo más parecido a
   Bad Piggies en PC; no se instaló.
 - Ninguno se abrió: estado «sin probar».
+
+## 10. Los más jugados, primero (2026-12-24, Fran: «son bastante feos los que pusiste»)
+
+- **Cómo se ordena:** en `era-flash.json`, `"puesto": n` pone el número adelante del acceso en su carpeta y `"top": n`
+  lo repite en el grupo `dos-top` («00 - LOS MÁS JUGADOS», 28 juegos). `indice.py` arma los nombres.
+- **Con qué se eligió:** las listas de dos jugadores de [Miniplay](https://www.miniplay.com/2-players-games) y de
+  [Y8](https://www.y8.com/tags/2_players?sort=plays), leídas el 2026-12-24, y la captura de Flashpoint de unos 200
+  candidatos, miradas en láminas. Ningún portal publica conteos históricos: el orden fino es criterio de la sesión.
+- **15 sumados** que el megapack no tenía, casi todos mal etiquetados como de un jugador: Bomb It 2 a 4, Money Movers 1 a
+  3, Sports Heads (básquet, hockey, vóley), Rooftop Snipers, Getaway Shootout, House of Hazards, Tube Jumpers, Basket
+  Random, Squid Fighter.
+- **No están en Flashpoint:** Bad Ice Cream (los tres) y Dragon Ball Z Devolution, que están entre los más jugados.
+- **Defecto arreglado:** los ocho juegos con `"solo": "note"` (Fireboy 1 a 4 entre ellos) no aparecían en la note:
+  `indice.py` comparaba «note» con el nombre de Windows («MSI»). Ahora, si no lo sabe traducir, corta.

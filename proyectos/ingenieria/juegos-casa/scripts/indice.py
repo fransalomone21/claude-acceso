@@ -259,12 +259,18 @@ def lanzadores_de(j, dets, accesos, usados, inv):
             # falta); el icono es el logo del juego en Flashpoint (era-flash.py iconos), si esta en la maquina
             lista = json.load(open(os.path.join(AQUI, r["flashpoint_lista"]), encoding="utf-8"))
             for g in lista["juegos"]:
-                if g.get("solo") and g["solo"] != inv.get("maquina"):
+                if inv.get("maquina") not in ("note", "pc"):
+                    raise SystemExit(f"maquina sin traducir: {inv.get('maquina')} (el 'solo' de la lista dice note o pc)")
+                if g.get("solo") and g["solo"] != inv["maquina"]:
                     continue
                 # una version alternativa (premium, trucos, castellano) se abre por el id de su app adicional
-                agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -f -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
-                         "nombre": g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][g["grupo"]],
-                         "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), g.get("app") or g["id"]))
+                # "puesto": los mas jugados de cada carpeta llevan numero adelante para verse primero (Fran, 2026-12-24);
+                # "top": ademas van repetidos en la carpeta dos-top
+                lugares = [(g["grupo"], g.get("puesto"), "")] + ([("dos-top", g["top"], "|top")] if g.get("top") else [])
+                for grupo, puesto, marca in lugares:
+                    agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -f -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
+                             "nombre": (f"{puesto:02d} - " if puesto else "") + g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][grupo],
+                             "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), (g.get("app") or g["id"]) + marca))
         elif "carpeta" in r:
             agregar({"tipo": "carpeta", "destino": r["carpeta"], "nombre": r["nombre"], "ext": ".lnk", "opcional": True},
                     (r["carpeta"].lower(), "carpeta"))
@@ -301,6 +307,9 @@ def texto_de_a_dos(j, cat):
 
 
 def plan(maquina, cat, inv):
+    # el inventario trae el nombre de Windows (MSI, PCFRAN) y las listas dicen note o pc: comparados tal cual, los
+    # Fireboy 1 a 4 ("solo": "note") no aparecieron nunca en la note (2026-12-03 a 2026-12-24)
+    inv = dict(inv, maquina=maquina)
     accesos, migrar = accesos_de(inv)
     dets = detecciones(inv, cat)
     juegos_det = {}          # id -> detecciones
