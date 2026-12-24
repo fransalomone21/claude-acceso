@@ -10,7 +10,9 @@
 //   y mientras tanto deja la instancia igual a /pack/mundo-<id>.json por SHA-1 trayendo solo lo de ESE mundo
 //   (L1-26, L1-50; lo que hacia sincronizar.ps1, ahora adentro), crea la instancia si el mundo es nuevo, y abre
 //   Prism directo al server.
-//   Al abrirse se iguala a la version publicada en la Casa (GET /api/programa, L1-36).
+//   Al abrirse se iguala a la version publicada en la Casa (GET /api/programa, L1-36) y pone al dia los mods, shaders y
+//   texturas del mundo elegido, sin esperar a JUGAR (AlDiaDeFondo). Con la ventana abierta se entera de lo nuevo en la vuelta
+//   de cada 5 s. La version es un numero que solo sube (lo pone compilar.ps1): una Casa atrasada no lo baja de version.
 // El mismo .exe en la note y en la PC: en la note la Casa es 127.0.0.1 (y la prende si esta apagada).
 // Lo compila compilar.ps1 con el csc del .NET Framework que trae Windows (C# 5: sin $"" ni ?.).
 using System;
@@ -146,7 +148,8 @@ class Lanzador : Form
     readonly int totalGB = MemoriaTotalGB();
 
     ComboBox cMundo = new ComboBox(), cQuien = new ComboBox(), cRam = new ComboBox(), cDonde = new ComboBox();
-    Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label(), lRam = new Label();
+    Label lDetalle = new Label(), lEstado = new Label(), lMsg = new Label(), lRam = new Label(), lAlDia = new Label();
+    Panel barra = new Panel();
     Button bJugar = new Button(), bAvanzado = new Button(), bCrear = new Button(), bVolver = new Button(), bServer = new Button(),
            bEstilo = new Button(), bCasaPC = new Button(), bCarpeta = new Button(), bPrism = new Button(), bPasar = new Button(),
            tabJugar = new Button(), tabMods = new Button(), tabAjustes = new Button();
@@ -168,6 +171,12 @@ class Lanzador : Form
             if (s == null) return null;
             MemoryStream m = new MemoryStream(); s.CopyTo(m); return m.ToArray();
         }
+    }
+
+    static long Version()
+    {
+        byte[] b = Recurso("version.txt"); long v;
+        return b != null && long.TryParse(Encoding.ASCII.GetString(b).Replace("MCCASA-VERSION:", "").Trim(';', '\r', '\n', ' '), out v) ? v : 0;
     }
 
     [STAThread] static void Main(string[] args)
@@ -473,6 +482,8 @@ class Lanzador : Form
         bJugar.Text = "JUGAR"; bJugar.Font = new Font("Segoe UI", 14f, FontStyle.Bold); bJugar.SetBounds(20, y, 480, 50);
         bJugar.BackColor = Color.FromArgb(76, 175, 80); bJugar.ForeColor = Color.White; bJugar.FlatStyle = FlatStyle.Flat;
         pJugar.Controls.Add(bJugar); y += 58;
+        barra.SetBounds(20, y - 6, 0, 4); barra.BackColor = Color.FromArgb(76, 175, 80); pJugar.Controls.Add(barra);
+        lAlDia.SetBounds(20, y, 480, 20); lAlDia.ForeColor = Color.DimGray; lAlDia.Font = new Font("Segoe UI", 9f); pJugar.Controls.Add(lAlDia); y += 24;
         lMsg.SetBounds(20, y, 480, 44); lMsg.ForeColor = Color.DarkBlue; pJugar.Controls.Add(lMsg); y += 48;
         bAvanzado.Text = "Avanzado  >"; bAvanzado.FlatStyle = FlatStyle.Flat; bAvanzado.SetBounds(20, y, 120, 28); pJugar.Controls.Add(bAvanzado); y += 34;
         altoBase = y;
@@ -495,7 +506,7 @@ class Lanzador : Form
         Marcar();
 
         foreach (string c in Cuentas()) cQuien.Items.Add(c);
-        cMundo.SelectedIndexChanged += delegate { Mostrar(); };
+        cMundo.SelectedIndexChanged += delegate { Mostrar(); ThreadPool.QueueUserWorkItem(delegate { AlDiaDeFondo(); }); };
         cRam.SelectedIndexChanged += delegate { Mostrar(); };
         bJugar.Click += delegate { Jugar(); };
         bAvanzado.Click += delegate
@@ -663,6 +674,8 @@ class Lanzador : Form
         if (!v.ContainsKey("sha1") || v["sha1"] == null) return false;
         string quiero = v["sha1"].ToString().ToUpperInvariant();
         if (Sha1(exe) == quiero) return false;
+        long ofrece = L(v, "version");
+        if (ofrece > 0 && ofrece < Version()) return false;   // la Casa que me atiende (la PC, con la note apagada) tiene uno mas viejo
         Msg("Hay una version nueva del programa: actualizando...");
         string nuevo = exe + ".nuevo";
         try
@@ -673,6 +686,8 @@ class Lanzador : Form
             // Windows deja renombrar un .exe abierto, no pisarlo; nombre unico por si un .viejo sigue tomado
             File.Move(exe, exe + ".viejo-" + DateTime.Now.Ticks);
             File.Move(nuevo, exe);
+            if (mundos.Count > 0) Guardar();   // con la ventana en uso: el nuevo abre con lo mismo elegido
+            Registro("programa " + Version() + " -> " + ofrece);
             Process.Start(exe, "--actualizado");   // el nuevo espera a que este suelte el mutex (Main)
             Environment.Exit(0);   // Close() dejaba vivo este proceso (hilos de fondo) y trababa la actualizacion siguiente
             return true;
@@ -732,7 +747,43 @@ class Lanzador : Form
             Donde(cDonde.SelectedItem == null ? Leer()[3] : ((Item)cDonde.SelectedItem).Id);
             Mostrar();
         });
+        if (primero) return;
+        // Fran publico un programa nuevo con esta ventana abierta: si nadie la esta usando, se cambia solo
+        if (L(r, "programa") > Version() && Version() > 0 && !ocupado && !fondo && !vigilando && !enMods && !JuegoAbierto()) { Actualizarme(); return; }
+        AlDiaDeFondo();
     }
+
+    // ================= al dia sin tocar nada: al abrir, al cambiar de mundo y cuando Fran publica (L1-03, docs/26)
+    // De a una (unaAlaVez): JUGAR espera a la de fondo y no la repite. Con el juego abierto no se toca nada: se hace al cerrarlo.
+    readonly object unaAlaVez = new object();
+    readonly Dictionary<string, string> hechos = new Dictionary<string, string>();   // mundo -> el sello de lo publicado con que quedo al dia
+    volatile bool fondo, vigilando;
+    DateTime reintento = DateTime.MinValue;
+
+    void AlDiaDeFondo()
+    {
+        Dictionary<string, object> m = null;
+        try { if (IsHandleCreated) m = (Dictionary<string, object>)Invoke((Func<object>)delegate { return Sel(); }); } catch { }
+        if (m == null || casa == null || !B(m, "lista")) { PonerPie("", 0); return; }
+        string id = S(m, "id"), sello = S(m, "sello") ?? "", ya, mc = Path.Combine(Instancia(m), ".minecraft");
+        lock (hechos) if (hechos.TryGetValue(id, out ya) && ya == sello) { if (!fondo) PonerPie("Esta maquina esta al dia", 0); return; }
+        if (!Directory.Exists(mc)) { PonerPie("La primera vez se baja al tocar JUGAR", 0); return; }
+        if (fondo || ocupado || DateTime.Now < reintento) return;
+        if (JuegoAbierto()) { PonerPie("Hay cambios en este mundo: se ponen al cerrar el juego", 0); return; }
+        lock (hechos) { if (fondo) return; fondo = true; }
+        try
+        {
+            PonerPie("Mirando que cambio...", 0.02);
+            string r;
+            lock (unaAlaVez) r = PonerAlDia(id, mc, PonerPie);
+            if (r == null) { lock (hechos) hechos[id] = sello; PonerPie("Esta maquina esta al dia", 0); }
+            else { reintento = DateTime.Now.AddSeconds(60); PonerPie("No pude bajar todo: pruebo de nuevo solo", 0); Registro("de fondo, " + id + ": " + r); }
+        }
+        catch (Exception e) { reintento = DateTime.Now.AddSeconds(60); PonerPie("No pude mirar los cambios: pruebo de nuevo solo", 0); Registro("de fondo, " + id + ": " + e.Message); }
+        finally { fondo = false; }
+    }
+
+    void PonerPie(string t, double cuanto) { UI(delegate { if (lAlDia.Text != t) lAlDia.Text = t; barra.Width = (int)(480 * Math.Min(1, cuanto)); }); }
 
     // ================= las Casas: donde puede correr el server (docs/25)
     void GuardarCasas(Dictionary<string, object> r)
@@ -1263,7 +1314,11 @@ class Lanzador : Form
             Stopwatch reloj = Stopwatch.StartNew();
             string inst = Instancia(m);
             string error = PrepararInstancia(m, inst, gb);
-            if (error == null && (S(m, "estado") == "vivo" || B(m, "lista"))) error = PonerAlDia(id, Path.Combine(inst, ".minecraft"));
+            if (error == null && (S(m, "estado") == "vivo" || B(m, "lista")))
+            {
+                lock (unaAlaVez) error = PonerAlDia(id, Path.Combine(inst, ".minecraft"), null);
+                if (error == null) lock (hechos) hechos[id] = S(m, "sello") ?? "";
+            }
             double alDia = reloj.Elapsed.TotalSeconds;
             if (error != null) { Registro("NO al dia " + id + ": " + error); Msg("No se pudo poner al dia: " + error); return; }
             Registro("al dia " + id + " " + alDia.ToString("0.0") + " s");
@@ -1283,7 +1338,9 @@ class Lanzador : Form
             Thread vigia = new Thread(delegate ()
             {
                 string dx = null;
+                vigilando = true;
                 try { dx = VigilarJuego(id, mc, 600, 5000); } catch (Exception e) { Registro("vigia " + id + ": " + e.Message); }
+                finally { vigilando = false; }
                 if (dx == null) return;
                 Msg("El juego se cerro con un error: " + dx);
                 UI(delegate { WindowState = FormWindowState.Normal; Activate(); MessageBox.Show(this, "El juego se cerro con un error.\n\n" + dx, "Minecraft"); });
@@ -1429,7 +1486,9 @@ class Lanzador : Form
     //  mods/: baja lo que falta o cambio (verifica el SHA-1), lo que sobra va a mods_fuera_de_pack (no se borra) y
     //  vuelve de ahi sin bajarlo; shaderpacks/ y resourcepacks/: baja lo que falta y no saca nada; la primera vez
     //  prende el shader por defecto y los packs de texturas. Los SHA-1 se recuerdan por nombre, tamano y fecha.
-    string PonerAlDia(string id, string mc)
+    string PonerAlDia(string id, string mc) { return PonerAlDia(id, mc, null); }
+
+    string PonerAlDia(string id, string mc, Action<string, double> pie)
     {
         Dictionary<string, object> lista = Json(Get(Url("/pack/mundo-" + id + ".json"), 15000));
         // un congelado (Vegeta, Fran 2026-12-05): solo shaders y texturas; mods/ ni se mira y no se prende nada (cada uno
@@ -1493,7 +1552,8 @@ class Lanzador : Form
                             if (File.Exists(dst)) File.Delete(dst);
                             File.Move(dst + ".part", dst);
                             Interlocked.Increment(ref bajados);
-                            Msg("Bajando mods: " + bajados + " de " + bajar.Count + "...");
+                            if (pie == null) Msg("Bajando mods: " + bajados + " de " + bajar.Count + "...");
+                            else pie("Poniendo al dia esta maquina: " + bajados + " de " + bajar.Count, (double)bajados / bajar.Count);
                         }
                         catch (Exception x) { lock (mal) mal.Add(S(e, "archivo") + " (" + x.Message + ")"); }
                     }
@@ -1502,10 +1562,40 @@ class Lanzador : Form
             hilos[h].Start();
         }
         foreach (Thread h in hilos) h.Join();
+        movidos += SacarEstilo(mc, carpeta, extras, cache);
         cache.Guardar();
         if (!soloEstilo) Prender(mc, lista, extras);
         Registro("pack " + S(lista, "nombre") + ": " + quiero.Count + " mods, " + extras.Count + " shaders/texturas, " + bajados + " bajados, " + movidos + " apartados");
         return mal.Count > 0 ? "faltan " + mal.Count + ": " + string.Join(" | ", mal.ToArray()) : null;
+    }
+
+    // Los shaders y texturas que puso este programa y ya no estan en la lista se apartan (no se borran). Los que puso el jugador, o
+    // los que cambio, no se tocan: solo se conoce lo anotado en casa-estilo.txt, con su SHA-1.
+    int SacarEstilo(string mc, Dictionary<string, string> carpeta, List<Dictionary<string, object>> extras, Cache cache)
+    {
+        string reg = Path.Combine(mc, "casa-estilo.txt"), fuera = Path.Combine(mc, "estilo_fuera_de_pack");
+        Dictionary<string, string> quiero = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase), quedan = new Dictionary<string, string>();
+        foreach (Dictionary<string, object> e in extras) quiero[S(e, "tipo") + "\t" + S(e, "archivo")] = S(e, "sha1").ToUpperInvariant();
+        int sacados = 0;
+        if (File.Exists(reg)) foreach (string l in File.ReadAllLines(reg))
+        {
+            int i = l.LastIndexOf('\t'); if (i < 0) continue;
+            string k = l.Substring(0, i), sha = l.Substring(i + 1); string[] p = k.Split('\t');
+            if (quiero.ContainsKey(k) || p.Length != 2 || !carpeta.ContainsKey(p[0]) || p[1].IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
+            string f = Path.Combine(carpeta[p[0]], p[1]);
+            if (!File.Exists(f) || cache.Sha(f) != sha) continue;
+            Directory.CreateDirectory(fuera);
+            string d = Path.Combine(fuera, p[1]);
+            try { if (File.Exists(d)) File.Delete(d); File.Move(f, d); sacados++; } catch { quedan[k] = sha; }   // en uso: la proxima
+        }
+        foreach (KeyValuePair<string, string> q in quiero)
+        {
+            string[] p = q.Key.Split('\t'); string f = Path.Combine(carpeta[p[0]], p[1]);
+            if (File.Exists(f) && cache.Sha(f) == q.Value) quedan[q.Key] = q.Value;
+        }
+        List<string> ls = new List<string>(); foreach (KeyValuePair<string, string> kv in quedan) ls.Add(kv.Key + "\t" + kv.Value);
+        File.WriteAllLines(reg, ls.ToArray());
+        return sacados;
     }
 
     void Prender(string mc, Dictionary<string, object> lista, List<Dictionary<string, object>> extras)
@@ -1656,6 +1746,7 @@ class Lanzador : Form
     static int IndiceDe(ComboBox c, string t) { for (int i = 0; i < c.Items.Count; i++) if (c.Items[i].ToString() == t) return i; return -1; }
     static string S(Dictionary<string, object> d, string k) { return d != null && d.ContainsKey(k) && d[k] != null ? d[k].ToString() : null; }
     static bool B(Dictionary<string, object> d, string k) { return d != null && d.ContainsKey(k) && d[k] is bool && (bool)d[k]; }
+    static long L(Dictionary<string, object> d, string k) { long v; return d != null && d.ContainsKey(k) && d[k] != null && long.TryParse(d[k].ToString(), out v) ? v : 0; }
     static int I(Dictionary<string, object> d, string k, int def) { int v; return d != null && d.ContainsKey(k) && d[k] != null && int.TryParse(d[k].ToString(), out v) ? v : def; }
 
     string[] Leer()

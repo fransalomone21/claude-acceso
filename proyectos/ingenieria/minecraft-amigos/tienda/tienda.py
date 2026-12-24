@@ -121,14 +121,59 @@ def catalogo():
 PROGRAMA = os.path.join(A.AQUI, "lanzador", "Minecraft.exe")   # lo que deja compilar.ps1: compilar = publicar (L1-36)
 
 
+def exe():
+    """El programa que sirve esta Casa: el compilado en la note; en la otra, la copia que se trajo (traer_programa)."""
+    return PROGRAMA if R.publica() else os.path.join(M.RAIZ, "programa", "Minecraft.exe")
+
+
+def version_de(b):
+    """El numero que le puso compilar.ps1 (solo sube), leido de adentro del exe. 0 si es de antes del 2026-12-24."""
+    v = re.search(rb"MCCASA-VERSION:(\d{12});", b)
+    return int(v.group(1)) if v else 0
+
+
+_programa = {}   # (ruta, fecha, tamano) -> lo que se contesta: se pide cada 5 s desde cada maquina
+
+
 def programa():
-    """/api/programa: la version publicada de Minecraft.exe (su SHA-1). El programa se iguala a esta al abrirse."""
-    if not R.publica() or not os.path.exists(PROGRAMA):   # el programa lo publica una sola Casa: la otra no lo baja de version
-        return {"sha1": None, "red_casa": ips_casa()}
-    import hashlib
-    b = open(PROGRAMA, "rb").read()
-    return {"sha1": hashlib.sha1(b).hexdigest().upper(), "bytes": len(b), "url": "/programa/Minecraft.exe",
-            "red_casa": ips_casa()}
+    """/api/programa: la version publicada de Minecraft.exe. El programa se iguala a esta al abrirse, si no es mas vieja."""
+    f = exe()
+    if not os.path.exists(f):
+        return {"sha1": None, "version": 0, "red_casa": ips_casa()}
+    s = os.stat(f)
+    clave = (f, s.st_mtime_ns, s.st_size)
+    if clave not in _programa:
+        b = open(f, "rb").read()
+        _programa.clear()
+        _programa[clave] = {"sha1": hashlib.sha1(b).hexdigest().upper(), "version": version_de(b), "bytes": len(b), "url": "/programa/Minecraft.exe"}
+    return dict(_programa[clave], red_casa=ips_casa())
+
+
+def traer_programa():
+    """La Casa que no publica se guarda el ultimo programa de la que si: con la note apagada, las demas maquinas igual se
+    ponen al dia. Nunca lo cambia por uno mas viejo."""
+    import urllib.request
+    while True:
+        try:
+            for v in (R.casa() or {}).get("vecinas", []):
+                h = R._hosts.get(v["casa"])
+                if not v.get("publica") or not h or not R.vista(v["casa"]):
+                    continue
+                code, p = R._pedir(h, "/api/programa", tope=5)
+                if code != 200 or not p.get("sha1") or p["version"] <= programa()["version"]:
+                    continue
+                host, _, puerto = h.partition(":")
+                with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://{host}:{puerto or R.PUERTO}/programa/Minecraft.exe", timeout=60) as r:
+                    b = r.read()
+                if hashlib.sha1(b).hexdigest().upper() == p["sha1"]:
+                    os.makedirs(os.path.dirname(exe()), exist_ok=True)
+                    with open(exe() + ".nuevo", "wb") as f:
+                        f.write(b)
+                    os.replace(exe() + ".nuevo", exe())
+                    print(f"programa {p['version']} guardado para las demas maquinas", flush=True)
+        except Exception as e:
+            print(f"programa: {e}", flush=True)
+        time.sleep(30)
 
 
 def ips_casa():
@@ -278,7 +323,7 @@ class H(SimpleHTTPRequestHandler):
                 return self._json({"ok": False, "motivo": str(e)}, 404)
         if self.path.startswith("/api/mundos"):
             try:
-                return self._json(dict(M.estado(), casa=R.yo(), casas=R.casas(ips_casa())))
+                return self._json(dict(M.estado(), casa=R.yo(), casas=R.casas(ips_casa()), programa=programa()["version"]))
             except M.Error as e:
                 return self._json({"error": str(e)}, 500)
         if self.path.startswith("/api/programa"):
@@ -290,9 +335,9 @@ class H(SimpleHTTPRequestHandler):
             except Exception as e:
                 return self._json({"diagnostico": [], "resumen": f"el Doctor no pudo leer el mundo: {e}"}, 404)
         if self.path.split("?")[0] == "/programa/Minecraft.exe":
-            if not os.path.exists(PROGRAMA):
+            if not os.path.exists(exe()):
                 return self._json({"error": "no hay programa compilado"}, 404)
-            b = open(PROGRAMA, "rb").read()
+            b = open(exe(), "rb").read()
             self.send_response(200)
             self.send_header("Content-Type", "application/octet-stream")
             self.send_header("Content-Length", str(len(b)))
@@ -402,6 +447,8 @@ if __name__ == "__main__":
     R.ocupado, R.es_casa = (lambda: _estado["ocupado"]), True
     if R.casa():
         threading.Thread(target=R.vigilar, daemon=True).start()
+        if not R.publica():
+            threading.Thread(target=traer_programa, daemon=True).start()
         threading.Thread(target=R.cuidar_nube, args=(lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True),), daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
     # CASA_HOST=127.0.0.1 en las pruebas: un programa nuevo que atiende a toda la red hace saltar el cuadro del firewall de

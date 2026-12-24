@@ -22,7 +22,12 @@ if (Falta) {
     $z.Dispose(); Remove-Item -LiteralPath $zip
     if (Falta) { Write-Output 'ERROR: WebView2 llego distinto de lo esperado (SHA-1)'; exit 1 }
 }
+# la version: un numero que solo sube (la hora UTC). La Casa la lee de adentro del exe, sin abrirlo (tienda.py)
+$ver = Join-Path ([IO.Path]::GetTempPath()) "mccasa-version-$PID.txt"
+[IO.File]::WriteAllText($ver, "MCCASA-VERSION:$((Get-Date).ToUniversalTime().ToString('yyyyMMddHHmm'));", [Text.Encoding]::ASCII)
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$res = @($dlls | ForEach-Object { "/resource:$(Join-Path $wv $_.n),$($_.n)" })
+$res = @($dlls | ForEach-Object { "/resource:$(Join-Path $wv $_.n),$($_.n)" }) + "/resource:$ver,version.txt"
 & $csc /nologo /target:winexe /platform:x64 /optimize "/out:$Salida" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "/r:$wv\Microsoft.Web.WebView2.Core.dll" "/r:$wv\Microsoft.Web.WebView2.WinForms.dll" $res "/win32icon:$iconos\gatito.ico" "/resource:$iconos\vegeta.png,vegeta.png" "/resource:$iconos\conejitos.png,conejitos.png" "/resource:$iconos\gatito.png,gatito.png" (Join-Path $PSScriptRoot 'Lanzador.cs')
-exit $LASTEXITCODE
+$salio = $LASTEXITCODE
+Remove-Item -LiteralPath $ver
+exit $salio

@@ -333,13 +333,18 @@ def jugadores(m):
     return adentro
 
 
+def sello(mid):
+    """Cambia cuando se publica algo de ese mundo (mods, shaders, texturas): el programa lo mira cada 5 s y se pone al dia."""
+    return "-".join(str(os.stat(f).st_mtime_ns) for f in (lista_de(mid), estilo_de(mid)) if os.path.exists(f))
+
+
 def estado():
     """/api/mundos: el registro mas si cada server esta prendido y quien juega."""
     out = []
     for m in leer():
         prendido = escucha(m["puerto"])
         out.append(dict(m, prendido=prendido, jugadores=jugadores(m) if prendido else [],
-                        lista=os.path.exists(lista_de(m["id"])), respaldos=len(respaldos(m["id"])),
+                        lista=os.path.exists(lista_de(m["id"])), sello=sello(m["id"]), respaldos=len(respaldos(m["id"])),
                         ultimo_respaldo=ultimo_respaldo(m["id"])))
     import relevo as R
     R.completar(out)   # donde esta prendido y quien tiene el testigo, si hay mas de una Casa (docs/25)
