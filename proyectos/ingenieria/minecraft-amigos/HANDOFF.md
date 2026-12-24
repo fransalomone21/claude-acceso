@@ -9,7 +9,8 @@ Cortado por contexto (67 %). Manda `docs/28` (corregida a las 17 por `docs/29`).
 
 **Primer comando** (ya se puede tocar `tienda/`; con la Casa desocupada): `python herramientas/app-nueva/aplicar.py`, después
 `python tienda/opciones.py --textos` y `python tienda/probar_app.py`. `aplicar.py` pone todo de una vez en `tienda/` y corta sin escribir si algo cambió en el medio; no
-publica ni reinicia la Casa. Hasta que la sesión que coordina avise, no correr `probar_relevo.py` (:8781 y :8782 ocupados); :8783 está libre. Cuando ande, `herramientas/app-nueva/` se borra (sus archivos ya viven en `tienda/`).
+publica ni reinicia la Casa. Los puertos de prueba están todos libres. **`aplicar.py` cambia `mundos.py`: después hay que repetir `probar_relevo.py`** (larga), nunca mientras se publica un mundo: con la
+máquina cargada, rclone pasa los 90 s y da un rojo falso. Cuando ande, `herramientas/app-nueva/` se borra (sus archivos ya viven en `tienda/`).
 
 | Pieza | Cómo está |
 |---|---|
@@ -35,7 +36,8 @@ darle `/api/app/` al Casa de mentira) → commit de Mundo, Estilo y Jugar con fo
 - **Sin construir:** volver de «la notebook o la PC» a «sólo la notebook» (el botón queda apagado y lo dice); quitar el testigo toca Drive y la otra Casa.
 - `ayudas` es ahora sólo Waystones; `vetas`, `brujula-biomas` y `dormir` son cartas propias. Mapa, minimapa, luz en la mano y tumba no tienen carta y también cuentan en «Lo hace
   más fácil»: `app.comoes` ya los suma por el núcleo.
-- La Casa de la PC corre el código de antes hasta que se reinicie: las pestañas nuevas no andan contra ella.
+- La Casa de la PC corre `a5b26ca3`. Después de publicar la app, reiniciar su tarea `mc-casa-pc`: sin eso no tiene las pestañas nuevas. `aplicar.py` ya suma a `codigo()` todo
+  `web/` y `datos/aspectos.json`; falta ver en la PC de verdad que alcance.
 - Novedades sale de comparar las listas de los respaldos: no hay nota aparte que se desactualice.
 
 ## 2026-12-24 16:30: EN CURSO 
