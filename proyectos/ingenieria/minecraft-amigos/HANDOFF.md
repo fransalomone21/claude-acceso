@@ -6,11 +6,12 @@
 ## 2026-12-24 16:30: EN CURSO (manda sobre los de abajo)
 
 - **Hecho:** conejito en la PC de verdad con la note apagada (1513 de 1513 iguales); la copia vieja de Drive, borrada con el sí de Fran.
-- **Corriendo:** el resto de `probar_relevo.py`, sus roturas, y `probar_reglas`, `probar_ajustes`, `probar_contrato`, `probar_previo` (salidas en el
-  scratchpad de la sesión «Seguí Minecraft»). Con todo en verde: `probar_actualizar.py`, compilar en `tienda/lanzador/` (publica) y mirar el
-  semáforo del instalado.
-- **La app nueva** se fabrica contra `docs/28-especificacion-app.md` (cerrada). Pieza A, fichas y guía: en su sesión (`mc-fichas`). Pieza B, la app:
-  arranca **después** de publicar lo de hoy, porque toca los mismos archivos.
+- **Hecho:** programa publicado, mods que facilitaban afuera, shaders y texturas para todos, hueco de Drive arreglado (detalle en `ESTADO_ACTUAL.md`, 17:15).
+- **En curso:** la app nueva (pieza B de `docs/28`), en la sesión «Minecraft: la app nueva, linda y clara». Manda `docs/28`; lo investigado, en `docs/29`.
+- **Falta de Fran y Male:** que Male abra el programa en su notebook y vea que se actualiza solo; y la prueba que cierra la fase: crear un mundo, sumarle un mod y entrar los dos
+  con un doble clic, sin la sesión.
+- **Suelto:** reiniciar la Casa de la PC (tarea `mc-casa-pc`) para que tome `nube.py` nuevo; la PC de juguete en `MinecraftServer\tienda\prueba-casa-pc`, para mover a `apartados`;
+  tres renglones para el índice del `CLAUDE.md` del proyecto (`docs/27`, `docs/28`, `tienda/llave.py`), que el modo automático frenó.
 
 ## 2026-12-24 15:55: RETOME. La llave propia anda y la PC ya entró a Drive; falta publicar y las pestañas
 

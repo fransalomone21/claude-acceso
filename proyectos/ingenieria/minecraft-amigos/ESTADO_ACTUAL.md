@@ -1,6 +1,22 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 16:25 (conejito abierto en la PC de verdad con la note apagada; la app nueva, especificada)
+**Última actualización:** 2026-12-24 17:15 (programa publicado; lo que facilita, afuera o marcado; shaders y texturas para todos)
+
+**2026-12-24 17:15 — El programa nuevo está PUBLICADO, y conejito y Apretundo quedaron sin lo que ayudaba gratis (L1-36, L1-03, L1-49, L0-03).**
+- **Programa** `FFE7B0E932` (versión 202612241954; antes `3BA9DDD315`, guardado en `MinecraftServer\lanzador\publicados`). La PC ya lo tiene para servirlo con la note
+  apagada. **Confirmado en juguete:** el programa viejo de Male se cambia solo y queda con los mods de hoy (`probar_actualizar.py` 6 de 6). **Sin medir:** en su
+  notebook de verdad.
+- **Salieron de los dos mundos** FallingTree, Carry On y RightClickHarvest (Fran: «no quiero mas cosas que ayuden o hagan facil la experiencia»). Pruebas de server y de
+  juego en verde (123 s y 238 s), los dos mundos abrieron y se apagaron guardando; conejito 111 mods, Apretundo 237. Respaldos `conejito\20261224-170221` y
+  `apretundo\20261224-170739`. **Vein Mining se queda:** «te lo tenes que ganar». Antes de sacar nada se buscó en los dos mundos enteros (823 archivos de mapa y los
+  jugadores): de los tres no había nada guardado.
+- **Lo que facilita está clasificado** mod por mod en `datos/ayudas.json` (regalado o ganado, y cómo); baja la barra Difícil, más si es regalado. Cada ayuda tiene su carta.
+- **Shaders y texturas, los mismos en todas las compus** (L1-66, L1-67): salen de `MinecraftServer\tienda\estilos` (6 y 6), llegan solos y ninguno viene prendido. El botón
+  «Compartir» ya no existe. Quedaron afuera los que no son para 1.21.1 y Dramatic Skys, que sin un mod de cielos no hace nada.
+- **Hueco de Drive, encontrado y arreglado (L1-58, L1-55):** si el mundo cambiaba de manos sin internet y después una subida se cortaba, la limpieza borraba la versión que Drive
+  todavía marcaba como válida, segundos antes de anotar la nueva. No se perdía el mundo (lo tenía la máquina), pero Drive quedaba señalando algo incompleto. Lo encontró el
+  azar con semilla 3; `probar_relevo.limpieza` lo repite siempre, con su rotura en rojo.
+- **Fichas, guía y línea de progreso:** hechas (4f4aa848). **La app nueva:** en fabricación (`docs/28` y `docs/29`), en la sesión «la app nueva, linda y clara».
 
 **2026-12-24 16:25 — conejito se abrió en la PC DE VERDAD con la Casa de la note apagada (L1-58, L1-56, L1-61), con la llave propia de Google.**
 - **Confirmado:** note apagada 16:08:53 → la PC lo tomó de Drive y lo prendió en 33 s (20 de server); desde la note contestó el saludo de
@@ -9,8 +25,7 @@
   propia)», adentro de `Minecraft/Mundos compartidos`, medida sólo de Fran antes y después de subir (1178 objetos). La copia vieja se borró con su
   sí, después de lo de arriba: `casa.json.antes-nube` y `casa.json.antes-llave-propia` ya no sirven para volver atrás.
 - **Medido:** crear una carpeta adentro de otra que la llave no ve, anda. La subida entera (2,4 GB) tardó 4 min 20 s.
-- `probar_jugar.py` 3 de 3. `probar_relevo.py`: 57 bien y 0 mal hasta los cortes de luz; el resto y las roturas, corriendo.
-- **La app que sigue** está cerrada en `docs/28-especificacion-app.md`. **El programa nuevo, sin publicar todavía.**
+- `probar_jugar.py` 3 de 3.
 
 **2026-12-24 15:35 — Drive como tercero ANDA con conejito de verdad (L1-58, L1-61), la PC tiene su Casa (L1-16) y la app se actualiza sola
 (L1-03, L1-36). El programa nuevo, sin publicar.** Lo que sigue, en orden: `HANDOFF.md`.
