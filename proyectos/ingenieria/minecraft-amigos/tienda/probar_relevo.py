@@ -289,6 +289,14 @@ class Banco:
 
 
 malos = []
+EMPEZO = time.time()
+
+
+def publicaciones():
+    """Los mundos que se publicaron mientras esto corria. Publicar prende un server y un juego de prueba: con la maquina asi, una sola
+    consulta de rclone paso de 0,3 s a mas de 90 y un caso dio MAL por tiempo (2026-12-24)."""
+    d = os.path.join(os.path.expanduser("~"), "MinecraftServer", "tienda", "operar")
+    return [f for f in (os.listdir(d) if os.path.isdir(d) else []) if f.endswith(".log") and os.path.getmtime(os.path.join(d, f)) > EMPEZO]
 
 
 def caso(nombre, bien, detalle="", b=None):
@@ -752,4 +760,6 @@ if __name__ == "__main__":
             caso(f"AN{s} azar con Drive, semilla {s}", not roto, roto)
         print(f"{time.time() - t0:.0f} s")
     print("TODO BIEN" if not malos else f"{len(malos)} MAL: {', '.join(malos)}")
+    if malos and publicaciones():
+        print(f"OJO: mientras corria se publico un mundo ({', '.join(publicaciones())}). Un MAL por tiempo puede ser la carga: repetir ese caso solo.")
     sys.exit(1 if malos else 0)
