@@ -2,6 +2,11 @@
 
 **Última actualización:** 2026-12-24 17:15 (programa publicado; lo que facilita, afuera o marcado; shaders y texturas para todos)
 
+**2026-12-24 17:55 — Entrar desde la note a conejito prendido en la PC, con el juego de verdad: anda (L1-59, L1-55, L1-57).**
+- **Confirmado:** JUGAR en el programa de Fran (el viejo, `3BA9DDD315`, abierto desde las 15:50) lo metió en 106 s; la PC ve `fran` adentro y el juego está conectado a 10.147.20.3:25570.
+- **Confirmado:** con él adentro, a la Casa de la note se le pidió prenderlo ahí: contestó «ya estaba prendido en la PC» y no abrió nada. Turno 8 en la PC, 7 en la note.
+- **Sin medir:** la notebook de Male, y entrar con la note apagada.
+
 **2026-12-24 17:15 — El programa nuevo está PUBLICADO, y conejito y Apretundo quedaron sin lo que ayudaba gratis (L1-36, L1-03, L1-49, L0-03).**
 - **Programa** `FFE7B0E932` (versión 202612241954; antes `3BA9DDD315`, guardado en `MinecraftServer\lanzador\publicados`). La PC ya lo tiene para servirlo con la note
   apagada. **Confirmado en juguete:** el programa viejo de Male se cambia solo y queda con los mods de hoy (`probar_actualizar.py` 6 de 6). **Sin medir:** en su
