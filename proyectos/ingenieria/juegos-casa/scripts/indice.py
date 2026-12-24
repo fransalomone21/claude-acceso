@@ -265,8 +265,8 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                     continue
                 # una version alternativa (premium, trucos, castellano) se abre por el id de su app adicional
                 # "puesto": los mas jugados de cada carpeta llevan numero adelante para verse primero (Fran, 2026-12-24);
-                # "top": ademas van repetidos en la carpeta dos-top
-                lugares = [(g["grupo"], g.get("puesto"), "")] + ([("dos-top", g["top"], "|top")] if g.get("top") else [])
+                # "tambien": {grupo: puesto}, ademas van repetidos en esas carpetas (los mas jugados, los stickman)
+                lugares = [(g["grupo"], g.get("puesto"), "")] + [(k, p, "|" + k) for k, p in g.get("tambien", {}).items()]
                 for grupo, puesto, marca in lugares:
                     agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -f -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
                              "nombre": (f"{puesto:02d} - " if puesto else "") + g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][grupo],

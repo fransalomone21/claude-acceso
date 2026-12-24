@@ -9,6 +9,8 @@
   la note VERDE. Sin abrir ninguno: los prueba Fran. Detalle y los dudosos: `docs/era-flash.md` §9.
 - **Mas tarde:** los mas jugados de a dos van primero y numerados, y una carpeta «00 - LOS MAS JUGADOS» (28); +15 juegos;
   aparecieron los Fireboy 1 a 4, que en la note faltaban por un defecto del indice. `docs/era-flash.md` §10.
+- **A la noche:** +134 (64 stickman, 70 de a dos) cruzando rankings con Flashpoint; carpetas «Stickman - los famosos» y
+  «01 - Stickman de a dos»; «00 - LOS MAS JUGADOS» pasa a 40. `docs/era-flash.md` §11.
 - **La PC no lleva esto: Fran, 2026-12-24, «Dejalo en la note».** No es un pendiente. Si lo pide: `scripts/friv-pc.ps1` freno porque hay un `java` corriendo (el Minecraft). Ese server queda siempre
   prendido, asi que el freno va a saltar siempre: con el si de Fran, `friv-pc.ps1 -AunqueJueguen` con nadie jugando.
 

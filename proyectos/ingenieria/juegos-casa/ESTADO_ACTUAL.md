@@ -4,7 +4,7 @@
 
 **Friv (2026-12-24), en la notebook:** 56 juegos mas en tres carpetas (Angry Birds y tirar castillos, Bad Piggies y armar
 tu maquina, De a dos \ Tirar abajo la base del otro), bajados, indice VERDE, sin probar. De a dos: los mas
-jugados primero y numerados (28 en «00 - LOS MAS JUGADOS»), +15 juegos. Solo en la note: lo decidio Fran.
+jugados primero y numerados (40 en «00 - LOS MAS JUGADOS»), +149 juegos, 64 de ellos stickman. Solo en la note: lo decidio Fran.
 
 **Notebook (2026-12-14, madrugada):** los tres God of War de PS3 traídos de la PC por ZeroTier (2106 archivos,
 78,9 GB, SHA-256), God of War III arrancado en el RPCS3 de la note (51 FPS, medido); TLOU 2 borrado con el guardado

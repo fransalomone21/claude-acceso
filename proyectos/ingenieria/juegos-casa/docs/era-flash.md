@@ -276,8 +276,8 @@ base de Flashpoint, por título, etiquetas y descripción, y dos búsquedas web.
 
 ## 10. Los más jugados, primero (2026-12-24, Fran: «son bastante feos los que pusiste»)
 
-- **Cómo se ordena:** en `era-flash.json`, `"puesto": n` pone el número adelante del acceso en su carpeta y `"top": n`
-  lo repite en el grupo `dos-top` («00 - LOS MÁS JUGADOS», 28 juegos). `indice.py` arma los nombres.
+- **Cómo se ordena:** en `era-flash.json`, `"puesto": n` pone el número adelante del acceso en su carpeta y `"tambien":
+  {grupo: n}` lo repite en otra carpeta: `dos-top` («00 - LOS MÁS JUGADOS»), `dos-stick`. `indice.py` arma los nombres.
 - **Con qué se eligió:** las listas de dos jugadores de [Miniplay](https://www.miniplay.com/2-players-games) y de
   [Y8](https://www.y8.com/tags/2_players?sort=plays), leídas el 2026-12-24, y la captura de Flashpoint de unos 200
   candidatos, miradas en láminas. Ningún portal publica conteos históricos: el orden fino es criterio de la sesión.
@@ -287,3 +287,16 @@ base de Flashpoint, por título, etiquetas y descripción, y dos búsquedas web.
 - **No están en Flashpoint:** Bad Ice Cream (los tres) y Dragon Ball Z Devolution, que están entre los más jugados.
 - **Defecto arreglado:** los ocho juegos con `"solo": "note"` (Fireboy 1 a 4 entre ellos) no aparecían en la note:
   `indice.py` comparaba «note» con el nombre de Windows («MSI»). Ahora, si no lo sabe traducir, corta.
+
+## 11. Stickman y los de a dos que faltaban (2026-12-24)
+
+- **Método:** se cruzaron por título los rankings de Y8 (dos jugadores y stick, ordenados por partidas), Miniplay (dos
+  jugadores, stick), Kongregate, [Flash Legacy](https://www.flashlegacy.com/games/stickman-games/) y twoplayergames.org con
+  toda la base de Flashpoint, sin filtrar por su etiqueta de modo. El megapack de §8 filtraba por `playMode`, y ahí se perdía
+  lo mejor: Stick Figure Badminton, Puppet Soccer, Basketball Legends, G-Switch 2 y 3, Dragon Fist figuran «Single Player».
+- **134 sumados:** 64 stickman (grupo `stickman`) y 70 de a dos, 18 de ellos de autos 3D.
+- **Modo de dos:** leído adentro del `.swf` (textos como «player2»). Quedaron afuera por no mostrarlo Foosball, Head Action
+  Soccer, Hot Blood Boxing, Minecraft Badminton, Cute y Kirby Bomberman, Comic Stars Fighting; y Superfighters Ultimate da 404.
+  Entraron sin poder leerlo, por figurar en esos rankings o en la etiqueta: GunBlood, Anime Battle 4, Crazy Zombie, Contra Twins,
+  Red and Blue Huggy y los HTML5.
+- Ninguno se abrió.
