@@ -41,6 +41,13 @@ def correr(d):
         v.js("document.querySelector('#nombre').value = 'Prueba'; poner(); 1"); v.esperar("!!mandado", 8); m = json.loads(v.js("JSON.stringify(mandado)") or "{}")
         v.foto(os.path.join(FOTOS, "mods-nuevo.png"))
         caso("M5 un mundo nuevo: pide nombre, y manda la combinación elegida", sin is None and m.get("nuevo") is True and m.get("nombre") == "Prueba" and m.get("combo") == cur["combos"][0]["id"], str(m))
+        # Modrinth de verdad: trae uno chico y sus dependencias a la carpeta de juguete
+        caso("M7 el que no es dueño no busca ni trae", P.pedir("/api/app/conejito/buscar?quien=male&texto=frog")[0] == 403 and P.pedir("/api/app/conejito/traer", {"quien": "male", "slug": "x"})[0] == 403)
+        c1, r = P.pedir("/api/app/conejito/buscar?quien=fran&texto=thirst"); caso("M8 busca, y marca los que castigan", c1 == 200 and any(h["no_va"] for h in r["hallados"]), str([(h["slug"], bool(h["no_va"])) for h in r.get("hallados", [])])[:200])
+        h = next(h for t in ("frog", "duck", "fish") for h in P.pedir("/api/app/conejito/buscar?quien=fran&texto=" + t)[1]["hallados"] if not h["carta"] and not h["no_va"])
+        c1, r = P.pedir("/api/app/conejito/traer", {"quien": "fran", "slug": h["slug"]}); x = P.pedir("/api/app/conejito/mods?quien=fran")[1]; f = P.pedir(f"/api/app/conejito/ficha?quien=fran&carta={r.get('carta')}")
+        caso("M9 traer uno: queda como una carta más, con su ficha, y el mundo no cambia", c1 == 200 and r["carta"] in x["cartas"] and f[0] == 200 and r["carta"] not in x["tiene"] and os.path.exists(os.path.join(d, "traidas.json")), h["slug"] + ": " + str(r.get("motivo")) + " " + str(f[1].get("ficha", f[1]).get("veredicto_texto")))
+        caso("M10 traerlo dos veces: no", P.pedir("/api/app/conejito/traer", {"quien": "fran", "slug": h["slug"]})[0] == 409)
     with V.Ventana(quien="male") as v:
         v.ir("mods"); v.esperar("!!document.querySelector('.mod')", 30)
         caso("M6 el que no es dueño mira: ni sumar, ni sacar, ni carrito", v.js("document.querySelectorAll('[data-c], #poner').length") == 0 and v.js("document.querySelectorAll('[data-f]').length") > 10)

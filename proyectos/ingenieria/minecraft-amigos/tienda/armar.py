@@ -66,7 +66,18 @@ class Bloqueado(Exception):
 def cargar():
     cat = json.load(open(os.path.join(DATOS, "catalogo.json"), encoding="utf-8-sig"))
     cur = json.load(open(os.path.join(DATOS, "curado.json"), encoding="utf-8-sig"))
+    t = traidas()   # lo que se trajo desde la app; si despues entra al catalogo a mano, manda el catalogo
+    cur["cartas"] = cur["cartas"] + [dict(c, traida=True) for c in t["cartas"] if not any(c["mods"][0] in x["mods"] for x in cur["cartas"])]
+    cat["proyectos"], cat["versiones"] = {**t["proyectos"], **cat["proyectos"]}, {**t["versiones"], **cat["versiones"]}
     return cat, cur
+
+
+def traidas():
+    """MinecraftServer\\tienda\\traidas.json: los mods que el dueno trajo de Modrinth con «Traer» (app_mods.py)."""
+    try:
+        return json.load(open(os.path.join(RAIZ, "traidas.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"proyectos": {}, "versiones": {}, "cartas": []}
 
 
 def locales():

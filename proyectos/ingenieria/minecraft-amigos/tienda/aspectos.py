@@ -20,7 +20,9 @@ DATOS = os.path.join(AQUI, "datos")
 
 def cargar():
     leer = lambda n: json.load(open(os.path.join(DATOS, n), encoding="utf-8"))
-    return leer("aspectos.json"), leer("curado.json"), leer("catalogo.json")["proyectos"]
+    import armar
+    cat, cur = armar.cargar()   # con lo que se trajo desde la app
+    return leer("aspectos.json"), cur, cat["proyectos"]
 
 
 def ayudas(mods):

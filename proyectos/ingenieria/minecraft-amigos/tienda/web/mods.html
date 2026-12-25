@@ -17,10 +17,10 @@
 <script src="caras.js"></script><script src="casa.js"></script>
 <script>
 let D = null, C = {}, nuevo = false, combo = null, filtro = 'mundo', q = '', E = null;   // C: las cartas; E: el armado en curso
-let tiene = new Set(), van = new Set();
+let tiene = new Set(), van = new Set(), MR = null;   // MR: lo que contesto Modrinth
 const api = (que, mas) => casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/${que}${mas ? '?' + mas : ''}`);
 const igualSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), porque = i => { const c = C[i], x = c.choca.find(x => van.has(x.carta)); return c.no_va || (x && `Choca con ${C[x.carta]?.nombre || x.carta}: ${x.motivo}`) || ''; };
-const chips = c => c.ojo.map(t => `<span class="chip ojo">${esc(t)}</span>`).join('') + (c.facilita.length ? `<span class="chip facil">Lo hace más fácil, ${esc(c.facilita[0].desde)}</span>` : '');
+const chips = c => (c.traida ? '<span class="chip">Traído de Modrinth: sin clasificar</span>' : '') + c.ojo.map(t => `<span class="chip ojo">${esc(t)}</span>`).join('') + (c.facilita.length ? `<span class="chip facil">Lo hace más fácil, ${esc(c.facilita[0].desde)}</span>` : '');
 
 function lista() {
   const busca = q.trim().toLowerCase(), va = ([i, c]) => (filtro === 'mundo' ? van.has(i) || tiene.has(i) : filtro === 'facil' ? c.facilita.length : true) && (!busca || (c.nombre + ' ' + c.desc).toLowerCase().includes(busca));
@@ -30,6 +30,7 @@ function lista() {
       <div class="linea"><button class="chico" data-f="${i}"${cosa('ver-ficha')}>Ver ficha</button>${App.duenio ? `<button class="chico${en ? '' : ' va'}" data-c="${i}"${no || E ? ' disabled' : ''}${cosa(en ? 'sacar-mod' : 'sumar-mod')}>${en ? 'Sacar' : 'Sumar'}</button>` : ''}</div></div>`; };
   $('lista').innerHTML = Object.entries(D.familias).map(([f, n]) => { const x = l.filter(([, c]) => c.familia === f); return x.length ? `<h3 style="margin:4px 0 8px">${esc(n)} <span class="chip">${x.length}</span></h3><div class="grilla">${x.map(tarjeta).join('')}</div>` : ''; }).join('')
     || `<p class="vacio">${busca ? 'No hay ninguno con eso acá.' : 'Todavía no elegiste ninguno.'}${busca && filtro !== 'todos' ? ' Probá en «Todos».' : ''}</p>`;
+  if (App.duenio && busca && filtro === 'todos') $('lista').innerHTML += `<div class="linea" style="margin:4px 0 12px"><button id="mr"${cosa('modrinth')}>Buscar «${esc(q.trim())}» en Modrinth</button><span class="de">Está en inglés.</span></div>` + (MR && MR.q === busca ? `<div class="grilla">${MR.l.map(h => `<div class="tarjeta mod${h.no_va ? ' no' : ''}"><div class="tit">${h.icono ? `<img src="${esc(h.icono)}" alt="">` : icono('mecanismos')}<b>${esc(h.nombre)}</b></div><p>${esc(h.desc)}</p><div class="linea">${h.carta ? '<span class="chip bien">ya está en la lista</span>' : h.no_va ? `<span class="de">${esc(h.no_va)}</span>` : `<button class="chico va" data-t="${esc(h.slug)}"${cosa('traer')}>Traer</button><span class="de">${Math.round(h.descargas / 1000).toLocaleString('es')} mil descargas</span>`}</div></div>`).join('') || '<p class="vacio">Modrinth no encontró ninguno para esta versión.</p>'}</div>` : '');
 }
 function carro() {
   if (!App.duenio) return; const suma = [...van].filter(i => !tiene.has(i)), saca = [...tiene].filter(i => !van.has(i)), hay = nuevo ? van.size : suma.length + saca.length, ojos = [...new Set(suma.flatMap(i => C[i].ojo))];
@@ -76,7 +77,10 @@ async function seguir() {   // lo lleva la notebook: cerrar la app no lo corta
   else $('dos').className = 'dos sola';
   $('buscar').oninput = e => { q = e.target.value; lista(); };
   $('filtros').onclick = e => { const v = e.target.dataset.v; if (!v) return; filtro = v; [...$('filtros').children].forEach(b => b.classList.toggle('si', b.dataset.v === v)); lista(); };
-  $('dos').addEventListener('click', e => { const d = e.target.dataset; if (d.f) ficha(d.f); if (d.c) alternar(d.c); if (d.k) { combo = d.k; van = new Set(D.combos.find(c => c.id === d.k).cartas.filter(i => C[i])); pintar(); decir('Puse esa combinación en el carrito. Todavía no toqué el mundo.', 'ok'); } });
+  const traerDe = async () => { const b = q.trim().toLowerCase(), r = await mientras('Buscando en Modrinth…', async () => { const x = await casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/buscar?quien=${encodeURIComponent(App.quien)}&texto=${encodeURIComponent(b)}`); return x.ok === false ? x : Object.assign(x, { motivo: `Encontré ${x.hallados.length}.` }); }); if (r.ok !== false) { MR = { q: b, l: r.hallados }; lista(); } };
+  $('dos').addEventListener('click', async e => { const d = e.target.dataset; if (e.target.id === 'mr') traerDe();
+    if (d.t) { const r = await mientras('Bajándolo, con lo que necesite…', () => casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/traer`, { slug: d.t })); if (r.ok !== false) { const x = await api('mods'); if (x.cartas) { D = x; C = x.cartas; } MR.l.find(h => h.slug === d.t).carta = r.carta; lista(); } }
+    if (d.f) ficha(d.f); if (d.c) alternar(d.c); if (d.k) { combo = d.k; van = new Set(D.combos.find(c => c.id === d.k).cartas.filter(i => C[i])); pintar(); decir('Puse esa combinación en el carrito. Todavía no toqué el mundo.', 'ok'); } });
   if (App.duenio) { $('poner').onclick = poner; $('vaciar').onclick = () => { van = new Set(tiene); combo = null; pintar(); }; }
   pintar(); if (App.duenio && (await casa('/api/estado')).ocupado) seguir();
 })();
