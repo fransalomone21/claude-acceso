@@ -405,6 +405,9 @@ class H(SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return self.wfile.write(b)
+        if self.path.startswith("/mapa/"):   # el mundo en 3D (mapa.py)
+            import mapa
+            return mapa.servir(self)
         return super().do_GET()
 
     def _mundo_accion(self):

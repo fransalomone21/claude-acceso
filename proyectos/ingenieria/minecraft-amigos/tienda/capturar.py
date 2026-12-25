@@ -52,6 +52,8 @@ def _puente(casa):
                 b = r.read()
                 self.send_response(r.status if hasattr(r, "status") else r.code)
                 self.send_header("Content-Type", r.headers.get("Content-Type") or "application/octet-stream")
+                if r.headers.get("Content-Encoding"):   # el mapa viaja comprimido
+                    self.send_header("Content-Encoding", r.headers["Content-Encoding"])
                 self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
         def do_GET(self):

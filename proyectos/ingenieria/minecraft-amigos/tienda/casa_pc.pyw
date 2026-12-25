@@ -4,13 +4,15 @@ paquete/instalar-casa-pc.ps1; arranca al iniciar sesion.
   <aca>\\python\\      el Python embebido         <aca>\\codigo\\   lo que sirve la note en /casa/codigo.zip
   <aca>\\datos\\       casa.json, los mundos, los testigos (TIENDA_RAIZ)         <aca>\\casa.log
 
-Cada minuto: si la Casa se cayo la levanta; si la note publica otro codigo y aca no hay ningun server prendido, se iguala.
+Cada minuto: si la Casa se cayo la levanta; si la note publica otro codigo y aca no hay ningun server prendido, se iguala. Si al
+arrancar ya hay una Casa (quedo de un cuidador que murio), la cuida igual: el 2026-12-24 se iba, y la dejo siete horas sin nadie.
 """
-import hashlib, io, json, os, shutil, socket, subprocess, sys, time, urllib.request, zipfile
+import hashlib, io, json, msvcrt, os, re, shutil, socket, subprocess, sys, time, urllib.request, zipfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DATOS, CODIGO = os.path.join(AQUI, "datos"), os.path.join(AQUI, "codigo")
 PUERTO = int(os.environ.get("CASA_PUERTO", "8765"))
+CADA = float(os.environ.get("CASA_CADA", "60"))
 ABRIR = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
 
 
@@ -88,13 +90,38 @@ def prender():
                             creationflags=subprocess.CREATE_NO_WINDOW | subprocess.NORMAL_PRIORITY_CLASS)
 
 
+class Ajena:
+    """Una Casa de esta PC que prendio otro cuidador, ya muerto: se la mira por su puerto."""
+
+    def poll(self):
+        try:
+            socket.create_connection(("127.0.0.1", PUERTO), timeout=2).close()
+            return None
+        except OSError:
+            return 1
+
+    def kill(self):
+        r = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, errors="replace", creationflags=subprocess.CREATE_NO_WINDOW).stdout
+        for pid in set(re.findall(rf":{PUERTO}\s+\S+:0\s+\S+\s+(\d+)", r)):
+            subprocess.run(["taskkill", "/PID", pid, "/F"], capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+
+    def wait(self):
+        for _ in range(50):
+            if self.poll() is not None:
+                return
+            time.sleep(0.2)
+
+
 def main():
+    unico = open(os.path.join(AQUI, "cuidador.lock"), "a+b")   # uno solo: el candado lo suelta Windows si este proceso muere
+    unico.seek(0)
     try:
-        socket.create_connection(("127.0.0.1", PUERTO), timeout=2).close()
-        return   # ya hay una Casa
+        msvcrt.locking(unico.fileno(), msvcrt.LK_NBLCK, 1)
     except OSError:
-        pass
-    p = None
+        return
+    p = Ajena() if Ajena().poll() is None else None
+    if p:
+        anotar("ya había una Casa andando: la cuido")
     while True:
         try:
             if p is None or p.poll() is not None:
@@ -109,7 +136,7 @@ def main():
                     continue
         except Exception as e:
             anotar(f"error: {e}")
-        time.sleep(60)
+        time.sleep(CADA)
 
 
 if __name__ == "__main__":
