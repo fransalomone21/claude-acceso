@@ -11,7 +11,8 @@
 - **PC, confirmado:** sirve la app nueva; conejito se apagó sin nadie a las 23:59, quedó en Drive a las 00:00 y se prendió ahí de nuevo a las 00:11. Su Casa llevaba sin cuidador desde las 17:10; `casa_pc.pyw` ya no se va si encuentra una andando (`probar_cuidador.py` 3 de 3, con el de antes en rojo).
 - **Falla vieja, arreglada (L1-58, L1-55):** si la note terminaba de guardar el mundo en Drive justo cuando la PC se lo pedía, contestaba «lo tiene Drive» y había que tocar de nuevo. Caso C, con su rotura en rojo.
 - **Sólo el dueño** cambia mods, reglas y respaldos, también por las rutas de antes; `duenios` está escrito en los dos `casa.json`.
-- **Sin medir:** la notebook de Male; la app instalada en la PC; `celu.html` desde un celular; el paquete en una compu nueva; el primer dibujo automático del mapa.
+- **Celular:** `celu.html` mirada a tamaño de teléfono contra la Casa de verdad: quién está, prender y apagar. **Requisitos v0.7:** borrador, falta el sí de Fran. L1-43 (la perilla de dificultad) está sin fabricar.
+- **Sin medir:** la notebook de Male (apagada a las 00:30); la app instalada en la PC; `celu.html` desde un celular de verdad; el paquete en una compu nueva; el primer dibujo automático del mapa.
 
 **2026-12-24 22:15 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, sin publicar a esa hora (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
 - **Máquinas, confirmado en la ventana de prueba** (`probar_maquinas.py`, 11 de 11): cada chequeo con su botón, dónde se abre el mundo, qué le falta a cada compu, y el paquete para una compu nueva (117 MB, se baja de una dirección que vence al día; antes 593 MB).

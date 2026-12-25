@@ -20,6 +20,12 @@ const cabeza = (t, d, quien) => `<div class="cabeza"><h2>${t}<span class="quien"
 const mal = r => `<div class="aviso oro">${esc(r.motivo || 'No pude leerlo.')}</div>`, LUZ = { verde: ' si', aviso: ' ojo', rojo: ' no', bien: ' si', nada: '' };
 const gb = n => n == null ? 'no se sabe' : String(n).replace('.', ',') + ' GB', compu = id => (App.casas.find(c => c.casa === id) || {}).nombre || id, mayus = t => t[0].toUpperCase() + t.slice(1);
 
+// la pagina del celular (celu.html), por las direcciones de la notebook: la del wifi y la de ZeroTier
+const celular = () => {
+  const hs = [...new Set((App.casas.find(c => c.publica) || { hosts: [] }).hosts)], d = h => `<span class="direccion" style="font-size:16px">http://${esc(h)}:8765/celu.html</span>`, wifi = hs.filter(h => /^(192\.168|10\.(?!147)|172)\./.test(h)), lejos = hs.filter(h => /^10\.147\./.test(h));
+  return !wifi.length && !lejos.length ? '' : `<section class="panel aire"${cosa('celular')}><h3>Desde el celular</h3><p class="de" style="margin:3px 0 10px">Para ver quién está y prender o apagar el mundo. Abrila en el navegador del teléfono y guardala en la pantalla de inicio.</p>${wifi.length ? `<div class="linea" style="margin-bottom:8px">${d(wifi[0])}<span class="de">en el mismo wifi que la notebook</span></div>` : ''}${lejos.length ? `<div class="linea">${d(lejos[0])}<span class="de">desde cualquier lado, con ZeroTier en el celular</span></div>` : ''}</section>`;
+};
+
 const SECCIONES = {
   async esta(callado) {
     const t = cabeza('Esta compu', 'Si algo no anda, empezá por acá.', 'Esta compu'); if (!callado) A().innerHTML = t + '<p class="vacio">Leyendo…</p>';
@@ -47,7 +53,7 @@ const SECCIONES = {
         : !App.duenio ? '' : `<section class="panel"><div class="fila"${cosa('donde-abrir')}><span class="rotulo">Cuando lo prendés vos</span><div class="opciones">${boton('auto', 'Automático')}${App.casas.map(c => boton(c.casa, mayus(c.nombre))).join('')}</div><span class="vale">al prender el server</span></div></section>
         <section class="panel aire"><h3>Pasarlo ahora</h3><p class="de" style="margin:3px 0 10px">Casi nunca hace falta: pasa solo cuando lo prenden del otro lado. Sirve si vas a quedarte sin internet.</p>${otra.map(c => {
           const no = m.prendido ? 'Hay que apagar el server primero.' : !c.contesta ? mayus(c.nombre) + ' está apagada.' : '';
-          return `<div class="linea"><button data-p="${c.casa}"${no ? ' disabled' : ''}${cosa('pasar')}>Pasarlo a ${esc(c.nombre)}</button><span class="de">${no}</span></div>`; }).join('')}</section>`);
+          return `<div class="linea"><button data-p="${c.casa}"${no ? ' disabled' : ''}${cosa('pasar')}>Pasarlo a ${esc(c.nombre)}</button><span class="de">${no}</span></div>`; }).join('')}</section>`) + celular();
     A().querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { const r = await mientras('Un segundo…', () => exe('donde', { en: b.dataset.d })); if (r.ok !== false) { J.donde = b.dataset.d; SECCIONES.donde(true); } });
     A().querySelectorAll('[data-p]').forEach(b => b.onclick = async () => { await mientras(`Pasando ${m.nombre} a ${compu(b.dataset.p)}… La primera vez son unos 2 GB.`, () => casa(`/api/relevo/${m.id}/pasar`, { a: b.dataset.p })); await fresco(); });
   },

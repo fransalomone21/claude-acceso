@@ -7,8 +7,8 @@
 
 - **Entrar:** `.\cascada.ps1 minecraft-amigos -Necesidad diseno`; `docs/30-reparto-app.md`. NO leer enteros `Lanzador.cs`, `relevo.py` ni `fichas.py`. Un solo hilo.
 - **Publicado:** `EE2596447B`, versión 202612250256, código `eb99e6dd`. Lo de después (Mods, el mapa, los textos) son páginas y Casa: no pidió otro programa. Volver atrás el programa: compilar de nuevo el código de `a5b26ca3` (probado, U7).
-- **Falta, en orden:** (1) requisitos v0.7 (`docs/10`): lo nuevo no tiene ID propio (celular, notitas, qué hacemos hoy, semana, mapa, Traer, paquete); pide los libros abiertos. (2) Que la Casa de la PC tome el código nuevo: lo hace sola cuando conejito se apague ahí; el
-  cuidador arreglado vale desde su próximo arranque. (3) Mirar el primer dibujo del mapa en la Casa de verdad: arranca solo con todo server apagado, el juego cerrado y la note enchufada. (4) `celu.html` desde un celular, la app en la notebook de Male y en la PC. (5) Los textos de shaders y texturas (`docs/31`).
+- **Falta, en orden:** (1) El sí de Fran a los requisitos v0.7 (`docs/10`, borrador: 0 VIOLA), y decidir L1-43, la perilla de dificultad de cuatro escalones, que nunca se fabricó. (2) Que la Casa de la PC tome el código nuevo: lo hace sola cuando conejito se apague ahí; el
+  cuidador arreglado vale desde su próximo arranque. (3) Mirar el primer dibujo del mapa en la Casa de verdad: arranca solo con todo server apagado, el juego cerrado y la note enchufada. (4) `celu.html` desde un celular de verdad (mirada en el navegador a ese tamaño: anda; la dirección está en Máquinas, «Dónde se abre»), la app en la notebook de Male y en la PC. (5) Los textos de shaders y texturas (`docs/31`).
 - **De Fran y Male:** la prueba que cierra la fase (`docs/30` §8). El clic de administrador en la PC (`herramientas/pc-siempre-prendida.ps1 -Aplicar`).
 - **Quedaron apartados** dos mundos de prueba míos, `prueba-de-la-app` y `prueba-dos`, en `MinecraftServer\tienda\apartados` y `respaldos`: se pueden borrar.
 

@@ -9,5 +9,6 @@
  "ch-previo": {"t": "Al abrir el juego", "que": "Mira que tu juego se ponga al día aunque lo abras sin esta app.", "ojo": "Si estaba mal, se arregla solo."},
  "ch-mods": {"t": "Los mods", "que": "Compara los mods de esta compu con los del mundo, uno por uno.", "ojo": "Se ponen solos: no hace falta tocar nada."},
  "de-nuevo": {"t": "Mirar de nuevo", "que": "Vuelve a hacer todos los chequeos.", "ojo": "Tarda unos segundos."},
+ "celular": {"t": "Desde el celular", "que": "Una página para prender o apagar el mundo sin la compu.", "ojo": "La del wifi cambia si la notebook se conecta a otra red."},
  "copiar": {"t": "Copiar", "que": "Copia la dirección para mandársela al que instala.", "ojo": "Sirve un día, y sólo en el mismo wifi que la notebook."}
 }
