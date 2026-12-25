@@ -3,7 +3,7 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 22:35: FALTA PUBLICAR LA PRIMERA ETAPA (manda sobre los de abajo)
+## 2026-12-24 22:15: FALTA PUBLICAR LA PRIMERA ETAPA (manda sobre los de abajo)
 
 Manda `docs/30-reparto-app.md` (§7 es cómo se publica). Fran no contesta y no se le pregunta. Contratos de §3 y Máquinas (§4): **hechos y probados, sin publicar** (58594cb2, e00f86f8).
 - **Abierta:** la sesión `mc-vida` (V). Navidad ya está subida (537136e7) y se ve en la ventana; sigue con el celular, qué hacemos hoy, notitas, semana, mes y mapa.
