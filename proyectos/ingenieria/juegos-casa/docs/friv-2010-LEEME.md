@@ -44,7 +44,7 @@ es el orden: el 01 es el más jugado de esa carpeta.
 
 Fantastic Contraption 1 puede no abrir (le falta una pieza que Flashpoint no tiene): usá el 2.
 Fuera de Friv, el que más se parece a «Angry Birds uno contra otro» es Hedgewars (en Juegos de PC).
-Los que salieron están guardados aparte y se pueden devolver todos o alguno: pedíselo a la sesión.
+Los que salieron se borraron el 24/12/2026. Si querés alguno, pedíselo a la sesión: se baja de nuevo.
 
 
 3. EL PLANTS VS ZOMBIES DE FACEBOOK

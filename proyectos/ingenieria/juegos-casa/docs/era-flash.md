@@ -313,5 +313,7 @@ Fran: «borra todos los juegos feos y antiguos, solo deja los populares de juego
 - **Orden:** carpetas numeradas 01 a 14, y adentro de las de a dos 00 a 08; cada juego lleva su puesto.
 - **No se borró: se apartó** (R-02) en `C:\Games\_deshacer\friv-1224` de la note, 6,96 GB, con `scripts/friv-retirar.py`.
   Probado: `deshacer` devolvió los 2.565 archivos idénticos y la lista vieja volvió a medir 1724 de 1736. La lista vieja es
-  `git show d5af21f8:proyectos/ingenieria/juegos-casa/scripts/era-flash.json`. Vaciar esa carpeta pide el sí de Fran.
+  `git show d5af21f8:proyectos/ingenieria/juegos-casa/scripts/era-flash.json`. **Borrada el 2026-12-24** con su sí
+  («Borralos»), por él: medido que la carpeta no existe, C: de 101,0 a 107,4 GB libres, 447 de 447 en disco. Para recuperar un
+  juego: su línea de la lista vieja a `era-flash.json` y `era-flash.py bajar`.
 - **Ojo, la PC:** comparte esta lista. Si alguien corre `indice.py generar --maquina pc` o `friv-pc.ps1`, la PC pasa a esta forma.
