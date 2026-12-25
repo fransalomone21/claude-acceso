@@ -130,6 +130,9 @@ Publicar no apaga ningún server; reiniciar una Casa con un server suyo prendido
 
 **Lista de cierre** (sumada el 24/12 a la noche, con lo que Fran le había dicho a la sesión que habló primero con él):
 - **`duenios` en el `casa.json` de la note y en el de la PC.** Hoy no está escrito en ninguno y la Casa usa «fran» por defecto (`app.duenios()`).
+- **Un texto que miente, antes de publicar** (visto a las 22:00 por dos sesiones en la Casa de la PC): con el server prendido, `/api/mundos` dice «Guardando el mundo en Drive: no apagues la PC», y no
+  está guardando nada: la subida arranca al apagar el server. Sale de `relevo.como_va` (fase «pendiente»). Con el mundo en uso tiene que decir «Se guarda en Drive cuando apagues el server», con su caso
+  en `probar_relevo.py`. **No se toca `relevo.py` mientras corre esa prueba.** `maquinas.html` muestra ese texto; la mitad de Jugar, con el server prendido, no.
 - **Guía para agregarle cosas a la app**, una página en `tienda/LEEME.md`, en la segunda etapa: cómo se suma una opción, un botón con su explicación, una pestaña y un mod. Fran: «preparalo para
   recibir nuevos pedidos, quiero una arquitectura modular que me sirva integrar facil». La arquitectura son los contratos de §3; falta contarla.
 - **Si algo aprieta, funcional antes que lindo.** Fran: «varias pestanias todo organizado, principalmente funcional».
