@@ -39,7 +39,7 @@ os._exit(0)
 '''
 
 CASA_FALSA = r'''
-import os, runpy, sys
+import os, runpy, sys, time
 tienda, casa, puerto, mc, bitacora, mutante = sys.argv[1:7]
 sys.path.insert(0, tienda); os.chdir(tienda)
 import armar as A, mundos as M, nube as N, relevo as R
@@ -97,6 +97,18 @@ if mutante == "nube-borra-la-que-vale":   # limpia sin mirar que version marca e
         try: return limpiar(mid, hay, nuevo)
         finally: N.testigos = ts
     N.limpiar = sin_mirar
+if mutante == "no-mira-de-nuevo":     # si la otra lo solto en el medio, se rinde
+    R.traer = lambda mid, log=print, tomar=True, otra=True: traer(mid, log, tomar, otra=False)
+copiar_ya = R._copiar
+def con_demora(host, mid, log, *r):   # la otra termina de guardarlo justo entre que la mire y que le pido el mundo
+    c = os.path.join(d, "espera-" + casa)
+    if os.path.exists(c):
+        os.remove(c)
+        for _ in range(150):
+            if R._pedir(host, "/api/relevo")[1]["mundos"][mid]["para"] == "nube": break
+            time.sleep(.2)
+    return copiar_ya(host, mid, log, *r)
+R._copiar = con_demora
 def cortable(donde, nombre):          # un corte de luz justo antes o justo despues de un paso
     f = getattr(donde, nombre)
     def g(*a, **k):
@@ -632,6 +644,29 @@ def limpieza(mutante="nada"):
         b.cerrar()
 
 
+def carrera(mutante="nada"):
+    """'' si la PC lo abre aunque la note termine de guardarlo justo entre que la PC la mira y le pide el mundo. Lo encontro N0 por
+    azar (2026-12-24): contestaba «lo tiene Drive» y habia que tocar de nuevo."""
+    b = Banco(mutante, nube=True)
+    try:
+        b.prender("pc", "pc"); b.apagar("pc")   # que ya lo conozca: si no, el que se lo pide a la note es el cuidador, de fondo
+        if not b.guardado():
+            return "no llego a guardarse la primera"
+        b.prender("note", "note"); b.internet("note", False); b.apagar("note")
+        time.sleep(3)   # la copia que la PC se lleva al apagarse la note
+        if b.duenas() != ["note"]:
+            return "no se pudo armar el caso"
+        f = os.path.join(b.d, "espera-pc")
+        open(f, "w").close()
+        threading.Timer(2, lambda: b.internet("note", True)).start()
+        r = b.prender("pc", "pc")
+        if os.path.exists(f):
+            return "no se armo: la PC no llego a pedirselo a la note"
+        return "" if r.get("ok") and b.duenas() == ["pc"] and not b.mal() else f"{r.get('motivo')} {b.mal()}"
+    finally:
+        b.cerrar()
+
+
 def azar_nube(mutante="nada", pasos=40, semilla=None):
     """Lo mismo que azar, con Drive, internet que va y viene y cortes en un paso cualquiera."""
     rnd = random.Random(semilla)
@@ -729,7 +764,11 @@ def azar(mutante="nada", pasos=60, semilla=None):
 
 
 if __name__ == "__main__":
-    if "--sabotaje" in sys.argv:
+    if "--carrera" in sys.argv:   # un caso y su rotura, en un minuto
+        roto, mal = carrera(), carrera("no-mira-de-nuevo")
+        caso("C la note lo termina de guardar justo cuando la PC se lo pide", not roto, roto)
+        caso("M no-mira-de-nuevo: la medida lo ve", "lo tiene" in mal, mal or "NO LO VIO")
+    elif "--sabotaje" in sys.argv:
         for mutante, debe in (("cede-sin-anotar", "el testigo esta en"), ("sin-puerta", "historia|prendido en"), ("sin-huella", "historia")):
             roto = azar(mutante, 40, 7)
             caso(f"M {mutante}: la medida lo ve", roto and any(d in roto for d in debe.split("|")), roto or "NO LO VIO")
@@ -743,6 +782,8 @@ if __name__ == "__main__":
         roto = a_ciegas("nube-optimista")
         caso("M nube-optimista: la medida lo ve", "el testigo esta en" in roto, roto or "NO LO VIO")
         caso("M y sin la rotura, ese mismo camino da bien", not a_ciegas("nada"))
+        roto = carrera("no-mira-de-nuevo")
+        caso("M no-mira-de-nuevo: la medida lo ve", "lo tiene" in roto, roto or "NO LO VIO")
         roto = limpieza("nube-borra-la-que-vale")
         caso("M nube-borra-la-que-vale: la medida lo ve", "INCOMPLETA" in roto, roto or "NO LO VIO")
     else:
@@ -757,6 +798,8 @@ if __name__ == "__main__":
         cortes()
         roto = limpieza()
         caso("L la version que vale en Drive queda entera hasta anotar la nueva", not roto, roto)
+        roto = carrera()
+        caso("C la note lo termina de guardar justo cuando la PC se lo pide", not roto, roto)
         for s in (1, 2, 3):
             roto = azar_nube(semilla=s)
             caso(f"AN{s} azar con Drive, semilla {s}", not roto, roto)

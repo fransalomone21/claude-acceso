@@ -620,6 +620,9 @@ def traer(mid, log=print, tomar=True, otra=True):
         if s["prendido"]:
             raise M.Error(f"ya está prendido en {nombre_de(v)}")
         pedido = {"a": yo(), "pase": aca["pase"], "para": aca["para"], "turno": aca["turno"], "huella": None}
+
+        def se_movio():   # la vecina lo solto (lo termino de guardar en Drive) despues de que la mire: hay que mirar de nuevo
+            return otra and ((mirar(v) or {}).get("mundos", {}).get(mid) or {}).get("pase", 0) > s["pase"]
         if s["pase"] < aca["pase"] and aca["para"] == v:
             if not tomar:
                 return   # lo ultimo esta aca: no hay nada que copiar
@@ -628,14 +631,20 @@ def traer(mid, log=print, tomar=True, otra=True):
                 _contenido(mid, aca["huella"], sin, vistas, log)
         else:
             log(f"trayendo el mundo de {nombre_de(v)}")
-            man = _copiar(_hosts[v], mid, log)
+            try:
+                man = _copiar(_hosts[v], mid, log)
+            except M.Error:   # N0, 2026-12-24: justo entre mirarla y pedirselo
+                if not se_movio():
+                    raise
+                log("lo acaba de guardar en Drive: lo tomo de ahí")
+                return traer(mid, log, tomar, otra=False)
             if not tomar:
                 escribir(mid, max(man["pase"], aca["pase"]), man["para"], man["turno"], man["huella"] if man["para"] == NUBE else None)
                 log("copia al día (el testigo sigue allá)")
                 return
             pedido.update(turno=man["turno"], huella=man["huella"])
         code, r = _pedir(_hosts[v], f"/api/relevo/{mid}/ceder", pedido, tope=600)
-        if code != 200 and otra and ((mirar(v) or {}).get("mundos", {}).get(mid) or {}).get("pase", 0) > s["pase"]:
+        if code != 200 and se_movio():
             log("mientras se copiaba lo guardó en Drive: lo tomo de ahí")   # la vecina lo solto en el medio: se mira de nuevo
             return traer(mid, log, tomar, otra=False)
         if code != 200:
