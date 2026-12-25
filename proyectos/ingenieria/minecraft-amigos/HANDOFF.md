@@ -3,7 +3,16 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
-## 2026-12-24 18:00: RETOME DE LA APP NUEVA, SEGUNDO TRAMO (manda sobre los de abajo)
+## 2026-12-24 22:05: LA APP NUEVA SE REPARTE EN SESIONES (manda sobre los de abajo)
+
+**Manda [`docs/30-reparto-app.md`](docs/30-reparto-app.md)**: el orden, los dueños de cada archivo, el diseño de lo que falta y las ideas que se hacen sin preguntar. La especificación, `docs/28`.
+Fran, hoy: «no me consultes solo hace e informame asi no andamos frenando, despues vemos si sacamos o agregamos algo o cambiamos».
+
+- **Miradas las tres pestañas en la ventana de verdad** (21:49, fran y male; retoques puestos): se ven bien. Las fotos le llegaron a Fran. Lo que se vio para corregir, en `docs/30` §3.
+- **conejito sigue PRENDIDO EN LA PC**, sin nadie adentro a las 21:45. La Casa de la note se reinició a las 19:22 y ya corre el código nuevo; la de la PC, el de `a5b26ca3`.
+- **Primero:** los contratos de `docs/30` §3 (podar `ESTADO_ACTUAL.md` es el primero). Después se abren las demás sesiones.
+
+## 2026-12-24 18:00: RETOME DE LA APP NUEVA, SEGUNDO TRAMO
 
 Cortado porque Fran salió («cuando llego al lugar que voy mas tarde lo retomamos»). **La app de Fran y Male es la de hoy: la nueva no está publicada.** Manda `docs/28`.
 
