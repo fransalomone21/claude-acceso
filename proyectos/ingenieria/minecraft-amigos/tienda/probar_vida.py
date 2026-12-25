@@ -255,22 +255,28 @@ def casa(codigo=AQUI):
             ps[c] = PA.prender_casa(ds[c], codigo)
 
         # hoy
+        import app_vida as AV
+        for d in ds.values():   # una de cada dos ya la hicieron: asi, si alguna vez propone una hecha, se ve
+            g = os.path.join(d, "server-conejito", m["nivel"], "advancements")
+            g = os.path.join(g, sorted(os.listdir(g))[-1])
+            l = json.load(open(g, encoding="utf-8")); l.update({i["id"]: {"criteria": {"x": "2026-12-01 20:00:00 -0300"}, "done": True} for i in AV.ideas()[::2]}); json.dump(l, open(g, "w", encoding="utf-8"))
         r, r2 = pedir("note", "hoy")[1]["hoy"], pedir("pc", "hoy")[1]["hoy"]
         ids = [x["id"] for x in r]
         caso("H1 tres propuestas, de tres tipos, y las mismas en las dos compus", len(set(ids)) == 3 and len({x["tipo"] for x in r}) == 3 and ids == [x["id"] for x in r2], "; ".join(x["texto"] for x in r))
-        import app_vida as AV
         hechos = {k for f in os.listdir(os.path.join(nivel, "advancements")) for k, v in json.load(open(os.path.join(nivel, "advancements", f), encoding="utf-8")).items() if isinstance(v, dict) and v.get("done")}
         vistas, raras = set(ids), []
         for _ in range(60):   # pasarlas todas con «Otra»: ninguna ya hecha, ninguna sin su paso previo, ninguna de un mod que no esta
             code, x = pedir("note", "hoy", {"quien": "male", "otra": r[0]["id"]})
+            if code != 200:
+                break
             r = x["hoy"]
             vistas |= {y["id"] for y in r}
         antes = {i["id"]: i["antes"] for i in AV.ideas()}
         raras = [i for i in vistas if i in hechos or i.startswith(("aether:", "cataclysm:")) or (antes[i] and antes[i] not in hechos)]
-        caso("H2 nunca una ya lograda, ni de un mod que no está, ni una a la que le falta el paso anterior", len(vistas) > 40 and not raras, f"{len(vistas)} distintas; raras: {raras}")
+        caso("H2 nunca una ya lograda, ni de un mod que no está, ni una a la que le falta el paso anterior", len(vistas) > 20 and not raras, f"{len(vistas)} distintas; raras: {raras}")
         a = [x["id"] for x in r]
         code, x = pedir("note", "hoy", {"quien": "male", "otra": a[1]})
-        b = [y["id"] for y in x["hoy"]]
+        b = [y["id"] for y in x.get("hoy", r)]
         caso("H3 «Otra» cambia ésa y deja las demás, para todos", code == 200 and b[0] == a[0] and b[2] == a[2] and b[1] != a[1] and [y["id"] for y in pedir("note", "hoy")[1]["hoy"]] == b)
         f = os.path.join(nivel, "advancements", sorted(os.listdir(os.path.join(nivel, "advancements")))[0])
         l = json.load(open(f, encoding="utf-8")); l[b[0]] = {"criteria": {"x": "2026-12-24 20:00:00 -0300"}, "done": True}; json.dump(l, open(f, "w", encoding="utf-8"))
