@@ -105,7 +105,7 @@
     {"v": "144", "t": "144", "que": "Para monitores de jugar.", "ojo": "Con un shader puesto, pocas compus llegan.", "pone": {"enableVsync": "false", "maxFps": "144"}},
     {"v": "sin", "t": "Sin tope", "que": "Dibuja todo lo que la placa pueda.", "ojo": "Calienta, hace ruido y gasta batería.", "pone": {"enableVsync": "false", "maxFps": "260"}}]},
   {"id": "calidad", "t": "Calidad", "tipo": "botones", "oficial": "options.graphics",
-   "que": "Si las hojas, la lluvia y las sombras se dibujan completas o simples.",
+   "que": "Si las hojas, la lluvia y la nieve se dibujan completas o simples.",
    "ojo": "Con un shader puesto casi no se nota: manda el shader.",
    "valores": [
     {"v": "0", "t": "Rápidos", "oficial": "options.graphics.fast.tooltip", "ojo": "Las hojas quedan macizas, sin agujeritos.", "pone": {"graphicsMode": "0"}},
@@ -122,7 +122,7 @@
    "ojo": "En las peleas grandes es lo que más baja los cuadros.",
    "valores": [
     {"v": "0", "t": "Todas", "que": "Se ven todas.", "ojo": "Lo más vistoso, y lo que más pide en una pelea.", "pone": {"particles": "0"}},
-    {"v": "1", "t": "Menos", "que": "Se ven más o menos la mitad.", "ojo": "Buen punto medio.", "pone": {"particles": "1"}},
+    {"v": "1", "t": "Menos", "que": "Se ven dos de cada tres.", "ojo": "Buen punto medio.", "pone": {"particles": "1"}},
     {"v": "2", "t": "Mínimas", "que": "Sólo las que avisan algo.", "ojo": "Cuesta más ver los efectos de las pociones.", "pone": {"particles": "2"}}]},
   {"id": "fov", "t": "Campo de visión", "tipo": "rango", "clave": "fov", "min": 60, "max": 110, "paso": 5, "resta": 70, "divide": 40, "unidad": "grados", "oficial": "options.fov",
    "que": "Cuánto ves hacia los costados.",
