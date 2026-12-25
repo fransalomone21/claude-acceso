@@ -3,21 +3,82 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mods</title>
 <link rel="stylesheet" href="casa.css">
+<style>
+  .dos { display:grid; grid-template-columns:minmax(0, 1fr) 322px; align-items:start; } .dos.sola { grid-template-columns:1fr; }
+  aside { position:sticky; top:0; max-height:100vh; overflow:auto; padding:18px 20px 80px 0; } aside .barra > summary { grid-template-columns:112px 1fr 14px; } aside .cuanto { display:none; }
+  .arriba { display:grid; grid-template-columns:auto minmax(150px, 1fr); gap:12px; margin-bottom:12px; } .grilla { margin-bottom:18px; grid-template-columns:repeat(auto-fill, minmax(262px, 1fr)); }
+  .mod { display:flex; flex-direction:column; gap:7px; } .mod .tit { display:flex; gap:10px; align-items:center; } .mod .tit img { width:34px; height:34px; border-radius:7px; flex:none; image-rendering:pixelated; } .mod p { font-size:13px; flex:1; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; } .mod.no { opacity:.6; }
+  .lista { max-height:190px; overflow:auto; } .lista .renglon { padding:5px 0; } .fotitos { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:12px 0; } .fotitos img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:7px; } #avance { white-space:pre-wrap; font:12px/1.4 Consolas, monospace; max-height:180px; overflow:auto; color:var(--suave); }
+</style>
 </head>
 <body>
 <div class="cara" id="cara"></div>
-<main id="aca"></main>
+<div class="dos" id="dos"><main id="aca"></main><aside id="carro"></aside></div>
 <script src="caras.js"></script><script src="casa.js"></script>
 <script>
-// Primera etapa (docs/30 §7): el dueno sigue eligiendo los mods en la pagina de siempre (index.html); el que no, ve que tiene el mundo.
+let D = null, C = {}, nuevo = false, combo = null, filtro = 'mundo', q = '', E = null;   // C: las cartas; E: el armado en curso
+let tiene = new Set(), van = new Set();
+const api = (que, mas) => casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/${que}${mas ? '?' + mas : ''}`);
+const igualSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), porque = i => { const c = C[i], x = c.choca.find(x => van.has(x.carta)); return c.no_va || (x && `Choca con ${C[x.carta]?.nombre || x.carta}: ${x.motivo}`) || ''; };
+const chips = c => c.ojo.map(t => `<span class="chip ojo">${esc(t)}</span>`).join('') + (c.facilita.length ? `<span class="chip facil">Lo hace más fácil, ${esc(c.facilita[0].desde)}</span>` : '');
+
+function lista() {
+  const busca = q.trim().toLowerCase(), va = ([i, c]) => (filtro === 'mundo' ? van.has(i) || tiene.has(i) : filtro === 'facil' ? c.facilita.length : true) && (!busca || (c.nombre + ' ' + c.desc).toLowerCase().includes(busca));
+  const l = Object.entries(C).filter(va), tarjeta = ([i, c]) => {
+    const en = van.has(i), no = !en && App.duenio && porque(i), cambio = App.duenio && en !== tiene.has(i);
+    return `<div class="tarjeta mod${en ? ' en' : ''}${no ? ' no' : ''}"><div class="tit">${c.icono ? `<img src="${esc(c.icono)}" alt="" loading="lazy">` : icono(c.familia)}<b>${esc(c.nombre)}</b></div><p>${esc(c.desc)}</p><div>${chips(c)}${cambio && !nuevo ? `<span class="chip ${en ? 'bien' : 'mal'}">${en ? 'se suma' : 'se saca'}</span>` : ''}</div>${no ? `<div class="de">${esc(no)}</div>` : ''}
+      <div class="linea"><button class="chico" data-f="${i}"${cosa('ver-ficha')}>Ver ficha</button>${App.duenio ? `<button class="chico${en ? '' : ' va'}" data-c="${i}"${no || E ? ' disabled' : ''}${cosa(en ? 'sacar-mod' : 'sumar-mod')}>${en ? 'Sacar' : 'Sumar'}</button>` : ''}</div></div>`; };
+  $('lista').innerHTML = Object.entries(D.familias).map(([f, n]) => { const x = l.filter(([, c]) => c.familia === f); return x.length ? `<h3 style="margin:4px 0 8px">${esc(n)} <span class="chip">${x.length}</span></h3><div class="grilla">${x.map(tarjeta).join('')}</div>` : ''; }).join('')
+    || `<p class="vacio">${busca ? 'No hay ninguno con eso acá.' : 'Todavía no elegiste ninguno.'}${busca && filtro !== 'todos' ? ' Probá en «Todos».' : ''}</p>`;
+}
+function carro() {
+  if (!App.duenio) return; const suma = [...van].filter(i => !tiene.has(i)), saca = [...tiene].filter(i => !van.has(i)), hay = nuevo ? van.size : suma.length + saca.length, ojos = [...new Set(suma.flatMap(i => C[i].ojo))];
+  const ren = (i, s) => `<div class="renglon"><span class="crece">${s} ${esc(C[i].nombre)}</span><button class="liso" data-c="${i}"${E ? ' disabled' : ''}>${s === '−' ? 'Dejarlo' : 'Quitar'}</button></div>`;
+  $('cambios').innerHTML = hay ? `<div class="lista">${suma.map(i => ren(i, '+')).join('')}${saca.map(i => ren(i, '−')).join('')}</div>${ojos.length ? `<div class="aviso oro" style="margin:10px 0 0">${ojos.map(esc).join('. ')}.</div>` : ''}${saca.length ? '<p class="de" style="margin-top:8px">Lo que construyeron con lo que sacás desaparece del mundo. Antes se guarda una copia.</p>' : ''}` : `<p class="de">${nuevo ? 'Elegí una combinación, o sumá los que quieras.' : 'Sumá o sacá mods: acá ves cómo cambia el mundo antes de tocarlo.'}</p>`;
+  $('poner').disabled = !hay || !!E; $('vaciar').disabled = !hay || !!E; $('poner').textContent = nuevo ? 'Probar y crear el mundo' : 'Probar y poner en el mundo';
+  verBarras($('barras'), contarBarras(D.info, C, [...van]), nuevo ? null : contarBarras(D.info, C, [...tiene]));
+}
+const pintar = () => { lista(); carro(); };
+function alternar(i) { combo = null; van.has(i) ? van.delete(i) : van.add(i); pintar(); }
+
+async function ficha(i) {
+  const c = C[i], r = await api('ficha', 'carta=' + i), f = r.ficha || {}, p = (t, x) => x ? `<p style="margin-top:8px"><b>${t}</b> ${esc(x)}</p>` : '', clase = { joder: 'mal', ojo: 'ojo', tranqui: 'bien' };
+  const d = nodo(`<dialog class="ancho"><h2>${esc(c.nombre)} ${f.veredicto ? `<span class="chip ${clase[f.veredicto]}">${esc(f.veredicto_texto)}</span>` : ''}</h2><p>${esc(c.desc)}</p>${c.fotos.length ? `<div class="fotitos">${c.fotos.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+    ${r.ok === false ? `<div class="aviso rojo" style="margin-top:10px">${esc(r.motivo)}</div>` : p('Por qué:', (f.motivos || []).join(' ')) + p('Qué trae:', (f.trae || []).join(' ')) + p('Cómo se empieza:', f.empieza && f.empieza.texto) + p('Lo ya explorado:', f.toca_texto) + p('Si después lo sacás:', f.si_lo_sacas) + p('¿Anda con lo de este mundo?', f.compatibilidad)}
+    ${c.facilita.length ? p('Lo hace más fácil:', c.facilita.map(x => `${x.que} (${x.desde})`).join('. ')) : ''}${p('Baja:', `${String(c.mb).replace('.', ',')} MB por compu.`)}<div class="linea"><button value="no">Cerrar</button></div></dialog>`);
+  d.onclick = e => { if (e.target.value || e.target === d) d.close(); }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+}
+async function poner() {
+  const nombre = nuevo ? $('nombre').value.trim() : ''; if (nuevo && !nombre) { decir('Ponele un nombre al mundo.', 'mal'); return $('nombre').focus(); }
+  const saca = [...tiene].filter(i => !van.has(i));
+  if (!nuevo && !await confirmar('¿Probar y poner en el mundo?', `Primero se prueba en una copia, unos 5 minutos. Si anda, se cambia ${App.m.nombre} para todos.${saca.length ? ` Lo que hicieron con ${saca.map(i => C[i].nombre).join(', ')} desaparece del mundo.` : ''}${(App.m.jugadores || []).length ? ` ${App.m.jugadores.join(' y ')} está adentro: se le avisa y el server se reinicia.` : ''}`, 'Probar y poner', !!saca.length)) return;
+  const b = D.combos.find(c => c.id === App.m.combo), conserva = b && b.cartas.every(i => van.has(i));   // si sigue teniendo su combinacion entera, van solo las de mas
+  const p = nuevo ? Object.assign({ nuevo: true, nombre, icono: $('carita').value }, combo ? { combo } : { cartas: [...van] }) : conserva ? { mundo: App.m.id, cartas: [...van].filter(i => !b.cartas.includes(i)) } : { mundo: App.m.id, cartas: [...van], reemplazar: true };
+  const r = await casa('/api/armar', p); if (r.ok === false) return decir(r.motivo, 'mal'); seguir();
+}
+async function seguir() {   // lo lleva la notebook: cerrar la app no lo corta
+  E = await casa('/api/estado'); $('avance').hidden = false; $('avance').textContent = (E.log || []).filter(l => !l.startsWith('bajado ')).slice(-14).join('\n') || 'Empezando…'; $('avance').scrollTop = 1e9;
+  if (E.ocupado || !E.resultado) { pintar(); return setTimeout(seguir, 1500); }
+  const x = E.resultado; E = null; if (!x.ok) { pintar(); return decir('No lo puse: ' + (x.motivo || 'no anduvo la prueba') + ' El mundo quedó como estaba.', 'mal', true); }
+  decir(nuevo ? 'Listo: el mundo está creado.' : 'Listo: probado y puesto. A cada compu le llega solo.', 'ok', true); if (web) web.postMessage('mundos:'); if (nuevo) return setTimeout(() => irA('jugar', x.mundo), 1800); tiene = new Set(van); pintar();
+}
 (async () => {
-  if (!await abrirPagina('mods', 'Lo que tiene este mundo')) return;
-  if (App.duenio) return location.replace('index.html?dentro=1&quien=' + encodeURIComponent(App.quien) + '&mundo=' + encodeURIComponent(Q.get('mundo') || App.m.id));
-  const c = await casa('/api/catalogo'), cabeza = '<div class="cabeza"><h2>En este mundo<span class="quien">Para mirar</span></h2><p>Los mods de este mundo los elige Fran. Si querés sumar uno, pedíselo.</p></div>';
-  if (c.ok === false || !c.cartas) return $('aca').innerHTML = cabeza + `<div class="aviso oro">${esc(c.motivo || c.error || 'No pude leerlos.')}</div>`;
-  const combo = c.combos.find(x => x.id === App.m.combo), tiene = new Set([...(combo ? combo.cartas : []), ...(App.m.cartas || [])]), l = c.cartas.filter(x => tiene.has(x.id));
-  $('aca').innerHTML = cabeza + (Object.entries(c.familias).map(([f, n]) => { const x = l.filter(y => y.familia === f);
-    return x.length ? `<h3 style="margin:16px 0 8px">${esc(n)}</h3><div class="grilla">${x.map(y => `<div class="tarjeta"><b>${esc(y.nombre)}</b><p class="de">${esc(y.desc)}</p></div>`).join('')}</div>` : ''; }).join('') || '<p class="vacio">Este mundo no tiene mods para mostrar.</p>');
+  if (!await abrirPagina('mods', true)) return; nuevo = Q.get('mundo') === 'nuevo' && App.duenio;
+  if (nuevo) $('cara').innerHTML = dibujo('granja') + '<h1>Mundo nuevo</h1><p>Con su server y sus mods, aparte de los demás.</p>';
+  const A = $('aca'); if (!nuevo && !App.vivo) { $('dos').className = 'dos sola'; return A.innerHTML = '<div class="aviso">Este mundo está congelado: se juega con los mods que tiene.</div>'; }
+  A.innerHTML = '<p class="vacio">Leyendo…</p>'; D = await api('mods'); if (D.ok === false) { $('dos').className = 'dos sola'; return A.innerHTML = `<div class="aviso oro">${esc(D.motivo)}</div>`; }
+  C = D.cartas; tiene = new Set(D.tiene.filter(i => C[i])); van = new Set(tiene); filtro = nuevo ? 'todos' : 'mundo';
+  const f = App.duenio ? [['mundo', nuevo ? 'Elegidos' : 'En este mundo'], ['todos', 'Todos'], ['facil', 'Lo hacen más fácil']] : [['mundo', 'En este mundo']];
+  A.innerHTML = `<div class="cabeza"><h2>Mods<span class="quien">${App.duenio ? 'Para todos' : 'Para mirar'}</span></h2><p>${App.duenio ? 'Nada toca el mundo hasta que se prueba entero.' : 'Los elige Fran. Si querés sumar uno, pedíselo.'}</p></div>
+    ${App.duenio ? `<details class="panel"${nuevo ? ' open' : ''}><summary><span${cosa('combinacion')}>Combinaciones ya armadas</span><span class="de">${D.combos.length}</span></summary>${D.combos.map(c => `<div class="renglon"><span class="crece"><b>${esc(c.nombre)}</b>${c.recomendada ? ' <span class="chip bien">Recomendada</span>' : ''}<br><span class="de">${esc(c.receta || c.desc)} ${c.mods_total} mods, ${c.memoria_gb} GB.</span></span><button class="chico" data-k="${c.id}">Usarla</button></div>`).join('')}</details>` : ''}
+    <div class="arriba"><div class="opciones" id="filtros">${f.map(x => `<button data-v="${x[0]}" class="${x[0] === filtro ? 'si' : ''}">${x[1]}</button>`).join('')}</div><input type="search" id="buscar" placeholder="Buscar: conejo, dragón, castillo…" aria-label="Buscar un mod"${cosa('buscar-mod')}></div><div id="lista"></div>`;
+  if (App.duenio) $('carro').innerHTML = `<section class="panel aire">${nuevo ? `<input type="text" id="nombre" maxlength="30" placeholder="Nombre del mundo" aria-label="Nombre del mundo"><select id="carita" aria-label="Cara" style="margin:8px 0 12px">${Object.keys(CARAS).map(k => `<option value="${k}">${CARAS[k].t}</option>`).join('')}</select>` : ''}<h3>${nuevo ? 'Lo que elegiste' : 'Lo que cambia'}</h3><div id="cambios" style="margin:6px 0 12px"></div><button class="va" id="poner" style="width:100%"${cosa('probar-poner')}></button><button class="liso" id="vaciar" style="width:100%;margin-top:8px"${cosa('vaciar')}>Como estaba</button><div id="avance" hidden></div></section><section class="panel"><div id="barras"></div></section>`;
+  else $('dos').className = 'dos sola';
+  $('buscar').oninput = e => { q = e.target.value; lista(); };
+  $('filtros').onclick = e => { const v = e.target.dataset.v; if (!v) return; filtro = v; [...$('filtros').children].forEach(b => b.classList.toggle('si', b.dataset.v === v)); lista(); };
+  $('dos').addEventListener('click', e => { const d = e.target.dataset; if (d.f) ficha(d.f); if (d.c) alternar(d.c); if (d.k) { combo = d.k; van = new Set(D.combos.find(c => c.id === d.k).cartas.filter(i => C[i])); pintar(); decir('Puse esa combinación en el carrito. Todavía no toqué el mundo.', 'ok'); } });
+  if (App.duenio) { $('poner').onclick = poner; $('vaciar').onclick = () => { van = new Set(tiene); combo = null; pintar(); }; }
+  pintar(); if (App.duenio && (await casa('/api/estado')).ocupado) seguir();
 })();
 </script>
 </body>
