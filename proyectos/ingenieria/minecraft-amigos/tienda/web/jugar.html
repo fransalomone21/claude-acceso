@@ -13,6 +13,7 @@
   .nota { background:#ffe9a8; color:#3a2c10; border-radius:4px 4px 14px 4px; padding:12px 14px; margin:8px 0; box-shadow:0 3px 0 var(--tinta); } .nota p { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; } .nota .linea { justify-content:space-between; margin-top:9px; font-size:13px; }
   .mia { padding:8px 0; border-top:1px solid var(--fino); } .mia p { overflow-wrap:anywhere; } .semana p { padding:5px 0; } .recuerdo img { display:block; width:100%; max-height:190px; object-fit:cover; border-radius:7px; cursor:zoom-in; margin-top:7px; }
   dialog textarea { width:100%; height:116px; resize:none; font:inherit; font-size:15px; color:var(--texto); background:var(--hueco); border:1px solid var(--borde); border-radius:7px; padding:9px 11px; } dialog label { display:block; margin:10px 0 4px; font-weight:600; } dialog input[type=date] { font:inherit; color:var(--texto); background:var(--hueco); border:1px solid var(--borde); border-radius:7px; padding:7px 10px; color-scheme:dark; }
+  dialog.mapa { width:100vw; height:100vh; max-width:none; max-height:none; margin:0; padding:0; border:0; border-radius:0; overflow:hidden; } dialog.mapa iframe { width:100%; height:100%; border:0; display:block; } dialog.mapa button { position:absolute; left:14px; bottom:16px; }
   dialog.grande { width:auto; max-width:94vw; padding:0; } dialog.grande img { display:block; max-width:94vw; max-height:86vh; }
 </style>
 </head>
@@ -25,20 +26,21 @@ const api = (que, cuerpo) => casa(`/api/app/${App.m.id}/${que}`, cuerpo);
 const vistoK = () => `visto:${App.m.id}:${App.quien.toLowerCase()}`, visto = () => localStorage[vistoK()] || '';   // por jugador y por compu
 let N = null;
 // --- lo que le da vida: cada parte se pide sola; si la Casa no la tiene, su bloque no esta ---
-const V = { notas: null, hoy: null, semana: null, recuerdo: null }, dia = f => { const [a, m, d] = f.split('-'); return `${+d}/${+m}${+a === new Date().getFullYear() ? '' : '/' + a}`; };
+const V = { notas: null, hoy: null, semana: null, recuerdo: null, mapa: null }, dia = f => { const [a, m, d] = f.split('-'); return `${+d}/${+m}${+a === new Date().getFullYear() ? '' : '/' + a}`; };
 const TIPO = { jefe: 'jefes', lugar: 'estructuras', 'cría': 'animales', comida: 'vida', hacer: 'mecanismos' }, corto = n => n.replace(/\s*[([][^)\]]*[)\]]/g, '').trim();
 const partes = {
   notas: n => (n.nuevas.length || n.cerradas.length ? `<section class="panel aire"><h3>${n.nuevas.length ? n.nuevas.length === 1 ? 'Te dejaron una notita' : `Te dejaron ${n.nuevas.length} notitas` : 'Tenés una notita cerrada'}</h3>${n.nuevas.map(x => `<div class="nota"><p>${esc(x.texto)}</p><div class="linea"><span><b>${esc(x.de)}</b>${x.para ? '' : ', para todos'} · ${cuando(x.cuando)}</span><button class="chico" data-leida="${esc(x.id)}"${cosa('nota-leida')}>La leí</button></div></div>`).join('')}${n.cerradas.map(x => `<p class="de" style="padding:5px 0">✉ De <b>${esc(x.de)}</b>: se abre el ${dia(x.abrir)}. No vale espiar.</p>`).join('')}</section>` : ''),
   mias: n => (n.mias.length ? `<details class="panel"${V.abierta ? ' open' : ''} id="mias"><summary${cosa('nota-mias')}>Las que dejaste<span class="de">${n.mias[0].leyeron.length ? `la última la leyó ${esc(n.mias[0].leyeron.join(' y '))}` : 'la última, sin leer'}</span></summary>${n.mias.map(x => `<div class="mia"><p>${esc(x.texto)}</p><div class="linea" style="justify-content:space-between"><span class="de">Para ${esc(x.para || 'todos')} · ${cuando(x.cuando)} · ${x.cerrada ? `se abre el ${dia(x.abrir)}` : x.leyeron.length ? `la leyó ${esc(x.leyeron.join(' y '))}` : 'todavía no la leyeron'}</span><button class="liso" data-sacar="${esc(x.id)}"${cosa('nota-sacar')}>Sacar</button></div></div>`).join('')}</details>` : ''),
   hoy: h => h.hoy.length ? `<section class="panel aire"><h3>¿Qué hacemos hoy?</h3>${h.hoy.map(i => `<div class="idea${i.hizo.length ? ' hecha' : ''}">${icono(TIPO[i.tipo])}<div><b>${esc(i.texto)}</b><small>${i.hizo.length ? `¡Hecho! Fue ${esc(i.hizo.join(' y '))}` : esc(corto(i.mod))}</small></div>${i.hizo.length ? '' : `<button class="chico" data-otra="${esc(i.id)}"${cosa('hoy-otra')}>Otra</button>`}</div>`).join('')}</section>` : '',
   semana: s => s.gente ? `<section class="panel aire semana"><h3>Desde el ${dia(s.desde)}</h3>${s.gente.map(g => `<p><b>${esc(g.nombre)}</b> ${esc(g.texto)}.</p>`).join('')}${s.premio ? `<p style="color:var(--oro)">${esc(s.premio)}</p>` : ''}</section>` : '',
-  recuerdo: r => r.foto ? `<section class="panel aire recuerdo"${cosa('recuerdo')}><h3>${esc(r.hace)}</h3><span class="de">La sacó ${esc(r.foto.quien)}, el ${cuando(r.foto.cuando)}</span><img src="/api/app/${App.m.id}/foto?id=${esc(r.foto.id)}" alt="Foto de ${esc(r.foto.quien)}"></section>` : ''
+  recuerdo: r => r.foto ? `<section class="panel aire recuerdo"${cosa('recuerdo')}><h3>${esc(r.hace)}</h3><span class="de">La sacó ${esc(r.foto.quien)}, el ${cuando(r.foto.cuando)}</span><img src="/api/app/${App.m.id}/foto?id=${esc(r.foto.id)}" alt="Foto de ${esc(r.foto.quien)}"></section>` : '',
+  mapa: m => m.url || m.dibujando ? `<section class="panel aire"${cosa('mapa')}><div class="linea" style="justify-content:space-between"><div><h3>El mapa</h3><span class="de">${m.dibujando ? m.url ? 'Se está poniendo al día.' : 'Se está dibujando: la primera vez tarda unos minutos.' : `De lo que recorrieron hasta el ${cuando(m.cuando)}.`}</span></div>${m.url ? '<button data-mapa="1">Ver</button>' : ''}</div></section>` : ''
 };
 let dibujado = '';
 function vida() {
-  const datos = JSON.stringify([V.notas, V.hoy, V.semana, V.recuerdo]);
+  const datos = JSON.stringify([V.notas, V.hoy, V.semana, V.recuerdo, V.mapa]);
   if (datos === dibujado) return;   // sin cambios no se toca: no te cierra lo que estas leyendo
-  dibujado = datos; $('vida').innerHTML = ['notas', 'hoy', 'semana', 'recuerdo', 'mias'].map(p => { const d = V[p === 'mias' ? 'notas' : p]; return d ? partes[p](d) : ''; }).join('');
+  dibujado = datos; $('vida').innerHTML = ['notas', 'hoy', 'semana', 'recuerdo', 'mapa', 'mias'].map(p => { const d = V[p === 'mias' ? 'notas' : p]; return d ? partes[p](d) : ''; }).join('');
   if ($('mias')) $('mias').ontoggle = () => V.abierta = $('mias').open; if ($('dejar')) $('dejar').hidden = !V.notas;
 }
 const traer = (...cuales) => Promise.all(cuales.map(async p => { const r = await api(p + (p === 'notas' ? '?quien=' + encodeURIComponent(App.quien) : '')); if (r.ok !== false) V[p] = r; vida(); }));
@@ -46,6 +48,7 @@ async function tocar(e) {
   const b = e.target.closest('button'), foto = e.target.closest('.recuerdo img');
   if (foto) { const d = nodo(`<dialog class="grande"><img src="${foto.src}" alt=""></dialog>`); d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); }
   if (!b) return;
+  if (b.dataset.mapa) { const d = nodo(`<dialog class="mapa"><iframe src="${esc(V.mapa.url)}" title="El mapa"></iframe><button class="va">Volver</button></dialog>`); d.lastChild.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); }
   if (b.dataset.otra) { b.disabled = true; const r = await api('hoy', { otra: b.dataset.otra }); if (r.ok === false) { decir(r.motivo, 'mal'); b.disabled = false; } else { V.hoy = r; vida(); } }
   if (b.dataset.leida) { await mientras('Guardando…', () => api('notas', { leida: b.dataset.leida })); traer('notas'); }
   if (b.dataset.sacar && await confirmar('¿Sacar esa notita?', 'Deja de verla todo el mundo, y no se puede deshacer.', 'Sí, sacarla', true)) { await mientras('Sacándola…', () => api('notas', { sacar: b.dataset.sacar })); traer('notas'); }
@@ -81,7 +84,7 @@ const dibujar = (l, titulo, boton) => `<section class="panel aire"><div class="l
 (async () => {
   if (!await abrirPagina('jugar', true)) return;
   $('aca').innerHTML = '<section class="panel aire" id="gente"></section><div id="vida"></div><div id="novedades"></div>'; adentro(); $('vida').onclick = tocar;
-  if (App.quien) traer('notas'); traer('hoy', 'semana', 'recuerdo'); setInterval(() => { if (!document.hidden && App.quien) traer('notas'); }, 30000); setInterval(() => { if (!document.hidden) traer('hoy'); }, 120000);
+  if (App.quien) traer('notas'); traer('hoy', 'semana', 'recuerdo', 'mapa'); setInterval(() => { if (!document.hidden && App.quien) traer('notas'); }, 30000); setInterval(() => { if (!document.hidden) traer('hoy', 'mapa'); }, 120000);
   N = await api('novedades'); novedades();
   const foto = m => JSON.stringify([m.prendido, m.jugadores]);
   setInterval(async () => { const r = await casa('/api/mundos'), m = r.mundos && r.mundos.find(x => x.id === App.m.id); if (m && foto(m) !== foto(App.m)) { App.m = m; adentro(); } }, 5000);

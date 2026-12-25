@@ -5,5 +5,6 @@
   "nota-leida": { "t": "La leí", "que": "La guarda y le avisa a quien la dejó que la leíste.", "ojo": "No vuelve a aparecer: si la querés conservar, copiala antes." },
   "nota-sacar": { "t": "Sacar", "que": "La notita desaparece para todos.", "ojo": "No se puede deshacer." },
   "nota-fecha": { "t": "Abrir recién el", "que": "Queda cerrada hasta ese día. Vacío, se ve enseguida.", "ojo": "Va a saber que tiene una notita tuya y cuándo se abre, pero no qué dice." },
+  "mapa": { "t": "El mapa", "que": "El mundo en 3D: girás, te acercás y mirás desde arriba.", "ojo": "Sólo está lo que ya recorrieron, y sin cuevas. Se pone al día solo, con el server apagado." },
   "recuerdo": { "t": "Una foto de otro día", "que": "Sale del álbum de este mundo, una por día.", "ojo": "Al tocarla se ve grande. Las fotos se suman en Mundo › Álbum." }
 }

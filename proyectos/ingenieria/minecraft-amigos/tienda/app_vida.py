@@ -4,6 +4,7 @@
   notas     mensajes entre ellos. Cada nota y cada «la lei» es un hecho con id que no se edita: las Casas se pasan los que les faltan
   semana    lo que hizo cada uno en los ultimos siete dias: las estadisticas de hoy menos las de un respaldo de entonces
   recuerdo  una foto del album de otro dia
+  mapa      el mundo en 3D: todo en mapa.py
 
 Lo que guarda vive en MinecraftServer/tienda/vida, nunca en el repo. Se saca borrando este archivo: cada bloque desaparece solo.
 """
@@ -520,6 +521,12 @@ def get(m, que, q):
         return semana(m, bool(q.get("crudo")))
     if que == "recuerdo":
         return recuerdo(m)
+    if que == "mapa":
+        try:
+            import mapa
+        except ModuleNotFoundError:   # sacaron el mapa: el bloque no aparece
+            return {}
+        return mapa.get(m)
     raise M.Error("Esto todavía no está.")
 
 

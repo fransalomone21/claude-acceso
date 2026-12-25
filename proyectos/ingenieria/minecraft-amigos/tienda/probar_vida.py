@@ -1,6 +1,6 @@
 """Lo que le da vida a la app (docs/30 §5; L0-23), cada idea con su efecto mirado.
 
-  python tienda/probar_vida.py [parte]      los casos (todas las partes, o una: navidad, celu, casa, jugar)
+  python tienda/probar_vida.py [parte]      los casos (todas las partes, o una: navidad, celu, casa, jugar, mapa)
   python tienda/probar_vida.py --sabotaje   una rotura por idea, cada una con su caso en rojo
 """
 import asyncio, json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request
@@ -368,7 +368,80 @@ def jugar(web=WEB):
         caso("J4 dejar una notita desde la página", c.pedidos[:1] == [("/api/app/conejito/notas", {"quien": "male", "para": "fran", "texto": "hola", "abrir": ""})], str(c.pedidos))
 
 
-PARTES = {"navidad": navidad, "celu": celu, "casa": casa, "jugar": jugar}
+# ============================== el mapa: que nunca muestre lo que no pisaron, ni moleste al que juega ==============================
+
+def region(pedazos):
+    """Un archivo de region de verdad con {(x, z): ticks}."""
+    import struct, zlib
+    cab, cuerpo = bytearray(8192), bytearray()
+    for (x, z), t in pedazos.items():
+        d = zlib.compress(b"\x0a\x00\x00\x04\x00\x0dInhabitedTime" + struct.pack(">q", t) + b"MARCA%d,%d" % (x, z) + os.urandom(5000) + b"\x00")
+        n = (len(d) + 5 + 4095) // 4096
+        cab[(x + z * 32) * 4:(x + z * 32) * 4 + 4] = struct.pack(">I", ((2 + len(cuerpo) // 4096) << 8) | n)
+        cuerpo += (struct.pack(">IB", len(d) + 1, 2) + d).ljust(n * 4096, b"\0")
+    return bytes(cab + cuerpo)
+
+
+def mapa(fuente=None):
+    import importlib.util, io, struct, zlib
+    f = os.path.join(AQUI, "mapa.py")
+    s = open(f, encoding="utf-8").read()
+    import types
+    MP = types.ModuleType("mapa_prueba"); MP.__file__ = f
+    exec(compile(fuente(s) if fuente else s, f, "exec"), MP.__dict__)
+    b, cuantos = MP.recortar(region({(0, 0): 5000, (3, 7): 0, (31, 31): 199, (12, 4): 200}))
+    dentro = []
+    for i in range(1024):
+        o = struct.unpack(">I", b[i * 4:i * 4 + 4])[0]
+        if o:
+            p = (o >> 8) * 4096
+            dentro.append(zlib.decompress(b[p + 5:p + 4 + struct.unpack(">I", b[p:p + 4])[0]]).split(b"MARCA")[1].split(b"\x00")[0][:4])
+    caso("M1 la copia lleva sólo lo pisado: lo demás no está ni en el archivo", set(cuantos) == {(0, 0), (12, 4)} and len(dentro) == 2 and dentro[0].startswith(b"0,0") and dentro[1].startswith(b"12,4"), str(sorted(cuantos)))
+    caso("M2 si no pisaron nada de esa región, no hay archivo", MP.recortar(region({(1, 1): 0})) == (None, {}))
+    d = tempfile.mkdtemp(prefix="mc-mapa-")
+    try:
+        MP.RAIZ, MP.JAR = d, os.path.join(d, "bluemap.jar")
+        m = {"id": "x", "nivel": "n", "nombre": "X", "carpeta": d, "puerto": 1}
+        os.makedirs(os.path.join(d, "n"))
+        open(os.path.join(d, "n", "level.dat"), "w").close()
+        caso("M3 sin BlueMap puesto, el mapa no existe para la app", MP.get(m) == {})
+        open(MP.JAR, "w").close()
+        dibujo = []
+        MP.dibujar = lambda m, decir: dibujo.append(1)
+        MP.M.leer, viejo = (lambda: [m]), MP.M.leer
+        como = {}
+        try:
+            for que, ench, quieto, vecina, juego in (("se puede", 1, 1, None, 0), ("a batería", 0, 1, None, 0), ("server prendido", 1, 0, None, 0), ("prendido en la otra", 1, 1, "pc", 0), ("jugando", 1, 1, None, 1)):
+                MP.enchufada, MP.jugando = (lambda e=ench: bool(e)), (lambda j=juego: bool(j))
+                q, v = MP.R.quieto, MP.R._vecina_prendida
+                MP.R.quieto, MP.R._vecina_prendida = (lambda m, x=quieto: bool(x)), (lambda *a, x=vecina, **k: (x, None))
+                dibujo.clear(); MP._ultimo.clear()
+                MP.get(m); time.sleep(0.3)
+                MP.R.quieto, MP.R._vecina_prendida = q, v
+                como[que] = len(dibujo)
+        finally:
+            MP.M.leer = viejo
+        caso("M4 se dibuja solo, y nunca a batería, con un server prendido acá o allá, ni con el juego abierto", como == {"se puede": 1, "a batería": 0, "server prendido": 0, "prendido en la otra": 0, "jugando": 0}, str(como))
+        import gzip
+        os.makedirs(os.path.join(d, "x", "web", "maps"))
+        open(os.path.join(d, "x", "web", "index.html"), "w").write("hola"); open(os.path.join(d, "x", "web", "maps", "a.prbm.gz"), "wb").write(gzip.compress(b"dato")); open(os.path.join(d, "x", "secreto.txt"), "w").write("no")
+
+        class H:
+            def __init__(self, p): self.path, self.cod, self.cab, self.wfile = p, 0, {}, io.BytesIO()
+            def send_response(self, c): self.cod = c
+            def send_header(self, k, v): self.cab[k] = v
+            def end_headers(self): pass
+        def pedir(p):
+            h = H(p); MP.servir(h); return h
+        a, z = pedir("/mapa/x/"), pedir("/mapa/x/maps/a.prbm?1")
+        caso("M5 sirve la página y lo comprimido, y nada de afuera de su carpeta", a.wfile.getvalue() == b"hola" and gzip.decompress(z.wfile.getvalue()) == b"dato" and z.cab["Content-Encoding"] == "gzip"
+             and [pedir(p).cod for p in ("/mapa/x/../secreto.txt", "/mapa/x/%2e%2e/secreto.txt", "/mapa/x/..%5csecreto.txt", "/mapa/../x", "/mapa/x/C:/Windows/win.ini")] == [404] * 5 and pedir("/mapa/x/maps/tiles/0/x9.prbm").cod == 204)
+        caso("M6 sin cuevas y sin avisarle a nadie de afuera", "remove-caves-below-y: 10000" in MP.MAPA and "metrics: false" in MP.CORE and "enable-free-flight-view: false" in MP.MAPA)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+PARTES = {"navidad": navidad, "celu": celu, "casa": casa, "jugar": jugar, "mapa": mapa}
 
 
 # ============================== sabotaje ==============================
@@ -410,7 +483,12 @@ def con_codigo_roto(a, b):
         shutil.rmtree(t, ignore_errors=True)
 
 
-ROTURAS = {"propone lo ya hecho": (lambda: con_codigo_roto("if i not in hechos and i not in vistas", "if i not in vistas"), {"H2"}),
+def rota_mapa():
+    mapa(lambda s: s.replace("if t < PISADO:", "if t < -1:", 1))
+
+
+ROTURAS = {"el mapa muestra lo que no pisaron": (rota_mapa, {"M1", "M2"}),
+           "propone lo ya hecho": (lambda: con_codigo_roto("if i not in hechos and i not in vistas", "if i not in vistas"), {"H2"}),
            "la notita cerrada muestra lo que dice": (lambda: con_codigo_roto('"abrir": n["abrir"]})', '"abrir": n["abrir"], "texto": n["texto"]})'), {"N2"}),
            "la semana se mide contra el respaldo más viejo": (lambda: con_codigo_roto("f = max(de_siete)", "f = min(de_siete)"), {"S2"}),
            "el recuerdo muestra fotos de esta semana": (lambda: con_codigo_roto("(hoy_ - d).days > 7]", "(hoy_ - d).days > 0]"), {"R1"}),
