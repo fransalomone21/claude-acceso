@@ -244,10 +244,10 @@ def main():
             subprocess.run([EXE, "--semaforo"], capture_output=True, timeout=120)
             s2 = open(sem, encoding="utf-8").read() if os.path.exists(sem) else ""
             ok = ("AVISO: Conejito 1.21.1" in s1 and canon in despues and "OverrideCommands=true" in despues and len(copias) == 1
-                  and "VERDE: el comando previo de Prism esta bien" in s2 and "AVISO: Conejito" not in s2)
+                  and "VERDE: El juego se pone al día solo" in s2 and "AVISO: Conejito" not in s2)
             caso("D el programa cura solo una instancia real con la linea vieja (AVISO que la nombra) y despues da verde", ok,
-                 f"1.a vez: {[l[:110] for l in s1.splitlines() if 'comando previo' in l.lower() or 'Conejito' in l]}; linea canonica puesta={canon in despues}; copias={copias}; "
-                 f"2.a vez: {[l[:80] for l in s2.splitlines() if 'comando previo' in l.lower()]}")
+                 f"1.a vez: {[l[:110] for l in s1.splitlines() if 'al día sol' in l or 'Conejito' in l]}; linea canonica puesta={canon in despues}; copias={copias}; "
+                 f"2.a vez: {[l[:80] for l in s2.splitlines() if 'al día sol' in l]}")
             for f in copias:
                 os.remove(os.path.join(inst, f))
         except Exception as e:

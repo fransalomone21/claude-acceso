@@ -416,6 +416,9 @@ class H(SimpleHTTPRequestHandler):
         _, mid, accion = m.groups()
         log, pedido = [], self._cuerpo()
         try:
+            if accion not in ("prender", "apagar"):   # los mods, las reglas y los respaldos son del dueno (docs/28 §1.2)
+                import app
+                app.exigir_duenio(pedido.get("quien"), "este mundo")
             if accion == "volver":
                 M.volver(mid, log.append)
                 r = {"ok": True, "motivo": ""}
@@ -431,6 +434,8 @@ class H(SimpleHTTPRequestHandler):
                 r = R.prender(mid, pedido.get("en"), log.append, bool(pedido.get("a_ciegas"))) if accion == "prender" else R.apagar(mid, log.append)
         except M.Error as e:
             r = {"ok": False, "motivo": str(e)}
+            if type(e).__name__ == "Negado":
+                return self._json(r, 403)
         return self._json(dict(r, log=log), 200 if r["ok"] else 409)
 
     def do_POST(self):
@@ -454,6 +459,9 @@ class H(SimpleHTTPRequestHandler):
             return self._json({"error": "los mods se cambian con la notebook prendida"}, 409)
         n = int(self.headers.get("Content-Length", 0))
         pedido = json.loads(self.rfile.read(n) or b"{}")
+        import app
+        if not app.es_duenio(pedido.get("quien")):
+            return self._json({"error": "Los mods los elige " + " o ".join(d.capitalize() for d in app.duenios()) + "."}, 403)
         if not (pedido.get("mundo") or pedido.get("nuevo")):
             # el canal unico de antes (lista.json, la instancia Tienda de Prism) ya no existe: todo armado es de un mundo
             return self._json({"error": "elegí un mundo (o uno nuevo): la tienda arma los mods de un mundo"}, 400)

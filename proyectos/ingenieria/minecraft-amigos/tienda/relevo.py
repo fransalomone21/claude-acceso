@@ -867,6 +867,8 @@ def como_va(mid, e=None):
         dia, hora = (e["fecha"] or " ").split(" ")[:2]
         cuando = hora[:5] if dia == time.strftime("%Y-%m-%d") else f"el {dia[8:10]}/{dia[5:7]}"
         return {"fase": "guardado", "texto": f"Guardado en Drive {cuando}: ya podés apagar {aca}"}
+    if e["para"] == yo() and en_uso(M.uno(mid)):   # la subida arranca al apagarlo: decir «guardando» hacia esperar algo que no pasaba
+        return {"fase": "prendido", "texto": "Se guarda en Drive cuando apagues el server"}
     if e["para"] in (NUBE, yo()):
         return {"fase": "pendiente", "texto": f"Falta guardarlo en Drive ({_sin_nube[mid]}): si apagás {aca}, no se abre en otra" if mid in _sin_nube
                 else f"Guardando el mundo en Drive: no apagues {aca}"}

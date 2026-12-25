@@ -7,6 +7,7 @@
   U4  Fran vuelve atras: el mod y el shader se van; el shader que puso el jugador queda
   U5  con la app abierta sale otro programa: se cambia solo
   U6  la Casa que atiende ofrece uno mas viejo: no baja de version
+  U7  la vuelta atras: el codigo publicado antes (ANTES), compilado de nuevo, reemplaza al de hoy y abre
 El viejo se compila de su fuente (el historial del repo) con la carpeta de Prism y el puerto de juguete: es lo unico que cambia.
 Uso: python tienda/probar_actualizar.py [mundo]     (la Casa tiene que estar prendida)
 """
@@ -17,6 +18,7 @@ import probar_jugar as J
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MUNDO = sys.argv[1] if len(sys.argv) > 1 else "conejito"
+ANTES = "a5b26ca3"   # la fuente de FFE7B0E932, lo que esta publicado hasta la app nueva
 VIEJO = "b6ea181f"   # la fuente de D8B5E58CE7, el programa de la notebook de Male
 malos = []
 
@@ -164,6 +166,10 @@ def main():
         subprocess.Popen([exe])
         time.sleep(15)
         caso("U6 le ofrecen uno mas viejo: no baja de version", en_exe() == sha1(otro) and vivos(exe))
+        de = lambda f: subprocess.run(["git", "show", f"{ANTES}:./lanzador/{f}"], cwd=AQUI, capture_output=True, check=True).stdout.decode("utf-8-sig")
+        Casa.programa, Casa.version = compilar(d, "antes", de("Lanzador.cs"), de("compilar.ps1"), 202612250003), 202612250003
+        t = espera(lambda: en_exe() == sha1(Casa.programa) and vivos(exe), 60); time.sleep(5)
+        caso("U7 la vuelta atras: vuelve al de antes y abre", t is not None and bool(vivos(exe)), f"{t:.0f} s" if t else "")
         print("   " + " / ".join(open(os.path.join(d, "app", "lanzador.log"), encoding="utf-8").read().splitlines()[-4:]))
     finally:
         cerrar(exe)

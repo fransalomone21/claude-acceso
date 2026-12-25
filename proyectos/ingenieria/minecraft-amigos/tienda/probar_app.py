@@ -76,6 +76,8 @@ def pedir(ruta, cuerpo=None, crudo=None):
             return r.status, json.loads(x) if "json" in r.headers["Content-Type"] else x
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read())
+    except ConnectionError:   # la Casa corto sin contestar: tampoco es un 200
+        return 0, {}
 
 
 def prender_casa(d, codigo=AQUI):
@@ -102,6 +104,8 @@ def correr(d, s):
     caso("A1 el que no es dueño: 403, con el motivo, y nada cambia", code == 403 and "Fran" in r["motivo"] and props()["difficulty"] == "easy", r.get("motivo"))
     malas = [pedir(A + q, dict(c, quien=w))[0] for w in ("male", "", None) for q, c in (("respaldos", {"guardar": "x"}), ("respaldos", {"volver": "x"}), ("entrada", {"nombre": "Otro"}), ("entrada", {"apartar": True}), ("estilo", {"tipo": "shader", "sacar": "x.zip"}), ("album", {"borrar": "x"}))]
     caso("A2 ni respaldos, ni nombre, ni apartar, ni estilos, ni borrar fotos", set(malas) == {403} and entrada()["nombre"] == "Mundo conejito", str(malas))
+    otras = [pedir(q, dict(c, quien=w))[0] for w in ("male", "", None) for q, c in (("/api/armar", {"mundo": "conejito", "sacar": ["skins"]}), ("/api/mundos/conejito/volver", {}), ("/api/mundos/conejito/reglas", {"reglas": {"difficulty": "hard"}}), ("/api/mundos/conejito/estilo", {}))]
+    caso("A2b ni por las rutas de la página de antes", set(otras) == {403} and pedir("/api/estado")[1]["ocupado"] is False, str(otras))
     code, r = pedir(A + "reglas", {"quien": "fran", "opciones": {"dificultad": "hard", "pvp": "no", "cuantos": 5, "mapa": 12, "bichos": 7, "ram": 6, "creepers": "si", "dia": "si", "saqueos": "si"}, "monstruos": {"boneImpSpawn": False}})
     p, e = props(), entrada()
     caso("A3 apagado: lo del server queda en su archivo", (p["difficulty"], p["pvp"], p["max-players"], p["view-distance"], p["simulation-distance"], e["ram_gb"]) == ("hard", "false", "5", "12", "7", 6), r.get("motivo"))
@@ -190,6 +194,7 @@ def correr(d, s):
 
 
 ROTURAS = {   # que se rompe -> (archivo, lo que dice, lo que pasa a decir, el caso que tiene que dar rojo)
+    "las rutas de antes no miran quién pide": ("tienda.py", 'accion not in ("prender", "apagar")', "False", {"A2b"}),
     "la Casa no mira quién pide": ("app.py", "    if que not in LIBRES:\n", "    if False:\n", {"A1", "A2"}),
     "las reglas no esperan al server": ("reglas.py", 'pendientes={"reglas": dict(p.get("reglas", {}), **reglas)', 'pendientes={"reglas": {}', {"A4"}),
     "volver usa siempre la última copia": ("mundos.py", "return _volver(mid, log, cual)", "return _volver(mid, log)", {"A12"}),

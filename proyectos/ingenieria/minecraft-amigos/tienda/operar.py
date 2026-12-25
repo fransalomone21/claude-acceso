@@ -347,7 +347,7 @@ def seguir():
 def cli_publicar(o):
     if not asegurar_casa():
         return 1
-    pedido = {"mundo": o.mundo, "sumar": [c for c in o.sumar.split(",") if c], "sacar": [c for c in o.sacar.split(",") if c],
+    pedido = {"quien": "fran", "mundo": o.mundo, "sumar": [c for c in o.sumar.split(",") if c], "sacar": [c for c in o.sacar.split(",") if c],
               "pc": not o.sin_pc}
     code, r = _http("POST", "/api/armar", pedido)
     if code == 409:

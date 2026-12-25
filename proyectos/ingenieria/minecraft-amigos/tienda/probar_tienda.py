@@ -206,7 +206,7 @@ def api(ruta, cuerpo=None, tope=600):
 
 def armar_por_api(pedido, tope=600):
     """POST /api/armar y espera /api/estado; devuelve (resultado, log)."""
-    code, _ = api("/api/armar", pedido)
+    code, _ = api("/api/armar", dict(pedido, quien="fran"))
     if code != 202:
         return {"ok": False, "motivo": f"/api/armar respondio {code}"}, []
     t0 = time.time()
@@ -278,7 +278,7 @@ def mundos_casos():
              f"/api/mundos prendido={yo.get('prendido')}; {' | '.join(l for l in log if 'entro' in l or 'cargo' in l) or motivo}")
 
         # S12: volver con el server prendido se niega
-        code, rv = api(f"/api/mundos/{mid}/volver", {})
+        code, rv = api(f"/api/mundos/{mid}/volver", {"quien": "fran"})
         caso("S12 volver con el server prendido se niega (L1-38)", code == 409 and "prendido" in rv.get("motivo", ""), f"{code} {rv.get('motivo')!r}")
     finally:
         code, ra = api(f"/api/server/{mid}/apagar", {})
@@ -297,7 +297,7 @@ def mundos_casos():
          f"{r.get('segundos', 0):.0f} s; pruebas de server: {len(pruebas)}; otros cambiados: {d}; respaldos: {len(M.respaldos(mid))}; motivo: {r.get('motivo', '')[:120]!r}")
 
     # C8: volver al de ayer
-    code, rv = api(f"/api/mundos/{mid}/volver", {})
+    code, rv = api(f"/api/mundos/{mid}/volver", {"quien": "fran"})
     despues = hashlib.sha1(open(M.lista_de(mid), "rb").read()).hexdigest()
     caso("C8 volver al de ayer deja la lista de antes (L1-38)",
          code == 200 and despues == lista_antes and os.path.isdir(os.path.join(M.carpeta(m), m["nivel"])),

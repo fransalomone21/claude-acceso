@@ -4,7 +4,7 @@
  "/api/programa": {"raiz": ["sha1", "red_casa", "version"]},
  "/pack/mundo-{id}.json": {"raiz": ["nombre", "mods"], "cada mods": ["archivo", "sha1", "url", "lado"]},
  "/api/doctor/{id}": {"raiz": ["resumen", "diagnostico"]},
- "_opcionales": ["contesta", "hosts", "icono", "lista", "log", "motivo", "mundo", "ok", "opcional", "publica", "resultado", "shader_defecto", "solo_estilo", "tipo", "nube", "fase", "texto", "confirmar"],
- "_fuera_de_la_casa": ["profile", "accounts", "JoinServerOnLaunch", "MaxMemAlloc", "MinMemAlloc", "OverrideCommands", "OverrideMemory", "PreLaunchCommand", "mod", "resourcepack", "shader", "combo", "nuevo", "n", "que", "abierto", "opciones", "shaders", "si", "skins", "texturas", "enableShaders", "shaderPack", "resourcePacks"],
+ "_opcionales": ["contesta", "hosts", "icono", "lista", "log", "motivo", "mundo", "ok", "opcional", "publica", "resultado", "shader_defecto", "solo_estilo", "tipo", "nube", "fase", "texto", "confirmar", "duenios", "avisos", "de"],
+ "_fuera_de_la_casa": ["profile", "accounts", "JoinServerOnLaunch", "MaxMemAlloc", "MinMemAlloc", "OverrideCommands", "OverrideMemory", "PreLaunchCommand", "mod", "resourcepack", "shader", "combo", "nuevo", "n", "que", "abierto", "opciones", "shaders", "si", "skins", "texturas", "enableShaders", "shaderPack", "resourcePacks", "t", "ojo", "nuevas", "placa", "id", "luz", "boton", "chequeos", "compu", "memoria", "memoria_libre", "disco_libre", "avisar", "donde", "falta_casa", "falta_drive"],
  "/api/catalogo": {"raiz": ["combos", "cartas"], "cada combos": ["id", "nombre"]}
 }

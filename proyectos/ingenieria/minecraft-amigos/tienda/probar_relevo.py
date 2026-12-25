@@ -406,6 +406,8 @@ def casos_nube():
         b.apagar("pc"); b.guardado()
         r = b.prender("pc", "note")
         caso("N1 prende en la note", r.get("ok") and b.prendidos() == ["note"], r.get("motivo"), b)
+        t = (b.pedir("note", "/api/mundos")[1]["mundos"][0].get("nube") or {}).get("texto", "")
+        caso("N1b prendido no dice que está guardando: dice cuándo se guarda", t == "Se guarda en Drive cuando apagues el server", t)
         b.apagar("note")
         caso("N2 al apagar queda en Drive y sin duena", b.guardado(), str(b.en_nube()[0]), b)
         ms = b.pedir("note", "/api/mundos")[1]["mundos"][0]

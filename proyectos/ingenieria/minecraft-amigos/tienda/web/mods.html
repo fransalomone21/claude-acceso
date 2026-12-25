@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mods</title>
+<link rel="stylesheet" href="casa.css">
+</head>
+<body>
+<div class="cara" id="cara"></div>
+<main id="aca"></main>
+<script src="caras.js"></script><script src="casa.js"></script>
+<script>
+// Primera etapa (docs/30 §7): el dueno sigue eligiendo los mods en la pagina de siempre (index.html); el que no, ve que tiene el mundo.
+(async () => {
+  if (!await abrirPagina('mods', 'Lo que tiene este mundo')) return;
+  if (App.duenio) return location.replace('index.html?dentro=1&quien=' + encodeURIComponent(App.quien) + '&mundo=' + encodeURIComponent(Q.get('mundo') || App.m.id));
+  const c = await casa('/api/catalogo'), cabeza = '<div class="cabeza"><h2>En este mundo<span class="quien">Para mirar</span></h2><p>Los mods de este mundo los elige Fran. Si querés sumar uno, pedíselo.</p></div>';
+  if (c.ok === false || !c.cartas) return $('aca').innerHTML = cabeza + `<div class="aviso oro">${esc(c.motivo || c.error || 'No pude leerlos.')}</div>`;
+  const combo = c.combos.find(x => x.id === App.m.combo), tiene = new Set([...(combo ? combo.cartas : []), ...(App.m.cartas || [])]), l = c.cartas.filter(x => tiene.has(x.id));
+  $('aca').innerHTML = cabeza + (Object.entries(c.familias).map(([f, n]) => { const x = l.filter(y => y.familia === f);
+    return x.length ? `<h3 style="margin:16px 0 8px">${esc(n)}</h3><div class="grilla">${x.map(y => `<div class="tarjeta"><b>${esc(y.nombre)}</b><p class="de">${esc(y.desc)}</p></div>`).join('')}</div>` : ''; }).join('') || '<p class="vacio">Este mundo no tiene mods para mostrar.</p>');
+})();
+</script>
+</body>
+</html>

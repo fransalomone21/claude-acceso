@@ -116,7 +116,7 @@ def jugar(d, tope=150):
                 continue
             if os.path.exists(llamada) and os.path.getsize(llamada):
                 return open(llamada).read(), dicho
-            if apretado and any("no prendio" in x or "No se pudo" in x for x in dicho):
+            if apretado and any("no prendió" in x or "No se pudo" in x for x in dicho):
                 return None, dicho
         return None, dicho
     finally:

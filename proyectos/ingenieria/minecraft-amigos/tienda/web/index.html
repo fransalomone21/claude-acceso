@@ -212,8 +212,8 @@ $('confirmar').onclick = async () => {
     ? (conserva ? { mundo: mid, cartas: [...carrito].filter(id => !base.cartas.includes(id)) } : { mundo: mid, cartas: [...carrito], reemplazar: true })
     : Object.assign({ nuevo: true, nombre: nom, icono: $('icono').value }, combo ? { combo } : { cartas: [...carrito] });
   $('log').textContent = '';
-  const r = await fetch('/api/armar', { method: 'POST', body: JSON.stringify(pedido) });
-  if (r.status !== 202) { $('log').style.display = 'block'; $('log').textContent = (await r.json()).error; return; }
+  const r = await fetch('/api/armar', { method: 'POST', body: JSON.stringify(Object.assign({ quien: new URLSearchParams(location.search).get('quien') || '' }, pedido)) });
+  if (r.status !== 202) { $('log').style.display = 'block'; const x = await r.json(); $('log').textContent = x.error || x.motivo; return; }
   seguir();
 };
 

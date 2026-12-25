@@ -63,7 +63,7 @@
    "valores": [{"v": "no", "t": "No", "pone": {"fallDamage": "true"}}, {"v": "si", "t": "Sí", "pone": {"fallDamage": "false"}}]},
   {"id": "fantasmas", "t": "Sin fantasmas por no dormir", "tipo": "sino", "en": "juego", "vale": "ya", "fabrica": "no", "oficial": "gamerule.doInsomnia",
    "que": "No aparecen los fantasmas voladores que atacan al que lleva tres noches sin dormir.",
-   "ojo": "Sin ellos no hay membranas, que son las que reparan los élitros.",
+   "ojo": "Las membranas, que reparan los élitros, salen de ellos. Sin ellos queda el gato: a veces trae una de regalo.",
    "valores": [{"v": "no", "t": "No", "pone": {"doInsomnia": "true"}}, {"v": "si", "t": "Sí", "pone": {"doInsomnia": "false"}}]},
   {"id": "saqueos", "t": "Sin saqueos ni patrullas", "tipo": "sino", "en": "juego", "vale": "ya", "fabrica": "no", "oficial": "gamerule.disableRaids",
    "que": "Los saqueadores no atacan las aldeas ni andan en grupo por el mapa.",

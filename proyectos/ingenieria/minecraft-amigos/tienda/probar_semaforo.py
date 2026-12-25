@@ -4,7 +4,7 @@ Compila Lanzador.cs a una copia aparte (no publica) y corre 'Minecraft.exe --sem
 sale 0 (sin rojos) o 1 (algun rojo):
   C1  note, control: la cuenta de la note y el primer mundo vivo -> sin rojos, la Casa 'es esta maquina', <= 5 s
   S1  note, nombre con espacio ('Malita :3', lo de V1) -> ROJO 'tiene un espacio'
-  S2  note, la Casa apagada -> ROJO 'la Casa no esta prendida' (despues se prende por la tarea mc-casa)
+  S2  note, la Casa apagada -> ROJO 'está apagada' (despues se prende por la tarea mc-casa)
   P1  PC por SSH, con el lanzador.ini real de la PC -> la Casa por ZeroTier, y aprende las IP de casa (casa-red.txt)
 Uso: python tienda/probar_semaforo.py  (sale 0 si cada caso da lo esperado)
 """
@@ -72,13 +72,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix="mc-semaforo-") as d:
         exe = compilar(d)
         rc, ls, seg = correr(exe, [vivo, "fran", "normal"])
-        r.append(caso("C1 note, control", rc, ls, 0, ["VERDE: la Casa contesta (es esta maquina)", "VERDE: el server acepta la cuenta 'fran'"], seg))
+        r.append(caso("C1 note, control", rc, ls, 0, ["VERDE: Los mundos se manejan desde esta compu", "VERDE: El server te deja entrar como «fran»"], seg))
         rc, ls, _ = correr(exe, [vivo, "Malita :3", "normal"])
-        r.append(caso("S1 note, nombre con espacio", rc, ls, 1, ["ROJO: el server no deja entrar a 'Malita :3': tiene un espacio"]))
+        r.append(caso("S1 note, nombre con espacio", rc, ls, 1, ["ROJO: El server no deja entrar a «Malita :3»: tiene un espacio"]))
         rc, ls, _ = correr(exe, ["no-existe", "fran", "normal"])
-        r.append(caso("S3 note, lanzador.ini con un mundo que no existe", rc, ls, 0, ["AVISO: el mundo de la ultima vez ('no-existe') ya no esta"]))
+        r.append(caso("S3 note, lanzador.ini con un mundo que no existe", rc, ls, 0, ["AVISO: El mundo de la última vez («no-existe») ya no está"]))
         rc, ls, _ = correr(exe, ["\x00\x01basura\xff", "", "", "mas"])
-        r.append(caso("S4 note, lanzador.ini con basura", rc, ls, rc, ["VERDE: la Casa contesta", "GB libres en el disco"]))
+        r.append(caso("S4 note, lanzador.ini con basura", rc, ls, rc, ["VERDE: Los mundos se manejan desde esta compu", "GB libres en el disco"]))
         pid = B.M._pid_del_puerto(8765)
         try:
             if pid:
@@ -88,7 +88,7 @@ def main():
                         break
                     time.sleep(1)
             rc, ls, _ = correr(exe, [vivo, "fran", "normal"])
-            r.append(caso("S2 note, la Casa apagada", rc, ls, 1, ["ROJO: la Casa no esta prendida"]))
+            r.append(caso("S2 note, la Casa apagada", rc, ls, 1, ["ROJO: La parte que maneja los mundos está apagada"]))
         finally:
             subprocess.run(["schtasks", "/Run", "/TN", "mc-casa"], capture_output=True)
             for _ in range(40):
@@ -113,7 +113,7 @@ def main():
             rc = next((int(x[5:]) for x in o if x.startswith("EXIT:")), -1)
             red = next((x[4:] for x in o if x.startswith("RED:")), "")
             ls = [x for x in o if x.split(":")[0] in ("VERDE", "AVISO", "ROJO", "tiempo")]
-            bien = caso("P1 PC (lanzador.ini real)", rc, ls, rc, ["VERDE: la Casa contesta por ZeroTier"]) and red.startswith("192.168.")
+            bien = caso("P1 PC (lanzador.ini real)", rc, ls, rc, ["VERDE: Llego a la notebook por ZeroTier"]) and red.startswith("192.168.")
             print(f"       casa-red.txt aprendido en la PC: {red or 'NADA'}")
             r.append(bien)
     print(f"{sum(r)} de {len(r)} casos bien")
