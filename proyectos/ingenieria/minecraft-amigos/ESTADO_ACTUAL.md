@@ -1,14 +1,17 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-25 00:20 (la app nueva, publicada: primera etapa)
+**Última actualización:** 2026-12-25 00:30 (la app nueva, entera y en uso)
 
-**2026-12-25 00:20 — La app nueva está PUBLICADA, primera etapa (L0-23, L1-36, L1-60, L1-61, L1-75 a L1-77, L1-58).** `EE2596447B`, versión 202612250256 (antes `FFE7B0E932`).
-- **Qué hay:** Jugar (con nieve, qué hacemos hoy, notitas, la semana y una foto de otro día), Mundo, Estilo y Máquinas nuevas, y `celu.html` para el celular. Mods sigue con la página de siempre adentro; el que no es dueño ve la lista sin botones.
-- **Confirmado:** `probar_relevo.py` 85 de 85 (2262 s); JUGAR 3 de 3; semáforo 6 de 6, con la PC; previo 8 de 8; contrato 4 de 4; app 27 de 27 y sus cinco roturas en rojo; la vuelta atrás, en juguete, 2 s. **La app instalada en la note se cambió sola en 2 s** y se miró.
-- **PC, confirmado:** sirve la app nueva; conejito se apagó sin nadie a las 23:59, quedó en Drive a las 00:00 y se prendió ahí de nuevo a las 00:11. La Casa de la PC estaba sin cuidador desde las 17:10 y se reinició por su tarea.
-- **Falla vieja, arreglada (L1-58, L1-55):** si la note terminaba de guardar el mundo en Drive justo cuando la PC se lo pedía, contestaba «lo tiene Drive» y había que tocar de nuevo. Sin pérdida de datos. Caso C, con su rotura en rojo.
+**2026-12-25 00:30 — La app nueva está entera y en uso: las cinco pestañas (L0-23, L1-36, L1-58, L1-60, L1-61, L1-75 a L1-77, L1-39, L1-40, L1-42, L1-49, L1-51).** Programa `EE2596447B`, versión 202612250256 (antes `FFE7B0E932`).
+- **Qué hay:** Jugar (nieve, qué hacemos hoy, notitas, la semana, una foto de otro día y el mapa), Mundo, Mods, Estilo, Máquinas, y `celu.html` para el celular.
+- **Mods, confirmado:** `probar_mods.py` 11 de 11 desde la ventana: lo que tiene el mundo, la ficha con su veredicto, el carrito con las barras de antes y de ahora (dan lo mismo que `aspectos.py`), combinaciones, mundo nuevo, y «Traer» de Modrinth de verdad.
+- **El camino que cierra la fase, corrido por la sesión con los mismos pedidos de la app, en la Casa de verdad:** crear un mundo 102 s, sumarle un mod 130 s (probado en server y en juego), prenderlo, y volver atrás los mods. Falta que lo hagan Fran y Male a mano.
+- **Confirmado antes de publicar:** `probar_relevo.py` 85 de 85; JUGAR 3 de 3; semáforo 6 de 6, con la PC; previo 8 de 8; contrato 4 de 4; la vuelta atrás, en juguete, 2 s. La app instalada en la note se cambió sola en 2 s.
+- **Mapa en 3D, prendido:** mirado en la ventana de prueba con el dibujo hecho sobre el respaldo (109 s, 38 MB, sólo lo pisado, sin diamante ni redstone a la vista). Todavía no se dibujó en la Casa de verdad: espera que conejito esté apagado. Se apaga renombrando `MinecraftServer\tienda\mapa\bluemap.jar`.
+- **PC, confirmado:** sirve la app nueva; conejito se apagó sin nadie a las 23:59, quedó en Drive a las 00:00 y se prendió ahí de nuevo a las 00:11. Su Casa llevaba sin cuidador desde las 17:10; `casa_pc.pyw` ya no se va si encuentra una andando (`probar_cuidador.py` 3 de 3, con el de antes en rojo).
+- **Falla vieja, arreglada (L1-58, L1-55):** si la note terminaba de guardar el mundo en Drive justo cuando la PC se lo pedía, contestaba «lo tiene Drive» y había que tocar de nuevo. Caso C, con su rotura en rojo.
 - **Sólo el dueño** cambia mods, reglas y respaldos, también por las rutas de antes; `duenios` está escrito en los dos `casa.json`.
-- **Sin medir:** la notebook de Male; la app instalada en la PC; `celu.html` desde un celular de verdad; el paquete en una compu nueva; y la prueba que cierra la fase, que es de Fran y Male.
+- **Sin medir:** la notebook de Male; la app instalada en la PC; `celu.html` desde un celular; el paquete en una compu nueva; el primer dibujo automático del mapa.
 
 **2026-12-24 22:15 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, sin publicar a esa hora (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
 - **Máquinas, confirmado en la ventana de prueba** (`probar_maquinas.py`, 11 de 11): cada chequeo con su botón, dónde se abre el mundo, qué le falta a cada compu, y el paquete para una compu nueva (117 MB, se baja de una dirección que vence al día; antes 593 MB).
