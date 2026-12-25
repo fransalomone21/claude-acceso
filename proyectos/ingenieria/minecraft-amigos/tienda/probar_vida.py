@@ -1,6 +1,6 @@
 """Lo que le da vida a la app (docs/30 §5; L0-23), cada idea con su efecto mirado.
 
-  python tienda/probar_vida.py [parte]      los casos (todas las partes, o una: navidad, celu ...)
+  python tienda/probar_vida.py [parte]      los casos (todas las partes, o una: navidad, celu, casa, jugar)
   python tienda/probar_vida.py --sabotaje   una rotura por idea, cada una con su caso en rojo
 """
 import asyncio, json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request
@@ -232,7 +232,137 @@ def celu(web=WEB):
         caso("C10 si esa compu no contesta, lo dice y ofrece la otra", n.esperar("[...document.querySelectorAll('a')].some(a => a.href === 'http://127.0.0.9:%d/celu.html')" % CASA))
 
 
-PARTES = {"navidad": navidad, "celu": celu}
+# ============================== hoy, notas, semana y recuerdo: contra dos Casas de juguete que se hablan ==============================
+
+def casa(codigo=AQUI):
+    import datetime
+    import probar_app as PA
+    ds, ps = {}, {}
+    dia = lambda n: (datetime.date.today() - datetime.timedelta(days=n))
+
+    def pedir(c, que, cuerpo=None, crudo=None):
+        PA.PUERTO = 8796 if c == "note" else 8798
+        return PA.pedir(f"/api/app/conejito/{que}", cuerpo, crudo)
+    try:
+        for c, otra, p in (("note", "pc", 8796), ("pc", "note", 8798)):
+            PA.PUERTO, PA.SERVER = p, 25610 + p - 8796
+            ds[c] = tempfile.mkdtemp(prefix="mc-vida-")
+            s, m = PA.juguete(ds[c])
+            json.dump({"casa": c, "nombre": c, "orden": 0, "publica": c == "note", "hosts": [], "duenios": ["fran"], "vecinas": [{"casa": otra, "nombre": otra, "orden": 1, "hosts": [f"127.0.0.1:{8798 if c == 'note' else 8796}"]}]},
+                      open(os.path.join(ds[c], "casa.json"), "w"))
+            if c == "note":
+                nivel = os.path.join(s, m["nivel"])
+            ps[c] = PA.prender_casa(ds[c], codigo)
+
+        # hoy
+        r, r2 = pedir("note", "hoy")[1]["hoy"], pedir("pc", "hoy")[1]["hoy"]
+        ids = [x["id"] for x in r]
+        caso("H1 tres propuestas, de tres tipos, y las mismas en las dos compus", len(set(ids)) == 3 and len({x["tipo"] for x in r}) == 3 and ids == [x["id"] for x in r2], "; ".join(x["texto"] for x in r))
+        import app_vida as AV
+        hechos = {k for f in os.listdir(os.path.join(nivel, "advancements")) for k, v in json.load(open(os.path.join(nivel, "advancements", f), encoding="utf-8")).items() if isinstance(v, dict) and v.get("done")}
+        vistas, raras = set(ids), []
+        for _ in range(60):   # pasarlas todas con «Otra»: ninguna ya hecha, ninguna sin su paso previo, ninguna de un mod que no esta
+            code, x = pedir("note", "hoy", {"quien": "male", "otra": r[0]["id"]})
+            r = x["hoy"]
+            vistas |= {y["id"] for y in r}
+        antes = {i["id"]: i["antes"] for i in AV.ideas()}
+        raras = [i for i in vistas if i in hechos or i.startswith(("aether:", "cataclysm:")) or (antes[i] and antes[i] not in hechos)]
+        caso("H2 nunca una ya lograda, ni de un mod que no está, ni una a la que le falta el paso anterior", len(vistas) > 40 and not raras, f"{len(vistas)} distintas; raras: {raras}")
+        a = [x["id"] for x in r]
+        code, x = pedir("note", "hoy", {"quien": "male", "otra": a[1]})
+        b = [y["id"] for y in x["hoy"]]
+        caso("H3 «Otra» cambia ésa y deja las demás, para todos", code == 200 and b[0] == a[0] and b[2] == a[2] and b[1] != a[1] and [y["id"] for y in pedir("note", "hoy")[1]["hoy"]] == b)
+        f = os.path.join(nivel, "advancements", sorted(os.listdir(os.path.join(nivel, "advancements")))[0])
+        l = json.load(open(f, encoding="utf-8")); l[b[0]] = {"criteria": {"x": "2026-12-24 20:00:00 -0300"}, "done": True}; json.dump(l, open(f, "w", encoding="utf-8"))
+        y = pedir("note", "hoy")[1]["hoy"][0]
+        caso("H4 la que cumplen queda tildada, con quién fue, y ya no se cambia", y["id"] == b[0] and len(y["hizo"]) == 1 and pedir("note", "hoy", {"quien": "fran", "otra": b[0]})[0] == 409, str(y["hizo"]))
+
+        # notas
+        ver = lambda c, q: pedir(c, "notas?quien=" + q)[1]
+        pedir("note", "notas", {"quien": "fran", "para": "male", "texto": "hola <b>vos</b>"})
+        man = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()
+        pedir("note", "notas", {"quien": "fran", "para": "", "texto": "sorpresa", "abrir": man})
+        def pasa(f, tope=12):
+            t0 = time.time()
+            while time.time() - t0 < tope:
+                if f():
+                    return True
+                time.sleep(0.3)
+            return False
+        caso("N1 la notita dejada en una compu se lee en la otra", pasa(lambda: [n["texto"] for n in ver("pc", "male")["nuevas"]] == ["hola <b>vos</b>"]) and ver("pc", "APRETIN1")["nuevas"] == [])
+        c = ver("pc", "male")
+        caso("N2 la que tiene fecha dice de quién y cuándo, nunca qué dice", [(x["de"], x["abrir"]) for x in c["cerradas"]] == [("fran", man)] and "sorpresa" not in json.dumps(c), str(c["cerradas"]))
+        pedir("pc", "notas", {"quien": "male", "leida": c["nuevas"][0]["id"]})
+        caso("N3 el que la dejó ve que la leyeron, y al que la leyó no le vuelve a salir", pasa(lambda: any(x["leyeron"] == ["male"] for x in ver("note", "fran")["mias"])) and ver("note", "male")["nuevas"] == [])
+        malas = [pedir("note", "notas", dict({"quien": "male", "para": "fran", "texto": "x"}, **k))[0] for k in ({"texto": " "}, {"texto": "x" * 281}, {"para": "nadie"}, {"abrir": dia(1).isoformat()}, {"abrir": "2027-02-31"}, {"quien": ""}, {"sacar": ver("note", "fran")["mias"][0]["id"], "texto": None})]
+        caso("N4 vacía, larguísima, a un desconocido, con fecha pasada, sin nombre, o sacar una ajena: no", malas == [409] * 7, str(malas))
+        n = len(json.load(open(os.path.join(ds["note"], "vida", "notas.json"), encoding="utf-8")))
+        pedir("note", "notas", {"hechos": [{"id": "x", "que": "nota", "quien": "a", "cuando": "2026", "para": "", "texto": "y" * 999}, {"que": "leida"}, 7]})
+        caso("N5 lo que llega mal formado de la otra Casa no entra", len(json.load(open(os.path.join(ds["note"], "vida", "notas.json"), encoding="utf-8"))) == n)
+        mia = next(x["id"] for x in ver("note", "fran")["mias"] if x["texto"] == "sorpresa")
+        pedir("note", "notas", {"quien": "fran", "sacar": mia})
+        caso("N6 sacarla la saca en las dos", pasa(lambda: ver("pc", "male")["cerradas"] == []))
+
+        # semana: el respaldo se fabrica restando lo que se quiere ver
+        caso("S1 sin nada de hace unos días, no aparece", "gente" not in pedir("note", "semana")[1])
+        st = os.path.join(nivel, "stats")
+        for viejo, resta in ((8, 1), (20, 2)):
+            v = os.path.join(ds["note"], "respaldos", "conejito", dia(viejo).strftime("%Y%m%d") + "-120000", "mundo", "stats")
+            os.makedirs(v)
+            for g in os.listdir(st):
+                x = json.load(open(os.path.join(st, g), encoding="utf-8")); k = x["stats"]["minecraft:custom"]
+                k["minecraft:walk_one_cm"] -= 700000 * resta; k["minecraft:deaths"] -= resta; k["minecraft:play_time"] -= 72000 * resta
+                json.dump(x, open(os.path.join(v, g), "w"))
+        r = pedir("note", "semana")[1]
+        caso("S2 cuenta la diferencia contra el respaldo de hace una semana, no contra el más viejo", r.get("desde") == dia(8).isoformat() and len(r["gente"]) == 2 and all("anduvo 7 km" in g["texto"] and "se murió una vez" in g["texto"] for g in r["gente"]), str(r.get("gente")))
+
+        # recuerdo
+        foto = lambda n: b"\x89PNG\r\n\x1a\n" + bytes([n]) * 900
+        caso("R1 sin fotos viejas no aparece", pedir("note", f"foto?quien=male&nombre={dia(2)}_10.00.00.png", crudo=foto(1))[0] == 200 and "foto" not in pedir("note", "recuerdo")[1])
+        pedir("note", f"foto?quien=fran&nombre={dia(12)}_10.00.00.png", crudo=foto(2))
+        r = pedir("note", "recuerdo")[1]
+        caso("R2 una foto de otro día, y siempre la misma en el día", r["hace"] == "Hace 12 días" and r["foto"]["quien"] == "fran" and pedir("note", "recuerdo")[1] == r, r["hace"])
+        caso("R3 si hay una de hace justo un mes, ésa", AV_mes())
+    finally:
+        for p in ps.values():
+            p.kill(); p.wait()
+        for d in ds.values():
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def AV_mes():
+    import datetime
+    import app, app_vida as AV
+    viejo, app.album = app.album, lambda m: {"fotos": [{"id": "a", "quien": "x", "cuando": "2026-11-24 10:00"}, {"id": "b", "quien": "x", "cuando": "2026-12-01 10:00"}]}
+    try:
+        return AV.recuerdo({"id": "z"}, datetime.date(2026, 12, 24))["hace"] == "Hace un mes" and AV.recuerdo({"id": "z"}, datetime.date(2027, 11, 24))["hace"] == "Hace un año"
+    finally:
+        app.album = viejo
+
+
+# ============================== los bloques en la pagina de Jugar ==============================
+
+def jugar(web=WEB):
+    U = f"http://127.0.0.1:{CASA}/jugar.html?quien=male&mundo=conejito"
+    with CasaFalsa(web) as c, Navegador(660, 700) as n:
+        c.mundos = [{"id": "conejito", "nombre": "Mundo conejito", "concepto": "x", "estado": "vivo", "prendido": True, "jugadores": ["fran"], "en": "note"}]
+        c.app = {"novedades": {"novedades": []}, "notas": {"nuevas": [], "cerradas": [], "mias": [], "gente": ["fran"]}, "hoy": {"hoy": []}}
+        n.ir(U, "!!document.getElementById('novedades')?.innerText")
+        caso("J1 si no hay nada para decir, no aparece ningún bloque", n.js("document.getElementById('vida').children.length") == 0 and "fran está adentro" in n.texto())
+        c.app.update(notas={"nuevas": [{"id": "n1", "de": "fran", "texto": "<img src=x onerror=document.title='mal'>", "cuando": "2026-12-24 20:00", "para": "male"}], "cerradas": [], "mias": [], "gente": ["fran"]},
+                     hoy={"hoy": [{"id": "a:b", "tipo": "jefe", "texto": "Vencer a Skor", "mod": "Bosses'Rise (Forge)", "hizo": []}]})
+        n.ir(U + "&x=2", "document.getElementById('vida')?.innerText.includes('Skor')")
+        caso("J2 quién está adentro va primero, y lo que escriben no se ejecuta", n.js("document.getElementById('gente').getBoundingClientRect().top < document.getElementById('vida').getBoundingClientRect().top && !document.querySelector('.nota img') && document.title !== 'mal'"))
+        n.tocar("La leí"); n.esperar("true"); time.sleep(0.6)
+        n.tocar("Otra"); time.sleep(0.6)
+        caso("J3 «La leí» y «Otra» mandan lo suyo, con quién fue", ("/api/app/conejito/notas", {"quien": "male", "leida": "n1"}) in c.pedidos and ("/api/app/conejito/hoy", {"quien": "male", "otra": "a:b"}) in c.pedidos, str(c.pedidos))
+        c.pedidos.clear()
+        n.tocar("Dejar una notita"); n.esperar("!!document.querySelector('dialog[open] textarea')")
+        n.js("document.getElementById('n-para').value = 'fran'; document.getElementById('n-texto').value = 'hola'; 1"); n.tocar("Dejarla"); n.esperar("!document.querySelector('dialog')")
+        caso("J4 dejar una notita desde la página", c.pedidos[:1] == [("/api/app/conejito/notas", {"quien": "male", "para": "fran", "texto": "hola", "abrir": ""})], str(c.pedidos))
+
+
+PARTES = {"navidad": navidad, "celu": celu, "casa": casa, "jugar": jugar}
 
 
 # ============================== sabotaje ==============================
@@ -258,7 +388,27 @@ def con_rota(archivo, a, b, parte):
         shutil.rmtree(d, ignore_errors=True)
 
 
-ROTURAS = {"la Navidad no cruza el año": (rota_navidad, {"V1", "V3"}),
+def con_codigo_roto(a, b):
+    """Las Casas de juguete corriendo una copia de la tienda con una sola cosa rota en app_vida.py."""
+    t = tempfile.mkdtemp(prefix="mc-roto-")
+    try:
+        d = os.path.join(t, "tienda")
+        shutil.copytree(AQUI, d, ignore=shutil.ignore_patterns("lanzador", "__pycache__", "paquete-kevin"))
+        with open(os.path.join(d, "app_vida.py"), encoding="utf-8") as h:
+            s = h.read()
+        assert s.count(a) == 1, (a, s.count(a))
+        with open(os.path.join(d, "app_vida.py"), "w", encoding="utf-8") as h:
+            h.write(s.replace(a, b))
+        casa(d)
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+ROTURAS = {"propone lo ya hecho": (lambda: con_codigo_roto("if i not in hechos and i not in vistas", "if i not in vistas"), {"H2"}),
+           "la notita cerrada muestra lo que dice": (lambda: con_codigo_roto('"abrir": n["abrir"]})', '"abrir": n["abrir"], "texto": n["texto"]})'), {"N2"}),
+           "la semana se mide contra el respaldo más viejo": (lambda: con_codigo_roto("f = max(de_siete)", "f = min(de_siete)"), {"S2"}),
+           "el recuerdo muestra fotos de esta semana": (lambda: con_codigo_roto("(hoy_ - d).days > 7]", "(hoy_ - d).days > 0]"), {"R1"}),
+           "la Navidad no cruza el año": (rota_navidad, {"V1", "V3"}),
            "el celu apaga sin preguntar": (lambda: con_rota("celu.html", "que === 'apagar' && js.length &&", "false &&", celu), {"C4", "C8"})}
 
 
