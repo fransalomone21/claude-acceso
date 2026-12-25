@@ -3,6 +3,16 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-25 00:20: PRIMERA ETAPA PUBLICADA. FALTA LA SEGUNDA (manda sobre los de abajo)
+
+Se frenó por el plan (81 % de las 5 horas), no por un problema. Fran, 24/12 23:48: «hace las pruebas finales y termina todo tenes la note libre»; sobre el plan: «vos dale de ultima frena si necesitas y despues vemos». Lo retoma él.
+- **Entrar:** `.\cascada.ps1 minecraft-amigos -Necesidad diseno`; `docs/30-reparto-app.md` entero. NO leer enteros `Lanzador.cs`, `relevo.py` ni `fichas.py`. Opus, esfuerzo medio, un solo hilo. Abrir sesiones nuevas desde la que coordinaba lo frenó dos veces el control automático.
+- **Publicado:** `EE2596447B`, versión 202612250256, código `eb99e6dd`. Volver atrás: compilar de nuevo el código de `a5b26ca3` (probado, U7); el `.exe` de antes está en `MinecraftServer\lanzador\publicados`.
+- **Segunda etapa, en orden:** (1) la pestaña Mods (`docs/30` §9; hoy `web/mods.html` lleva a la página de siempre). (2) Los demás textos con fuente (`docs/31`: van seis). (3) El mapa 3D, con sus tres condiciones (`docs/30` §7): la sesión `mc-vida` lo probó y quedó
+  frenada a la espera; su prueba está en `MinecraftServer\mapa-prueba`. (4) La guía para agregarle cosas, en `tienda/LEEME.md`. (5) Requisitos v0.7. Después, publicar de nuevo con las mismas pruebas (todas por `tienda/turno.py`; `probar_relevo.py` tarda 38 min).
+- **Defecto anotado:** `tienda/casa_pc.pyw` sale si al arrancar ya hay una Casa en el puerto, y ésa queda sin quien la cuide. Tiene que quedarse vigilándola. Hoy se reinició a mano y la tarea quedó corriendo.
+- **Primer comando:** `python tienda/probar_app.py --servir --puerto 8794` y mirar `mods.html` en el navegador del panel.
+
 ## 2026-12-24 22:15: FALTA PUBLICAR LA PRIMERA ETAPA (manda sobre los de abajo)
 
 Manda `docs/30-reparto-app.md` (§7 es cómo se publica). Fran no contesta y no se le pregunta. Contratos de §3 y Máquinas (§4): **hechos y probados, sin publicar** (58594cb2, e00f86f8).

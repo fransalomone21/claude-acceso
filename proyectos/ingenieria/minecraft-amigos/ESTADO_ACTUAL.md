@@ -1,8 +1,16 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 22:15 (la app nueva, probada en juguete y sin publicar)
+**Última actualización:** 2026-12-25 00:20 (la app nueva, publicada: primera etapa)
 
-**2026-12-24 22:15 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, SIN publicar (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
+**2026-12-25 00:20 — La app nueva está PUBLICADA, primera etapa (L0-23, L1-36, L1-60, L1-61, L1-75 a L1-77, L1-58).** `EE2596447B`, versión 202612250256 (antes `FFE7B0E932`).
+- **Qué hay:** Jugar (con nieve, qué hacemos hoy, notitas, la semana y una foto de otro día), Mundo, Estilo y Máquinas nuevas, y `celu.html` para el celular. Mods sigue con la página de siempre adentro; el que no es dueño ve la lista sin botones.
+- **Confirmado:** `probar_relevo.py` 85 de 85 (2262 s); JUGAR 3 de 3; semáforo 6 de 6, con la PC; previo 8 de 8; contrato 4 de 4; app 27 de 27 y sus cinco roturas en rojo; la vuelta atrás, en juguete, 2 s. **La app instalada en la note se cambió sola en 2 s** y se miró.
+- **PC, confirmado:** sirve la app nueva; conejito se apagó sin nadie a las 23:59, quedó en Drive a las 00:00 y se prendió ahí de nuevo a las 00:11. La Casa de la PC estaba sin cuidador desde las 17:10 y se reinició por su tarea.
+- **Falla vieja, arreglada (L1-58, L1-55):** si la note terminaba de guardar el mundo en Drive justo cuando la PC se lo pedía, contestaba «lo tiene Drive» y había que tocar de nuevo. Sin pérdida de datos. Caso C, con su rotura en rojo.
+- **Sólo el dueño** cambia mods, reglas y respaldos, también por las rutas de antes; `duenios` está escrito en los dos `casa.json`.
+- **Sin medir:** la notebook de Male; la app instalada en la PC; `celu.html` desde un celular de verdad; el paquete en una compu nueva; y la prueba que cierra la fase, que es de Fran y Male.
+
+**2026-12-24 22:15 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, sin publicar a esa hora (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
 - **Máquinas, confirmado en la ventana de prueba** (`probar_maquinas.py`, 11 de 11): cada chequeo con su botón, dónde se abre el mundo, qué le falta a cada compu, y el paquete para una compu nueva (117 MB, se baja de una dirección que vence al día; antes 593 MB).
 - **La ventana nueva contra la Casa vieja de la PC, confirmado:** el mundo, su estado y JUGAR andan; donde iría la página dice por qué no está. Es el caso de Male con la note apagada.
 - **«Difícil» se partió en «Peligroso» y «Te ayuda»:** conejito ya no dice «casi nada» con tres mods de jefes. **Navidad** (nieve, gorritos): hecha.
