@@ -1,5 +1,24 @@
 # La tienda de mods (fase 2)
 
+## Cómo se le agrega algo a la app
+
+Fran: «preparalo para recibir nuevos pedidos, quiero una arquitectura modular que me sirva integrar facil». Cada cosa tiene **un** lugar; lo demás la encuentra solo. Las páginas (`web/`) se ven al recargar;
+un `.py` nuevo de `PARTES` también; un `.py` ya cargado pide reiniciar la Casa de la note, y `Lanzador.cs`, publicar.
+
+| Quiero… | Qué se toca | Lo que sale solo | Cómo sé que quedó |
+|---|---|---|---|
+| **Una opción del mundo o del juego** | un renglón en `web/opciones.json` (`mundo` o `estilo`): `id`, `t`, `tipo`, `clave` o `valores`, `que`, `ojo`, `vale` | el control, el globito, Guardar, validarla y escribirla. Si es del juego y es una clave nueva, además `OPCIONES` en `Lanzador.cs` | `python opciones.py` en VERDE, y un caso en `probar_app.py` |
+| **Un botón con su explicación** | el botón en su página, con `${cosa('mi-boton')}`, y el texto en `web/cosas-<parte>.json` (`t`, `que`, `ojo`, hasta 150 letras) | el globito, con mouse y con teclado | `opciones.py` nombra el que falte |
+| **Un dato o una acción nueva** | un módulo `app_<parte>.py` con `get(m, que, q)`, `post(mid, que, p, log)` y `LIBRES` (lo que puede el que no es dueño), y su nombre en `PARTES` de `app.py` | la dirección `/api/app/<mundo>/<que>`, el 403 al que no es dueño y el error dicho en criollo (`mundos.Error`) | un caso que mire el efecto y una rotura que dé rojo |
+| **Un bloque en Jugar** | su dato en `app_vida.py` y su dibujo en `web/jugar.html`; si no tiene nada para decir, no aparece | que se actualice solo | `probar_vida.py` |
+| **Una pestaña** | `web/<nombre>.html` (arranca con `abrirPagina('<nombre>', …)`), su nombre en `PESTANAS` y su globito en `Lanzador.cs` | el mundo y el jugador elegidos, los colores, el índice, el borrador | `capturar.py` para mirarla; pide publicar |
+| **Un mod** | desde la app: Mods, Todos, buscarlo, «Buscar en Modrinth», «Traer». Para dejarlo con texto en castellano y familia: una carta en `datos/curado.json` y `python catalogar.py` | las dependencias, la ficha, las barras, los choques | «Probar y poner en el mundo» lo prueba entero antes de tocarlo |
+| **Un shader o una textura** | desde la app: Estilo, «Sumar un shader…» (el dueño) | llega a todas las compus, apagado | — |
+| **Una fiesta** (como Navidad) | un renglón en `FIESTAS`, en `web/caras.js`; se mira con `?hoy=2026-12-31` | los dibujos en las cinco pestañas | `probar_vida.py` |
+
+**Reglas que no se saltean:** todo lo que se puede tocar dice qué hace y qué tener en cuenta; lo que facilita el juego va marcado; lo que cambia el mundo lo exige la Casa, no la página; y las pruebas van de a una,
+por `python turno.py python <prueba>`. **Publicar** es `lanzador/compilar.ps1`: el orden y la vuelta atrás, en `docs/30-reparto-app.md` §7.
+
 **Dos versiones, un solo código** (L1-01, L1-20): cada proceso atiende una, elegida por `TIENDA_VERSION` (`perfil.py`).
 
 | Versión | Página y pack | Server de la tienda | Datos | Fuera del repo | Instancia |
