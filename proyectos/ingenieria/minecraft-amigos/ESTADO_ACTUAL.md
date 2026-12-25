@@ -1,6 +1,13 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-24 17:15 (programa publicado; lo que facilita, afuera o marcado; shaders y texturas para todos)
+**Última actualización:** 2026-12-24 22:35 (la app nueva, probada en juguete y sin publicar)
+
+**2026-12-24 22:35 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, SIN publicar (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
+- **Máquinas, confirmado en la ventana de prueba** (`probar_maquinas.py`, 11 de 11): cada chequeo con su botón, dónde se abre el mundo, qué le falta a cada compu, y el paquete para una compu nueva (117 MB, se baja de una dirección que vence al día; antes 593 MB).
+- **La ventana nueva contra la Casa vieja de la PC, confirmado:** el mundo, su estado y JUGAR andan; donde iría la página dice por qué no está. Es el caso de Male con la note apagada.
+- **«Difícil» se partió en «Peligroso» y «Te ayuda»:** conejito ya no dice «casi nada» con tres mods de jefes. **Navidad** (nieve, gorritos): hecha.
+- **Sin medir:** los botones «Que esta PC también abra los mundos» y «Conectar Drive» en la PC (ya los tiene puestos), y el paquete instalado en una compu de verdad.
+- **Sin correr entera desde que cambió `mundos.py`:** `probar_relevo.py`. Sin eso no se publica.
 
 **2026-12-24 18:05 — Que la PC no se apague sola mientras hostea conejito (pedido de Fran; L1-16, L1-58): a medias.**
 - **Medido en la PC:** el plan activo (Alto rendimiento) ya tiene suspender e hibernar en «nunca». Los otros dos planes suspenden a los 15 min.

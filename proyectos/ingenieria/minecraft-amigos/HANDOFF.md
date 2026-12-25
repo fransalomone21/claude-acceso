@@ -3,6 +3,16 @@
 **Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
 (Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
 
+## 2026-12-24 22:35: FALTA PUBLICAR LA PRIMERA ETAPA (manda sobre los de abajo)
+
+Manda `docs/30-reparto-app.md` (§7 es cómo se publica). Fran no contesta y no se le pregunta. Contratos de §3 y Máquinas (§4): **hechos y probados, sin publicar** (58594cb2, e00f86f8).
+- **Abierta:** la sesión `mc-vida` (V). Navidad ya está subida (537136e7) y se ve en la ventana; sigue con el celular, qué hacemos hoy, notitas, semana, mes y mapa.
+- **T (textos con fuente) no se abrió:** el control automático frenó esa sesión. No se insiste: la hace quien coordina, después de la primera etapa (§6).
+- **Lo que falta para la primera etapa, en orden:** (1) `web/mods.html` provisoria: al dueño lo lleva a `index.html` con su `?mundo=…&quien=…&dentro=1` (que `nuevo` llegue), al otro le muestra la lista sin botones; `ajustes.html` lleva
+  a `mundo.html`. (2) `index.html` manda `quien` en `/api/armar`; `operar.py` también; recién ahí `/api/armar` y `/api/mundos/<id>/volver`, `/reglas` y `/estilo` piden dueño (`app.exigir_duenio`), con su caso. (3) `datos/contrato.json` con los campos
+  nuevos. (4) Textos viejos en las pruebas: `probar_semaforo.py` y `probar_previo.py` (caso D) buscan los de antes del semáforo, y `probar_jugar.py` busca «no prendio». (5) `probar_relevo.py` entera (34 min, en segundo plano). (6) Vuelta atrás probada, publicar, reiniciar la Casa de la note, mirar el instalado.
+- **Toda prueba va por `python tienda/turno.py python tienda/…`**. `probar_maquinas.py` incluye la ventana nueva contra la Casa vieja de la PC: anda. En la copia de prueba, «Falta Java 21» es de la copia.
+
 ## 2026-12-24 22:05: LA APP NUEVA SE REPARTE EN SESIONES (manda sobre los de abajo)
 
 **Manda [`docs/30-reparto-app.md`](docs/30-reparto-app.md)**: el orden, los dueños de cada archivo, el diseño de lo que falta y las ideas que se hacen sin preguntar. La especificación, `docs/28`.
