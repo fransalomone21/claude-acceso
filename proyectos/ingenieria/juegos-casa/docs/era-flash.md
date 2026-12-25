@@ -317,3 +317,30 @@ Fran: «borra todos los juegos feos y antiguos, solo deja los populares de juego
   («Borralos»), por él: medido que la carpeta no existe, C: de 101,0 a 107,4 GB libres, 447 de 447 en disco. Para recuperar un
   juego: su línea de la lista vieja a `era-flash.json` y `era-flash.py bajar`.
 - **Ojo, la PC:** comparte esta lista. Si alguien corre `indice.py generar --maquina pc` o `friv-pc.ps1`, la PC pasa a esta forma.
+
+## 13. Los clásicos de Friv: lo que faltaba de verdad (2026-12-24)
+
+Fran, con una captura de *The Right Mix*: «el juego del bartender no es el que quería, este era; fijate de que los juegos sean
+de esa era y de ese calibre [...] asegurate de que sí o sí estén los más conocidos», «muchas fuentes y foros».
+
+- **El error:** las listas de §10 a §12 salieron de rankings de HOY (Y8, Miniplay) y de la etiqueta de Flashpoint. Cruzada contra
+  los menús reales de Friv, la biblioteca tenía **24 de 1.330** juegos. Se eligió por popularidad actual, no por la época.
+- **Fuentes nuevas, y cómo se leen:**
+
+  | Fuente | Qué dio |
+  |---|---|
+  | [Menú viejo oficial](https://www.friv.com/old/) (`frivMenuPhoenix.swf`) | 348 juegos: los nombres están en el pool de cadenas del Flash |
+  | Wayback, `friv.com/menu.swf` de 2009 | 108 juegos, el menú real de esa fecha |
+  | [mylegend.games](https://mylegend.games/) (proyecto de fans) | un menú por año, 2007 y 2009 a 2019: cuántos años estuvo cada juego |
+  | Listas de «mejores Flash»: [TechCult](https://techcult.com/the-150-best-online-flash-games/), [TheTopTens](https://www.thetoptens.com/games/top-ten-flash-games/), [TheGamer](https://www.thegamer.com/best-flash-games-ever-made/), [TechPlayGuide](https://techplayguide.com/best-flash-games-of-all-time/), [Ant Games](https://ant.games/blog/lists/best-flash-games/), [Digidang](https://www.digidang.com/en/blog/best-flash-games) | los de Miniclip, Armor Games, Kongregate y Newgrounds |
+  | Foros de Steam: [en castellano](https://steamcommunity.com/discussions/forum/29/3833171151470911527), [en inglés](https://steamcommunity.com/discussions/forum/12/3115897635596363419) | *Haunt the House* («el fantasmita en una mansión») y *Mix a Monster* («mezclar cosas y te salían monstruos») |
+
+  Reddit no deja leer a la sesión: no se usó. Los menús de cada año de mylegend.games son casi iguales entre 2009 y 2015: sirven
+  para saber qué estuvo, no el año exacto.
+- **Sumados 183 y 20 enlaces.** Grupo `fc-*`, carpeta «00 - CLÁSICOS DE FRIV». Los enlaces (`"enlaces"` en `era-flash.json`) son
+  páginas oficiales de friv.com para lo que Flashpoint no tiene: Nitrome (Bad Ice Cream, Twin Shot, Icebreaker) y otros.
+- **Afuera:** Papa's Burgeria y Pastaria (**Defender apartó los dos paquetes**, `Trojan:JS/Redirector.ATKB!AMTB`, 24/12 21:45; no se
+  forzó: Burgeria va por enlace), Super Drift 3D (le faltan las pistas) y Baseball (era una publicidad).
+- **De a dos:** se reordenó. Primero lo hecho en Flash, al final lo hecho en HTML5: `releaseDate` de Flashpoint no sirve para la época
+  (Stick Figure Badminton figura 2018).
+- Ninguno se abrió. Uphill Rush 2 y 4 eran cargadores: se bajó la segunda pieza.

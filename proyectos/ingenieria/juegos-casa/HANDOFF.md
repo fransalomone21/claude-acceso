@@ -9,7 +9,10 @@
   la note VERDE. Sin abrir ninguno: los prueba Fran. Detalle y los dudosos: `docs/era-flash.md` §9.
 - **Mas tarde:** los mas jugados de a dos van primero y numerados, y una carpeta «00 - LOS MAS JUGADOS» (28); +15 juegos;
   aparecieron los Fireboy 1 a 4, que en la note faltaban por un defecto del indice. `docs/era-flash.md` §10.
-- **LO ULTIMO: limpieza pedida por Fran.** Quedan 447 (447 de 447 en disco), carpetas 01 a 14. Los 1.289 que salieron se
+- **LO ULTIMO (22 h): los clasicos de Friv.** El bartender que queria Fran es *The Right Mix* (Plug-In Media), ya puesto. Contra los
+  menus reales de Friv (2007-2019) la biblioteca tenia 24 de 1.330: se sumaron 183 y 20 enlaces a friv.com, carpeta «00 - CLASICOS
+  DE FRIV». Fuentes, metodo y lo que quedo afuera: `docs/era-flash.md` §13. FALTA que Fran los pruebe.
+- **Antes: limpieza pedida por Fran.** Quedan 447 (447 de 447 en disco), carpetas 01 a 14. Los 1.289 que salieron se
   borraron con su si («Borralos»; lo corrio el: el borrado recursivo esta vedado a la sesion). Medido: la carpeta no existe,
   C: con 107,4 GB libres, indice VERDE. No queda nada pendiente de Friv. Ojo: la PC comparte la lista (`docs/era-flash.md` §12).
 - **A la noche:** +134 (64 stickman, 70 de a dos) cruzando rankings con Flashpoint; carpetas «Stickman - los famosos» y

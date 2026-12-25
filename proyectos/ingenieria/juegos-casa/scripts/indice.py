@@ -271,6 +271,12 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                     agregar({"tipo": "lnk", "destino": r["clifp"], "args": f'play -f -i {g.get("app") or g["id"]}', "dir": os.path.dirname(r["clifp"]),
                              "nombre": (f"{puesto:02d} - " if puesto else "") + g["nombre"], "ext": ".lnk", "opcional": True, "sub": lista["grupos"][grupo],
                              "icono": os.path.join(ICONOS, "fp-" + g["id"] + ".ico")}, (r["clifp"].lower(), (g.get("app") or g["id"]) + marca))
+            for g in lista.get("enlaces", []):
+                # lo que Flashpoint no tiene y sigue en la pagina oficial: un acceso a la web (2026-12-24)
+                for grupo, puesto in [(g["grupo"], g.get("puesto"))] + list(g.get("tambien", {}).items()):
+                    agregar({"tipo": "url", "url": g["url"], "nombre": (f"{puesto:02d} - " if puesto else "") + g["nombre"], "ext": ".url",
+                             "opcional": True, "sub": lista["grupos"][grupo], "icono": os.path.join(ICONOS, g["icono"] + ".ico")},
+                            (g["url"], grupo))
         elif "carpeta" in r:
             agregar({"tipo": "carpeta", "destino": r["carpeta"], "nombre": r["nombre"], "ext": ".lnk", "opcional": True},
                     (r["carpeta"].lower(), "carpeta"))
