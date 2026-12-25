@@ -1,5 +1,8 @@
 # Requisitos — fase 2: el pack nuevo y la tienda de mods
 
+**Versión 0.7, 25 de diciembre de 2026: la app nueva** (N-22 a N-24, L0-24, L0-25 y L1-78 a L1-88; cambian L1-31, L1-39, L1-45 y L1-46). Diseño: [`28-especificacion-app.md`](28-especificacion-app.md) y
+[`30-reparto-app.md`](30-reparto-app.md). **Borrador:** lo nuevo está fabricado y probado; Fran todavía no lo leyó, y sin su sí no es línea base.
+
 **Versión 0.6, 24 de diciembre de 2026: todo se configura desde el programa** (pedido de Fran del día; N-21, R-07, L0-23 y
 L1-61 a L1-77). Inventario y diseño: [`26-todo-en-el-programa.md`](26-todo-en-el-programa.md).
 
@@ -52,6 +55,8 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | **reglas del mundo** | la dificultad, el modo de juego, el PvP, el tope de jugadores y la distancia de visión del server de un mundo |
 | **ajustes del juego** | el idioma, la distancia de visión, el tope de cuadros por segundo, la calidad gráfica y el volumen de la instancia de una máquina |
 | **operador** | el jugador que tiene permiso de usar comandos en un mundo |
+| **dueño** | el jugador que puede cambiar los mundos; están escritos en el `casa.json` de cada máquina de la casa |
+| **nota** | un mensaje de hasta 280 letras que un jugador le deja a otro en el programa |
 | **semáforo** | la lista de chequeos que corre el programa antes de jugar, cada uno en verde, aviso o rojo |
 
 ## 2. Necesidades de Fran
@@ -79,6 +84,9 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | N-19 | Prender y apagar el server desde el programa, en cualquier máquina, para que cualquiera juegue a la distancia. |
 | N-20 | Abrir el mismo mundo desde la notebook o desde la PC, sin depender una de la otra y sin que el mundo se parta en dos. |
 | N-21 | Configurar todo lo del Minecraft desde el programa, sin abrir Prism, carpetas, archivos ni una sesión. |
+| N-22 | Que la app dé un motivo para volver a jugar: qué hacer hoy, mensajes entre ellos y lo que ya vivieron en el mundo. |
+| N-23 | Saber quién está y prender o apagar el mundo desde el celular. |
+| N-24 | Que los demás jugadores vean una app simple, sin poder cambiar el mundo. |
 
 ## 3. Restricciones
 
@@ -119,6 +127,8 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L0-21 | N-19 | El sistema deberá prender y apagar el server de un mundo por pedido de cada máquina de los jugadores. | funcional | demostración |
 | L0-22 | N-20 | El sistema deberá conservar una única historia de cada mundo. | funcional | ensayo |
 | L0-23 | N-21 | El programa deberá ofrecer cada ajuste del inventario de `26-todo-en-el-programa.md`. | funcional | demostración |
+| L0-24 | N-22 | El programa deberá mostrar a cada jugador la actividad de los jugadores en el mundo elegido. | funcional | demostración |
+| L0-25 | N-24 | El sistema deberá reservar a los dueños los cambios de cada mundo. | funcional | ensayo |
 
 ## 5. Nivel 1
 
@@ -154,21 +164,21 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-28 | L0-14 | La tienda deberá mostrar para cada combinación el contenido, las exclusiones y el balance de la combinación. | funcional | inspección |
 | L1-29 | L0-14 | La combinación Full Minecrafty deberá generar cada bioma de superficie de Minecraft 1.21.1 sin mods. | funcional | ensayo (`/locate biome` de seis biomas en el server de prueba) |
 | L1-30 | L0-15 | La vista principal del programa deberá contener cinco controles: mundo, jugadores, memoria, Jugar y server. | funcional | inspección |
-| L1-31 | L0-15 | El programa deberá agrupar los demás ajustes en una sección Avanzado cerrada al abrir. | funcional | inspección |
+| L1-31 | L0-15 | El programa deberá ubicar cada ajuste del inventario en una de las pestañas Mundo, Mods, Estilo o Máquinas. | funcional | inspección |
 | L1-32 | L0-16 | El instalador deberá dejar lista una máquina invitada con Windows 10 u 11 dentro de los 20 min posteriores a ejecutarlo [TBR]. | desempeño | ensayo (cronómetro) |
 | L1-33 | L0-11 | Sin conexión a internet, el sistema deberá publicar una selección formada por mods de la biblioteca. | funcional | ensayo (cable de internet sacado) |
 | L1-34 | L0-11 | Sin conexión a internet, el sistema deberá poner al día la PC y una máquina invitada desde la notebook. | funcional | ensayo (cable de internet sacado) |
 | L1-35 | L0-18 | Cada máquina de la casa deberá tener un único acceso de Minecraft en el Escritorio. | restricción | inspección |
 | L1-36 | L0-18 | Al abrirse, el programa deberá igualar la versión del programa a la versión publicada en la notebook. | funcional | ensayo |
 | L1-37 | L0-19 | Con el mundo de prueba cargado, el server de prueba deberá sostener un tiempo por tick de 30 ms o menos, promediado por spark durante 60 s [TBR]. | desempeño | ensayo (sabotaje: el datapack de Deeper Dark sin el freno) |
-| L1-39 | L0-20 | La tienda deberá mostrar para la selección en armado un puntaje de 0 a 10 en cada aspecto: dificultad, aventura, minecraftidad, granja, técnica y magia, visual y peso. | funcional | inspección |
+| L1-39 | L0-20 | La tienda deberá mostrar para la selección en armado un puntaje de 0 a 10 en cada aspecto: peligro, ayuda, ternura, variedad, aventura, granja, técnica y magia, minecraftidad, visual y peso. | funcional | inspección |
 | L1-40 | L0-20 | Al tildar o destildar una carta, la tienda deberá recalcular los puntajes de la selección dentro de 1 s [TBR]. | desempeño | ensayo (cronómetro) |
 | L1-41 | L0-20 | El sistema deberá asignar a cada mod, shader y texture pack del catálogo un aporte por aspecto entre −3 y +3, con el motivo escrito. | funcional | inspección (script: ningún proyecto sin aporte ni motivo) |
 | L1-42 | L0-20 | La tienda deberá mostrar para cada aspecto los tres mods de mayor aporte de la selección. | funcional | inspección |
 | L1-43 | L0-20 | La tienda deberá ofrecer una perilla de dificultad de cuatro escalones, con cada escalón formado por un conjunto de cartas de dificultad. | funcional | demostración |
 | L1-44 | L0-20 | La tienda deberá mostrar el perfil por aspecto de cada combinación. | funcional | inspección |
-| L1-45 | L0-14, L0-20 | La combinación Tranqui para Male deberá tener un puntaje de dificultad entre 0 y 3 puntos. | funcional | ensayo (script de calibración) |
-| L1-46 | L0-14, L0-20 | La combinación Difícil deberá tener un puntaje de dificultad entre 7 y 10 puntos. | funcional | ensayo (script de calibración) |
+| L1-45 | L0-14, L0-20 | La combinación Tranqui para Male deberá tener un puntaje de peligro entre 0 y 3 puntos. | funcional | ensayo (script de calibración) |
+| L1-46 | L0-14, L0-20 | La combinación Difícil deberá tener un puntaje de peligro entre 7 y 10 puntos. | funcional | ensayo (script de calibración) |
 | L1-47 | L0-14, L0-20 | La combinación Full Minecrafty deberá tener un puntaje de minecraftidad entre 8 y 10 puntos. | funcional | ensayo (script de calibración) |
 | L1-48 | L0-14, L0-20 | La combinación Mega pack deberá tener un puntaje de aventura entre 8 y 10 puntos. | funcional | ensayo (script de calibración) |
 | L1-49 | L0-10, R-06 | Cuando Fran cambia la lista de mods de un mundo, el sistema deberá probar y publicar el mundo cambiado sin probar los demás mundos. | funcional | ensayo |
@@ -200,6 +210,17 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
 | L1-75 | L0-23 | El programa deberá mostrar cada chequeo del semáforo con la acción que lo pone en verde. | funcional | inspección |
 | L1-76 | L0-23, R-01 | El programa deberá abrir la pantalla de cuentas de Prism. | interfaz | demostración |
 | L1-77 | L0-23, L0-16 | El programa deberá armar el paquete de instalación de una máquina invitada. | funcional | demostración |
+| L1-78 | L0-10, L0-12 | El programa deberá sumar a la lista de mods el mod de Modrinth elegido por el dueño, con las dependencias obligatorias del mod. | funcional | ensayo (`probar_mods.py`, M9) |
+| L1-79 | L0-21, N-23 | La página del celular deberá prender el server del mundo elegido. | funcional | demostración (desde un celular) |
+| L1-80 | L0-21, N-23 | La página del celular deberá apagar el server del mundo elegido. | funcional | demostración (desde un celular) |
+| L1-81 | L0-24 | El programa deberá proponer tres actividades del mundo elegido que los jugadores tienen sin hacer. | funcional | ensayo (`probar_vida.py`; sabotaje: proponer una hecha) |
+| L1-82 | L0-24 | El programa deberá mostrar cada nota al jugador destinatario de la nota. | funcional | ensayo (`probar_vida.py`) |
+| L1-83 | L0-24 | El programa deberá mostrar la distancia, las muertes y los bichos vencidos de cada jugador en los últimos 7 días. | funcional | ensayo (`probar_vida.py`) |
+| L1-84 | L0-24 | El programa deberá mostrar en tres dimensiones el terreno del mundo elegido pisado por los jugadores. | funcional | demostración |
+| L1-85 | L0-24 | El mapa del mundo deberá excluir del dibujo los minerales de diamante y de redstone. | restricción | ensayo (contar los triángulos de cada mineral) |
+| L1-86 | L0-25 | Cuando un jugador que carece del permiso de dueño pide un cambio del mundo, el sistema deberá rechazar el pedido con el motivo. | funcional | ensayo (`probar_app.py`, A1, A2 y A2b, con su sabotaje) |
+| L1-87 | L0-21 | Con la notebook de Fran apagada y la PC de casa en la versión anterior del sistema, el programa deberá prender el server del mundo elegido. | interfaz | ensayo (`probar_maquinas.py`, Q9 a Q11) |
+| L1-88 | L0-18 | El sistema deberá reemplazar en cada máquina el programa publicado por el programa anterior. | funcional | ensayo (`probar_actualizar.py`, U7) |
 | L1-38 | L0-10 | Ante el pedido de Fran, el sistema deberá devolver el mundo elegido y la lista de mods del mundo al respaldo previo al último cambio de mods. | funcional | ensayo |
 
 ## 6. Rationale
@@ -293,3 +314,10 @@ los cumple: [`fase-2-tienda.md`](fase-2-tienda.md).
   galería que el autor eligió en Modrinth; si tiene menos de 2, de las imágenes de la página del mod. Un mod sin
   imágenes publicadas incumple L1-19: `tienda/verificar_cartas.py` lo nombra, y se resuelve con otra fuente o
   sacando la carta, nunca con una foto inventada.
+- **N-22 y L0-24 (v0.7).** Las ideas son de la sesión, no un pedido textual: Fran dijo «no me consultes solo hace e informame […] despues vemos si sacamos o agregamos algo» (2026-12-24). El motivo, en `30-reparto-app.md` §1: los
+  mundos chicos se dejan cuando se acaban las metas. L1-81 dice qué hacer y nunca dónde: la ayuda se gana.
+- **N-23, L1-79 y L1-80.** Nacen de un caso: el 24/12 Fran se iba y tuvo que pedirle a una sesión que dejara conejito prendido. «La página del celular» fija la solución a propósito: el programa es de Windows y el celular sólo tiene navegador.
+- **N-24, L0-25 y L1-86.** Los dueños los eligió Fran (`28-especificacion-app.md` §1). No es una clave: el que ponga una cuenta con ese nombre entra como dueño; es suficiente entre ellos, y así está dicho.
+- **L1-31 (v0.7).** Pedía una sección Avanzado; el diseño nuevo la sacó y puso cada ajuste en su pestaña. **L1-39, L1-45 y L1-46:** «dificultad» restaba lo que ayuda y decía «casi nada» de un mundo con tres mods de jefes; se partió en peligro y ayuda.
+- **L1-85.** Mostrar minerales sería regalar una ayuda. Diamante y redstone son los que se midieron: quedan a la vista cobre y carbón de barrancos a cielo abierto, que ya se ven jugando.
+- **L1-87.** La PC toma el código nuevo recién cuando su server se apaga: hasta entonces atiende con el anterior, y ahí el programa nuevo tiene que servir igual.
