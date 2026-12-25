@@ -58,7 +58,7 @@ def latido(q):
     ahora = time.time()
     with _llave:
         antes = _vistas.get(compu, {})
-        _vistas[compu] = {"compu": compu, "quien": quien, "cuando": ahora, "version": q.get("version"), "aldia": q.get("aldia"), "guardado": antes.get("guardado", 0)}
+        _vistas[compu] = {"compu": compu, "quien": quien, "cuando": ahora, "version": q.get("version"), "aldia": q.get("aldia"), "mundo": q.get("mundo"), "guardado": antes.get("guardado", 0)}
         if ahora - antes.get("guardado", 0) > 60 or antes.get("aldia") != q.get("aldia"):
             _vistas[compu]["guardado"] = ahora
             _guardar_compus()
@@ -69,7 +69,7 @@ def latido(q):
 def _guardar_compus():
     f = os.path.join(M.RAIZ, "compus.json")
     todas = {c["compu"]: c for c in _leer_json(f, [])}
-    todas.update({c: {k: v[k] for k in ("compu", "quien", "cuando", "version", "aldia")} for c, v in _vistas.items()})
+    todas.update({c: {k: v[k] for k in ("compu", "quien", "cuando", "version", "aldia", "mundo")} for c, v in _vistas.items()})
     _escribir_json(f, list(todas.values()))
 
 
@@ -79,7 +79,7 @@ def compus():
         todas.update(_vistas)
     ahora = time.time()
     return sorted(({"compu": c["compu"], "quien": c["quien"], "ultima": time.strftime("%Y-%m-%d %H:%M", time.localtime(c["cuando"])), "abierta": ahora - c["cuando"] < 20,
-                    "version": int(c.get("version") or 0), "aldia": {"si": True, "no": False}.get(c.get("aldia"))} for c in todas.values()), key=lambda c: c["ultima"], reverse=True)
+                    "version": int(c.get("version") or 0), "mundo": c.get("mundo"), "aldia": {"si": True, "no": False}.get(c.get("aldia"))} for c in todas.values()), key=lambda c: c["ultima"], reverse=True)
 
 
 def invitar(mid, quien):

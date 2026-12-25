@@ -1,1 +1,13 @@
-{}
+{
+ "ch-casa": {"t": "Quién maneja los mundos", "que": "Mira si esta compu llega a la notebook o a la PC, que son las que prenden los mundos.", "ojo": "Con una de las dos prendida alcanza."},
+ "ch-programa": {"t": "Esta app", "que": "Compara tu versión con la última.", "ojo": "Al ponerla, la app se cierra y se vuelve a abrir sola."},
+ "ch-motor": {"t": "Para abrir el juego", "que": "Mira que estén el programa que abre Minecraft y Java 21.", "ojo": "Se instala una sola vez por compu."},
+ "ch-cuenta": {"t": "Tu nombre", "que": "Mira si el server acepta el nombre con el que jugás.", "ojo": "Con otro nombre empezás de cero: el inventario es de cada nombre."},
+ "ch-memoria": {"t": "Memoria", "que": "Cuánta memoria le queda libre a esta compu ahora.", "ojo": "Con menos de 3 GB libres el juego puede cerrarse solo."},
+ "ch-disco": {"t": "Disco", "que": "Cuánto lugar queda donde se guarda el juego.", "ojo": "Un mundo nuevo ocupa hasta 1,2 GB la primera vez."},
+ "ch-server": {"t": "El server", "que": "Prueba si desde esta compu se llega al mundo elegido.", "ojo": "Apagado también está bien: se prende al jugar."},
+ "ch-previo": {"t": "Al abrir el juego", "que": "Mira que tu juego se ponga al día aunque lo abras sin esta app.", "ojo": "Si estaba mal, se arregla solo."},
+ "ch-mods": {"t": "Los mods", "que": "Compara los mods de esta compu con los del mundo, uno por uno.", "ojo": "Se ponen solos: no hace falta tocar nada."},
+ "de-nuevo": {"t": "Mirar de nuevo", "que": "Vuelve a hacer todos los chequeos.", "ojo": "Tarda unos segundos."},
+ "copiar": {"t": "Copiar", "que": "Copia la dirección para mandársela al que instala.", "ojo": "Sirve un día, y sólo en el mismo wifi que la notebook."}
+}

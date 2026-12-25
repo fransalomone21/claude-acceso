@@ -58,13 +58,14 @@ if (-not (Test-Path -LiteralPath $java)) { Write-Output "No pude copiar el Java 
 Write-Output 'Java 21: listo'
 
 # 3. Prism elige y baja solo el Java de cada instancia, como en la note (Apretundo lo crea el exe sin Java propio)
-Set-Claves (Join-Path $pd 'prismlauncher.cfg') @{ AutomaticJavaDownload = 'true'; AutomaticJavaSwitch = 'true' }
+Set-Claves (Join-Path $pd 'prismlauncher.cfg') @{ AutomaticJavaDownload = 'true'; AutomaticJavaSwitch = 'true';
+    Language = 'es'; IgnoreJavaWizard = 'true'; UserAskedAboutAutomaticJavaDownload = 'true'; ApplicationTheme = 'system'; IconTheme = 'pe_colored' }
 
 # 4. las instancias del kit (Vegeta). La que ya hubiera con el mismo nombre queda aparte: <nombre>.antes-<fecha>
 $inst = Join-Path $pd 'instances'
 New-Item -ItemType Directory -Force -Path $inst | Out-Null
 $fecha = Get-Date -Format 'yyyyMMdd-HHmmss'
-foreach ($d in Get-ChildItem -LiteralPath (Join-Path $aqui 'instancias') -Directory) {
+foreach ($d in @(Get-ChildItem -LiteralPath (Join-Path $aqui 'instancias') -Directory -ErrorAction SilentlyContinue)) {
     $dest = Join-Path $inst $d.Name
     if (Test-Path -LiteralPath $dest) {
         Rename-Item -LiteralPath $dest -NewName ($d.Name + '.antes-' + $fecha)
@@ -95,10 +96,10 @@ if (-not $SinRed) {
 Write-Output @'
 
 LISTO. Lo que falta, una sola vez:
-  1. Abri Prism Launcher -> Cuentas -> agregar la cuenta sin conexion (la crea Fran). En Vegeta, Agus es deadshot1234:
-     ahi estan sus cosas. Dos jugadores no pueden entrar con el mismo nombre.
+  1. Abri Prism Launcher -> Cuentas -> agregar la cuenta sin conexion (la crea cada uno, o Fran). El nombre: hasta 16 letras,
+     sin espacios ni tildes. Dos jugadores no pueden entrar con el mismo nombre.
   2. Cerra Prism.
-  3. Doble clic en "Minecraft Casa" del Escritorio, elegi Vegeta o Apretundo y JUGAR.
-     La primera vez Prism baja Minecraft (unos minutos, con internet); en Apretundo el exe trae los mods de la note.
+  3. Doble clic en "Minecraft Casa" del Escritorio, elegi el mundo y JUGAR.
+     La primera vez baja Minecraft y los mods (unos minutos, con internet).
 '@
 exit 0

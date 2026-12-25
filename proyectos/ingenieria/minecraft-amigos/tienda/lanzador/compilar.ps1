@@ -28,7 +28,7 @@ $ver = Join-Path ([IO.Path]::GetTempPath()) "mccasa-version-$PID.txt"
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $res = @($dlls | ForEach-Object { "/resource:$(Join-Path $wv $_.n),$($_.n)" }) + "/resource:$ver,version.txt"
 $web = Join-Path $PSScriptRoot '..\web'   # los textos de los globitos y los colores de cada mundo, los mismos de las paginas
-& $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize "/out:$Salida" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "/r:$wv\Microsoft.Web.WebView2.Core.dll" "/r:$wv\Microsoft.Web.WebView2.WinForms.dll" $res "/win32icon:$iconos\gatito.ico" "/resource:$iconos\vegeta.png,vegeta.png" "/resource:$iconos\conejitos.png,conejitos.png" "/resource:$iconos\gatito.png,gatito.png" "/resource:$web\opciones.json,opciones.json" "/resource:$web\caras.js,caras.js" (Join-Path $PSScriptRoot 'Lanzador.cs')
+& $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize "/out:$Salida" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll "/r:$wv\Microsoft.Web.WebView2.Core.dll" "/r:$wv\Microsoft.Web.WebView2.WinForms.dll" $res "/win32icon:$iconos\gatito.ico" "/resource:$iconos\vegeta.png,vegeta.png" "/resource:$iconos\conejitos.png,conejitos.png" "/resource:$iconos\gatito.png,gatito.png" "/resource:$web\opciones.json,opciones.json" "/resource:$web\caras.js,caras.js" "/resource:$web\casa.css,casa.css" (Join-Path $PSScriptRoot 'Lanzador.cs')
 $salio = $LASTEXITCODE
 Remove-Item -LiteralPath $ver
 exit $salio

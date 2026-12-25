@@ -312,6 +312,9 @@ class H(SimpleHTTPRequestHandler):
             if que == "copiar":   # la otra apago el server: me llevo una copia, sin hacerla esperar
                 threading.Thread(target=_copiar_callado, args=(mid,), daemon=True).start()
                 return self._json({"ok": True}, 202)
+            if "quien" in p:   # desde la app; entre las dos Casas no va
+                import app
+                app.exigir_duenio(p["quien"], "dónde está el mundo")
             r = R.pasar(mid, p.get("a"), log.append)
         except M.Error as e:
             r = {"ok": False, "motivo": str(e)}
@@ -339,7 +342,8 @@ class H(SimpleHTTPRequestHandler):
             self.end_headers()
             return self.wfile.write(b)
         suelto = {"/casa/casa_pc.pyw": os.path.join(A.AQUI, "casa_pc.pyw"),
-                  "/casa/instalar-casa-pc.ps1": os.path.join(os.path.dirname(A.AQUI), "paquete", "instalar-casa-pc.ps1")}.get(self.path.split("?")[0])
+                  "/casa/instalar-casa-pc.ps1": os.path.join(os.path.dirname(A.AQUI), "paquete", "instalar-casa-pc.ps1"),
+                  "/casa/conectar-drive-pc.ps1": os.path.join(os.path.dirname(A.AQUI), "paquete", "conectar-drive-pc.ps1")}.get(self.path.split("?")[0])
         if suelto and os.path.exists(suelto):   # lo que baja la PC para tener su Casa (paquete/instalar-casa-pc.ps1)
             b = open(suelto, "rb").read()
             self.send_response(200)
@@ -347,6 +351,19 @@ class H(SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(len(b)))
             self.end_headers()
             return self.wfile.write(b)
+        m = re.match(r"^/bajar/([a-z]{5})$", self.path.split("?")[0])
+        if m:   # el paquete para otra compu (app_maquinas.py)
+            import app_maquinas
+            f = app_maquinas.zip_de(m.group(1))
+            if not f:
+                return self._json({"error": "Esa dirección ya venció: hay que armar el paquete de nuevo, en Máquinas."}, 404)
+            with open(f, "rb") as h:
+                self.send_response(200)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Disposition", "attachment; filename=Minecraft-casa.zip")
+                self.send_header("Content-Length", str(os.fstat(h.fileno()).st_size))
+                self.end_headers()
+                return shutil.copyfileobj(h, self.wfile, 1 << 20)
         if self.path.startswith("/api/catalogo"):
             if not R.publica():
                 return self._json({"error": "Los mods se cambian con la notebook prendida: esta Casa sólo prende los mundos."}, 503)

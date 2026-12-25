@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Máquinas</title>
+<link rel="stylesheet" href="casa.css">
+<style>
+  .datos { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px 18px; } .datos b { display:block; font:600 17px var(--titulo); overflow-wrap:anywhere; } .datos span { font-size:12px; color:var(--suave); }
+  .direccion { font:600 21px Consolas, monospace; background:var(--hueco); border-radius:7px; padding:8px 13px; user-select:all; overflow-wrap:anywhere; }
+  ol { margin:10px 0 0; padding-left:20px; } ol li { padding:3px 0; max-width:74ch; }
+</style>
+</head>
+<body>
+<div class="cara" id="cara"></div>
+<div class="conindice"><nav class="indice" id="indice" aria-label="Partes de Máquinas"></nav><main id="aca"></main></div>
+<script src="caras.js"></script><script src="casa.js"></script>
+<script>
+let ver = '', J = null, reloj = 0;   // J: lo de esta compu, que lo contesta Minecraft.exe
+const A = () => $('aca'), api = (que, cuerpo) => casa(`/api/app/${App.m.id}/${que}` + (cuerpo ? '' : '?quien=' + encodeURIComponent(App.quien)), cuerpo);
+const cabeza = (t, d, quien) => `<div class="cabeza"><h2>${t}<span class="quien">${quien}</span></h2><p>${d}</p></div>`;
+const mal = r => `<div class="aviso oro">${esc(r.motivo || 'No pude leerlo.')}</div>`, LUZ = { verde: ' si', aviso: ' ojo', rojo: ' no', bien: ' si', nada: '' };
+const gb = n => n == null ? 'no se sabe' : String(n).replace('.', ',') + ' GB', compu = id => (App.casas.find(c => c.casa === id) || {}).nombre || id, mayus = t => t[0].toUpperCase() + t.slice(1);
+
+const SECCIONES = {
+  async esta(callado) {
+    const t = cabeza('Esta compu', 'Si algo no anda, empezá por acá.', 'Esta compu'); if (!callado) A().innerHTML = t + '<p class="vacio">Leyendo…</p>';
+    const r = await exe('maquina'); if (ver !== 'esta') return; if (r.ok === false) return A().innerHTML = t + mal(r); J = r;
+    const orden = { rojo: 0, aviso: 1, verde: 2 }, l = [...r.chequeos].sort((a, b) => orden[a.luz] - orden[b.luz]), n = l.filter(c => c.luz === 'rojo').length;
+    A().innerHTML = t + `<section class="panel aire"><div class="linea" style="justify-content:space-between;margin-bottom:4px"><h3>${n ? n === 1 ? 'Hay una cosa para arreglar' : `Hay ${n} cosas para arreglar` : 'Está todo para jugar'}</h3><button class="chico" id="otra"${cosa('de-nuevo')}>Mirar de nuevo</button></div>
+      ${l.map(c => `<div class="renglon"${cosa('ch-' + c.id)}><span class="punto${LUZ[c.luz]}"></span><span class="crece">${esc(c.texto)}</span>${c.boton && c.luz !== 'verde' ? `<button class="chico va" data-a="${c.id}">${esc(c.boton)}</button>` : ''}</div>`).join('')}</section>
+      ${r.falta_casa || r.falta_drive ? `<section class="panel aire"><h3>Esta PC puede más</h3>${r.falta_casa ? `<div class="linea" style="margin-top:10px"><button class="va" id="casa-pc"${cosa('casa-pc')}>Que esta PC también abra los mundos</button><span class="de">Windows te pide permiso una vez.</span></div>` : ''}${r.falta_drive ? `<div class="linea" style="margin-top:10px"><button class="va" id="drive"${cosa('drive')}>Conectar Drive</button><span class="de">Se abre el navegador: va la cuenta de Fran.</span></div>` : ''}</section>` : ''}
+      <section class="panel aire"><div class="datos"><div><b>${esc(r.placa || 'no se sabe')}</b><span>placa de video</span></div><div><b>${gb(r.memoria_libre)} de ${gb(r.memoria)}</b><span>memoria libre</span></div><div><b>${gb(r.disco_libre)}</b><span>libres en el disco</span></div></div></section>
+      <section class="panel aire"><label class="llave"${cosa('avisos')}><input type="checkbox" id="avisos"${r.avisar ? ' checked' : ''}>Avisarme cuando entra alguien</label>
+      <div class="linea" style="margin-top:14px"><button id="cuentas"${cosa('cuentas')}>Cuentas (abre Prism)</button><button id="carpeta"${cosa('carpeta')}>Carpeta del juego</button></div></section>`;
+    $('otra').onclick = () => SECCIONES.esta();
+    A().querySelectorAll('[data-a]').forEach(b => b.onclick = async () => { await mientras('Un segundo…', () => exe('arreglar', { id: b.dataset.a })); if (ver === 'esta') SECCIONES.esta(true); });
+    $('avisos').onchange = e => mientras('Un segundo…', () => exe('avisos', { si: e.target.checked }));
+    $('cuentas').onclick = () => mientras('Abriendo…', () => exe('cuentas')); $('carpeta').onclick = () => mientras('Abriendo…', () => exe('carpeta'));
+    for (const [id, texto] of [['casa-pc', 'Preparando esta PC… Windows te va a pedir permiso.'], ['drive', 'Se abre el navegador: elegí la cuenta y tocá Continuar.']]) if ($(id)) $(id).onclick = async () => { await mientras(texto, () => exe(id)); SECCIONES.esta(true); };
+  },
+  async donde(callado) {
+    const m = App.m, t = cabeza('Dónde se abre este mundo', 'El mundo es uno solo, y lo prende una compu por vez.', App.duenio ? 'Esta compu' : 'Para mirar'), otra = App.casas.filter(c => m.testigo && c.casa !== m.testigo.casa);
+    if (!callado) A().innerHTML = t; if (App.duenio && !J) { J = await exe('maquina'); if (ver !== 'donde') return; }
+    const ahora = m.prendido ? `Está prendido${m.en ? ' en ' + compu(m.en) : ''}${(m.jugadores || []).length ? ', con ' + m.jugadores.map(esc).join(' y ') + ' adentro' : ', sin nadie adentro'}.` : m.testigo ? `Está apagado, guardado en ${esc(m.testigo.nombre)}.` : 'Está apagado, en la notebook.';
+    const boton = (v, x) => `<button data-d="${v}" class="${J && J.donde === v ? 'si' : ''}"${cosa(v === 'auto' ? 'donde-auto' : 'donde-esta', v === 'auto' ? {} : { t: x })}>${x}</button>`;
+    A().innerHTML = t + `<section class="panel aire"><h3>Ahora</h3><p style="margin-top:5px">${ahora}</p>${m.nube ? `<p class="de" style="margin-top:4px">${esc(m.nube.texto)}.</p>` : ''}</section>`
+      + (App.casas.length < 2 || !m.relevo ? `<div class="aviso">Este mundo vive sólo en la notebook.${App.duenio ? ' Para que también lo abra la PC: Mundo, Este mundo.' : ''}</div>`
+        : !App.duenio ? '' : `<section class="panel"><div class="fila"${cosa('donde-abrir')}><span class="rotulo">Cuando lo prendés vos</span><div class="opciones">${boton('auto', 'Automático')}${App.casas.map(c => boton(c.casa, mayus(c.nombre))).join('')}</div><span class="vale">al prender el server</span></div></section>
+        <section class="panel aire"><h3>Pasarlo ahora</h3><p class="de" style="margin:3px 0 10px">Casi nunca hace falta: pasa solo cuando lo prenden del otro lado. Sirve si vas a quedarte sin internet.</p>${otra.map(c => {
+          const no = m.prendido ? 'Hay que apagar el server primero.' : !c.contesta ? mayus(c.nombre) + ' está apagada.' : '';
+          return `<div class="linea"><button data-p="${c.casa}"${no ? ' disabled' : ''}${cosa('pasar')}>Pasarlo a ${esc(c.nombre)}</button><span class="de">${no}</span></div>`; }).join('')}</section>`);
+    A().querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { const r = await mientras('Un segundo…', () => exe('donde', { en: b.dataset.d })); if (r.ok !== false) { J.donde = b.dataset.d; SECCIONES.donde(true); } });
+    A().querySelectorAll('[data-p]').forEach(b => b.onclick = async () => { await mientras(`Pasando ${m.nombre} a ${compu(b.dataset.p)}… La primera vez son unos 2 GB.`, () => casa(`/api/relevo/${m.id}/pasar`, { a: b.dataset.p })); await fresco(); });
+  },
+  async compus() {
+    const t = cabeza('Las compus', 'Las que abrieron esta app alguna vez, y qué le falta a cada una.', 'Para mirar'); A().innerHTML = t + '<p class="vacio">Leyendo…</p>';
+    const r = await api('maquinas'); if (ver !== 'compus') return; if (r.ok === false) return A().innerHTML = t + mal(r);
+    A().innerHTML = t + `<section class="panel aire">${(r.compus || []).map(c => `<div class="renglon"><span class="punto${LUZ[c.luz] || ''}"></span><span class="crece"><b>${esc(c.compu)}</b> <span class="de">${c.quien ? 'juega ' + esc(c.quien) + ', ' : ''}${c.abierta ? 'abierta ahora' : 'última vez: ' + cuando(c.ultima)}</span><br>${esc(c.falta)}</span></div>`).join('') || '<p class="vacio">Todavía no se vio ninguna: aparecen solas al abrir la app.</p>'}</section>`;
+  },
+  async otra() {
+    const t = cabeza('Preparar otra compu', 'Para que alguien más juegue desde la suya.', 'Una vez por compu'), r = await api('paquete'); if (ver !== 'otra') return; if (r.ok === false) return A().innerHTML = t + mal(r);
+    const d = r.direcciones[0]; clearTimeout(reloj);
+    A().innerHTML = t + (r.error ? mal({ motivo: r.error }) : '') + `<section class="panel aire"><div class="linea"><button class="${d ? '' : 'va'}" id="armar"${r.armando ? ' disabled' : ''}${cosa('preparar')}>${d ? 'Armarlo de nuevo' : 'Armar el paquete'}</button><span class="de">${r.armando ? esc(r.paso) : d ? `Listo: ${r.mb} MB. Se puede bajar hasta el ${cuando(r.hasta)}.` : 'Tarda un minuto.'}</span></div></section>`
+      + (d ? `<section class="panel aire"><h3>En la otra compu</h3><ol><li>Conectada al mismo wifi que la notebook, abrí esta dirección en el navegador:<div class="linea" style="margin:8px 0"><span class="direccion">${esc(d)}</span><button class="chico" id="copiar"${cosa('copiar')}>Copiar</button></div></li><li>Abrí el archivo, tocá «Extraer todo» y después hacé doble clic en <b>INSTALAR</b>. Windows pide permiso para instalar ZeroTier.</li><li>Fran autoriza esa compu en my.zerotier.com. Sin eso, se juega sólo en el mismo wifi.</li><li>Cada uno crea su nombre (el instalador dice cómo), abre <b>Minecraft Casa</b> del Escritorio y toca JUGAR. La primera vez baja el juego y los mods.</li></ol>${r.direcciones.length > 1 ? `<p class="de" style="margin-top:8px">Si no abre, probá con ${r.direcciones.slice(1).map(esc).join(' o ')}.</p>` : ''}</section>` : '');
+    $('armar').onclick = async () => { await mientras('Empezando…', () => api('paquete', {})); SECCIONES.otra(); };
+    if ($('copiar')) $('copiar').onclick = async () => { await navigator.clipboard.writeText(d).catch(() => {}); decir('Copiada.', 'ok'); };
+    if (r.armando) reloj = setTimeout(() => ver === 'otra' && SECCIONES.otra(), 1200);
+  }
+};
+const foto = m => JSON.stringify([m.prendido, m.jugadores, m.en, m.testigo, m.nube]);
+async function fresco() {   // lo que cambia solo: donde esta el mundo y como va en Drive
+  const r = await casa('/api/mundos'), m = r.mundos && r.mundos.find(x => x.id === App.m.id); if (!m) return;
+  const cambio = foto(m) !== foto(App.m) || JSON.stringify(r.casas) !== JSON.stringify(App.casas); App.m = m; App.casas = r.casas || []; if (cambio && ver === 'donde' && !Borrador.ocupado) SECCIONES.donde(true);
+}
+(async () => {
+  if (!await abrirPagina('maquinas', 'Las compus donde vive y se juega este mundo')) return;
+  const s = [['esta', 'Esta compu'], ['donde', 'Dónde se abre']]; if (App.duenio) s.push(['compus', 'Las compus'], ['otra', 'Preparar otra compu']);
+  indice(s, id => { ver = id; SECCIONES[id](); }); setInterval(fresco, 5000);
+})();
+</script>
+</body>
+</html>
