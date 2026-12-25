@@ -1,6 +1,6 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-21 (GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+**Última actualización:** 2026-12-24 (los clásicos de Friv, en la note. Antes, el 21/12: GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
 
 **Friv (2026-12-24), en la notebook:** 630 juegos (630 de 630 en disco) y 20 enlaces a friv.com, en carpetas
 numeradas 00 a 14: a los 447 que dejo la limpieza se sumaron 183 clasicos de 2007-2014, con *The Right Mix* primero; sin abrir. Los 1.289 que salieron, borrados con su si (medido: C: con
