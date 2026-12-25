@@ -11,7 +11,8 @@
   aparecieron los Fireboy 1 a 4, que en la note faltaban por un defecto del indice. `docs/era-flash.md` §10.
 - **LO ULTIMO: limpieza pedida por Fran.** Quedan 447 (447 de 447 en disco), carpetas 01 a 14. Los 1.289 que salieron estan
   en `C:\Games\_deshacer\friv-1224` (6,96 GB; `python scripts/friv-retirar.py deshacer <carpeta>` los devuelve, probado).
-  FALTA el si de Fran para vaciar esa carpeta. Ojo: la PC comparte la lista (`docs/era-flash.md` §12).
+  Fran dio el si para borrarla (2026-12-24, «Borralos»). El borrado recursivo esta vedado a la sesion por las reglas de
+  permisos: lo corre Fran con el comando que se le dejo. FALTA medir que la carpeta ya no este. Ojo: la PC comparte la lista (`docs/era-flash.md` §12).
 - **A la noche:** +134 (64 stickman, 70 de a dos) cruzando rankings con Flashpoint; carpetas «Stickman - los famosos» y
   «01 - Stickman de a dos»; «00 - LOS MAS JUGADOS» pasa a 40. `docs/era-flash.md` §11.
 - **La PC no lleva esto: Fran, 2026-12-24, «Dejalo en la note».** No es un pendiente. Si lo pide: `scripts/friv-pc.ps1` freno porque hay un `java` corriendo (el Minecraft). Ese server queda siempre
