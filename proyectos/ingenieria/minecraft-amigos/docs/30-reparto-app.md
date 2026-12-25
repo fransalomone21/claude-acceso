@@ -128,7 +128,17 @@ Publicar no apaga ningún server; reiniciar una Casa con un server suyo prendido
 4. Reiniciar la Casa de la note. La de la PC (`mc-casa-pc`), sólo con conejito apagado; si Male está jugando, queda anotado y no se fuerza.
 5. Mirar el instalado: el SHA-1 del `.exe`, foto, y cómo lo ve uno que no es dueño. En la notebook de Male, si está prendida (alias en la memoria `notebook-de-male`).
 
+**Lista de cierre** (sumada el 24/12 a la noche, con lo que Fran le había dicho a la sesión que habló primero con él):
+- **`duenios` en el `casa.json` de la note y en el de la PC.** Hoy no está escrito en ninguno y la Casa usa «fran» por defecto (`app.duenios()`).
+- **Guía para agregarle cosas a la app**, una página en `tienda/LEEME.md`, en la segunda etapa: cómo se suma una opción, un botón con su explicación, una pestaña y un mod. Fran: «preparalo para
+  recibir nuevos pedidos, quiero una arquitectura modular que me sirva integrar facil». La arquitectura son los contratos de §3; falta contarla.
+- **Si algo aprieta, funcional antes que lindo.** Fran: «varias pestanias todo organizado, principalmente funcional».
+- **El aviso final, claro y aparte.** Fran: «decime al final de todo cuando este todo hecho». Los informes del medio, de un renglón, sin que parezcan el final.
+
 ## 8. Lo que sigue siendo de Fran
+
+- **La prueba que cierra la fase la hacen él y Male, no una sesión** (`PDP.md` §4), con todo publicado: Fran, solo, crea un mundo desde la app, le suma un mod y toca «Probar y poner en el mundo»;
+  después entran los dos, cada uno desde su compu, con un doble clic. Si algo los frena, lo que dice la pantalla es lo que hay que arreglar.
 
 - Ningún mod nuevo entra al **conejito de verdad** sin que él lo elija: sacarlo después borra lo que hayan hecho con él.
 - En la PC, `herramientas/pc-siempre-prendida.ps1 -Aplicar` pide su clic de administrador: hasta entonces Windows la puede reiniciar solo.
