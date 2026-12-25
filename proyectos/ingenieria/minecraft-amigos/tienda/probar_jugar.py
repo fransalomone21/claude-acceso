@@ -33,7 +33,7 @@ class Falsa(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
     def do_GET(self):
-        if self.path == "/api/mundos":
+        if self.path.split("?")[0] == "/api/mundos":   # el programa le agrega quien es (Latido)
             return self._json(Falsa.cambia(json.loads(get("/api/mundos"))))
         b = get(self.path)
         self.send_response(200); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
@@ -143,6 +143,12 @@ def main():
         inst = m["instancia"] or m["nombre"]
         mc = os.path.join(d, "PrismLauncher", "instances", inst, ".minecraft")
         dat = lambda: open(os.path.join(mc, "servers.dat"), "rb").read()
+        def en_esta(x):   # conejito puede estar prendido de verdad en la PC: para J1 se dice que esta aca
+            for k in x["mundos"]:
+                if k["id"] == MUNDO:
+                    k.update(en=x["casa"], prendido=True)
+            return x
+        Falsa.cambia = staticmethod(en_esta)
         ll, dicho = jugar(d)
         mods = len(os.listdir(os.path.join(mc, "mods"))) if os.path.isdir(os.path.join(mc, "mods")) else 0
         quiero = f"--launch|{inst}|--server|127.0.0.1:{m['puerto']}|--profile|prueba"
