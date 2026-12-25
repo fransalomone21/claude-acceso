@@ -7,12 +7,23 @@
 import json, os, re, sys
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+PARTES = ("maquinas", "mods", "vida")   # web/cosas-<parte>.json: los textos de cada parte nueva; los mismos nombres en web/casa.js
 CARAS = ("conejitos", "gatito", "vegeta", "espacio", "castillo", "granja")
 
 
 def cargar():
     with open(os.path.join(WEB, "opciones.json"), encoding="utf-8") as f:
-        return json.load(f)
+        op = json.load(f)
+    for p in PARTES:
+        f = os.path.join(WEB, f"cosas-{p}.json")
+        if os.path.exists(f):
+            with open(f, encoding="utf-8") as h:
+                mas = json.load(h)
+            repetidas = set(mas) & set(op["cosas"])
+            if repetidas:
+                raise ValueError(f"cosas-{p}.json repite {sorted(repetidas)}")
+            op["cosas"].update(mas)
+    return op
 
 
 def del_mundo():

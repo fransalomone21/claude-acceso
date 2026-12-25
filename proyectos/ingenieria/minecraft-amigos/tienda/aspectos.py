@@ -2,10 +2,11 @@
 
 Cada carta aporta -3..+3 por aspecto: la base por las categorias de Modrinth de sus proyectos (una vez por carta) y por
 el tipo (shader, texturas), mas lo curado en datos/aspectos.json con su motivo. Lo que hace el juego mas facil sale de
-datos/ayudas.json, mod por mod: baja la dificultad, y el doble de lo regalado que de lo ganado (Fran, 2026-12-24). El puntaje 0-10 lleva rendimiento
+datos/ayudas.json, mod por mod, y va en su propia barra, «Te ayuda» (lo regalado pesa el doble que lo ganado; Fran, 2026-12-24): restarselo a
+los monstruos hacia decir «casi nada» a un mundo con tres mods de jefes. El puntaje 0-10 lleva rendimiento
 decreciente: 10 * (1 - e^(-suma/k)); minecraftidad arranca en 10 y baja: 10 * e^(-resta/k). El peso suma ademas cada mod.
 Variado no lo aporta ninguna carta sola: cuenta los tipos distintos (subfamilias) que hay. La pagina hace la misma cuenta en vivo
-con lo que manda para_pagina() (web/casa.js, barras); probar_paginas.py mide que den igual.
+con lo que manda para_pagina() (web/casa.js, contarBarras); probar_mods.py mide que den igual.
 
   python aspectos.py --combos       el perfil de cada combo (L1-44)
   python aspectos.py --verificar    toda carta con aporte y motivo (L1-41); sale 1 nombrando las que no
@@ -51,9 +52,9 @@ def aporte_carta(carta, tabla, catalogo):
         if t in tabla["tipos"] and not cur:
             for asp, v in tabla["tipos"][t].items():
                 if not asp.startswith("_"): sumar(asp, v, tabla["tipos"][t]["_motivo"])
-    for a in ayudas(carta.get("mods", []))[:1]:   # la mas fuerte de la carta: 3 regalada baja 3; 3 ganada baja 1
-        baja = a["cuanto"] if a["desde"] == "gratis" else a["cuanto"] // 2
-        if baja: sumar("dificultad", -baja, f"lo hace mas facil: {a['que']}")
+    for a in ayudas(carta.get("mods", []))[:1]:   # la mas fuerte de la carta: 3 regalada suma 3; 3 ganada suma 1
+        cuanto = a["cuanto"] if a["desde"] == "gratis" else a["cuanto"] // 2
+        if cuanto: sumar("ayuda", cuanto, f"lo hace mas facil: {a['que']}")
     if cur:
         for asp, v in cur.items():
             if not asp.startswith("_"): sumar(asp, v, cur.get("_motivo", "(sin motivo)"))

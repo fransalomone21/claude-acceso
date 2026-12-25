@@ -4,7 +4,8 @@ contesta las reglas en su log como el de verdad. Nada toca la Casa viva ni a con
 
   python tienda/probar_app.py              los casos; cada uno mira el archivo o la consola del server, no lo que dice la pagina
   python tienda/probar_app.py --sabotaje   cuatro roturas, cada una con su caso en rojo
-  python tienda/probar_app.py --servir     deja la Casa de juguete andando (para mirar las paginas y sacar fotos)
+  python tienda/probar_app.py --servir [--puerto 8792]   deja la Casa de juguete andando (para mirar las paginas y sacar fotos). Cada
+                                           sesion en su puerto: no se esperan entre ellas
 """
 import json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
@@ -12,7 +13,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from perfil import P
 
-DE, PUERTO, SERVER, malos = P["raiz"], 8791, 25594, []
+DE, malos = P["raiz"], []
+PUERTO = int(sys.argv[sys.argv.index("--puerto") + 1]) if "--puerto" in sys.argv else 8791
+SERVER = 25594 + 2 * (PUERTO - 8791)
 MENTIRA = r'''
 import socket, sys, re
 s = socket.socket(); s.bind(("127.0.0.1", %d)); s.listen(50)
@@ -143,7 +146,7 @@ def correr(d, s):
     caso("A12 volver a ésa: lo de después sale del mundo, queda apartado, y la copia sigue en la lista", code == 200 and not os.path.exists(marca) and len(aparte) == 1 and len(pedir(A + "respaldos")[1]["lista"]) == n, r.get("motivo"))
 
     r = pedir(A + "comoes")[1]
-    caso("A13 nueve barras con su puntaje, y las ayudas separadas", len(r["barras"]) == 9 and all(0 <= b["puntaje"] <= 10 and b["que_es"] for b in r["barras"]) and {a["desde"] for a in r["ayudas"]} == {"gratis", "ganada"}, f"{len(r['ayudas'])} ayudas")
+    caso("A13 diez barras con su puntaje, «Peligroso» no baja por lo que ayuda, y las ayudas separadas", len(r["barras"]) == 10 and next(b for b in r["barras"] if b["id"] == "dificultad")["puntaje"] >= 3.5 and all(0 <= b["puntaje"] <= 10 and b["que_es"] for b in r["barras"]) and {a["desde"] for a in r["ayudas"]} == {"gratis", "ganada"}, f"{len(r['ayudas'])} ayudas")
     r = pedir(A + "guia")[1]
     caso("A14 la guía: dimensiones y materiales", len(r["dimensiones"]) >= 11 and len(r["linea"]) >= 4 and all(x["texto"] for x in r["dimensiones"]))
     r = pedir(A + "novedades")[1]["novedades"]

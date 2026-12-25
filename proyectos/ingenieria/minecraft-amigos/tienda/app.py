@@ -6,8 +6,14 @@
 Quien manda (docs/28 §1.2): los duenos estan en casa.json ("duenios"). Lo que cambia el mundo sin un dueno en 'quien' levanta
 Negado (403). No es una clave: el que ponga una cuenta con ese nombre entra como el. Si el server anda en la otra maquina, lo que
 depende de el (reglas, diario, respaldos) se lo pregunta a ella.
+
+Las partes nuevas viven cada una en su archivo y se enganchan en PARTES. Cada modulo tiene:
+  get(m, que, q)          m: la entrada del mundo (None si es «nuevo»); q: lo que va despues del ? . Devuelve un dict
+  post(mid, que, p, log)  p: el cuerpo, con «quien». Devuelve el texto que ve la persona, o un dict con «motivo»
+  LIBRES                  los «que» de post que puede el que no es dueno
+Un error que la persona tiene que leer es M.Error (409) o Negado (403); el texto se muestra tal cual.
 """
-import hashlib, json, os, re, shutil, threading, time, urllib.parse
+import hashlib, importlib, json, os, re, shutil, threading, time, urllib.parse
 
 import mundos as M
 import opciones as O
@@ -16,6 +22,8 @@ import relevo as R
 ALBUM = os.path.join(M.RAIZ, "album")
 ALLA = ("reglas", "diario", "respaldos")          # se contestan donde corre el server
 LIBRES = ("invitar", "foto")                      # lo unico que puede el que no es dueno
+PARTES = {"mods": "app_mods", "ficha": "app_mods", "buscar": "app_mods", "traer": "app_mods", "maquinas": "app_maquinas", "paquete": "app_maquinas",
+          "hoy": "app_vida", "notas": "app_vida", "semana": "app_vida", "recuerdo": "app_vida", "mapa": "app_vida"}
 FOTO_MAX = 30_000_000
 _llave = threading.Lock()
 
@@ -389,7 +397,19 @@ def _alla(mid, que, metodo, cuerpo=None):
     return r
 
 
-def get(mid, que):
+def _parte(que):
+    """El modulo de esa parte. Si todavia no esta en esta Casa, se dice; no es un 500."""
+    try:
+        return importlib.import_module(PARTES[que])
+    except ModuleNotFoundError as e:
+        if e.name != PARTES[que]:
+            raise
+        raise M.Error("Esto todavía no está en esta compu.")
+
+
+def get(mid, que, q=None):
+    if que in PARTES:
+        return dict(_parte(que).get(None if mid == "nuevo" else M.uno(mid), que, q or {}), ok=True)
     m = M.uno(mid)
     r = _alla(mid, que, "GET")
     if r is not None:
@@ -407,6 +427,11 @@ def get(mid, que):
 
 def post(mid, que, p, log):
     quien = p.get("quien")
+    if que in PARTES:
+        x = _parte(que)
+        if que not in x.LIBRES:
+            exigir_duenio(quien, "esto")
+        return x.post(mid, que, p, log)
     if que not in LIBRES:
         exigir_duenio(quien, {"respaldos": "los respaldos", "estilo": "lo de todas las compus", "album": "el álbum"}.get(que, "este mundo"))
     r = _alla(mid, que, "POST", p)

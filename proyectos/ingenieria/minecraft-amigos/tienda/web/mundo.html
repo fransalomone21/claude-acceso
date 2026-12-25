@@ -31,7 +31,7 @@ const cambio = o => v => { Borrador.poner(o.id, o.valores ? v : +v, leerOp(o, R.
 function una(o) {
   if (o.si_mod && !(R.mods || []).includes(o.si_mod)) return null;
   if (o.tipo !== 'fijo' && leerOp(o, R.crudo) === undefined) return null;
-  const cfg = { valor: valorDe(o), cambiado: Borrador.tiene(o.id), leer: !App.duenio || R.congelado };
+  const cfg = { valor: valorDe(o), cambiado: Borrador.tiene(o.id), leer: !App.duenio || R.congelado, sinVale: !R.prendido };
   if (o.avisa) cfg.nota = v => +v >= o.avisa_desde ? o.avisa : '';
   if (o.id === 'ram') { cfg.max = Math.max(o.min, Math.min(o.max, R.ram_max)); cfg.nota = () => `Quedan ${Math.round(R.libre_gb)} GB libres en ${R.donde}.` + (R.ram_pc ? ` En la PC va a usar ${R.ram_pc} GB.` : ''); }
   return fila(o, cfg, cambio(o));

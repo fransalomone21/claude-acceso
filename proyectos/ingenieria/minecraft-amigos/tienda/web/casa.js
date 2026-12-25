@@ -71,9 +71,9 @@ function decirOp(o, valor) {
   if (o.cero && +valor === 0) return o.cero;
   return o.pct ? Math.round(valor * 100) + ' %' : o.pct2 ? Math.round(valor * 200) + ' %' : o.divide ? Math.round(valor * o.divide + o.resta) + '°' : (valor * (o.por || 1)) + (o.unidad ? ' ' + o.unidad : '');
 }
-// cfg: { valor, cambiado, leer (sin controles), traba (motivo), nota(v), marca: {en, texto}, max } ; poner(valor)
+// cfg: { valor, cambiado, leer (sin controles), sinVale (lo dice el cartel de arriba), traba (motivo), nota(v), marca: {en, texto}, max } ; poner(valor)
 function fila(o, cfg, poner) {
-  const f = nodo(`<div class="fila${cfg.cambiado ? ' cambio' : ''}"${globo(o)}><span class="rotulo" id="r-${o.id}">${esc(o.t)}</span><div></div>${o.vale && !cfg.leer ? `<span class="vale">${o.vale === 'ya' && App.vivo && !App.m.prendido ? 'al prender el server' : o.vale === 'ya' ? 'vale ya' : esc(o.vale)}</span>` : '<span></span>'}</div>`);
+  const f = nodo(`<div class="fila${cfg.cambiado ? ' cambio' : ''}"${globo(o)}><span class="rotulo" id="r-${o.id}">${esc(o.t)}</span><div></div>${o.vale && !cfg.leer && !cfg.sinVale ? `<span class="vale">${o.vale === 'ya' ? 'vale ya' : esc(o.vale)}</span>` : '<span></span>'}</div>`);
   const d = f.children[1], nota = nodo('<div class="nota"></div>'), off = cfg.traba ? ' disabled' : '';
   const anotar = v => { const t = [cfg.traba, cfg.nota && cfg.nota(v), v === null && 'Hoy tiene un valor que no está en esta lista.'].filter(Boolean).join(' '); nota.textContent = t; t ? f.append(nota) : nota.remove(); };
   if (cfg.leer || o.tipo === 'fijo') { d.textContent = decirOp(o, cfg.valor); return f; }
@@ -121,7 +121,7 @@ function confirmar(titulo, texto, boton, peligro) {
   });
 }
 
-// --- las barras: la misma cuenta que aspectos.puntajes (probar_paginas.py mide que den igual) ---
+// --- las barras: la misma cuenta que aspectos.puntajes (probar_mods.py mide que den igual) ---
 function contarBarras(info, cartas, ids) {   // info: aspectos.para_pagina; cartas: {id: {familia, sub, slugs, aporte, nombre}}
   const suma = {}, quien = {}, mods = new Set(info.nucleo), tipos = new Set();
   for (const b of info.barras) { suma[b.id] = 0; quien[b.id] = []; }
@@ -149,7 +149,9 @@ function verBarras(donde, barras, antes) {
 // --- arranque ---
 const cuando = f => { const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(f || ''); return m ? `${+m[3]}/${+m[2]} ${m[4]}:${m[5]}` : f || 'no se sabe'; };
 async function abrirPagina(pagina, cara) {
-  const [op, es, r] = await Promise.all([fetch('opciones.json').then(x => x.json()), fetch('juego_es.json').then(x => x.json()).catch(() => ({})), casa('/api/mundos')]);
+  const leer = f => fetch(f).then(x => x.ok ? x.json() : {}).catch(() => ({}));   // una parte que falta no frena a las demas
+  const [op, es, r, ...partes] = await Promise.all([fetch('opciones.json').then(x => x.json()), leer('juego_es.json'), casa('/api/mundos'), ...['maquinas', 'mods', 'vida'].map(p => leer(`cosas-${p}.json`))]);
+  Object.assign(op.cosas, ...partes);
   Object.assign(App, { op, es, casa: r.casa, casas: r.casas || [], libre_gb: r.libre_gb }); App.mundos = (r.mundos || []).filter(m => m.estado === 'vivo' || m.instancia);
   App.m = App.mundos.find(m => m.id === Q.get('mundo')) || App.mundos[0]; App.duenio = (r.duenios || []).some(d => d.toLowerCase() === App.quien.toLowerCase());
   App.vivo = App.m && App.m.estado === 'vivo'; pintarCara(caraDe(App.m));

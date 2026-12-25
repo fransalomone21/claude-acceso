@@ -1,9 +1,10 @@
 {
   "_que_es": "Aportes por aspecto (-3..+3) de cada carta, para los puntajes 0-10 de la tienda (L1-39..L1-44; concepto 13-concepto-sistema.md 6b). La base sale de las categorias de Modrinth de los proyectos de la carta (una vez por carta, no por mod); lo que Modrinth no dice se cura por carta con su motivo. Lo lee tienda/aspectos.py.",
-  "aspectos": ["dificultad", "ternura", "diversidad", "aventura", "granja", "tecnica", "minecraftidad", "visual", "peso"],
-  "nombres": {"dificultad": "Difícil", "ternura": "Tierno", "diversidad": "Variado", "aventura": "Aventura", "granja": "Granja y casa", "tecnica": "Máquinas y magia", "minecraftidad": "Minecraft de siempre", "visual": "Vistoso", "peso": "Pesado para la compu"},
+  "aspectos": ["dificultad", "ayuda", "ternura", "diversidad", "aventura", "granja", "tecnica", "minecraftidad", "visual", "peso"],
+  "nombres": {"dificultad": "Peligroso", "ayuda": "Te ayuda", "ternura": "Tierno", "diversidad": "Variado", "aventura": "Aventura", "granja": "Granja y casa", "tecnica": "Máquinas y magia", "minecraftidad": "Minecraft de siempre", "visual": "Vistoso", "peso": "Pesado para la compu"},
   "que_es": {
     "dificultad": "Cuánto pegan y cuánto aparecen los enemigos que suman los mods. La dificultad del server (pacífico, fácil…) va aparte.",
+    "ayuda": "Cuánto te facilitan las cosas los mods: mapas, mochilas, tumba, encantamientos. Lo que viene regalado pesa el doble que lo que te ganás.",
     "ternura": "Animales para mimar, casa linda y cosas para hacer de a dos. Los sustos y los monstruos la bajan.",
     "diversidad": "Cuántos tipos distintos de cosas hay para hacer: conejos, jefes, espacio, cocina, muebles…",
     "aventura": "Lugares, tesoros y peleas para salir a buscar.",
@@ -13,7 +14,7 @@
     "visual": "Cuánto cambia cómo se ve: luces, agua, animaciones.",
     "peso": "Cuánta memoria y procesador pide. Muy lleno tarda más en abrir."
   },
-  "k": {"dificultad": 8, "ternura": 12, "diversidad": 12, "aventura": 40, "minecraftidad": 10, "granja": 20, "tecnica": 12, "visual": 5, "peso": 15},
+  "k": {"dificultad": 8, "ayuda": 14, "ternura": 12, "diversidad": 12, "aventura": 40, "minecraftidad": 10, "granja": 20, "tecnica": 12, "visual": 5, "peso": 15},
   "peso_por_mod": 0.15,
   "categorias": {
     "adventure":      {"aventura": 2},

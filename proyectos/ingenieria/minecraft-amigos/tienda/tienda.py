@@ -255,7 +255,7 @@ class H(SimpleHTTPRequestHandler):
                 self.end_headers()
                 return self.wfile.write(b)
             if metodo == "GET":
-                return self._json(app.get(m.group(1), m.group(2)))
+                return self._json(app.get(m.group(1), m.group(2), q))
             if "nombre" in q:   # un archivo en el cuerpo
                 n = int(self.headers.get("Content-Length") or 0)
                 if n > 300_000_000:
@@ -263,7 +263,7 @@ class H(SimpleHTTPRequestHandler):
                 r = app.subir(m.group(1), m.group(2), q, self.rfile.read(n))
             else:
                 r = app.post(m.group(1), m.group(2), self._cuerpo(), log.append)
-            return self._json({"ok": True, "motivo": r, "log": log})
+            return self._json(dict(r if isinstance(r, dict) else {"motivo": r}, ok=True, log=log))
         except Exception as e:   # un error nuestro se dice; no deja la pagina esperando
             code = 403 if type(e).__name__ == "Negado" else 409 if isinstance(e, M.Error) else 500
             if code == 500:
