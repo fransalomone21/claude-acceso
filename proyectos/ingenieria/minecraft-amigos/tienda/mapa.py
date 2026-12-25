@@ -37,8 +37,8 @@ remove-caves-below-y: 10000
 cave-detection-ocean-floor: -1
 cave-detection-uses-block-light: false
 min-inhabited-time: 0
-render-edges: true
-edge-light-strength: 15
+render-edges: false
+edge-light-strength: 0
 enable-perspective-view: true
 enable-flat-view: true
 enable-free-flight-view: false

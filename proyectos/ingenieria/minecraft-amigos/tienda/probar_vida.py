@@ -436,7 +436,7 @@ def mapa(fuente=None):
         a, z = pedir("/mapa/x/"), pedir("/mapa/x/maps/a.prbm?1")
         caso("M5 sirve la página y lo comprimido, y nada de afuera de su carpeta", a.wfile.getvalue() == b"hola" and gzip.decompress(z.wfile.getvalue()) == b"dato" and z.cab["Content-Encoding"] == "gzip"
              and [pedir(p).cod for p in ("/mapa/x/../secreto.txt", "/mapa/x/%2e%2e/secreto.txt", "/mapa/x/..%5csecreto.txt", "/mapa/../x", "/mapa/x/C:/Windows/win.ini")] == [404] * 5 and pedir("/mapa/x/maps/tiles/0/x9.prbm").cod == 204)
-        caso("M6 sin cuevas y sin avisarle a nadie de afuera", "remove-caves-below-y: 10000" in MP.MAPA and "metrics: false" in MP.CORE and "enable-free-flight-view: false" in MP.MAPA)
+        caso("M6 sin cuevas y sin avisarle a nadie de afuera", "remove-caves-below-y: 10000" in MP.MAPA and "metrics: false" in MP.CORE and "enable-free-flight-view: false" in MP.MAPA and "render-edges: false" in MP.MAPA)
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
