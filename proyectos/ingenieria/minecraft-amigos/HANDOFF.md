@@ -1,9 +1,18 @@
 # Handoff — minecraft-amigos
 
-**Escrito el:** 2026-12-05 23:15 (kit para la notebook de Agus; los mods de Vegeta en pausa) · **Fase al cerrar:** 3
-(Minecraft Casa), NASA Phase C. **Este retome manda sobre todos los de abajo.**
+**Escrito el:** 2026-12-26 01:40 · **Fase al cerrar:** 3 (Minecraft Casa), NASA Phase C. **El primer bloque manda sobre los de abajo.**
 
-## 2026-12-25 00:30: LA APP NUEVA, ENTERA Y EN USO. FALTA POCO (manda sobre los de abajo)
+## 2026-12-26 01:40: LA PC AL DÍA Y LO APROBADO, HECHO. QUEDA LA PRUEBA DE FRAN Y MALE (manda sobre los de abajo)
+
+- **Entrar:** `.\cascada.ps1 minecraft-amigos -Necesidad diseno`; el estado, en `ESTADO_ACTUAL.md` (el primer bloque alcanza). NO leer enteros `Lanzador.cs`, `relevo.py` ni `fichas.py`. Un solo hilo.
+- **Publicado:** `480E4910F2`, versión 202612260434, en la note y en la PC. Volver atrás: compilar el código de `eb99e6dd` (probado, U7); el `.exe` de antes, en `MinecraftServer\lanzador\publicados`.
+- **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) el sí a que la PC no se suspenda ni se reinicie sola: `pc-siempre-prendida.ps1 -Aplicar` corre por SSH, sin ventana de administrador, y tiene que dar VERDE; (3) la prueba que cierra la fase
+  (`docs/30` §8): él solo crea un mundo, le suma un mod y entran los dos.
+- **Falta, y es de la sesión:** mirar la notebook de Male cuando esté prendida (se actualiza sola al abrir la app: medido desde su misma versión, en la PC); armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva (L1-32).
+- **Para qué requisito hay prueba y para cuál no:** `python matriz-verificacion.py ver minecraft-amigos`. Se anota ahí cada vez que se mide uno: el 25/12 el HANDOFF decía «falta poco» y había seis sin fabricar.
+- **Se pueden borrar, con el sí de Fran:** los dos mundos de prueba `prueba-de-la-app` y `prueba-dos` (`tienda\apartados` y `respaldos`).
+
+## 2026-12-25 00:30: LA APP NUEVA, ENTERA Y EN USO. FALTA POCO
 
 - **Entrar:** `.\cascada.ps1 minecraft-amigos -Necesidad diseno`; `docs/30-reparto-app.md`. NO leer enteros `Lanzador.cs`, `relevo.py` ni `fichas.py`. Un solo hilo.
 - **Publicado:** `EE2596447B`, versión 202612250256, código `eb99e6dd`. Lo de después (Mods, el mapa, los textos) son páginas y Casa: no pidió otro programa. Volver atrás el programa: compilar de nuevo el código de `a5b26ca3` (probado, U7).

@@ -1,7 +1,87 @@
 # Bitácora — minecraft-amigos
 
-Lo que decía `ESTADO_ACTUAL.md` hasta el 23/12/2026, sin tocar una letra (mudado el 24/12 a la noche). Se busca acá cómo se llegó a
+Lo que decía `ESTADO_ACTUAL.md` hasta el 24/12/2026, sin tocar una letra (mudado el 24 y el 26/12). Se busca acá cómo se llegó a
 algo o qué ya se probó y falló; no se lee al abrir. Lo de hoy está en `ESTADO_ACTUAL.md`.
+
+**2026-12-24 22:15 — La app nueva: cuatro pestañas de cinco hechas y probadas en juguete, sin publicar a esa hora (L0-23, L1-75, L1-76, L1-77, L1-61, L1-58).** Lo que usan todos sigue siendo `FFE7B0E932`.
+- **Máquinas, confirmado en la ventana de prueba** (`probar_maquinas.py`, 11 de 11): cada chequeo con su botón, dónde se abre el mundo, qué le falta a cada compu, y el paquete para una compu nueva (117 MB, se baja de una dirección que vence al día; antes 593 MB).
+- **La ventana nueva contra la Casa vieja de la PC, confirmado:** el mundo, su estado y JUGAR andan; donde iría la página dice por qué no está. Es el caso de Male con la note apagada.
+- **«Difícil» se partió en «Peligroso» y «Te ayuda»:** conejito ya no dice «casi nada» con tres mods de jefes. **Navidad** (nieve, gorritos): hecha.
+- **Sin medir:** los botones «Que esta PC también abra los mundos» y «Conectar Drive» en la PC (ya los tiene puestos), y el paquete instalado en una compu de verdad.
+- **Sin correr entera desde que cambió `mundos.py`:** `probar_relevo.py`. Sin eso no se publica.
+
+**2026-12-24 18:05 — Que la PC no se apague sola mientras hostea conejito (pedido de Fran; L1-16, L1-58): a medias.**
+- **Medido en la PC:** el plan activo (Alto rendimiento) ya tiene suspender e hibernar en «nunca». Los otros dos planes suspenden a los 15 min.
+- **Sin aplicar:** `herramientas/pc-siempre-prendida.ps1 -Aplicar` (los tres planes en «nunca», y Windows Update sin reiniciar con la sesión abierta).
+  La ventana de administrador se canceló o venció. Hay 10 actualizaciones pendientes, entre ellas Windows 26H2, y el horario activo es de 11 a 5: hoy
+  puede reiniciarse entre las 5 y las 11. El script sin argumentos da ROJO (6 cosas): visto. El VERDE, sin ver.
+- **Lo que ningún ajuste tapa:** 18 cortes en seco en 30 días (evento 41; 17 sin código de pantalla azul), el último hoy 14:23. Causa por corte sin separar
+  (luz, zapatilla, fuente de 600 W: `juegos-casa/docs/pc-ficha.md` §3). La Casa vuelve sola con la máquina; el server no: lo prende JUGAR.
+- **El cuidador** apaga el server guardando a los 20 min sin nadie (`operar.py`, `CASA_APAGAR_VACIO_MIN`). No se tocó: cambiarlo pide reiniciar `mc-casa-pc`.
+
+**2026-12-24 17:55 — Entrar desde la note a conejito prendido en la PC, con el juego de verdad: anda (L1-59, L1-55, L1-57).**
+- **Confirmado:** JUGAR en el programa de Fran (el viejo, `3BA9DDD315`, abierto desde las 15:50) lo metió en 106 s; la PC ve `fran` adentro y el juego está conectado a 10.147.20.3:25570.
+- **Confirmado:** con él adentro, a la Casa de la note se le pidió prenderlo ahí: contestó «ya estaba prendido en la PC» y no abrió nada. Turno 8 en la PC, 7 en la note.
+- **Sin medir:** la notebook de Male, y entrar con la note apagada.
+
+**2026-12-24 17:15 — El programa nuevo está PUBLICADO, y conejito y Apretundo quedaron sin lo que ayudaba gratis (L1-36, L1-03, L1-49, L0-03).**
+- **Programa** `FFE7B0E932` (versión 202612241954; antes `3BA9DDD315`, guardado en `MinecraftServer\lanzador\publicados`). La PC ya lo tiene para servirlo con la note
+  apagada. **Confirmado en juguete:** el programa viejo de Male se cambia solo y queda con los mods de hoy (`probar_actualizar.py` 6 de 6). **Sin medir:** en su
+  notebook de verdad.
+- **Salieron de los dos mundos** FallingTree, Carry On y RightClickHarvest (Fran: «no quiero mas cosas que ayuden o hagan facil la experiencia»). Pruebas de server y de
+  juego en verde (123 s y 238 s), los dos mundos abrieron y se apagaron guardando; conejito 111 mods, Apretundo 237. Respaldos `conejito\20261224-170221` y
+  `apretundo\20261224-170739`. **Vein Mining se queda:** «te lo tenes que ganar». Antes de sacar nada se buscó en los dos mundos enteros (823 archivos de mapa y los
+  jugadores): de los tres no había nada guardado.
+- **Lo que facilita está clasificado** mod por mod en `datos/ayudas.json` (regalado o ganado, y cómo); baja la barra Difícil, más si es regalado. Cada ayuda tiene su carta.
+- **Shaders y texturas, los mismos en todas las compus** (L1-66, L1-67): salen de `MinecraftServer\tienda\estilos` (6 y 6), llegan solos y ninguno viene prendido. El botón
+  «Compartir» ya no existe. Quedaron afuera los que no son para 1.21.1 y Dramatic Skys, que sin un mod de cielos no hace nada.
+- **Hueco de Drive, encontrado y arreglado (L1-58, L1-55):** si el mundo cambiaba de manos sin internet y después una subida se cortaba, la limpieza borraba la versión que Drive
+  todavía marcaba como válida, segundos antes de anotar la nueva. No se perdía el mundo (lo tenía la máquina), pero Drive quedaba señalando algo incompleto. Lo encontró el
+  azar con semilla 3; `probar_relevo.limpieza` lo repite siempre, con su rotura en rojo.
+- **Fichas, guía y línea de progreso:** hechas (4f4aa848). **La app nueva:** en fabricación (`docs/28` y `docs/29`), en la sesión «la app nueva, linda y clara».
+
+**2026-12-24 16:25 — conejito se abrió en la PC DE VERDAD con la Casa de la note apagada (L1-58, L1-56, L1-61), con la llave propia de Google.**
+- **Confirmado:** note apagada 16:08:53 → la PC lo tomó de Drive y lo prendió en 33 s (20 de server); desde la note contestó el saludo de
+  Minecraft 1.21.1 por ZeroTier; al apagarlo quedó en Drive en 32 s. Después, **PC, Drive y note iguales por SHA-1: 1513 de 1513**.
+- **Llave propia** (`tienda/llave.py`): proyecto «Minecraft Casa» de Fran, app en producción, permiso `drive.file`. La carpeta nueva es «Mundos (llave
+  propia)», adentro de `Minecraft/Mundos compartidos`, medida sólo de Fran antes y después de subir (1178 objetos). La copia vieja se borró con su
+  sí, después de lo de arriba: `casa.json.antes-nube` y `casa.json.antes-llave-propia` ya no sirven para volver atrás.
+- **Medido:** crear una carpeta adentro de otra que la llave no ve, anda. La subida entera (2,4 GB) tardó 4 min 20 s.
+- `probar_jugar.py` 3 de 3.
+
+**2026-12-24 15:35 — Drive como tercero ANDA con conejito de verdad (L1-58, L1-61), la PC tiene su Casa (L1-16) y la app se actualiza sola
+(L1-03, L1-36). El programa nuevo, sin publicar.** Lo que sigue, en orden: `HANDOFF.md`.
+- **Confirmado con conejito real:** 1171 archivos en Drive iguales por SHA-1; con la Casa de la note apagada lo abrió una PC de juguete (bajó
+  162 MB, 101 s) y, con ésa apagada, lo abrió la note. El programa dijo «ya podés apagar la notebook». Un corte de red en el medio se retomó solo.
+- **Confirmado contra el Drive real:** dos reclamos a la vez, 10 carreras, un solo ganador. Antes ganaban las dos: Drive hace dos carpetas con
+  el mismo nombre.
+- **Confirmado en juguete:** `probar_relevo.py` todo bien (2029 s) y las siete roturas en rojo; `probar_reglas.py` 12, `probar_ajustes.py` 10,
+  `probar_actualizar.py` 6. Después se tocó `relevo.py` (pedido justo durante el guardado): repetir.
+- **Confirmado en la PC real:** la Casa se ve desde la note, vuelve sola y arranca con la máquina sin que nadie entre.
+- **Error, corregido (L1-62):** se subió a la carpeta `Minecraft`, que Fran tenía compartida con tres personas, sin medir el permiso
+  antes. Se les sacó el acceso a las 15:27 y se midió: los 1197 objetos quedaron sólo de Fran.
+- **Sin medir:** conejito prendido en la PC real, la PC entrando a Drive, y la app nueva en la notebook de Male.
+
+**2026-12-24 13:20 — Prender y apagar desde Minecraft.exe, la página de mods adentro y el testigo note ↔ PC (L1-53 a L1-60;
+requisitos v0.5).** Diseño e investigación: `docs/25-un-mundo-dos-casas.md`.
+- **Server desde el programa, confirmado en la note:** «Prender server» en la vista principal prendió conejito en :25570 sin
+  abrir el juego (13:04:36); lo puede tocar cualquiera desde su máquina y queda prendido al cerrar el programa.
+- **Pestaña «Mods», confirmado:** la tienda corre adentro de la ventana (WebView2, embebido en el exe). Suma: cartas que
+  chocan trabadas con el motivo, ícono del mundo nuevo, avance que sigue aunque se cierre. «Mundo nuevo» va ahí.
+- **Un mundo, dos máquinas:** conejito tiene **un testigo**; sólo la máquina que lo tiene prende el server, y pasarlo es pasar
+  el mundo verificado por SHA-1. `probar_relevo.py`: 21 casos bien (cortes de luz, respuestas perdidas, las dos a la vez) y 180
+  pasos al azar con una sola historia; `--sabotaje`: las 3 roturas en rojo por su motivo. **Con el conejito real** y una «PC» de
+  juguete instalada en la note con el instalador de verdad: ida 2,4 GB en 41 s con el server prendido incluido; vuelta 12 MB en 4 s.
+- **Sin medir:** la PC de verdad y la notebook de Male (las dos apagadas hoy). El programa se actualiza solo al abrirlo; la
+  PC además necesita un clic: Avanzado → «Que esta PC tambien abra los mundos» (Windows pide permiso una vez).
+- **Sin cumplir, L1-58:** abrir en una con la otra **apagada** sin haber pasado el mundo antes. Pide guardar el testigo y la
+  copia en el Drive privado de Fran: espera su sí. Hoy, sin eso, el programa se niega y dice cuál lo tiene.
+- **JUGAR:** entra al server esté donde esté y pone el mundo visible en Multijugador. `probar_jugar.py` 3 de 3 con un Prism de
+  mentira; con el juego de verdad, sin medir (Fran pidió no abrirlo).
+- «Compartir mis shaders y texturas» (note): Photon de conejito ya viaja a las demás máquinas, sin prenderlo.
+- **Defecto arreglado:** correr una copia de prueba del exe dejaba el comando previo de las instancias apuntando a esa copia.
+- Respaldo en frío: `respaldos\conejito\diario-20261224-125952`. Exe publicado `3BA9DDD315…` (antes `D8B5E58CE7…`). La «PC» de
+  juguete quedó en `tienda\apartados\prueba-casa-pc-20261224` (2,4 GB: se puede borrar).
 
 **2026-12-23 16:35 — A Male se le cortó conejito: el wifi de la note, probable (L0-01, L1-12, L1-13).** 16:05:33, `male lost connection: Timed out`
 tras 2 h. La PC va por cable. La note saltó de antena a las 16:05:10 y 16:05:20, y **38 veces entre las 14:35 y las 16:32** (evento 7003 de la placa

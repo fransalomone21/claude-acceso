@@ -1,0 +1,33 @@
+{"id": "L1-03", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_aldia.py A1 y A2; probar_actualizar.py U2", "nota": ""}
+{"id": "L1-05", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_combos.py: las ocho combinaciones pasan por el server de prueba", "nota": ""}
+{"id": "L1-08", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/aspectos.py --calibrar (y su rotura)", "nota": ""}
+{"id": "L1-11", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/biblioteca.py --solo-verificar: 414 de 414 en la PC", "nota": ""}
+{"id": "L1-16", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "ESTADO_ACTUAL.md 2026-12-26 y casa.log de la PC: la Casa y su cuidador andando", "nota": ""}
+{"id": "L1-24", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_combos.py: las ocho, en juego hasta el menu, sin excepcion en debug.log", "nota": ""}
+{"id": "L1-26", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_aldia.py A3: 0,3 s (tope 15)", "nota": ""}
+{"id": "L1-27", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "ESTADO_ACTUAL.md 2026-12-26: en la PC, 199 MB en 4,1 s por el cable (Minecraft.exe --al-dia sobre una carpeta vacia)", "nota": ""}
+{"id": "L1-28", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M12", "nota": ""}
+{"id": "L1-29", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_combos.py --biomas: los seis, con un control que da que no", "nota": ""}
+{"id": "L1-34", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_aldia.py A4 a A6, y la PC en 4,1 s", "nota": ""}
+{"id": "L1-35", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "medido por SSH el 2026-12-26: Escritorio\\Minecraft.lnk, uno solo en la PC", "nota": ""}
+{"id": "L1-36", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "lanzador.log de la note y de la PC, 2026-12-26 01:35: 202612250256 -> 202612260434", "nota": ""}
+{"id": "L1-37", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_combos.py: tick mediana de 0,4 a 1,8 ms en las ocho (tope 30)", "nota": ""}
+{"id": "L1-39", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M1", "nota": ""}
+{"id": "L1-40", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M1 y M2", "nota": ""}
+{"id": "L1-42", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M1 (casa.js, verBarras)", "nota": ""}
+{"id": "L1-43", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M11 y aspectos.py --calibrar", "nota": ""}
+{"id": "L1-44", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M13", "nota": ""}
+{"id": "L1-45", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/aspectos.py --calibrar: 1,2", "nota": ""}
+{"id": "L1-46", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/aspectos.py --calibrar: 9,9", "nota": ""}
+{"id": "L1-47", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/aspectos.py --calibrar: 10", "nota": ""}
+{"id": "L1-48", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/aspectos.py --calibrar: 9,0", "nota": ""}
+{"id": "L1-49", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "ESTADO_ACTUAL.md 2026-12-25: sumarle un mod a un mundo, 130 s", "nota": ""}
+{"id": "L1-51", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "ESTADO_ACTUAL.md 2026-12-25: crear un mundo, 102 s", "nota": ""}
+{"id": "L1-58", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "docs/bitacora.md 2026-12-24 16:25: la PC lo abrio con la note apagada, y 2026-12-26 00:24", "nota": ""}
+{"id": "L1-59", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_jugar.py J1 y J2", "nota": ""}
+{"id": "L1-66", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_ajustes.py A3 y A4", "nota": ""}
+{"id": "L1-67", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_ajustes.py A8", "nota": ""}
+{"id": "L1-78", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M9", "nota": ""}
+{"id": "L1-84", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "ESTADO_ACTUAL.md 2026-12-26: los dos mapas dibujados en la Casa de verdad y mirados", "nota": ""}
+{"id": "L1-86", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_mods.py M6 y M7", "nota": ""}
+{"id": "L1-88", "resultado": "PASA", "fecha": "2026-12-26", "evidencia": "proyectos/ingenieria/minecraft-amigos/tienda/probar_actualizar.py U7", "nota": ""}

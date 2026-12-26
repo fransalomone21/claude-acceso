@@ -446,7 +446,14 @@ def probar(es, log, tope=TOPE_PRUEBA_S, tick=True, datapack=None):
         if "Immediate reason:" in l:   # Fabric: el resolvedor dice en ingles que mod pide que (2026-11-27)
             detalle = [l.split("Immediate reason:", 1)[1].strip()]
             break
-    motivo = " | ".join(detalle[:6]) if detalle else next((l for l in reversed(ultimas) if any(k in l for k in ("Missing or unsupported", "requires", "Exception", "ERROR", "Error"))), ultimas[-1] if ultimas else "sin salida")
+        if "Feature order cycle found" in l:   # arranca, y se cae al generar el primer terreno (Mega pack, 2026-12-26)
+            de = sorted({b for b in re.findall(r"worldgen/biome / ([a-z0-9_.-]+):", l)} - {"minecraft"})
+            detalle = [f"los biomas de {' y '.join(de) or 'dos mods'} se pisan: ponen las mismas plantas en distinto orden y el mundo se cae al generar terreno nuevo. Sacá uno"]
+            break
+    if not detalle:   # el final de un informe de caida no dice nada: lo que dice el Doctor, si reconoce al culpable
+        import doctor
+        detalle = [f"{m}: {q}" for m, q in doctor.diagnosticar("\n".join(todas))[:1]]
+    motivo =" | ".join(detalle[:6]) if detalle else next((l for l in reversed(ultimas) if any(k in l for k in ("Missing or unsupported", "requires", "Exception", "ERROR", "Error"))), ultimas[-1] if ultimas else "sin salida")
     log(f"server de prueba: NO arranco en {time.time() - t0:.0f} s -- {motivo}")
     return False, motivo
 
