@@ -8,8 +8,9 @@
 - **Publicado:** `480E4910F2`, versión 202612260434, en la note y en la PC. Volver atrás: compilar el código de `eb99e6dd` (probado, U7); el `.exe` de antes, en `MinecraftServer\lanzador\publicados`.
 - **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) en la BIOS de la PC, que se prenda sola al volver la luz; (3) la prueba que cierra la fase
   (`docs/30` §8): él solo crea un mundo, le suma un mod y entran los dos.
-- **2026-12-26 20:25: Male prende conejito desde su notebook** («Prender conejito», `paquete/server-suelto/`; el primer bloque de `ESTADO_ACTUAL.md`). Es una copia sin testigo. **No prender conejito en la PC ni en la note sin preguntarle a
-  Fran dónde sigue el mundo bueno**: si Male ya jugó en la suya, la de ella es la nueva. Traerla de vuelta: su `mundo-granja-bichos`, con el server apagado, encima de la de la Casa que tenga el testigo, con respaldo antes.
+- **2026-12-26 20:25: conejito está en la notebook de Male hasta el 2027-01-09** («Prender conejito», `paquete/server-suelto/`; el primer bloque de `ESTADO_ACTUAL.md`). El testigo en Drive dice `male` (pase 28): la note y la PC se niegan a prenderlo, a propósito.
+- **Al volver Fran (2027-01-09), traer el mundo de Male:** (1) su server apagado con ENTER; (2) respaldo de `server-conejito\mundo-granja-bichos` de la note; (3) copiar encima el `mundo-granja-bichos` de la carpeta `conejito-server` de ella, y comparar por SHA-1;
+  (4) con el candado puesto, `relevo.escribir("conejito", 29, "note", turno)` y `nube.anotar("conejito", 29, "note", turno, huella)`: la Casa lo sube sola a Drive; (5) prenderlo una vez y mirar que esté lo que ella jugó; (6) recién ahí, sacar su copia, con su sí.
 - **2026-12-26 18:40: la PC cuida que conejito quede prendido** (`tienda/siempre.py`, el segundo bloque de `ESTADO_ACTUAL.md`); desde las 20:16 está apagado por el programa y no se levanta solo.
   Falta medir en la PC de verdad la caída, la copia del día en Drive y el reinicio; correr `probar_relevo.py` entero; y escribir el requisito (que un mundo quede prendido sin una persona) en la v0.7: hoy no lo tiene.
 - **2026-12-26 17:45:** conejito tiene cinco cartas nuevas de conejos y ternura (el primer bloque de `ESTADO_ACTUAL.md`); la notebook de Male se actualizó sola y quedó al día. Falta que Fran diga si alguna sobra.

@@ -8,7 +8,8 @@
 - **Confirmado:** los tres zips con el mismo SHA-256; en su notebook arrancó en 60 s, guardó y se apagó. **Sin probar:** el doble clic de ella con el juego abierto contra ese server (la prueba fue por SSH y sin juego), y que entre otro por ZeroTier.
 - **Es una COPIA, no lleva el testigo.** El de conejito quedó en Drive (20:16) y la PC, apagada; `siempre` no lo levanta porque se apagó por el programa. Si alguien toca JUGAR en conejito desde la PC o la note, abre la versión de las 20:16
   y quedan dos mundos. «Prender conejito» mira primero si ya está prendido en la PC o la note, y entra a ése.
-- **Falta decidir (Fran):** dónde sigue el mundo bueno. Lo prolijo es que la notebook de Male sea la tercera Casa (`relevo.py` admite más vecinas), pero eso pone en su compu la llave de Drive de Fran (sólo ve lo de Minecraft): con su sí.
+- **Decidido (Fran, 2026-12-26 20:22): el mundo bueno es el de Male** hasta que él vuelva, el **2027-01-09**; su note y la PC no se usan antes. **Con cerrojo:** el testigo en Drive dice `male` (pase 28), y ni la note ni la PC lo prenden.
+  Confirmado en la note (pedido por el programa: «el mundo lo tiene male y no contesta»); en la PC no, estaba apagada: lo lee de Drive al querer prenderlo.
 
 **2026-12-26 18:40 — conejito corre en la PC y se cuida solo (L0-21, L1-16, L1-53, L1-55, L1-58, L1-59).** Pedido de Fran: «me voy de vacas y debe quedar andando durante tiempo indefinido ahi».
 - **Confirmado:** el pase de la note a la PC tardó 53 s (pase 24); adentro, a la vez, `fran` desde la note, `male` desde la suya y `APRETIN1` (su hermano) desde la PC.
