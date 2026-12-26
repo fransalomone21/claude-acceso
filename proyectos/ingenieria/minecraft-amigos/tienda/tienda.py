@@ -564,6 +564,8 @@ if __name__ == "__main__":
         if not R.publica():
             threading.Thread(target=traer_programa, daemon=True).start()
         threading.Thread(target=R.cuidar_nube, args=(lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True),), daemon=True).start()
+        import siempre   # los mundos que quedan prendidos por tiempo indefinido ("siempre" en casa.json)
+        threading.Thread(target=siempre.cuidar, args=(lambda t: print(time.strftime("%Y-%m-%d %H:%M:%S ") + t, flush=True),), daemon=True).start()
     print(f"Tienda de mods {P['nombre']} en http://localhost:{puerto}  (desde otra maquina: http://10.147.20.2:{puerto})")
     # CASA_HOST=127.0.0.1 en las pruebas: un programa nuevo que atiende a toda la red hace saltar el cuadro del firewall de
     # Windows y queda esperando a Fran (2026-12-24)

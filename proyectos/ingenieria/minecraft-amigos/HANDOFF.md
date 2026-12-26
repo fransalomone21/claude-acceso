@@ -6,8 +6,10 @@
 
 - **Entrar:** `.\cascada.ps1 minecraft-amigos -Necesidad diseno`; el estado, en `ESTADO_ACTUAL.md` (el primer bloque alcanza). NO leer enteros `Lanzador.cs`, `relevo.py` ni `fichas.py`. Un solo hilo.
 - **Publicado:** `480E4910F2`, versión 202612260434, en la note y en la PC. Volver atrás: compilar el código de `eb99e6dd` (probado, U7); el `.exe` de antes, en `MinecraftServer\lanzador\publicados`.
-- **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) el sí a que la PC no se suspenda ni se reinicie sola: `pc-siempre-prendida.ps1 -Aplicar` corre por SSH, sin ventana de administrador, y tiene que dar VERDE; (3) la prueba que cierra la fase
+- **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) en la BIOS de la PC, que se prenda sola al volver la luz; (3) la prueba que cierra la fase
   (`docs/30` §8): él solo crea un mundo, le suma un mod y entran los dos.
+- **2026-12-26 18:40: conejito vive en la PC, prendido por tiempo indefinido** (`tienda/siempre.py`, el primer bloque de `ESTADO_ACTUAL.md`). Fran se va de vacaciones: no se apaga ni se pasa a la note sin que lo pida.
+  Falta medir en la PC de verdad la caída, la copia del día en Drive y el reinicio; correr `probar_relevo.py` entero; y escribir el requisito (que un mundo quede prendido sin una persona) en la v0.7: hoy no lo tiene.
 - **2026-12-26 17:45:** conejito tiene cinco cartas nuevas de conejos y ternura (el primer bloque de `ESTADO_ACTUAL.md`); la notebook de Male se actualizó sola y quedó al día. Falta que Fran diga si alguna sobra.
 - **Falta, y es de la sesión:** armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva (L1-32).
 - **Para qué requisito hay prueba y para cuál no:** `python matriz-verificacion.py ver minecraft-amigos`. Se anota ahí cada vez que se mide uno: el 25/12 el HANDOFF decía «falta poco» y había seis sin fabricar.

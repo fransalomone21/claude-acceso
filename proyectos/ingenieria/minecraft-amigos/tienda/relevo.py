@@ -995,7 +995,9 @@ def apagar(mid, log=print):
             log(f"lo apaga {nombre_de(v)}")
             _, r = _pedir(_hosts[v], f"/api/server/{mid}/apagar", {}, tope=330)
             return {"ok": bool(r.get("ok")), "motivo": r.get("motivo", "")}
-    r = M.apagar(mid, log)
+    import siempre
+    with siempre.a_mano(mid):
+        r = M.apagar(mid, log)
     if r["ok"] and propio and activo(propio):
         _espera.pop(mid, None)
         despertar.set()   # a Drive ahora, no en la proxima vuelta

@@ -1,6 +1,16 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-26 17:45 (conejito con más conejos; la notebook de Male, al día)
+**Última actualización:** 2026-12-26 18:40 (conejito vive en la PC, prendido por tiempo indefinido)
+
+**2026-12-26 18:40 — conejito corre en la PC y se cuida solo (L0-21, L1-16, L1-53, L1-55, L1-58, L1-59).** Pedido de Fran: «me voy de vacas y debe quedar andando durante tiempo indefinido ahi».
+- **Confirmado:** el pase de la note a la PC tardó 53 s (pase 24); adentro, a la vez, `fran` desde la note, `male` desde la suya y `APRETIN1` (su hermano) desde la PC.
+- **La PC no se suspende ni se reinicia sola:** `pc-siempre-prendida.ps1 -Aplicar` corrido por SSH, VERDE. Los parches se siguen instalando. Se deshace con `-Deshacer`.
+- **Nuevo, `tienda/siempre.py`:** si el server se cae o la PC reinicia, la Casa lo vuelve a prender; si lo apaga una persona o se lo lleva la note, no se lo pelea. Una vez por día, vacío y de 5 a 9, lo apaga un momento para que quede en Drive
+  (con el server prendido Drive no se actualiza nunca). Se elige con `"siempre": ["conejito"]` en el `casa.json` de la PC (el de antes, `casa.json.antes-siempre`).
+- **Probado en juguete:** `probar_siempre.py` 9 de 9 y su rojo. **Puesto en la PC** sin cortar la partida: la Casa volvió en 11 s y el server siguió con el mismo proceso.
+- **Sin medir en la PC de verdad:** que vuelva después de una caída, la copia del día en Drive y el reinicio de la máquina. `probar_relevo.py` entero, después de tocar `relevo.apagar`, tampoco.
+- **Ojo, memoria:** la PC tiene 15,3 GB; con el server (2,5 GB, tope 6) y el juego de `APRETIN1` (4,6 GB) quedan 2,8 libres.
+- **No lo cubre nadie:** un corte de luz. La placa (ASUS ROG STRIX B450-F GAMING II) tiene que quedar en la BIOS para prenderse sola al volver la luz; lo hace Fran.
 
 **2026-12-26 17:45 — conejito con cinco cartas nuevas, publicado y prendido en la note (L0-03, L1-05, L1-06, L1-07, L1-49).** 117 mods, 102 en cada compu.
 - **Sumado:** `conejos-companeros` (Pet Bunny 1.5.2 y el arreglo de los conejos trabados), `conejos-granero` (Barnyard Buddies 0.7.1), `acariciar` (PatPat 1.3.1), `sombreros` (Simple Hats 0.4.1) y `peluches` (Plushie Buddies 1.0.3).
@@ -22,7 +32,7 @@
 - **Texturas:** «Animaciones nuevas: agregados» quedaba abajo de «Animaciones nuevas» y no se veía; corregido. Los textos de shaders y texturas, contra la página de cada autor (`docs/31`).
 - **conejito:** guardado en Drive (pase 22), con la última copia también en la note y en la PC. Nadie adentro.
 - **Sin medir:** la notebook de Male (apagada); `celu.html` desde un teléfono (desde la PC, por la red de casa, abre); armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva.
-- **Espera el sí de Fran:** los requisitos v0.7, y que la PC no se suspenda ni se reinicie sola (`pc-siempre-prendida.ps1 -Aplicar`: por SSH ya no hace falta la ventana de administrador).
+- **Espera el sí de Fran:** los requisitos v0.7.
 
 **2026-12-25 00:30 — La app nueva está entera y en uso: las cinco pestañas (L0-23, L1-36, L1-58, L1-60, L1-61, L1-75 a L1-77, L1-39, L1-40, L1-42, L1-49, L1-51).** Programa `EE2596447B`, versión 202612250256 (antes `FFE7B0E932`).
 - **Qué hay:** Jugar (nieve, qué hacemos hoy, notitas, la semana, una foto de otro día y el mapa), Mundo, Mods, Estilo, Máquinas, y `celu.html` para el celular.

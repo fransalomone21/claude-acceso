@@ -41,6 +41,8 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | `mundos.py` (S2) | el registro `MinecraftServer\tienda\mundos.json`: un server por mundo, crear, respaldar y volver al de ayer, apartar, prender y apagar con aviso de memoria; `python mundos.py` los lista (detalle y API: `docs/14-mapa.md` §2) | L1-38, L1-49..L1-52 |
 | `relevo.py` + `casa_pc.pyw` | un mundo que se prende en la note o en la PC, en una sola a la vez: el testigo, el pase verificado por SHA-1, a cuál se le pide prender; la Casa de la PC (`docs/25-un-mundo-dos-casas.md`) | L1-16, L1-53..L1-57 |
 | `nube.py` | Drive como tercero: el mundo y su testigo quedan ahí cuando nadie lo usa (`python nube.py prender`, una vez; `docs/25` §5) | L1-58 |
+| `siempre.py` | los mundos de `"siempre"` en `casa.json` quedan prendidos por tiempo indefinido en esa máquina: los levanta si se caen o si reinicia, y una vez por día los deja en Drive | L0-21, L1-16, L1-58 |
+| `probar_siempre.py` | lo de arriba, con las Casas de juguete: caída, corte de luz, sin internet, apagado a mano, la otra máquina se lo lleva, la copia del día; y su rojo | L1-58 |
 | `probar_relevo.py` | dos Casas de juguete con cortes de luz, respuestas perdidas, sin internet y azar, sin Drive y con Drive (una carpeta): el testigo nunca en dos y una sola historia; `--nube`, `--sabotaje` | L1-55..L1-58 |
 | `probar_jugar.py` | JUGAR de punta a punta con un Prism de mentira (no abre el juego ni toca las instancias) | L1-13, L1-59 |
 | `perfil.py` | las dos versiones: Minecraft, cargador, puertos, carpetas y nombre de la instancia | L1-01, L1-20 |
