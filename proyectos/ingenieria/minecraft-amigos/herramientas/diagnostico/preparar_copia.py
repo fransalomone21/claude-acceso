@@ -1,6 +1,6 @@
 """Copia de prueba de un mundo vivo (NeoForge 1.21.1), para romper ahi y no en el mundo real: puerto propio, start.bat y
 los mods de prueba que se pidan (bajados de Modrinth y verificados por SHA-1).
-Uso: python preparar_copia.py <mundo> [slug==version ...] [--rehacer]
+Uso: python preparar_copia.py <mundo> [slug==version ...] [--rehacer] [--nombre <mundo>-otra-copia]
 Sale: C:/Users/frans/MinecraftServer/diagnostico/<mundo>-copia (puerto del mundo + 12)"""
 import hashlib, json, os, re, shutil, sys, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -30,8 +30,9 @@ def traer(slug, ver):
 
 
 if __name__ == "__main__":
+    nombre = sys.argv.pop(sys.argv.index("--nombre") + 1) if "--nombre" in sys.argv else None
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    m = M.uno(args[0]); origen = M.carpeta(m); copia = os.path.join(DIAG, f"{m['id']}-copia")
+    m = M.uno(args[0]); origen = M.carpeta(m); copia = os.path.join(DIAG, nombre or f"{m['id']}-copia")
     if M.escucha(m["puerto"]): sys.exit("el server real esta prendido: no se copia un mundo que se esta escribiendo")
     if os.path.exists(copia):
         if "--rehacer" not in sys.argv: sys.exit(f"ya existe {copia} (usar --rehacer)")
