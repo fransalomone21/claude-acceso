@@ -68,5 +68,6 @@ $csv = Join-Path $corrida 'plan.csv'
 $plan | Export-Csv -LiteralPath $csv -Delimiter ';' -NoTypeInformation -Encoding UTF8
 & (Join-Path $aca 'mudar-con-planilla.ps1') -Plan $csv -Seco:$Seco
 $rc = $LASTEXITCODE
+if ($Seco) { Remove-Item -LiteralPath $csv; [IO.Directory]::Delete($corrida) }      # un simulacro no deja carpeta
 if ($rc) { 'lo que quedo sin mover es casi seguro del Escritorio publico: pide administrador (Claude lo mueve por SSH)' }
 exit $rc

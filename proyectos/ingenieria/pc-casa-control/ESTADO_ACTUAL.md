@@ -1,6 +1,6 @@
 # Estado actual — pc-casa-control
 
-**Última actualización:** 2026-11-21
+**Última actualización:** 2026-12-26 (de paso, desde juegos-casa: abajo, «Lo nuevo (2026-12-26)»; la fase no se tocó)
 
 ## Dónde estamos
 
@@ -33,6 +33,14 @@
 |---|---|---|
 | Mandar la secuencia entera de teclas de un tirón | cayó en Episodio de batalla | un paso, una captura |
 | `ESC`/`BACKSPACE` para volver atrás | no vuelven en las pantallas de menú | usar `HOLD_BACK_1500` |
+
+## Lo nuevo (2026-12-26)
+
+| Qué | Grado | Evidencia |
+|---|---|---|
+| Una tarea interactiva por `conhost --headless` no muestra consola (el arreglo de P1); faltan `captura-pc`, `ps-pc` y `paso-sz` | confirmado | fotos del Escritorio y de ventanas sin consola, `juegos-casa/scripts/en-pantalla-pc.ps1` |
+| El Escritorio y una ventana se fotografían aunque estén tapados, sin minimizar nada; y se mide hace cuánto nadie toca mouse ni teclado | confirmado | `juegos-casa/scripts/foto-orden.ps1`, 1500 s medidos esa noche |
+| Por el cable, la PC es 192.168.1.3; por ZeroTier sigue en 10.147.20.3 | dato de la sesión que abrió esta | — |
 
 ## Lo nuevo (2026-11-21 ~20:45)
 

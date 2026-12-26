@@ -11,6 +11,9 @@
 > **2026-11-25:** todo PowerShell a la PC va por `scripts/en-pc.ps1` (`-Comando` o `-Archivo`): la lección 501
 > se repitió dos veces en una sesión y subió a herramienta. La fase 0 de este proyecto no se tocó.
 
+> **2026-12-26:** para correr algo en la pantalla de la PC o sacarle una foto sin molestar, usar los de juegos-casa
+> (`scripts/en-pantalla-pc.ps1`, `foto-orden.ps1`, `probar-acceso.ps1`): van por `conhost --headless`. La fase no se tocó.
+
 ## Arrancá por acá
 
 1. Leer `docs/camino.md` entero. 2. Llenar `PDP.md`: el hook de la puerta pide leer 8 fichas de alcance
