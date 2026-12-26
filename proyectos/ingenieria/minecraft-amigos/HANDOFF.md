@@ -8,7 +8,9 @@
 - **Publicado:** `480E4910F2`, versión 202612260434, en la note y en la PC. Volver atrás: compilar el código de `eb99e6dd` (probado, U7); el `.exe` de antes, en `MinecraftServer\lanzador\publicados`.
 - **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) en la BIOS de la PC, que se prenda sola al volver la luz; (3) la prueba que cierra la fase
   (`docs/30` §8): él solo crea un mundo, le suma un mod y entran los dos.
-- **2026-12-26 18:40: conejito vive en la PC, prendido por tiempo indefinido** (`tienda/siempre.py`, el primer bloque de `ESTADO_ACTUAL.md`). Fran se va de vacaciones: no se apaga ni se pasa a la note sin que lo pida.
+- **2026-12-26 20:25: Male prende conejito desde su notebook** («Prender conejito», `paquete/server-suelto/`; el primer bloque de `ESTADO_ACTUAL.md`). Es una copia sin testigo. **No prender conejito en la PC ni en la note sin preguntarle a
+  Fran dónde sigue el mundo bueno**: si Male ya jugó en la suya, la de ella es la nueva. Traerla de vuelta: su `mundo-granja-bichos`, con el server apagado, encima de la de la Casa que tenga el testigo, con respaldo antes.
+- **2026-12-26 18:40: la PC cuida que conejito quede prendido** (`tienda/siempre.py`, el segundo bloque de `ESTADO_ACTUAL.md`); desde las 20:16 está apagado por el programa y no se levanta solo.
   Falta medir en la PC de verdad la caída, la copia del día en Drive y el reinicio; correr `probar_relevo.py` entero; y escribir el requisito (que un mundo quede prendido sin una persona) en la v0.7: hoy no lo tiene.
 - **2026-12-26 17:45:** conejito tiene cinco cartas nuevas de conejos y ternura (el primer bloque de `ESTADO_ACTUAL.md`); la notebook de Male se actualizó sola y quedó al día. Falta que Fran diga si alguna sobra.
 - **Falta, y es de la sesión:** armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva (L1-32).

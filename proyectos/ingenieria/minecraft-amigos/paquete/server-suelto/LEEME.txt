@@ -1,0 +1,27 @@
+CONEJITO, EL SERVER ENTERO, PARA PRENDERLO DESDE LA NOTEBOOK DE MALE
+=====================================================================
+
+PARA JUGAR
+  1. Doble clic en "Prender conejito.bat". Prende el server en esta compu y abre el juego solo.
+     La primera vez Windows puede preguntar por Java y la red: "Permitir".
+  2. Al terminar: ENTER en esa ventana. Guarda y apaga. No cerrarla con la X.
+
+  Si conejito ya esta prendido en la PC de la casa, entra a ese y aca no prende nada.
+
+SI OTRO QUIERE ENTRAR
+  Con ZeroTier prendido, en Multijugador, a la direccion de ZeroTier de esta notebook, con :25570 al final.
+
+LO UNICO PARA TENER CUIDADO
+  Esta es una copia del mundo como estaba al hacer el paquete (la fecha esta en FECHA.txt). Lo que se juega aca queda aca, y lo que
+  se juega en la PC queda en la PC: si se juega en los dos lados quedan dos mundos distintos y despues hay que elegir uno.
+
+PARA CLAUDE, SI HAY QUE INSTALARLO O ARREGLARLO
+  - Minecraft 1.21.1, NeoForge (la version es la carpeta de libraries\net\neoforged\neoforge). El server esta completo: mods,
+    librerias, configuracion y mundo (mundo-granja-bichos). No hay nada para bajar.
+  - Instalarlo es descomprimir el zip en una carpeta propia (por ejemplo %USERPROFILE%\conejito-server) y hacerle un acceso
+    directo en el Escritorio a "Prender conejito.bat". No descomprimir arriba de una copia ya jugada: se pisa el mundo.
+  - Usa el Java 21 que trae Prism: %APPDATA%\PrismLauncher\java\java-runtime-delta. El juego es la instancia "Conejito 1.21.1".
+  - Puerto 25570. Memoria: user_jvm_args.txt (4 GB como maximo; con el juego abierto en una compu de 16 GB no conviene mas).
+  - Si no arranca: pantalla.txt y logs\latest.log.
+  - Respaldo: con el server apagado, copiar la carpeta mundo-granja-bichos.
+  - Los mods del server y los del juego tienen que ser los mismos: no sumar ni sacar de un solo lado.

@@ -1,6 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-26 18:40 (conejito vive en la PC, prendido por tiempo indefinido)
+**Última actualización:** 2026-12-26 20:25 (conejito se prende desde la notebook de Male, con la PC y la note apagadas)
+
+**2026-12-26 20:25 — Male puede prender conejito sola desde su notebook (manda sobre el bloque de las 18:40).** Pedido de Fran, saliendo: «necesito que male pueda abrir el server desde su notebook […] mínimo subí al drive el server actual».
+- **Qué hay:** el server entero (mundo, mods, librerías, 2,4 GB) en la carpeta `conejito-server` del usuario de su notebook, con «Prender conejito» en el Escritorio: prende el server, abre el juego, y con ENTER guarda y apaga.
+  El mismo zip, en su carpeta de `04 - TERCEROS` del Drive, `Minecraft - server de conejito/` (la ven sólo ella y Fran). Lo arma `paquete/server-suelto/armar.py`.
+- **Confirmado:** los tres zips con el mismo SHA-256; en su notebook arrancó en 60 s, guardó y se apagó. **Sin probar:** el doble clic de ella con el juego abierto contra ese server (la prueba fue por SSH y sin juego), y que entre otro por ZeroTier.
+- **Es una COPIA, no lleva el testigo.** El de conejito quedó en Drive (20:16) y la PC, apagada; `siempre` no lo levanta porque se apagó por el programa. Si alguien toca JUGAR en conejito desde la PC o la note, abre la versión de las 20:16
+  y quedan dos mundos. «Prender conejito» mira primero si ya está prendido en la PC o la note, y entra a ése.
+- **Falta decidir (Fran):** dónde sigue el mundo bueno. Lo prolijo es que la notebook de Male sea la tercera Casa (`relevo.py` admite más vecinas), pero eso pone en su compu la llave de Drive de Fran (sólo ve lo de Minecraft): con su sí.
 
 **2026-12-26 18:40 — conejito corre en la PC y se cuida solo (L0-21, L1-16, L1-53, L1-55, L1-58, L1-59).** Pedido de Fran: «me voy de vacas y debe quedar andando durante tiempo indefinido ahi».
 - **Confirmado:** el pase de la note a la PC tardó 53 s (pase 24); adentro, a la vez, `fran` desde la note, `male` desde la suya y `APRETIN1` (su hermano) desde la PC.
