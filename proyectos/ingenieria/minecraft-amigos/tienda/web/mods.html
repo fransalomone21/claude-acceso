@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="casa.css">
 <style>
   .dos { display:grid; grid-template-columns:minmax(0, 1fr) 322px; align-items:start; } .dos.sola { grid-template-columns:1fr; }
-  aside { position:sticky; top:0; max-height:100vh; overflow:auto; padding:18px 20px 80px 0; } aside .barra > summary { grid-template-columns:112px 1fr 14px; } aside .cuanto { display:none; }
+  aside { position:sticky; top:0; max-height:100vh; overflow:auto; padding:18px 20px 80px 0; } aside .barra > summary { grid-template-columns:112px 1fr 14px; } aside .cuanto { display:none; } #peligro { flex-wrap:nowrap; margin:8px 0; } #peligro button { flex:1 1 auto; padding:6px 4px; font-size:13px; white-space:nowrap; }
   .arriba { display:grid; grid-template-columns:auto minmax(150px, 1fr); gap:12px; margin-bottom:12px; } .grilla { margin-bottom:18px; grid-template-columns:repeat(auto-fill, minmax(262px, 1fr)); }
   .mod { display:flex; flex-direction:column; gap:7px; } .mod .tit { display:flex; gap:10px; align-items:center; } .mod .tit img { width:34px; height:34px; border-radius:7px; flex:none; image-rendering:pixelated; } .mod p { font-size:13px; flex:1; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; } .mod.no { opacity:.6; }
   .lista { max-height:190px; overflow:auto; } .lista .renglon { padding:5px 0; } .fotitos { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:12px 0; } .fotitos img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:7px; } #avance { white-space:pre-wrap; font:12px/1.4 Consolas, monospace; max-height:180px; overflow:auto; color:var(--suave); }
@@ -37,8 +37,23 @@ function carro() {
   const ren = (i, s) => `<div class="renglon"><span class="crece">${s} ${esc(C[i].nombre)}</span><button class="liso" data-c="${i}"${E ? ' disabled' : ''}>${s === '−' ? 'Dejarlo' : 'Quitar'}</button></div>`;
   $('cambios').innerHTML = hay ? `<div class="lista">${suma.map(i => ren(i, '+')).join('')}${saca.map(i => ren(i, '−')).join('')}</div>${ojos.length ? `<div class="aviso oro" style="margin:10px 0 0">${ojos.map(esc).join('. ')}.</div>` : ''}${saca.length ? '<p class="de" style="margin-top:8px">Lo que construyeron con lo que sacás desaparece del mundo. Antes se guarda una copia.</p>' : ''}` : `<p class="de">${nuevo ? 'Elegí una combinación, o sumá los que quieras.' : 'Sumá o sacá mods: acá ves cómo cambia el mundo antes de tocarlo.'}</p>`;
   $('poner').disabled = !hay || !!E; $('vaciar').disabled = !hay || !!E; $('poner').textContent = nuevo ? 'Probar y crear el mundo' : 'Probar y poner en el mundo';
-  verBarras($('barras'), contarBarras(D.info, C, [...van]), nuevo ? null : contarBarras(D.info, C, [...tiene]));
+  barras(); verNivel();
 }
+// la perilla (L1-43): cada escalon es un conjunto de jefes y monstruos; lo demas del carrito no se toca
+const nivel = () => { const t = D.peligro.at(-1).cartas, hay = t.filter(i => van.has(i)); return (D.peligro.find(p => p.cartas.length === hay.length && hay.every(i => p.cartas.includes(i))) || {}).id; };
+function ponerNivel(id) {
+  const t = D.peligro.at(-1).cartas, no = []; combo = null; t.forEach(i => van.delete(i));
+  for (const i of D.peligro.find(p => p.id === id).cartas) { const m = C[i] ? porque(i) : ''; if (m) no.push(`${C[i].nombre}: ${m}`); else if (C[i]) van.add(i); }
+  pintar(); if (no.length) decir(`No sumé ${no.join('; ')}.`, 'mal');
+}
+function verNivel() {
+  if (!D.peligro) return; const n = nivel();
+  document.querySelectorAll('#peligro button').forEach(b => { b.classList.toggle('si', b.dataset.n === n); b.setAttribute('aria-pressed', b.dataset.n === n); b.disabled = !!E; });
+  $('peligro-de').textContent = n ? App.op.cosas['peligro-' + n].que : 'Los elegiste uno por uno. Tocar un escalón los cambia todos juntos.';
+}
+// las barras, de lo que hay en el carrito o, al pasar por una combinacion, de ella (L1-44)
+const barras = c => { $('de-quien').textContent = c ? `Así es «${c.nombre}»` : nuevo ? 'Cómo va quedando' : 'Cómo quedaría'; verBarras($('barras'), contarBarras(D.info, C, c ? c.cartas : [...van]), nuevo ? null : contarBarras(D.info, C, [...tiene])); };
+const perfil = c => { const b = contarBarras(D.info, C, c.cartas), dos = b.filter(x => ['aventura', 'ternura', 'granja', 'tecnica', 'minecraftidad'].includes(x.id)).sort((x, y) => y.puntaje - x.puntaje).slice(0, 2); return [b.find(x => x.id === 'dificultad'), ...dos].map(x => `<span class="chip">${esc(x.nombre)}: ${cuantoEs(x.puntaje)}</span>`).join(''); };
 const pintar = () => { lista(); carro(); };
 function alternar(i) { combo = null; van.has(i) ? van.delete(i) : van.add(i); pintar(); }
 
@@ -71,17 +86,18 @@ async function seguir() {   // lo lleva la notebook: cerrar la app no lo corta
   C = D.cartas; tiene = new Set(D.tiene.filter(i => C[i])); van = new Set(tiene); filtro = nuevo ? 'todos' : 'mundo';
   const f = App.duenio ? [['mundo', nuevo ? 'Elegidos' : 'En este mundo'], ['todos', 'Todos'], ['facil', 'Lo hacen más fácil']] : [['mundo', 'En este mundo']];
   A.innerHTML = `<div class="cabeza"><h2>Mods<span class="quien">${App.duenio ? 'Para todos' : 'Para mirar'}</span></h2><p>${App.duenio ? 'Nada toca el mundo hasta que se prueba entero.' : 'Los elige Fran. Si querés sumar uno, pedíselo.'}</p></div>
-    ${App.duenio ? `<details class="panel"${nuevo ? ' open' : ''}><summary><span${cosa('combinacion')}>Combinaciones ya armadas</span><span class="de">${D.combos.length}</span></summary>${D.combos.map(c => `<div class="renglon"><span class="crece"><b>${esc(c.nombre)}</b>${c.recomendada ? ' <span class="chip bien">Recomendada</span>' : ''}<br><span class="de">${esc(c.receta || c.desc)} ${c.mods_total} mods, ${c.memoria_gb} GB.</span></span><button class="chico" data-k="${c.id}">Usarla</button></div>`).join('')}</details>` : ''}
+    ${App.duenio ? `<details class="panel"${nuevo ? ' open' : ''}><summary><span${cosa('combinacion')}>Combinaciones ya armadas</span><span class="de">${D.combos.length}</span></summary>${D.combos.map(c => `<div class="renglon" data-p="${c.id}"><span class="crece"><b>${esc(c.nombre)}</b>${c.recomendada ? ' <span class="chip bien">Recomendada</span>' : ''}<br><span class="de">${esc(c.receta || c.desc)} ${c.mods_total} mods, ${c.memoria_gb} GB.</span><br>${perfil(c)}</span><button class="chico" data-k="${c.id}">Usarla</button></div>`).join('')}</details>` : ''}
     <div class="arriba"><div class="opciones" id="filtros">${f.map(x => `<button data-v="${x[0]}" class="${x[0] === filtro ? 'si' : ''}">${x[1]}</button>`).join('')}</div><input type="search" id="buscar" placeholder="Buscar: conejo, dragón, castillo…" aria-label="Buscar un mod"${cosa('buscar-mod')}></div><div id="lista"></div>`;
-  if (App.duenio) $('carro').innerHTML = `<section class="panel aire">${nuevo ? `<input type="text" id="nombre" maxlength="30" placeholder="Nombre del mundo" aria-label="Nombre del mundo"><select id="carita" aria-label="Cara" style="margin:8px 0 12px">${Object.keys(CARAS).map(k => `<option value="${k}">${CARAS[k].t}</option>`).join('')}</select>` : ''}<h3>${nuevo ? 'Lo que elegiste' : 'Lo que cambia'}</h3><div id="cambios" style="margin:6px 0 12px"></div><button class="va" id="poner" style="width:100%"${cosa('probar-poner')}></button><button class="liso" id="vaciar" style="width:100%;margin-top:8px"${cosa('vaciar')}>Como estaba</button><div id="avance" hidden></div></section><section class="panel"><div id="barras"></div></section>`;
+  if (App.duenio) $('carro').innerHTML = `<section class="panel aire">${nuevo ? `<input type="text" id="nombre" maxlength="30" placeholder="Nombre del mundo" aria-label="Nombre del mundo"><select id="carita" aria-label="Cara" style="margin:8px 0 12px">${Object.keys(CARAS).map(k => `<option value="${k}">${CARAS[k].t}</option>`).join('')}</select>` : ''}<h3>${nuevo ? 'Lo que elegiste' : 'Lo que cambia'}</h3><div id="cambios" style="margin:6px 0 12px"></div><button class="va" id="poner" style="width:100%"${cosa('probar-poner')}></button><button class="liso" id="vaciar" style="width:100%;margin-top:8px"${cosa('vaciar')}>Como estaba</button><div id="avance" hidden></div></section>${D.peligro ? `<section class="panel aire"><h3>Qué tan peligroso</h3><div class="opciones" id="peligro" role="group" aria-label="Qué tan peligroso">${D.peligro.map(p => `<button data-n="${p.id}"${cosa('peligro-' + p.id)}>${esc(App.op.cosas['peligro-' + p.id].t)}</button>`).join('')}</div><p class="de" id="peligro-de"></p></section>` : ''}<section class="panel"><h3 id="de-quien"></h3><div id="barras"></div></section>`;
   else $('dos').className = 'dos sola';
   $('buscar').oninput = e => { q = e.target.value; lista(); };
   $('filtros').onclick = e => { const v = e.target.dataset.v; if (!v) return; filtro = v; [...$('filtros').children].forEach(b => b.classList.toggle('si', b.dataset.v === v)); lista(); };
   const traerDe = async () => { const b = q.trim().toLowerCase(), r = await mientras('Buscando en Modrinth…', async () => { const x = await casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/buscar?quien=${encodeURIComponent(App.quien)}&texto=${encodeURIComponent(b)}`); return x.ok === false ? x : Object.assign(x, { motivo: `Encontré ${x.hallados.length}.` }); }); if (r.ok !== false) { MR = { q: b, l: r.hallados }; lista(); } };
   $('dos').addEventListener('click', async e => { const d = e.target.dataset; if (e.target.id === 'mr') traerDe();
     if (d.t) { const r = await mientras('Bajándolo, con lo que necesite…', () => casa(`/api/app/${nuevo ? 'nuevo' : App.m.id}/traer`, { slug: d.t })); if (r.ok !== false) { const x = await api('mods'); if (x.cartas) { D = x; C = x.cartas; } MR.l.find(h => h.slug === d.t).carta = r.carta; lista(); } }
-    if (d.f) ficha(d.f); if (d.c) alternar(d.c); if (d.k) { combo = d.k; van = new Set(D.combos.find(c => c.id === d.k).cartas.filter(i => C[i])); pintar(); decir('Puse esa combinación en el carrito. Todavía no toqué el mundo.', 'ok'); } });
-  if (App.duenio) { $('poner').onclick = poner; $('vaciar').onclick = () => { van = new Set(tiene); combo = null; pintar(); }; }
+    if (d.n) ponerNivel(d.n); if (d.f) ficha(d.f); if (d.c) alternar(d.c); if (d.k) { combo = d.k; van = new Set(D.combos.find(c => c.id === d.k).cartas.filter(i => C[i])); pintar(); decir('Puse esa combinación en el carrito. Todavía no toqué el mundo.', 'ok'); } });
+  if (App.duenio) { let mirando; const mirar = e => { const r = e.type !== 'mouseleave' && e.target.closest('[data-p]'), id = r ? r.dataset.p : undefined; if (id !== mirando) { mirando = id; barras(D.combos.find(c => c.id === id)); } };
+    ['mouseover', 'mouseleave', 'focusin'].forEach(x => A.addEventListener(x, mirar)); $('poner').onclick = poner; $('vaciar').onclick = () => { van = new Set(tiene); combo = null; pintar(); }; }
   pintar(); if (App.duenio && (await casa('/api/estado')).ocupado) seguir();
 })();
 </script>

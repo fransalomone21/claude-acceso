@@ -1,1 +1,6 @@
-{}
+{
+ "peligro-tranqui": {"t": "Tranqui", "que": "Sin jefes ni monstruos de los mods: quedan los de Minecraft.", "ojo": "Cuánto pegan los de siempre se elige en Mundo, «Cómo se juega»."},
+ "peligro-justo": {"t": "Justo", "que": "Jefes nuevos que esperan en su guarida, y el Wither y el Dragón con más ataques.", "ojo": "Ninguno aparece solo: los buscás vos."},
+ "peligro-bravo": {"t": "Bravo", "que": "Suma zombis y esqueletos según el bioma, saqueadores y criaturas de la mitología.", "ojo": "Aparecen solos, también donde ya estuvieron."},
+ "peligro-muy-bravo": {"t": "Muy bravo", "que": "Todos los jefes y los monstruos de la lista.", "ojo": "Varios pegan más fuerte que los de siempre: de noche, adentro."}
+}

@@ -1633,6 +1633,11 @@
    "nombre": "Aventura minecraftera",
    "recomendada": true,
    "desc": "La recomendada: estructuras y mazmorras por todos lados, jefes grandes, bichos nuevos y cuatro dimensiones (cielo, subsuelo, colmena y la oscura). Se siente Minecraft, pero con mucho más para explorar de a dos.",
+   "concepto": {
+    "es": "Estructuras y mazmorras por todos lados, jefes, bichos nuevos y cuatro dimensiones: el cielo, el subsuelo, la colmena y la oscura",
+    "no_tiene": "máquinas, espacio ni biomas nuevos",
+    "balance": "bravo"
+   },
    "cartas": [
     "yung",
     "dungeons-arise",
@@ -1656,17 +1661,129 @@
    ]
   },
   {
-   "id": "dimensiones-jefes",
-   "nombre": "Dimensiones y jefes",
-   "desc": "La aventura más dos dimensiones nuevas (Eternal Starlight y Deep Aether), biomas nuevos y el End renovado. Para los que quieren viajar.",
+   "id": "full-minecrafty",
+   "nombre": "Full Minecrafty",
+   "desc": "El Minecraft de siempre con mucho más adentro: estructuras, aldeas, animales y mazmorras que parecen del juego. Los biomas son los de siempre.",
+   "concepto": {
+    "es": "El Minecraft de siempre con mucho más adentro: estructuras, aldeas, animales y mazmorras que parecen del juego",
+    "no_tiene": "dimensiones, espacio, máquinas ni biomas que tapen a los de siempre",
+    "balance": "algo más bravo que el de siempre"
+   },
    "cartas": [
     "yung",
-    "dungeons-arise",
-    "lootr",
+    "yung-mas",
+    "dungeons-taverns",
+    "aldeas",
+    "moogs",
+    "structory",
+    "mas-estructuras",
+    "trek",
+    "arqueologia",
+    "aventura-extra",
+    "nether-renovado",
     "friends-foes",
-    "cataclysm",
+    "naturalist",
+    "critters",
+    "spawn",
+    "acuaticos",
+    "species",
+    "variantes",
+    "creepers",
+    "endermen",
+    "comida",
+    "mas-delight",
+    "decoracion",
+    "supplementaries",
+    "twigs",
+    "camara",
+    "instrumentos",
+    "sonido",
+    "particulas"
+   ]
+  },
+  {
+   "id": "tranqui-male",
+   "nombre": "Tranqui para Male",
+   "desc": "Para jugar tranqui: animales y conejos por todos lados, granja, cocina, muebles, instrumentos y playa. Sin jefes ni monstruos nuevos.",
+   "concepto": {
+    "es": "Animales y conejos por todos lados, granja, cocina, muebles, instrumentos y playa",
+    "no_tiene": "jefes, monstruos nuevos ni terror",
+    "balance": "tranqui"
+   },
+   "cartas": [
+    "yung",
+    "aldeas",
+    "ribbits",
+    "friends-foes",
+    "naturalist",
+    "critters",
+    "spawn",
+    "conejos-mascota",
+    "conejos-estaciones",
+    "conejos-pascua",
+    "conejos-elegantes",
+    "biomas",
+    "comida",
+    "mas-delight",
+    "granja",
+    "decoracion",
+    "macaw",
+    "supplementaries",
+    "twigs",
+    "camara",
+    "instrumentos",
+    "playa",
+    "sonido",
+    "skins"
+   ]
+  },
+  {
+   "id": "dificil",
+   "nombre": "Difícil",
+   "desc": "Todos los jefes y los monstruos juntos, mazmorras enormes y un Nether peor. Sin nada que ayude.",
+   "concepto": {
+    "es": "Todos los jefes y los monstruos juntos, mazmorras enormes y un Nether peor",
+    "no_tiene": "piedras de viaje, mochilas, brújulas ni otra cosa que ayude",
+    "balance": "muy bravo"
+   },
+   "cartas": [
+    "yung",
+    "yung-mas",
+    "dungeons-taverns",
+    "structory",
+    "dungeons-arise",
+    "aventura-extra",
+    "nether-renovado",
+    "cementerio",
+    "deeper-and-darker",
+    "friends-foes",
+    "comida",
+    "bomd",
+    "bosses-rise",
+    "jefes-de-siempre",
     "mowzies",
     "aquamirae",
+    "illagers",
+    "ender-zoology",
+    "luminous",
+    "mitologia",
+    "cataclysm",
+    "legendarios",
+    "mutantes",
+    "no-muertos",
+    "born-in-chaos"
+   ]
+  },
+  {
+   "id": "mega",
+   "nombre": "Mega pack",
+   "desc": "Lo más grande de cada cosa: todas las dimensiones, el espacio, dragones, aviones, máquinas, jefes y equipo nuevo. Pide una compu fuerte.",
+   "concepto": {
+    "es": "Lo más grande de cada cosa: todas las dimensiones, el espacio, dragones, aviones, máquinas, jefes y equipo nuevo",
+    "no_tiene": "terror ni los monstruos que salen de noche",
+    "balance": "bravo, pero los jefes esperan en su guarida"
+   },
+   "cartas": [
     "aether",
     "deep-aether",
     "undergarden",
@@ -1674,15 +1791,47 @@
     "bumblezone",
     "eternal-starlight",
     "nullscape",
-    "biomas",
+    "ad-astra",
+    "espacio-extra",
+    "yung",
+    "dungeons-taverns",
+    "aldeas",
+    "moogs",
+    "dungeons-arise",
     "nether-renovado",
-    "ayudas"
+    "bomd",
+    "bosses-rise",
+    "jefes-de-siempre",
+    "friends-foes",
+    "naturalist",
+    "critters",
+    "species",
+    "dragones",
+    "netherite-avanzada",
+    "artefactos",
+    "ranuras",
+    "create",
+    "aviones",
+    "ayudas",
+    "almacenamiento",
+    "biomas",
+    "terralith",
+    "tectonic",
+    "comida",
+    "granja",
+    "decoracion",
+    "supplementaries"
    ]
   },
   {
    "id": "mecanismos",
    "nombre": "Con mecanismos",
    "desc": "La aventura más Create (máquinas, trenes) y almacenamiento: para armar una base grande entre los dos.",
+   "concepto": {
+    "es": "Máquinas y trenes de Create, y cofres que se manejan desde una pantalla, con aventura alrededor: para una base grande entre los dos",
+    "no_tiene": "espacio, biomas nuevos ni terror",
+    "balance": "justo"
+   },
    "cartas": [
     "yung",
     "dungeons-arise",
@@ -1703,6 +1852,11 @@
    "id": "espacial",
    "nombre": "Espacial",
    "desc": "Construir un cohete e ir a la Luna y a Marte, con Create para las máquinas de la base y las estructuras de YUNG para explorar antes del despegue.",
+   "concepto": {
+    "es": "Construir un cohete e ir a la Luna y a Marte, con Create para las máquinas de la base",
+    "no_tiene": "jefes, otras dimensiones ni terror",
+    "balance": "tranqui"
+   },
    "cartas": [
     "ad-astra",
     "espacio-extra",
@@ -1717,45 +1871,14 @@
    ]
   },
   {
-   "id": "liviana",
-   "nombre": "Liviana",
-   "desc": "Lo justo para que explorar valga la pena (YUNG, bichos de Friends & Foes, botín propio) en máquinas flojas.",
-   "cartas": [
-    "yung",
-    "friends-foes",
-    "lootr",
-    "ayudas"
-   ]
-  },
-  {
-   "id": "granja-bichos",
-   "nombre": "Granja, bichos y conejos",
-   "desc": "Para jugar tranqui: animales de todo tipo (con conejos para domesticar y de cada estación), biomas lindos, cocina y casa para armar una granja grande entre los dos. Con algunas estructuras para salir a explorar, y el espacio con cohetes.",
-   "cartas": [
-    "ad-astra",
-    "espacio-extra",
-    "yung",
-    "lootr",
-    "friends-foes",
-    "naturalist",
-    "critters",
-    "hamsters",
-    "conejos-mascota",
-    "conejos-estaciones",
-    "conejos-pascua",
-    "conejos-elegantes",
-    "biomas",
-    "comida",
-    "granja",
-    "decoracion",
-    "macaw",
-    "ayudas"
-   ]
-  },
-  {
    "id": "todo",
    "nombre": "Todo (Apretundo)",
    "desc": "Todo lo de la tienda que se lleva bien entre sí: las dimensiones (cielo, subsuelo, colmena, la oscura, Eternal Starlight y el espacio con cohetes), estructuras por todos lados, jefes y enemigos más bravos pero justos, bichos, comida, Create, sonido de cuevas y shaders. Lo que se pisa quedó afuera. Pide una compu fuerte.",
+   "concepto": {
+    "es": "Todo lo de la lista que se lleva bien entre sí",
+    "no_tiene": "lo que se pisa: dos mods que rehacen lo mismo",
+    "balance": "muy bravo"
+   },
    "cartas": [
     "aether",
     "deep-aether",
@@ -1862,6 +1985,91 @@
     "hechizos": "Iron's Spells es un sistema de magia entero: complejo para jugar de a dos sin leer"
    },
    "shader": "complementary-reimagined"
+  },
+  {
+   "id": "liviana",
+   "nombre": "Liviana",
+   "desc": "Lo justo para que explorar valga la pena (YUNG, bichos de Friends & Foes, botín propio) en máquinas flojas.",
+   "oculta": "La usan las pruebas (probar_tienda.py). En la app la cubre «Full Minecrafty» sin las cartas que no quieras.",
+   "cartas": [
+    "yung",
+    "friends-foes",
+    "lootr",
+    "ayudas"
+   ]
+  },
+  {
+   "id": "granja-bichos",
+   "nombre": "Granja, bichos y conejos",
+   "desc": "Para jugar tranqui: animales de todo tipo (con conejos para domesticar y de cada estación), biomas lindos, cocina y casa para armar una granja grande entre los dos. Con algunas estructuras para salir a explorar, y el espacio con cohetes.",
+   "oculta": "Con ella nació Mundo conejito. En la app la cubre «Tranqui para Male».",
+   "cartas": [
+    "ad-astra",
+    "espacio-extra",
+    "yung",
+    "lootr",
+    "friends-foes",
+    "naturalist",
+    "critters",
+    "hamsters",
+    "conejos-mascota",
+    "conejos-estaciones",
+    "conejos-pascua",
+    "conejos-elegantes",
+    "biomas",
+    "comida",
+    "granja",
+    "decoracion",
+    "macaw",
+    "ayudas"
+   ]
+  }
+ ],
+ "dificultad": [
+  {
+   "id": "tranqui",
+   "cartas": []
+  },
+  {
+   "id": "justo",
+   "cartas": [
+    "bomd",
+    "bosses-rise",
+    "jefes-de-siempre"
+   ]
+  },
+  {
+   "id": "bravo",
+   "cartas": [
+    "bomd",
+    "bosses-rise",
+    "jefes-de-siempre",
+    "mowzies",
+    "aquamirae",
+    "illagers",
+    "ender-zoology",
+    "luminous",
+    "mitologia"
+   ]
+  },
+  {
+   "id": "muy-bravo",
+   "cartas": [
+    "bomd",
+    "bosses-rise",
+    "jefes-de-siempre",
+    "mowzies",
+    "aquamirae",
+    "illagers",
+    "ender-zoology",
+    "luminous",
+    "mitologia",
+    "cataclysm",
+    "legendarios",
+    "mutantes",
+    "no-muertos",
+    "born-in-chaos"
+   ]
   }
  ],
  "subfamilias": {

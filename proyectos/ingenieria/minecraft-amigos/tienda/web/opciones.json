@@ -206,20 +206,20 @@
 "shaders": [
  {"archivo": "", "t": "Ninguno", "peso": "", "que": "El Minecraft de siempre.", "ojo": "Es lo que mejor anda en cualquier compu."},
  {"archivo": "MakeUp", "t": "MakeUp Ultra Fast", "peso": "Liviano", "que": "Sombras, agua y luces suaves, hecho para que ande rápido.", "ojo": "El primero para probar en una notebook sin placa de video."},
- {"archivo": "ComplementaryReimagined", "t": "Complementary Reimagined", "peso": "Medio", "que": "El Minecraft de siempre con luces de verdad: respeta los colores y los bloques.", "ojo": "Con distancia larga pesa bastante más."},
- {"archivo": "ComplementaryUnbound", "t": "Complementary Unbound", "peso": "Medio", "que": "Del mismo autor, más realista: nubes, agua y reflejos.", "ojo": "Cambia los colores del juego más que el otro."},
- {"archivo": "BSL", "t": "BSL", "peso": "Medio", "que": "Luces cálidas y brillosas, como de película.", "ojo": "De noche queda oscuro: llevá antorchas."},
- {"archivo": "Bliss", "t": "Bliss", "peso": "Pesado", "que": "Nubes y niebla con volumen, muy natural.", "ojo": "Necesita una placa fuerte."},
- {"archivo": "photon", "t": "Photon", "peso": "Pesado", "que": "Cielos y atardeceres enormes, el más lindo para fotos.", "ojo": "Es de los que más piden: probalo con distancia corta."}
+ {"archivo": "ComplementaryReimagined", "t": "Complementary Reimagined", "peso": "Medio", "que": "Luces y sombras de verdad, sin dejar de parecer Minecraft.", "ojo": "Con distancia larga pesa bastante más."},
+ {"archivo": "ComplementaryUnbound", "t": "Complementary Unbound", "peso": "Medio", "que": "Del mismo autor, más realista: nubes, agua y reflejos.", "ojo": "Se aleja más del Minecraft de siempre que «Reimagined»."},
+ {"archivo": "BSL", "t": "BSL", "peso": "Medio", "que": "Brillante y colorido, con sombras, rayos de luz y sus propias nubes.", "ojo": "Tiene un estilo muy suyo: cambia bastante cómo se ve todo."},
+ {"archivo": "Bliss", "t": "Bliss", "peso": "Pesado", "que": "De fantasía: cada lugar y cada momento se ven distintos.", "ojo": "Pide una placa fuerte, y no busca parecerse al Minecraft de siempre."},
+ {"archivo": "photon", "t": "Photon", "peso": "Pesado", "que": "Cielo, nubes, agua y luces nuevos, con un cielo distinto cada día.", "ojo": "Es de los que más piden: probalo con distancia corta."}
 ],
 
 "texturas": [
- {"archivo": "Better-Leaves", "t": "Hojas tupidas", "que": "Los árboles quedan redondos y llenos, en vez de cubos.", "ojo": "En un bosque grande pesa un poco."},
- {"archivo": "FreshAnimations", "t": "Animaciones nuevas", "que": "Los bichos parpadean, mueven las cejas y caminan con gracia.", "ojo": "Cambia a los de Minecraft: los de los mods quedan igual."},
- {"archivo": "FA+", "t": "Animaciones nuevas: agregados", "que": "Suma detalles a las animaciones nuevas.", "ojo": "Sola no hace nada: va con «Animaciones nuevas»."},
- {"archivo": "Fancy Crops", "t": "Cultivos lindos", "que": "El trigo, las papas y las zanahorias, con forma de planta.", "ojo": "Sólo cambia cómo se ven: crecen igual."},
+ {"archivo": "Better-Leaves", "t": "Hojas tupidas", "que": "Las hojas quedan tupidas y naturales, también las de los biomas nuevos.", "ojo": "En un bosque grande pesa un poco."},
+ {"archivo": "FreshAnimations", "t": "Animaciones nuevas", "que": "Los bichos se mueven con más gracia, como en los videos de Minecraft.", "ojo": "Cambia a los de Minecraft: los de los mods quedan igual."},
+ {"archivo": "FA+", "t": "Animaciones nuevas: agregados", "que": "Más detalles y variedad en creepers, chanchos, ovejas, vacas y gallinas.", "ojo": "Necesita «Animaciones nuevas»: prendé las dos."},
+ {"archivo": "Fancy Crops", "t": "Cultivos lindos", "que": "Los cultivos, con más forma de planta y distintos entre sí; también los de Farmer's Delight.", "ojo": "Sólo cambia cómo se ven: crecen igual."},
  {"archivo": "LowOnFire", "t": "Fuego bajito", "que": "Cuando te prendés fuego, las llamas no te tapan la pantalla.", "ojo": "Te quemás igual."},
- {"archivo": "NewGlowingOres", "t": "Minerales con brillo", "que": "Los minerales tienen un borde que brilla.", "ojo": "Ayuda a encontrarlos en lo oscuro: lo hace más fácil.", "facilita": true}
+ {"archivo": "NewGlowingOres", "t": "Minerales con brillo", "que": "Los minerales brillan y se les marca el borde.", "ojo": "Ayuda a encontrarlos en lo oscuro: lo hace más fácil.", "facilita": true}
 ],
 
 "barras": {

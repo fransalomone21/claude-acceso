@@ -11,8 +11,10 @@ con lo que manda para_pagina() (web/casa.js, contarBarras); probar_mods.py mide 
   python aspectos.py --combos       el perfil de cada combo (L1-44)
   python aspectos.py --verificar    toda carta con aporte y motivo (L1-41); sale 1 nombrando las que no
   python aspectos.py --sabotaje     una carta sin motivo tiene que dar rojo
+  python aspectos.py --calibrar     las combinaciones cumplen su concepto (L1-08, L1-28, L1-45 a L1-48) y la perilla sube de a escalones
+                                    (L1-43); con --sabotaje, siete roturas y cada una tiene que dar el rojo suyo
 """
-import json, math, os, sys
+import copy, json, math, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(AQUI, "datos")
@@ -122,8 +124,72 @@ def verificar(tabla, curado, catalogo):
     return mal
 
 
+CALIBRES = (("L1-45", "tranqui-male", "dificultad", 0, 3), ("L1-46", "dificil", "dificultad", 7, 10),
+            ("L1-47", "full-minecrafty", "minecraftidad", 8, 10), ("L1-48", "mega", "aventura", 8, 10))
+
+
+def calibrar(tabla, curado, catalogo):
+    """Lo que no cumple, cada cosa con su requisito adelante."""
+    mal, se_ven = [], [c for c in curado["combos"] if not c.get("oculta")]
+    if not 4 <= len(se_ven) <= 8:
+        mal.append(f"L1-08: se ofrecen {len(se_ven)} combinaciones; van de 4 a 8")
+    for c in se_ven:
+        falta = [k for k in ("es", "no_tiene", "balance") if not (c.get("concepto") or {}).get(k)]
+        if falta:
+            mal.append(f"L1-28: «{c['nombre']}» no dice {', '.join(falta)}")
+    por = {c["id"]: c for c in se_ven}
+    for req, i, asp, de, a in CALIBRES:
+        p = puntajes(por[i]["cartas"], tabla, curado, catalogo)[asp]["puntaje"] if i in por else None
+        if p is None or not de <= p <= a:
+            mal.append(f"{req}: «{i}» da {p} en {asp}; va de {de} a {a}")
+    esc, antes = curado["dificultad"], -1
+    if len(esc) != 4:
+        mal.append(f"L1-43: la perilla tiene {len(esc)} escalones; van 4")
+    for x, y in zip(esc, esc[1:]):
+        if not set(x["cartas"]) < set(y["cartas"]):
+            mal.append(f"L1-43: «{y['id']}» no tiene todo lo de «{x['id']}» y algo más")
+    for x in esc:
+        p = puntajes(x["cartas"], tabla, curado, catalogo)["dificultad"]["puntaje"]
+        if p <= antes:
+            mal.append(f"L1-43: «{x['id']}» no es más peligroso que el de antes ({p} contra {antes})")
+        antes = p
+    afuera = {c["id"] for c in curado["cartas"] if c["familia"] == "jefes"} ^ set(esc[-1]["cartas"])
+    if afuera:
+        mal.append(f"L1-43: el último escalón son todos los jefes y enemigos: revisá {', '.join(sorted(afuera))}")
+    return mal
+
+
+def justo_no_suelta(curado):
+    """«Ninguno aparece solo», dice la app del escalon Justo: se lee en el archivo de cada mod (fichas.py)."""
+    import fichas
+    ids = next(x for x in curado["dificultad"] if x["id"] == "justo")["cartas"]
+    f = fichas.de_mundo(ids)["cartas"]
+    return [f"L1-43: «{i}» está en Justo y su archivo no asegura que espere en su lugar: {f[i]['toca_texto']}" for i in ids if f[i]["toca"] not in ("nuevo", "no")]
+
+
+def _roturas(c):
+    combo = lambda i: next(x for x in c["combos"] if x["id"] == i)
+    return (("L1-08", lambda: combo("liviana").pop("oculta")), ("L1-28", lambda: combo("mega").pop("concepto")),
+            ("L1-45", lambda: combo("tranqui-male")["cartas"].append("cataclysm")), ("L1-46", lambda: combo("dificil").update(cartas=["yung", "comida"])),
+            ("L1-47", lambda: combo("full-minecrafty")["cartas"].extend(["ad-astra", "mutantes", "terror-flores"])), ("L1-48", lambda: combo("mega").update(cartas=["yung", "comida"])),
+            ("L1-43", lambda: c["dificultad"].insert(1, c["dificultad"].pop(2))))
+
+
 def main():
     tabla, curado, catalogo = cargar()
+    if "--calibrar" in sys.argv:
+        mal = calibrar(tabla, curado, catalogo) + justo_no_suelta(curado)
+        for m in mal: print("FALTA", m)
+        print("combinaciones y perilla:", "ROJO" if mal else "VERDE")
+        if "--sabotaje" in sys.argv:
+            for n in range(7):
+                c = copy.deepcopy(curado)
+                req, romper = _roturas(c)[n]
+                romper()
+                da = [m for m in calibrar(tabla, c, catalogo) if m.startswith(req)]
+                print(f"[{'BIEN' if da else 'MAL'}] rotura de {req}: {da[0] if da else 'nadie la vio'}")
+                mal += [] if da else [req]
+        sys.exit(1 if mal else 0)
     if "--verificar" in sys.argv or "--sabotaje" in sys.argv:
         if "--sabotaje" in sys.argv:
             tabla["cartas"]["cataclysm"] = {"dificultad": 3}

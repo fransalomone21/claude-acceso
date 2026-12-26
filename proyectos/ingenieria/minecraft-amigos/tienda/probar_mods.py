@@ -1,4 +1,4 @@
-"""La pestana Mods desde la ventana (docs/28 §4, docs/30 §9; L1-39, L1-40, L1-42, L1-49, L1-51), contra una Casa de juguete. Lo que se manda a
+"""La pestana Mods desde la ventana (docs/28 §4, docs/30 §9; L1-28, L1-39, L1-40, L1-42 a L1-44, L1-49, L1-51), contra una Casa de juguete. Lo que se manda a
 /api/armar se ataja en la pagina y se mira: no se arma nada (eso lo cubre probar_tienda.py).
 
   python tienda/turno.py python tienda/probar_mods.py [carpeta para las fotos]
@@ -24,7 +24,28 @@ def correr(d):
             aca = {k: x["puntaje"] for k, x in S.puntajes(ids, tabla, cur, cat["proyectos"]).items()}
             alla = json.loads(v.js(f"JSON.stringify(Object.fromEntries(contarBarras(D.info, C, {json.dumps(ids)}).map(b => [b.id, b.puntaje])))"))
             malas += [(k, aca[k], alla[k]) for k in aca if abs(aca[k] - alla[k]) > 0.051]
-        caso("M1 las barras de la página dan lo mismo que aspectos.py, en las siete combinaciones y en conejito", not malas, str(malas[:3]))
+        caso("M1 las barras de la página dan lo mismo que aspectos.py, en cada combinación y en conejito", not malas, str(malas[:3]))
+        # la perilla (L1-43), y cada combinación con lo que es y su perfil (L1-28, L1-44)
+        otros = "JSON.stringify([...van].filter(i => !D.peligro.at(-1).cartas.includes(i)).sort())"
+        antes, sube, malas = v.js(otros), [], []
+        for p in cur["dificultad"]:
+            v.js(f"document.querySelector('#peligro [data-n={p['id']}]').click()")
+            hay = json.loads(v.js("JSON.stringify(D.peligro.at(-1).cartas.filter(i => van.has(i)))"))
+            sube.append(v.js("contarBarras(D.info, C, [...van]).find(b => b.id === 'dificultad').puntaje"))
+            malas += [(p["id"], hay)] if set(hay) != set(p["cartas"]) or v.js(otros) != antes or v.js("document.querySelector('#peligro .si').dataset.n") != p["id"] else []
+        time.sleep(.5); v.foto(os.path.join(FOTOS, "mods-perilla.png"))
+        caso("M11 la perilla: cada escalón pone lo suyo, no toca lo demás y la barra sube", not malas and sube == sorted(set(sube)) and len(sube) == 4, f"{sube} {malas}")
+        v.js("document.querySelector('#vaciar').click()")
+        ven = json.loads(v.js("JSON.stringify([...document.querySelectorAll('[data-p]')].map(r => [r.dataset.p, r.textContent]))"))
+        caso("M12 cada combinación dice qué es, qué no tiene, su balance y su perfil", 4 <= len(ven) <= 8 and all(x in s for _, s in ven for x in ("No tiene: ", "Balance: ", "Peligroso: ")), f"{len(ven)}: {', '.join(i for i, _ in ven)}")
+        v.js("document.querySelector('details.panel').open = true; document.querySelector('[data-p=mega]').dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))"); time.sleep(.6)
+        v.foto(os.path.join(FOTOS, "mods-combinaciones.png"))
+        ancho = "parseFloat(document.querySelector('#barras [data-id=aventura] i').style.width) / 10"
+        mega = S.puntajes(next(c["cartas"] for c in cur["combos"] if c["id"] == "mega"), tabla, cur, cat["proyectos"])["aventura"]["puntaje"]
+        va, de = v.js(ancho), v.js("document.querySelector('#de-quien').textContent")
+        v.js("document.querySelector('#aca').dispatchEvent(new MouseEvent('mouseleave'))"); time.sleep(.3)
+        caso("M13 al pasar por una combinación las barras muestran la suya, y al salir vuelven", abs(va - mega) < .051 and "Mega" in de and abs(v.js(ancho) - mega) > .3 and "Mega" not in v.js("document.querySelector('#de-quien').textContent"), f"{de}: {va} y {mega}")
+        v.js("document.querySelector('details.panel').open = false")
         v.js(ATAJAR)
         v.js("document.querySelector('[data-v=todos]').click()"); v.js("document.querySelector('[data-c=cataclysm]').click()")
         v.js("document.querySelector('[data-c=skins]').click()"); time.sleep(.5)

@@ -111,7 +111,7 @@ volver al de ayer; compartir shaders y texturas; preparar la PC.
 | El estado de todo (semáforo), por qué falló algo | `--semaforo`, el cartel del primer rojo |
 | Preparar una máquina nueva | kits por separado en `paquete/` |
 
-Los combos con concepto (`13-concepto-sistema.md` §7) también siguen pendientes.
+Los combos con concepto (`13-concepto-sistema.md` §7) y la perilla de peligro: hechos el 2026-12-26.
 
 ## Lo medido en la note, 2026-12-24 (para no volver a mirarlo)
 

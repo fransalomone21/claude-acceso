@@ -48,7 +48,7 @@ def en_pc(cmd):
 
 
 def hashes_en_pc():
-    out = en_pc(f"if (Test-Path '{DESTINO}') {{ Get-ChildItem '{DESTINO}' -Recurse -File -Filter *.jar | "
+    out = en_pc(f"if (Test-Path '{DESTINO}') {{ Get-ChildItem '{DESTINO}' -Recurse -File | Where-Object {{ $_.Extension -in '.jar', '.zip' }} | "
                 f"ForEach-Object {{ (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA1).Hash }} }}")
     return {l.strip().lower() for l in out.splitlines() if len(l.strip()) == 40}
 

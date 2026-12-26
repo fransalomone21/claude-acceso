@@ -19,6 +19,7 @@ let J = null, S = {}, ver = '', traba = '';   // J: lo de esta compu, que lee Mi
 const A = () => $('aca'), sec = id => App.op.estilo.find(s => s.id === id), todas = () => App.op.estilo.flatMap(s => s.ops);
 const cabeza = (t, d) => `<div class="cabeza"><h2>${t}<span class="quien">Sólo vos, en esta compu</span></h2><p>${d}</p></div>` + (traba ? `<div class="aviso oro">${esc(traba)}</div>` : '');
 const hoy = o => leerOp(o, J.opciones), valorDe = o => Borrador.tiene(o.id) ? Borrador.d[o.id] : hoy(o);
+const lugar = a => { const i = App.op.texturas.findIndex(x => a.replace(/ /g, '').startsWith(x.archivo.replace(/ /g, ''))); return i < 0 ? 99 : i; };   // en el orden de opciones.json: la que va arriba de otra, despues
 const deLista = (lista, archivo) => lista.find(x => x.archivo && archivo.replace(/ /g, '').startsWith(x.archivo.replace(/ /g, ''))) || { t: archivo.replace(/\.zip$/, '').replace(/§./g, ''), que: 'Lo sumaron ustedes: no tiene descripción.', ojo: 'Probalo: si va pesado o se ve raro, sacalo.', peso: '' };
 const shaderDe = pref => pref ? J.shaders.find(a => a.startsWith(pref)) : '', shaderHoy = () => Borrador.tiene('shader') ? Borrador.d.shader : J.shader;
 const parecidos = (a, b) => typeof a === 'number' ? Math.abs(a - b) < .01 : a === b;
@@ -89,7 +90,7 @@ function acciones(tipo, lista) {
 async function recargar() {
   const [j, s] = await Promise.all([exe('leer'), casa(`/api/app/${App.m.id}/estilo`)]); S = s.ok === false ? {} : s;
   if (j.ok === false) { A().innerHTML = `<div class="aviso oro">${esc(j.motivo)}</div>`; $('indice').innerHTML = ''; return false; }
-  J = j; traba = j.abierto ? 'El juego está abierto: podés mirar, pero para cambiar algo hay que cerrarlo (al salir, Minecraft escribe encima).' : ''; if (ver) SECCIONES[ver](); return true;
+  J = j; J.texturas.sort((a, b) => lugar(a.archivo) - lugar(b.archivo)); traba = j.abierto ? 'El juego está abierto: podés mirar, pero para cambiar algo hay que cerrarlo (al salir, Minecraft escribe encima).' : ''; if (ver) SECCIONES[ver](); return true;
 }
 async function guardar() {
   const d = Borrador.d, opciones = {};

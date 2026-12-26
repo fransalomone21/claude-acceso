@@ -9,6 +9,7 @@
   -- S2 (mundos y servers, docs/14-mapa.md §2) --
   /api/mundos                    mundos.json mas si cada server esta prendido, quien juega y la memoria libre
   /pack/mundo-<id>.json          la lista de un mundo (mismo formato que lista.json)
+  /pack/sha1/<sha1>              un mod de la lista de algun mundo, de la biblioteca: en casa y sin internet (L1-27, L1-34)
   POST /api/armar {"mundo": id, "cartas"?: [...], "reemplazar"?: true}   cambia los mods de UN mundo (respalda antes);
                   sin reemplazar, las cartas se suman al combo del mundo; con reemplazar, son la lista entera
   POST /api/armar {"nuevo": true, "nombre": "...", "combo": id, "ram_gb"?: n}   crea un mundo nuevo
@@ -102,6 +103,8 @@ def catalogo():
                        "choca": choca.get(c["id"], []), "no_va": sola.get(c["id"])})
     combos = []
     for c in cur["combos"]:
+        if c.get("oculta"):   # la usan las pruebas o un mundo viejo: no se ofrece (L1-08: de 4 a 8)
+            continue
         n, slugs, todo = A.resolver(cat, cur, combo=c["id"])
         es = A.entradas(cat, slugs, todo)
         combos.append({"id": c["id"], "nombre": c["nombre"], "desc": c["desc"], "cartas": c["cartas"], "receta": receta(c),
@@ -208,6 +211,19 @@ def _trabajo(pedido):
         _estado["resultado"], _estado["ocupado"] = r, False
 
 
+_de_sha = {}   # SHA-1 -> archivo de la biblioteca
+
+
+def jar_publicado(h):
+    """La ruta del mod con ese SHA-1, si esta en la lista de algun mundo; si no, una que no existe. El programa lo vuelve a comprobar."""
+    if h not in _de_sha:
+        for f in os.listdir(A.PUBLICADO):
+            if re.fullmatch(r"mundo-[a-z0-9-]+\.json", f):
+                with open(os.path.join(A.PUBLICADO, f), encoding="utf-8") as a:
+                    _de_sha.update({e["sha1"].lower(): os.path.join(A.CACHE, os.path.basename(e["archivo"])) for e in json.load(a)["mods"]})
+    return _de_sha.get(h, os.path.join(A.PUBLICADO, "no-esta"))
+
+
 class H(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=WEB, **k)
@@ -227,6 +243,8 @@ class H(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         if path.startswith("/pack/"):
             rel = path[len("/pack/"):].split("?")[0]
+            if re.fullmatch(r"sha1/[0-9a-f]{40}", rel):
+                return jar_publicado(rel[5:])
             ruta = os.path.normpath(os.path.join(A.PUBLICADO, rel))
             return ruta if ruta.startswith(os.path.normpath(A.PUBLICADO)) else A.PUBLICADO
         return super().translate_path(path)

@@ -18,7 +18,7 @@ import probar_jugar as J
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MUNDO = sys.argv[1] if len(sys.argv) > 1 else "conejito"
-ANTES = "a5b26ca3"   # la fuente de FFE7B0E932, lo que esta publicado hasta la app nueva
+ANTES = "eb99e6dd"   # la fuente de EE2596447B, publicado del 24 al 26/12
 VIEJO = "b6ea181f"   # la fuente de D8B5E58CE7, el programa de la notebook de Male
 malos = []
 

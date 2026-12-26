@@ -1252,7 +1252,7 @@ class Lanzador : Form
             foreach (object o in tx) if (hay.Contains(o.ToString())) quiero.Add("file/" + o);
             List<object> l = PacksPrendidos(File.ReadAllLines(opciones));
             l.RemoveAll(delegate (object o) { return hay.Contains(o.ToString().Replace("file/", "")) && !quiero.Contains(o.ToString()); });
-            foreach (string q in quiero) if (!l.Contains(q)) l.Add(q);
+            foreach (string q in quiero) { l.Remove(q); l.Add(q); }   // en el orden que llegan: la última queda arriba, y los agregados van arriba de lo que agregan
             pon["resourcePacks"] = new JavaScriptSerializer().Serialize(l);
         }
         if (pon.Count > 0) PonerLineas(opciones, ':', pon);
@@ -1773,6 +1773,8 @@ class Lanzador : Form
         List<string> mal = new List<string>();
         int bajados = 0, siguiente = -1;
         string basePack = Url("/pack/");
+        // en casa, de la notebook (por el cable o el wifi, y anda sin internet: L1-27, L1-34); de lejos, de Modrinth. El que falla se le pide al otro
+        bool cerca = bajar.Count > 0 && Cerca(), sinInternet = false;
         Thread[] hilos = new Thread[Math.Min(6, bajar.Count)];
         for (int h = 0; h < hilos.Length; h++)
         {
@@ -1787,11 +1789,21 @@ class Lanzador : Form
                         if (i >= bajar.Count) break;
                         Dictionary<string, object> e = bajar[i];
                         string dst = Path.Combine(carpeta[S(e, "tipo") ?? "mod"], S(e, "archivo"));
-                        string url = S(e, "url"); if (!url.StartsWith("http")) url = basePack + url;
+                        string url = S(e, "url"), aca = basePack + "sha1/" + S(e, "sha1").ToLowerInvariant(), no = null; bool llego = false;
+                        foreach (string de in !url.StartsWith("http") ? new string[] { basePack + url } : cerca ? new string[] { aca, url } : new string[] { url, aca })
+                        {
+                            if (de == url && sinInternet) continue;
+                            try
+                            {
+                                wc.DownloadFile(de, dst + ".part");
+                                if (Sha1(dst + ".part") == S(e, "sha1").ToUpperInvariant()) { llego = true; break; }
+                                File.Delete(dst + ".part"); no = "SHA-1 distinto";
+                            }
+                            catch (WebException x) { no = x.Message; if (de == url && x.Response == null) sinInternet = true; }   // nadie contestó: no se insiste con cada mod
+                        }
                         try
                         {
-                            wc.DownloadFile(url, dst + ".part");
-                            if (Sha1(dst + ".part") != S(e, "sha1").ToUpperInvariant()) { File.Delete(dst + ".part"); lock (mal) mal.Add(S(e, "archivo") + " (SHA-1 distinto)"); continue; }
+                            if (!llego) throw new Exception(no ?? "no hay internet y la notebook no lo tiene");
                             if (File.Exists(dst)) File.Delete(dst);
                             File.Move(dst + ".part", dst);
                             Interlocked.Increment(ref bajados);
@@ -1810,6 +1822,20 @@ class Lanzador : Form
         if (!soloEstilo) Prender(mc, lista, extras);
         Registro("pack " + S(lista, "nombre") + ": " + quiero.Count + " mods, " + extras.Count + " shaders/texturas, " + bajados + " bajados, " + movidos + " apartados");
         return mal.Count > 0 ? "faltan " + mal.Count + ": " + string.Join(" | ", mal.ToArray()) : null;
+    }
+
+    // La notebook está en esta misma casa: atiende en menos de 10 ms (adentro de casa, también por ZeroTier, 1 a 5).
+    bool Cerca()
+    {
+        for (int i = 0; i < 3; i++)
+            try
+            {
+                Stopwatch t = Stopwatch.StartNew();
+                using (System.Net.Sockets.TcpClient c = new System.Net.Sockets.TcpClient())
+                    if (c.BeginConnect(casa, PUERTO_CASA, null, null).AsyncWaitHandle.WaitOne(300) && c.Connected && t.ElapsedMilliseconds < 10) return true;
+            }
+            catch { }
+        return false;
     }
 
     // Los shaders y texturas que puso este programa y ya no estan en la lista se apartan (no se borran). Los que puso el jugador, o

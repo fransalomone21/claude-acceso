@@ -52,6 +52,10 @@ try:
     caso("A4 el shader, escrito como lo lee Java, y el programa lo vuelve a leer", lineas("config", "iris.properties") == ["#Iris", "maxShadowRenderDistance=32", "enableShaders=true", "shaderPack=Photon \\u00f1.zip"]
          and pedir(que="leer")["shader"] == "Photon ñ.zip", str(lineas("config", "iris.properties")[-1:]))
     caso("A5 quedo la copia de antes", lineas("options.txt.antes-ajustes") == OPCIONES.splitlines())
+    # la ultima de la lista es la que queda arriba en el juego (PackSelectionModel la da vuelta): los agregados van arriba de lo que agregan
+    pedir(que="guardar", texturas=["Viejo.zip", "Nuevo.zip"])
+    fila = next(l for l in lineas("options.txt") if l.startswith("resourcePacks:"))
+    caso("A8 las texturas quedan en el orden pedido aunque una ya estuviera prendida", fila == 'resourcePacks:["fabric","file/Viejo.zip","file/Nuevo.zip"]', fila)
     r = pedir(que="guardar", shader="")
     caso("A6 sin shader: se apaga y recuerda cual era", r["ok"] and lineas("config", "iris.properties")[2:] == ["enableShaders=false", "shaderPack=Photon \\u00f1.zip"])
     antes = lineas("options.txt")

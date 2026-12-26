@@ -91,6 +91,9 @@ leen de `level.dat` con el server apagado y se le preguntan por la consola con e
 queda como uno más; **no entra a ningún mundo hasta «Probar y poner en el mundo»**. Por carta: ícono, nombre, dos renglones, los «ojo» y «Sumar» o
 «Sacar» (si otro mod de ese mundo lo necesita, lo dice antes); «Ver ficha» abre fotos, en qué impacta, cómo se empieza, qué barras mueve, con qué choca y qué pasa si después lo sacás. A la derecha, el
 carrito: las barras con la marca de dónde estaban antes, los «ojo» juntos y el botón. Las combinaciones van en un desplegable cerrado arriba.
+**La perilla «Qué tan peligroso»** (26/12, L1-43): Tranqui · Justo · Bravo · Muy bravo. Cada escalón es una lista de jefes y monstruos (`dificultad`, en `datos/curado.json`); tocarlo cambia ésos en el
+carrito y deja lo demás. Justo son los que esperan en su lugar, leído en el archivo de cada mod. **Ocho combinaciones**, cada una con qué es, qué no tiene y su balance; al pasarle el mouse a una,
+las barras muestran la suya.
 
 **Estilo — «Sólo vos, en esta compu, para este mundo».** Vale al abrir el juego; con el juego abierto se mira y no se guarda.
 

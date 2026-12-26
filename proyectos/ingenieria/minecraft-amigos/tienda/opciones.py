@@ -82,6 +82,9 @@ def verificar(op=None, textos=None):
         for k in re.findall(r"""\bcosa\('([a-z-]+)'[,)]|\bGlobo\([^"\n]*"([a-z-]+)"\)""", open(f, encoding="utf-8").read()):
             if (k[0] or k[1]) not in op["cosas"]:
                 mal.append(f"{os.path.basename(f)} pide el texto «{k[0] or k[1]}» y no está")
+    for n in json.load(open(os.path.join(aqui, "datos", "curado.json"), encoding="utf-8"))["dificultad"]:   # los escalones de la perilla
+        if "peligro-" + n["id"] not in op["cosas"]:
+            mal.append(f"la perilla de peligro: «{n['id']}» no tiene sus textos")
     barras = json.load(open(os.path.join(aqui, "datos", "aspectos.json"), encoding="utf-8"))
     for a in barras["aspectos"]:
         if not barras["que_es"].get(a) or not op["barras"].get(a):

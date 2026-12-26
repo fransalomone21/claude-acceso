@@ -13,6 +13,8 @@ un `.py` nuevo de `PARTES` también; un `.py` ya cargado pide reiniciar la Casa 
 | **Un bloque en Jugar** | su dato en `app_vida.py` y su dibujo en `web/jugar.html`; si no tiene nada para decir, no aparece | que se actualice solo | `probar_vida.py` |
 | **Una pestaña** | `web/<nombre>.html` (arranca con `abrirPagina('<nombre>', …)`), su nombre en `PESTANAS` y su globito en `Lanzador.cs` | el mundo y el jugador elegidos, los colores, el índice, el borrador | `capturar.py` para mirarla; pide publicar |
 | **Un mod** | desde la app: Mods, Todos, buscarlo, «Buscar en Modrinth», «Traer». Para dejarlo con texto en castellano y familia: una carta en `datos/curado.json` y `python catalogar.py` | las dependencias, la ficha, las barras, los choques | «Probar y poner en el mundo» lo prueba entero antes de tocarlo |
+| **Una combinación** | un bloque en `combos` de `datos/curado.json`, con `concepto` (`es`, `no_tiene`, `balance`) y sus cartas; `"oculta": "por qué"` la saca de la app sin borrarla. Se ofrecen de 4 a 8 | sus barras, la cuenta de mods y la memoria | `python aspectos.py --calibrar`, y `probar_combos.py <id>` |
+| **Un jefe o un monstruo en la perilla** | su carta, en el escalón que le toque de `dificultad` (`datos/curado.json`) y en todos los de arriba | que la perilla lo ponga y lo saque | `aspectos.py --calibrar` avisa si quedó afuera, o si en «Justo» pusiste uno que aparece solo |
 | **Un shader o una textura** | desde la app: Estilo, «Sumar un shader…» (el dueño) | llega a todas las compus, apagado | — |
 | **Una fiesta** (como Navidad) | un renglón en `FIESTAS`, en `web/caras.js`; se mira con `?hoy=2026-12-31` | los dibujos en las cinco pestañas | `probar_vida.py` |
 
@@ -68,6 +70,7 @@ es ese mismo pack, con un mundo propio en el server de la tienda.
 | `probar_nombre.py` | qué nombres de jugador acepta el server, por el efecto: levanta un NeoForge 1.21.1 descartable (sin mods, :25597, RCON con clave al azar), entra con un cliente mínimo hasta «joined the game» y prueba `op` y `tp` con y sin comillas; controles «Malita :3» rechazado y «malita_3» adentro (rojo 1 de V1) | L1-13, R-01 |
 | `probar_tienda.py` | sabotajes y controles (S1 castigo, S2 dependencia faltante —1.21.4: Mutant Monsters sin Puzzles Lib—, S3 instancia distinta, S4 sin pack) | L1-03, L1-06, L1-10 |
 | `probar_sin_publicar.py` | arranca una combinación o unas cartas en el server de prueba sin tocar lo publicado | L1-05 |
+| `probar_combos.py` | cada combinación que ofrece la app por todo el camino de «Probar y poner» (server con su tick y juego hasta el menú), cortado justo antes de publicar; y los seis biomas de siempre en Full Minecrafty | L1-05, L1-24, L1-29, L1-37 |
 | `verificar_cartas.py` | cada carta en una subfamilia de su familia y con 2-3 fotos (`--sabotaje` exige el rojo) | L1-18, L1-19 |
 
 Fuera del repo (pesa): `C:\Users\frans\MinecraftServer\tienda\` con `cache\`, `publicado\`, `prueba\`,

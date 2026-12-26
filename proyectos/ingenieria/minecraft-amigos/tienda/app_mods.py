@@ -99,7 +99,8 @@ def mods(m):
         a = S.de_carta(de[x["id"]], tabla, cat["proyectos"])
         cartas[x["id"]] = dict({k: x[k] for k in ("nombre", "familia", "sub", "desc", "fotos", "icono", "mb", "choca", "no_va")}, slugs=de[x["id"]]["mods"], traida=bool(de[x["id"]].get("traida")), aporte=a["aporte"], ojo=a["ojo"],
                                facilita=[{"que": f["que"], "desde": f["desde_texto"], "gratis": f["desde"] == "gratis"} for f in a["facilita"]])
-    return {"cartas": cartas, "combos": c["combos"], "familias": c["familias"], "subfamilias": c["subfamilias"], "info": S.para_pagina(tabla, cur), "tiene": _tiene(m)}
+    return {"cartas": cartas, "combos": c["combos"], "familias": c["familias"], "subfamilias": c["subfamilias"], "info": S.para_pagina(tabla, cur), "tiene": _tiene(m),
+            "peligro": cur["dificultad"]}   # los cuatro escalones de la perilla (L1-43); sus textos, en web/cosas-mods.json
 
 
 def ficha(m, i):
