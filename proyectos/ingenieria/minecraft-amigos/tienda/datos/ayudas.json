@@ -23,6 +23,7 @@
   "waystones":              {"cuanto": 3, "desde": "ganada", "que": "te teletransportás entre las piedras que ya tocaste", "como": "obsidiana, amatista, perlas de ender y una esmeralda; cada viaje cuesta experiencia"},
   "ad-astra-giselle-addon": {"cuanto": 1, "desde": "ganada", "que": "tanques de oxígeno y combustible más cómodos", "como": "acero y planchas de Ad Astra"},
   "breedable-killer-rabbit": {"cuanto": 1, "desde": "ganada", "que": "el conejo asesino pelea de tu lado", "como": "hay que encontrarlo y criarlo"},
+  "bbyjs-pet-bunny":        {"cuanto": 2, "desde": "ganada", "que": "tu conejo carga una mochila, y algunos pelean por vos o encuentran tesoros", "como": "se domestica con zanahoria o diente de león, y mejora hasta el nivel 10 con el tiempo que pasan juntos"},
   "toms-storage":           {"cuanto": 2, "desde": "ganada", "que": "todos los cofres juntos en una pantalla", "como": "diamante, perla de ender y comparadores"},
   "charm-of-undying":       {"cuanto": 2, "desde": "ganada", "que": "el tótem te salva sin tenerlo en la mano", "como": "hay que conseguir el tótem"},
   "elytra-slot":            {"cuanto": 2, "desde": "ganada", "que": "volás con los élitros sin sacarte la pechera", "como": "hay que conseguir los élitros"},

@@ -1,6 +1,14 @@
 # Estado actual — minecraft-amigos
 
-**Última actualización:** 2026-12-26 01:40 (la PC al día; perilla, combinaciones y mods sin internet)
+**Última actualización:** 2026-12-26 17:45 (conejito con más conejos; la notebook de Male, al día)
+
+**2026-12-26 17:45 — conejito con cinco cartas nuevas, publicado y prendido en la note (L0-03, L1-05, L1-06, L1-07, L1-49).** 117 mods, 102 en cada compu.
+- **Sumado:** `conejos-companeros` (Pet Bunny 1.5.2 y el arreglo de los conejos trabados), `conejos-granero` (Barnyard Buddies 0.7.1), `acariciar` (PatPat 1.3.1), `sombreros` (Simple Hats 0.4.1) y `peluches` (Plushie Buddies 1.0.3).
+  Las eligió la sesión, de los cinco recomendados en `docs/27`, por el pedido de Fran («quiero agregar algunos mods de conejitos»).
+- **Confirmado:** prueba de server (tick 1,5 ms de mediana) y de cliente (139 s al menú) en verde; publicado en 226 s; respaldo de antes en `respaldos\conejito\20261226-174124`.
+- **Male, confirmado:** su programa se había cambiado solo a `480E4910F2`; bajó los 5 mods y el juego se le abrió por SSH.
+- **Ojo:** Pet Bunny ayuda (mochila de 36 lugares, algunos conejos pelean): está marcado «Lo hace más fácil», ganada. Sacar cualquiera de estas cartas borra del mundo sus bichos y sus cosas.
+- **Sin poner:** Bunny Land y el jardín de conejos (sólo en CurseForge), la liebre saltadora, y las texturas «Corazones con orejas» y «Aldeanos conejo». La PC no contestaba por SSH: se pone al día al apretar Jugar.
 
 **2026-12-26 01:40 — La PC al día y lo que quedaba de lo aprobado, hecho (L1-08, L1-11, L1-27 a L1-29, L1-34, L1-36, L1-43 a L1-48, L1-84).** Programa `480E4910F2`, versión 202612260434 (antes `EE2596447B`).
 - **PC, confirmado:** tiene el código de hoy; su cuidador, reiniciado, se quedó con la Casa que ya estaba; el programa se cambió solo en 1,6 s **desde el mismo viejo que tiene Male**, y después en 0,8 s; semáforo todo en verde;

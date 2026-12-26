@@ -8,7 +8,8 @@
 - **Publicado:** `480E4910F2`, versión 202612260434, en la note y en la PC. Volver atrás: compilar el código de `eb99e6dd` (probado, U7); el `.exe` de antes, en `MinecraftServer\lanzador\publicados`.
 - **Falta, y es de Fran:** (1) el sí a los requisitos v0.7; (2) el sí a que la PC no se suspenda ni se reinicie sola: `pc-siempre-prendida.ps1 -Aplicar` corre por SSH, sin ventana de administrador, y tiene que dar VERDE; (3) la prueba que cierra la fase
   (`docs/30` §8): él solo crea un mundo, le suma un mod y entran los dos.
-- **Falta, y es de la sesión:** mirar la notebook de Male cuando esté prendida (se actualiza sola al abrir la app: medido desde su misma versión, en la PC); armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva (L1-32).
+- **2026-12-26 17:45:** conejito tiene cinco cartas nuevas de conejos y ternura (el primer bloque de `ESTADO_ACTUAL.md`); la notebook de Male se actualizó sola y quedó al día. Falta que Fran diga si alguna sobra.
+- **Falta, y es de la sesión:** armar un mundo con el cable de internet sacado (L1-33); el paquete en una compu nueva (L1-32).
 - **Para qué requisito hay prueba y para cuál no:** `python matriz-verificacion.py ver minecraft-amigos`. Se anota ahí cada vez que se mide uno: el 25/12 el HANDOFF decía «falta poco» y había seis sin fabricar.
 - **Se pueden borrar, con el sí de Fran:** los dos mundos de prueba `prueba-de-la-app` y `prueba-dos` (`tienda\apartados` y `respaldos`).
 

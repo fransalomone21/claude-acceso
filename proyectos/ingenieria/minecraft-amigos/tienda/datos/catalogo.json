@@ -7288,7 +7288,10 @@
    "titulo": "[Let's Do] Foundation",
    "desc_en": "The shared library behind the Let's Do mods: HUD panels, seats, storage, food, tooltips, rarities and more...",
    "icono": "https://cdn.modrinth.com/data/fUmGbGfK/2e4343b9fe9a44239b751a359693d2f244041194_96.webp",
-   "galeria": [],
+   "galeria": [
+    "https://lets-do.ch/assets/mod-logos/foundation.webp?v=3",
+    "https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true"
+   ],
    "cliente": "unknown",
    "servidor": "unknown",
    "lado": "both",
@@ -7853,7 +7856,10 @@
    "titulo": "Haunted Sounds",
    "desc_en": "A door creaks. A chest lid shifts. Somewhere close, always matching what's actually around you — nothing caused it.",
    "icono": "https://cdn.modrinth.com/data/oSs3mp4q/e7bfef41c18d53317ad0ca824eb2c3072ea094a0_96.webp",
-   "galeria": [],
+   "galeria": [
+    "https://cdn.modrinth.com/data/oSs3mp4q/images/7e96fd5a99b1ea370762396c58ec491221551cda_350.webp",
+    "https://cdn.modrinth.com/data/oSs3mp4q/images/7a6a7b76591578b6b01e2c2e09db4f2877d2bab1_350.webp"
+   ],
    "cliente": "required",
    "servidor": "required",
    "lado": "both",
@@ -8208,6 +8214,134 @@
    ],
    "tipo": "mod",
    "descargas": 846589,
+   "origen": "extra"
+  },
+  "bbyjs-pet-bunny": {
+   "id": "o7h5jZ8q",
+   "titulo": "bbyj's Pet Bunny",
+   "desc_en": "Tame, command, and breed rabbits with unique personalities in this vanilla-friendly pet mod.",
+   "icono": "https://cdn.modrinth.com/data/o7h5jZ8q/f09b74a0739bd9063aa64642ee6b907278e727e3_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/o7h5jZ8q/images/7dd9a521d7892a45fc96a72341f42c2272c44f39_350.webp",
+    "https://cdn.modrinth.com/data/o7h5jZ8q/images/df171583ed95cba1524a5017c1d44a0d124d06bd_350.webp",
+    "https://cdn.modrinth.com/data/o7h5jZ8q/images/60245e6cec4fa163b24c0627b8fb22d8e345d86f_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "game-mechanics",
+    "utility"
+   ],
+   "tipo": "mod",
+   "descargas": 3396,
+   "origen": "extra"
+  },
+  "rabbit-pathfinding-fixed-unofficial-forge-port": {
+   "id": "GEndvIfp",
+   "titulo": "Rabbit Pathfinding Fixed (Unofficial Forge Port)",
+   "desc_en": "Fixes rabbit pathfinding / MC-150224. An unofficial Forge ecosystem port from the Fabric version",
+   "icono": "https://cdn.modrinth.com/data/GEndvIfp/f729b6e9606c8ad04eb100b7b47f484da4f3c185.png",
+   "galeria": [],
+   "cliente": "unsupported",
+   "servidor": "required",
+   "lado": "server",
+   "categorias": [
+    "game-mechanics",
+    "mobs"
+   ],
+   "tipo": "mod",
+   "descargas": 7216,
+   "origen": "extra"
+  },
+  "barnyard-buddies": {
+   "id": "3lBMOcwT",
+   "titulo": "Barnyard Buddies",
+   "desc_en": "Mod that adds some special farm animal breeds",
+   "icono": "https://cdn.modrinth.com/data/3lBMOcwT/17b0b4f472351ffc3f2ef1bca37c6474637a446f_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/3lBMOcwT/images/729c0c59f921b3f9d39d7fef900b1fa66ffc6836.gif",
+    "https://cdn.modrinth.com/data/3lBMOcwT/images/e562dffb5d82c16fdf1b4e39ad19687a92f8a6fd.gif",
+    "https://cdn.modrinth.com/data/3lBMOcwT/images/eeb077ce259d1920e54a1ae3083d09b8e54c4a05.png"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "decoration",
+    "mobs",
+    "worldgen"
+   ],
+   "tipo": "mod",
+   "descargas": 30363,
+   "origen": "extra"
+  },
+  "simple-hats": {
+   "id": "iSkQCp6b",
+   "titulo": "Simple Hats",
+   "desc_en": "Simple Hats is an expandable cosmetic hat mod that allows users to define their own hats with options such as variants, dyes, particle effects, and seasons.",
+   "icono": "https://cdn.modrinth.com/data/iSkQCp6b/1e90348385dc5ee0200c402ead87075810c2c05a.png",
+   "galeria": [
+    "https://cdn.modrinth.com/data/iSkQCp6b/images/2ef3313302b35f342c34e687ebfa69cdf9a08436_350.webp",
+    "https://cdn.modrinth.com/data/iSkQCp6b/images/8ae23477db3151910565b3cdca52094030aca5b6_350.webp",
+    "https://cdn.modrinth.com/data/iSkQCp6b/images/8e99c0d2ea7e4e18010c76762d4ac31201cd36b4_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "decoration",
+    "equipment",
+    "social"
+   ],
+   "tipo": "mod",
+   "descargas": 6335466,
+   "origen": "extra"
+  },
+  "patpat": {
+   "id": "dw7LChq9",
+   "titulo": "PatPat [Mod & Plugin]",
+   "desc_en": "Allows you to pat ANY loved and unloved living mobs in Minecraft!",
+   "icono": "https://cdn.modrinth.com/data/dw7LChq9/125417ed34406a044dd53fdf9a7fdfe210a6fcf0_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/dw7LChq9/images/67b95089ec59a46f20b843177c3d6dcdf2252985.gif",
+    "https://cdn.modrinth.com/data/dw7LChq9/images/36eccdc1018fa8432f3e003cb500b0457e1383ab_350.webp",
+    "https://cdn.modrinth.com/data/dw7LChq9/images/023219bd796527e960d28cf91d2db2470458dcc9_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "optional",
+   "lado": "both",
+   "categorias": [
+    "cursed",
+    "mobs",
+    "social",
+    "decoration",
+    "utility"
+   ],
+   "tipo": "mod",
+   "descargas": 3699549,
+   "origen": "extra"
+  },
+  "plushie-buddies": {
+   "id": "5hoSWfrw",
+   "titulo": "Plushie Buddies",
+   "desc_en": "A light weight mod that adds plushies to your game.",
+   "icono": "https://cdn.modrinth.com/data/5hoSWfrw/2d7a3264555568b07467e2b108e6298242c3a030_96.webp",
+   "galeria": [
+    "https://cdn.modrinth.com/data/5hoSWfrw/images/07b8b6fb10082b295de12f643b9218a0c6ea4e87_350.webp",
+    "https://cdn.modrinth.com/data/5hoSWfrw/images/d8c222e35d8b1a59898a13c7dae04a7192f8aee3_350.webp",
+    "https://cdn.modrinth.com/data/5hoSWfrw/images/fce018826759a3c40355a6b4af18b00f41c3388f_350.webp"
+   ],
+   "cliente": "required",
+   "servidor": "required",
+   "lado": "both",
+   "categorias": [
+    "adventure",
+    "decoration"
+   ],
+   "tipo": "mod",
+   "descargas": 3399387,
    "origen": "extra"
   }
  },
@@ -12592,6 +12726,70 @@
    "sha1": "652dbeb2ade5b711437999c0d68e208d9dbe9e72",
    "sha512": "4aa22414acdf3544771adee3259e783e1334de4faa9ba58508cc8b7fb625351e389bc7ae6e0b2d579fc2ac5ece6b5774691eb47455bfbe786ee1e29e42489d9f",
    "bytes": 6207168,
+   "deps": []
+  },
+  "bbyjs-pet-bunny": {
+   "version_id": "2ZYv5Vlq",
+   "version": "1.5.2",
+   "archivo": "bbyj's Pet Bunny-1.5.2-neoforge+1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/o7h5jZ8q/versions/2ZYv5Vlq/bbyj%27s%20Pet%20Bunny-1.5.2-neoforge%2B1.21.1.jar",
+   "sha1": "30863680c6a7345ba5d1c75e59df4e9b94eb71f5",
+   "sha512": "55d7bedd00d6bc8ac054c6eb8fcff57131f0cfa3060a117c71c5f3683350405dcb15607f0e84e3faf6ebda8899ad048ac87cb39e5d3e1f62f187e7fd8144d60f",
+   "bytes": 5958909,
+   "deps": []
+  },
+  "rabbit-pathfinding-fixed-unofficial-forge-port": {
+   "version_id": "7LSMhQzY",
+   "version": "1.0.5-neoforge",
+   "archivo": "rabbit_pathfinding_fix-neoforge-1.0.5.jar",
+   "url": "https://cdn.modrinth.com/data/GEndvIfp/versions/7LSMhQzY/rabbit_pathfinding_fix-neoforge-1.0.5.jar",
+   "sha1": "cfc9d6af7bf9335eb5e358e51388cc21fae119c7",
+   "sha512": "d1d9c65be363a2c6f1fcf1a088f315d2d0a2b564ca7496dc189352b126b935c73beb3597579eab32c6d10bc8ca9183e645c24a6cbb213abf27b341a7cd89dc89",
+   "bytes": 17866,
+   "deps": []
+  },
+  "barnyard-buddies": {
+   "version_id": "QMA7QDRN",
+   "version": "0.7.1",
+   "archivo": "BarnyardBuddies_1.21.1_V0.7.1.jar",
+   "url": "https://cdn.modrinth.com/data/3lBMOcwT/versions/QMA7QDRN/BarnyardBuddies_1.21.1_V0.7.1.jar",
+   "sha1": "e734773286cc6beb4f83c1ece8893c44b6df5938",
+   "sha512": "e7b93064e439f6a7d23c82525c2634c67c0a2cd7d12ce14c5ab03bc58a76e6db88474ceee21b1efdf83eb72cf899a23f648973422c4adf7b208e37beb396a854",
+   "bytes": 2297983,
+   "deps": [
+    "geckolib"
+   ]
+  },
+  "simple-hats": {
+   "version_id": "t7zbSooi",
+   "version": "1.21.1-Neo-0.4.1",
+   "archivo": "simplehats-neoforge-1.21.1-0.4.1.jar",
+   "url": "https://cdn.modrinth.com/data/iSkQCp6b/versions/t7zbSooi/simplehats-neoforge-1.21.1-0.4.1.jar",
+   "sha1": "db9a2a5e72b0eae36b90962a7f19035f38bb5669",
+   "sha512": "db4f65911bdfaf21d68dc2d930ef0053069d6c518177b19095c051e0ba77754862c334215c7e613dda90351a86880995e043038ceb40987f5bfcfde72eda6cb3",
+   "bytes": 1407624,
+   "deps": [
+    "owo-lib"
+   ]
+  },
+  "patpat": {
+   "version_id": "VKC3j9lS",
+   "version": "1.3.1+1.21.1+neoforge",
+   "archivo": "PatPat-1.3.1+1.21.1+neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/VKC3j9lS/PatPat-1.3.1%2B1.21.1%2Bneoforge.jar",
+   "sha1": "72d13161b1964e86fb1626ba3301c19688c4e61b",
+   "sha512": "a401c5687f8cc20c5c8c2f07bc04fcfaf8df64fcb343bef1a811e367814542633e93765facc0af280a5d427c9c7ecacdb7492d202d8b1ad4d9dfa28ab239e72f",
+   "bytes": 1210834,
+   "deps": []
+  },
+  "plushie-buddies": {
+   "version_id": "ka2HEI77",
+   "version": "1.0.3-neofroge-1.21.1",
+   "archivo": "plushie_buddies-1.0.3-neofroge-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/5hoSWfrw/versions/ka2HEI77/plushie_buddies-1.0.3-neofroge-1.21.1.jar",
+   "sha1": "6b1ed140a76055f2077ed8e4ca327c71f3a8bab1",
+   "sha512": "39d983c9bcf559b14bf57237e1578f6c4ba89025ec0070d4a065f5730b3478c5b67a82e0d20e77d2f472a499ed09d9bd06b5259cbe0c42dabce57763122b80fe",
+   "bytes": 438116,
    "deps": []
   }
  },
