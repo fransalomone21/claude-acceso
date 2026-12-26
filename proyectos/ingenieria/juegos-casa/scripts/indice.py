@@ -32,6 +32,7 @@ LLAVE = os.path.expanduser(r"~\.ssh\pc-cable")
 PC = "Fran@10.147.20.3"
 ALMACEN = r"C:\Games\_indice\accesos"
 PCSX2 = r"C:\Games\PCSX2-2.8.2\pcsx2-qt.exe"
+RPCS3 = r"C:\Games\RPCS3\rpcs3.exe"
 MARCA = ".indice-generado"
 # La forma del indice. 2026-11-25: juegos de PC sueltos en Juegos\, una carpeta por consola, Minecraft, y la
 # clasificacion junta. 2026-12-12 (orden del Escritorio, metodo /ordenar): las PUERTAS numeradas arriba (de donde
@@ -44,7 +45,9 @@ CARPETA_SISTEMA = {"Mega Drive": "02 - Sega", "PlayStation 2": "03 - PS2", "Play
 CARPETA_DESTACADO = {"friv-2010": "06 - Friv 2010", "minecraft": "07 - Minecraft"}
 DE_A_DOS = "08 - De a dos"
 CLASIF = "09 - Por tipo y modo"
-RAICES = [PC_CARPETA, *CARPETA_SISTEMA.values(), DE_A_DOS, CLASIF]
+# 2026-12-26: Steam, Epic, los emuladores: lo que no es un juego y se abre para jugar. Estaban sueltos en el Escritorio
+TIENDAS = "10 - Tiendas y emuladores"
+RAICES = [PC_CARPETA, *CARPETA_SISTEMA.values(), DE_A_DOS, CLASIF, TIENDAS]
 RAICES_VIEJAS = ["1 - Todos los juegos", "2 - De a dos", "3 - Por modo", "4 - Por tipo", "5 - Por version",
                  "Sega", "PS2", "PS3", "Android", "Clasificados", "Friv 2010", "Minecraft"]
 ICONOS = r"C:\Games\_indice\iconos"
@@ -148,6 +151,7 @@ def accesos_de(inv):
 def detecciones(inv, cat):
     """Lo que el inventario detecta como juego instalado (el universo de L1-01)."""
     nos = cat["no_son_juegos"]
+    muertos = ps3_muertos(inv)
     out = []
     for it in inv["items"]:
         c = it["clase"]
@@ -160,12 +164,39 @@ def detecciones(inv, cat):
         elif c == "ps3":
             if any(re.search(p, it.get("id") or "", re.I) for p in nos["ps3"]):
                 continue
-            if (it.get("categoria") or "") not in ("GD", "HG", "DISC", "DG"):
+            if (it.get("categoria") or "") not in ("GD", "HG", "DISC", "DG") or it.get("id") in muertos:
                 continue
-        elif c not in ("rom", "iso", "epic"):
+        elif c not in ("rom", "iso", "iso3", "epic"):
             continue
         out.append(it)
     return out
+
+
+def ps3_muertos(inv):
+    """Los ID de PS3 que un RPCS3 nombra y no se pueden arrancar: la carpeta o el ISO de games.yml no esta y en
+    dev_hdd0 queda, a lo sumo, la actualizacion (GD). 2026-12-26: los tres God of War borrados de la PC el 14/12
+    seguian en el indice, porque el acceso apunta a rpcs3.exe, que existe."""
+    discos, digitales = {}, set()
+    for it in inv["items"]:
+        if it["clase"] == "ps3" and it.get("categoria") == "DISC":
+            discos[it["id"]] = discos.get(it["id"], False) or it.get("existe") is not False
+        elif it["clase"] == "ps3" and it.get("categoria") in ("HG", "DG"):
+            digitales.add(it["id"])
+    return {i for i, vivo in discos.items() if not vivo and i not in digitales}
+
+
+def marcar_muertos(inv):
+    """destino_ok = False para el acceso cuyo programa existe y lo que abre no: un juego de PS3 borrado, el archivo que
+    nombra en los argumentos, un juego de Steam desinstalado."""
+    ps3, steam = ps3_muertos(inv), {it["appid"] for it in inv["items"] if it["clase"] == "steam"}
+    for it in inv["items"]:
+        if it["clase"] != "acceso":
+            continue
+        m = re.search(r"RPCS3_GAMEID%:(\w{4}\d{5})", it.get("args") or "")
+        s = re.match(r"steam://rungameid/(\d{1,9})$", it.get("destino") or "")
+        if (m and m[1] in ps3) or it.get("falta") or (s and s[1] not in steam):
+            it["destino_ok"] = False
+    return ps3
 
 
 def coincide(regla, it):
@@ -199,9 +230,13 @@ def lanzadores_de(j, dets, accesos, usados, inv):
         reglas = [{"auto": True}]
     hay_acceso = False
     for r in reglas:
+        if r.get("solo") not in (None, inv["maquina"]):
+            continue
         if "acceso" in r or "texto" in r:
             clase = "texto" if "texto" in r else "acceso"
             if r.get("si_no_hay") and out:
+                # ya hay con que abrirlo: el acceso viejo queda en el almacen, sin contar como "sin lugar"
+                usados.update(id(a) for a in accesos if a["clase"] == clase and re.search(r.get("acceso") or r.get("texto"), a["nombre"], re.I))
                 continue
             ms = [a for a in accesos if a["clase"] == clase and re.search(r.get("acceso") or r.get("texto"), a["nombre"], re.I)
                   and id(a) not in usados]
@@ -237,6 +272,13 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                         agregar({"tipo": "lnk", "destino": p, "args": "", "dir": os.path.dirname(p),
                                  "nombre": r.get("nombre") or j["nombre"], "ext": ".lnk"}, (p.lower(), ""))
                         break
+        elif "iso3" in r:
+            if r.get("si_no_hay") and hay_acceso:
+                continue
+            for d in dets:
+                if d["clase"] == "iso3" and re.search(r["iso3"], d["nombre"], re.I):
+                    agregar({"tipo": "lnk", "destino": RPCS3, "args": f'--no-gui "{d["ruta"]}"', "dir": os.path.dirname(RPCS3),
+                             "nombre": r.get("nombre") or j["nombre"], "ext": ".lnk"}, (RPCS3.lower(), d["ruta"].lower()))
         elif "ps3" in r:
             if r.get("si_no_hay") and hay_acceso:
                 continue
@@ -249,15 +291,21 @@ def lanzadores_de(j, dets, accesos, usados, inv):
                     agregar({"tipo": "lnk", "destino": exe, "args": f'--no-gui "%RPCS3_GAMEID%:{d["id"]}"', "dir": d["rpcs3"],
                              "nombre": r.get("nombre") or j["nombre"], "ext": ".lnk"}, (exe.lower(), d["id"]))
         elif "programa" in r:
+            if isinstance(r.get("sub"), dict):
+                r = dict(r, sub=r["sub"][inv["maquina"]])      # la carpeta de cada maquina (Friv no es igual en las dos)
             if r.get("si_no_hay_nombre") and any(l["nombre"] == r["si_no_hay_nombre"] for l in out):
                 continue
             agregar({"tipo": "lnk", "destino": r["programa"], "args": r.get("args", ""), "dir": r.get("dir", ""),
-                     "nombre": r["nombre"], "ext": ".lnk", "opcional": True, "sub": r.get("sub"), "icono": r.get("icono")},
+                     "nombre": r["nombre"], "ext": ".lnk", "opcional": r.get("opcional", True), "sub": r.get("sub"), "icono": r.get("icono")},
                     (r["programa"].lower(), r.get("args", "")))
         elif "flashpoint_lista" in r:
             # Friv 2010: un acceso por juego de la lista (scripts/era-flash.json), que lo abre por CLIFp (lo baja si
             # falta); el icono es el logo del juego en Flashpoint (era-flash.py iconos), si esta en la maquina
-            lista = json.load(open(os.path.join(AQUI, r["flashpoint_lista"]), encoding="utf-8"))
+            # 2026-12-26: cada maquina puede tener su lista (Fran, 2026-12-24: la limpieza de Friv, "Dejalo en la note")
+            archivo = r["flashpoint_lista"]
+            if isinstance(archivo, dict):
+                archivo = archivo[inv["maquina"]]
+            lista = json.load(open(os.path.join(AQUI, archivo), encoding="utf-8"))
             for g in lista["juegos"]:
                 if inv.get("maquina") not in ("note", "pc"):
                     raise SystemExit(f"maquina sin traducir: {inv.get('maquina')} (el 'solo' de la lista dice note o pc)")
@@ -316,6 +364,7 @@ def plan(maquina, cat, inv):
     # el inventario trae el nombre de Windows (MSI, PCFRAN) y las listas dicen note o pc: comparados tal cual, los
     # Fireboy 1 a 4 ("solo": "note") no aparecieron nunca en la note (2026-12-03 a 2026-12-24)
     inv = dict(inv, maquina=maquina)
+    ps3_mal = marcar_muertos(inv)
     accesos, migrar = accesos_de(inv)
     dets = detecciones(inv, cat)
     juegos_det = {}          # id -> detecciones
@@ -359,6 +408,9 @@ def plan(maquina, cat, inv):
             continue
         presentes.append(j)
         n = nombre_ok(j["nombre"])
+        discos = [d for d in juegos_det[j["id"]] if d["clase"] == "ps3" and d.get("categoria") == "DISC"]
+        if discos and all(d.get("usb") for d in discos) and "(disco USB)" not in n:
+            n += " (disco USB)"      # sin enchufarlo, el doble clic no abre nada: que lo diga el nombre
         # el icono del juego (iconos.py) va en los accesos que arrancan un emulador: el del emulador no dice nada
         ico = os.path.join(ICONOS, j["id"] + ".ico")
         for l in ls:
@@ -386,7 +438,9 @@ def plan(maquina, cat, inv):
                 item(os.path.join(carpeta_dest, "Cómo jugar de a dos.txt"), {"tipo": "texto", "texto": texto_de_a_dos(j, cat)[0]}, j["id"])
             if j.get("leeme"):
                 # un texto del repo copiado a la carpeta (Friv 2010: el inventario de lo que hay y lo que falta)
-                t = open(os.path.join(PROY, j["leeme"]["fuente"]), encoding="utf-8").read().replace("\n", "\r\n")
+                fuente = j["leeme"]["fuente"]
+                fuente = fuente[maquina] if isinstance(fuente, dict) else fuente
+                t = open(os.path.join(PROY, fuente), encoding="utf-8").read().replace("\n", "\r\n")
                 item(os.path.join(carpeta_dest, j["leeme"]["nombre"]), {"tipo": "texto", "texto": t}, j["id"])
         elif j.get("carpeta_propia"):
             if carpeta:
@@ -394,9 +448,11 @@ def plan(maquina, cat, inv):
         elif carpeta is None:
             # juego de PC: en su puerta «01 - Juegos de PC» (uno por acceso; si es uno solo, con el nombre del juego).
             # Hasta el 2026-12-12 iban sueltos en la raiz de Juegos\, mezclados con las carpetas.
+            # Los que llevan "sub" (las otras versiones del GTA VI) van en su subcarpeta, y no le cambian el nombre al bueno.
+            directos = [l for l in lanz if not l.get("sub")]
             for l in lanz:
-                nom = n if len(lanz) == 1 else nombre_ok(l["nombre"])
-                item(os.path.join(PC_CARPETA, nom + l["ext"]), l, j["id"])
+                nom = n if len(directos) == 1 and l is directos[0] else nombre_ok(l["nombre"])
+                item(os.path.join(PC_CARPETA, l.get("sub") or "", nom + l["ext"]), l, j["id"])
         else:
             # juego de consola: en su carpeta; las formas en red, aparte
             for l in locales:
@@ -425,7 +481,27 @@ def plan(maquina, cat, inv):
         for a in accesos:
             if a["clase"] == "acceso" and re.search(h["acceso"], a["nombre"], re.I) and id(a) not in usados:
                 usados.add(id(a))
-                item(os.path.join(h["carpeta"], h["nombre"] + a["ext"]), {"tipo": "copiar", "src": a["src"], "ext": a["ext"]}, "herramienta")
+                if h.get("solo") in (None, maquina):
+                    item(os.path.join(h["carpeta"], h["nombre"] + a["ext"]), {"tipo": "copiar", "src": a["src"], "ext": a["ext"]}, "herramienta")
+    # las tiendas y los emuladores (2026-12-26): opcionales, cada maquina muestra los que tiene
+    for h in cat.get("tiendas_y_emuladores", []):
+        item(os.path.join(TIENDAS, h["nombre"] + ".lnk"),
+             {"tipo": "lnk", "destino": h["programa"], "args": h.get("args", ""), "dir": h.get("dir", ""), "ext": ".lnk", "opcional": True}, "tienda")
+    # un acceso guardado que no abre nada y es de un juego del catalogo: desinstalado, no "sin lugar"
+    for j in cat["juegos"]:
+        ids = [r["appid"] for r in j.get("detectar", []) if "appid" in r]
+        for a in accesos:
+            s = re.match(r"steam://rungameid/(\d+)$", a.get("destino") or "")
+            if s and id(a) not in usados and a.get("destino_ok") is False and any(re.search(x, s[1]) for x in ids):
+                usados.add(id(a))
+                desinstalados.append(j["nombre"])
+        # y lo mismo con uno de PS3 (el RPCS3 esta, el juego no)
+        reglas = [r["acceso"] for r in j.get("lanzadores") or [] if "acceso" in r]
+        for a in accesos:
+            if a["clase"] == "acceso" and id(a) not in usados and a.get("destino_ok") is False and any(re.search(x, a["nombre"], re.I) for x in reglas):
+                usados.add(id(a))
+                desinstalados.append(j["nombre"])
+    desinstalados = sorted(set(desinstalados))
     sin_lugar = [a for a in accesos if a["origen"] in ("almacen", "migrar") and id(a) not in usados]
     destacadas = [CARPETA_DESTACADO.get(j["id"], nombre_ok(j["nombre"])) for j in presentes if j.get("destacado")]
     # una carpeta de consola existe solo si esa maquina tiene juegos de esa consola (la note no tiene Android)
@@ -435,7 +511,8 @@ def plan(maquina, cat, inv):
             "raices": raices, "viejas": RAICES_VIEJAS + [r for r in RAICES if r not in raices],
             "presentes": [j["id"] for j in presentes],
             "sin_catalogar": [f"{d['clase']}: {d.get('nombre')} ({d.get('id') or d.get('appid') or os.path.basename(d['ruta'])})" for d in sin_catalogar],
-            "sin_lanzador": sin_lanzador,
+            "sin_lanzador": sin_lanzador, "ps3_mal": sorted(ps3_mal),
+            "steam": sorted(it["appid"] for it in inv["items"] if it["clase"] == "steam"),
             "desinstalados": desinstalados,
             "sin_lugar": [a.get("rel") or a["ruta"] for a in sin_lugar]}
 
@@ -499,7 +576,7 @@ foreach ($r in $plan.viejas) {
     if (-not (Get-ChildItem $p -Force)) { Remove-Item $p -Force } else { $res.errores += "quedo algo que no genero el indice en '$r': no se borra" }
 }
 $man = '@@MANIFIESTO@@'
-if (Test-Path $man) { foreach ($n in Get-Content $man) { $f = Join-Path $juegos $n; if ($n -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force } } }
+if (Test-Path $man) { foreach ($n in Get-Content $man -Encoding UTF8) { $f = Join-Path $juegos $n; if ($n -and (Test-Path -LiteralPath $f)) { Remove-Item -LiteralPath $f -Force } } }
 $raizNueva = @()
 foreach ($r in $plan.raices) {
     $p = Join-Path $juegos $r
@@ -517,6 +594,24 @@ foreach ($r in $plan.raices) {
 }
 # 3. el indice nuevo
 $ws = New-Object -ComObject WScript.Shell
+# 2026-12-26: el icono de cada juego de PC, sacado del .exe a un archivo propio (256 px). Apuntando al .exe, Explorer
+# se quedaba con la hoja en blanco que guardo mientras el indice se reescribia, y no la soltaba.
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class Ico { [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern uint PrivateExtractIcons(string f, int i, int w, int h, IntPtr[] p, uint[] id, uint n, uint fl); [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr h); }'
+$icosPropios = @{}
+function Get-IconoPropio($origen) {
+    # C:\Games\X\y.exe -> C:\Games\_indice\iconos\exe-x-y.ico; vacio si no se pudo (queda el del programa)
+    if ($icosPropios.ContainsKey($origen)) { return $icosPropios[$origen] }
+    $r = 'C:\Games\_indice\iconos\exe-' + ((Split-Path (Split-Path $origen) -Leaf) + '-' + [IO.Path]::GetFileNameWithoutExtension($origen) -replace '[^A-Za-z0-9]+', '-').ToLower() + '.ico'
+    if (-not (Test-Path -LiteralPath $r)) {
+        $h = New-Object IntPtr[] 1; $q = New-Object 'uint32[]' 1
+        if ([Ico]::PrivateExtractIcons($origen, 0, 256, 256, $h, $q, 1, 0) -ne 1 -or $h[0] -eq [IntPtr]::Zero) { $icosPropios[$origen] = ''; return '' }
+        $m = New-Object IO.MemoryStream; $b = [Drawing.Icon]::FromHandle($h[0]).ToBitmap(); $b.Save($m, [Drawing.Imaging.ImageFormat]::Png); $b.Dispose(); [void][Ico]::DestroyIcon($h[0])
+        $d = $m.ToArray()
+        [IO.File]::WriteAllBytes($r, [byte[]](0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 32, 0) + [BitConverter]::GetBytes([int]$d.Length) + [BitConverter]::GetBytes([int]22) + $d)
+    }
+    $icosPropios[$origen] = $r; return $r
+}
 foreach ($it in $plan.items) {
     $dst = Join-Path $escr $it.dest
     $raiz = ($it.dest -split '\\')[1]
@@ -554,6 +649,15 @@ foreach ($it in $plan.items) {
                 elseif ($dst -like '*.url') { $u = @(Get-Content -LiteralPath $dst | Where-Object { $_ -notmatch '^Icon(File|Index)=' }); $u += "IconFile=$ic"; $u += 'IconIndex=0'; Set-Content -LiteralPath $dst -Value $u -Encoding ascii }
             }
         }
+        elseif ($dst -like '*.url' -and $it.src) {
+            # el de Steam, tambien copiado a un archivo propio
+            $u = @(Get-Content -LiteralPath $dst); $f = ($u -match '^IconFile=')[0] -replace '^IconFile=', ''
+            if ($f -like '*.ico' -and (Test-Path -LiteralPath $f)) { $r = 'C:\Games\_indice\iconos\steam-' + (Split-Path $f -Leaf); Copy-Item -LiteralPath $f $r -Force; Set-Content -LiteralPath $dst -Encoding ascii -Value ($u -replace '^IconFile=.*', "IconFile=$r") }
+        }
+        elseif ($dst -like '*.lnk' -and $it.tipo -ne 'carpeta' -and $raiz -notlike '06*') {
+            $l = $ws.CreateShortcut($dst); $deDonde = ($l.IconLocation -replace ',-?\d+$', ''); if (-not $deDonde) { $deDonde = $l.TargetPath }
+            if ($deDonde -like '*.exe' -and $deDonde -notlike "$env:WINDIR\*" -and (Test-Path -LiteralPath $deDonde)) { $ic = Get-IconoPropio $deDonde; if ($ic) { $l.IconLocation = "$ic,0"; $l.Save() } }
+        }
         if ($real -ne $dst) { Move-Item -LiteralPath $dst -Destination $real -Force; $dst = $real }
         if ($it.raiz) { $raizNueva += (Split-Path $dst -Leaf) }
         $res.creados++
@@ -575,7 +679,11 @@ foreach ($d in $dirs) {
             if ((Get-Content -LiteralPath $ini -Raw -Force) -notmatch 'juegos-casa indice\.py') { continue }
             (Get-Item -LiteralPath $ini -Force).Attributes = 'Normal'
         }
-        [IO.File]::WriteAllText($ini, $vista, (New-Object Text.UnicodeEncoding $false, $true))
+        # 2026-12-26: Juegos y sus puertas llevan su icono (iconos-carpetas.py), si esta en esta maquina
+        $k = if ($d.FullName -eq $juegos) { 'juegos' } elseif ((Split-Path $d.FullName) -eq $juegos) { $d.Name.Substring(0, 2) } else { '' }
+        $ic = "C:\Games\_indice\iconos\carpeta-$k.ico"
+        $conIcono = if ($k -and (Test-Path -LiteralPath $ic)) { "[.ShellClassInfo]`r`nIconResource=$ic,0`r`n" } else { '' }
+        [IO.File]::WriteAllText($ini, $vista + $conIcono, (New-Object Text.UnicodeEncoding $false, $true))
         (Get-Item -LiteralPath $ini -Force).Attributes = 'Hidden, System'
         $d.Attributes = $d.Attributes -bor [IO.FileAttributes]::ReadOnly
         $res.vistas++
@@ -591,7 +699,7 @@ $sb.ToString()
 
 LISTAR = r'''
 $escr = [Environment]::GetFolderPath('Desktop'); $juegos = Join-Path $escr 'Juegos'
-$out = @(); $rotos = @()
+$out = @(); $rotos = @(); $ps3Mal = @(@@PS3MAL@@); $steam = @(@@STEAM@@)
 $ws = New-Object -ComObject WScript.Shell
 foreach ($r in @('.', @@RAICES@@)) {
     $p = Join-Path $juegos $r
@@ -601,10 +709,21 @@ foreach ($r in @('.', @@RAICES@@)) {
         $rel = $f.FullName.Substring($escr.Length + 1); $out += $rel
         if ($f.Extension -eq '.lnk') {
             # (un nombre fuera de Latin-1 WScript no lo lee: da destino vacio. Se lee una copia con nombre ASCII)
-            if ($f.Name -match '[^\u0000-ÿ]') { $c = Join-Path $env:TEMP 'indice-leer.lnk'; Copy-Item -LiteralPath $f.FullName $c -Force; $t = $ws.CreateShortcut($c).TargetPath }
-            else { $t = $ws.CreateShortcut($f.FullName).TargetPath }
+            if ($f.Name -match '[^\u0000-ÿ]') { $c = Join-Path $env:TEMP 'indice-leer.lnk'; Copy-Item -LiteralPath $f.FullName $c -Force; $l = $ws.CreateShortcut($c) }
+            else { $l = $ws.CreateShortcut($f.FullName) }
+            $t = $l.TargetPath
             # L1-03: el acceso apunta a algo que existe (un destino vacio tambien es roto: 2026-11-25 se colaron dos)
             if (-not $t -or -not (Test-Path -LiteralPath $t)) { $rotos += [ordered]@{ rel = $rel; destino = "$t"; unidad = $(if (-not $t) { $true } else { Test-Path (Split-Path -Qualifier $t) }) } }
+            else {
+                # 2026-12-26: el programa existe; existe lo que abre? (el ISO o script de los argumentos, el juego de PS3)
+                foreach ($m in [regex]::Matches($l.Arguments, '\b[A-Za-z]:[\\/](?!/)[^"|<>*?]+?\.(iso|ps1|cmd|bat|exe|vbs|swf|md|zip|gen|bin|smd|dll|cfg)(?=["\s]|$)')) {
+                    if (-not (Test-Path -LiteralPath $m.Value)) { $rotos += [ordered]@{ rel = $rel; destino = $m.Value; unidad = (Test-Path ((Split-Path -Qualifier $m.Value) + '\')) }; break }
+                }
+                if ($l.Arguments -match 'RPCS3_GAMEID%:(\w{4}\d{5})' -and $ps3Mal -contains $matches[1]) { $rotos += [ordered]@{ rel = $rel; destino = "juego de PS3 $($matches[1]), que no esta en el disco"; unidad = $true } }
+            }
+        }
+        elseif ($f.Extension -eq '.url') {
+            if ((Get-Content -LiteralPath $f.FullName -Raw) -match 'URL=steam://rungameid/(\d{1,9})\s' -and $steam -notcontains $matches[1]) { $rotos += [ordered]@{ rel = $rel; destino = "juego de Steam $($matches[1]), que no esta instalado"; unidad = $true } }
         }
     }
 }
@@ -636,7 +755,10 @@ def aplicar(maquina, p):
 def listar(maquina, p):
     """Lo que hay de verdad en las carpetas del indice, y los accesos que apuntan a algo que no existe."""
     raices = ", ".join("'" + r.replace("'", "''") + "'" for r in p["raices"])
-    r = json_de(correr_ps(maquina, LISTAR.replace("@@RAICES@@", raices), "indice-listar.ps1"))
+    texto = LISTAR.replace("@@RAICES@@", raices)
+    for marca, k in (("@@PS3MAL@@", "ps3_mal"), ("@@STEAM@@", "steam")):
+        texto = texto.replace(marca, ", ".join(f"'{x}'" for x in p.get(k, [])))
+    r = json_de(correr_ps(maquina, texto, "indice-listar.ps1"))
     rotos = r.get("rotos") or []
     if isinstance(rotos, dict):
         rotos = [rotos]

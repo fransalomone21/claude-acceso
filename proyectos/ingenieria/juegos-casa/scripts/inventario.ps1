@@ -9,11 +9,17 @@
 #   carpeta  cada carpeta de C:\Games y de las carpetas de juegos instalados del Escritorio
 #   rom      cada archivo de RetroArch\roms\<sistema>\  (con MD5)
 #   iso      cada imagen de PS2 (C:\Games\PS2-ISOs y Juegos de emulador\PS2), con MD5 cacheado por tamano+fecha
-#   ps3      juegos de RPCS3 (dev_hdd0\game con su PARAM.SFO, y games.yml)
+#   ps3      juegos de RPCS3 (dev_hdd0\game con su PARAM.SFO, y games.yml; 'existe' = la carpeta o ISO que nombra esta)
+#   iso3     cada ISO de PS3 de C:\Games\PS3-ISOs (RPCS3 la abre por su ruta)
 #   acceso   cada .lnk / .url / .bat del Escritorio y de Escritorio\Juegos (lo que ya se usa para arrancar)
 param([switch]$SinMd5)
 $ErrorActionPreference = 'SilentlyContinue'
 $out = New-Object System.Collections.ArrayList
+# una ruta absoluta que no esta, en un disco que SI esta enchufado (un disco USB sacado no es un juego borrado)
+function Test-Falta($ruta) {
+    $q = Split-Path -Qualifier $ruta.Replace('/', '\')
+    return ((Test-Path "$q\") -and -not (Test-Path -LiteralPath $ruta))
+}
 function Add-Item($clase, $nombre, $ruta, $extra) {
     $o = [ordered]@{ clase = $clase; nombre = $nombre; ruta = $ruta }
     if ($extra) { foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] } }
@@ -102,8 +108,10 @@ foreach ($r in ($rpcs | Sort-Object -Unique)) {
         Add-Item 'ps3' $s['TITLE'] $g.FullName @{ id = $g.Name; categoria = $s['CATEGORY']; rpcs3 = $r }
     }
     $yml = Join-Path $r 'config\games.yml'; if (-not (Test-Path $yml)) { $yml = Join-Path $r 'games.yml' }
-    foreach ($ln in Get-Content $yml) { if ($ln -match '^(\w{4}\d{5}):\s*(.+)$') { Add-Item 'ps3' $matches[1] $matches[2].Trim() @{ id = $matches[1]; categoria = 'DISC'; rpcs3 = $r } } }
+    foreach ($ln in Get-Content $yml) { if ($ln -match '^(\w{4}\d{5}):\s*(.+)$') { Add-Item 'ps3' $matches[1] $matches[2].Trim() @{ id = $matches[1]; categoria = 'DISC'; rpcs3 = $r; existe = (-not (Test-Falta $matches[2].Trim())); usb = ($matches[2] -notmatch '^C:') } } }
 }
+# --- iso3 (2026-12-26: TLOU de PS3 en la PC no esta en games.yml, se abre por la ruta de su ISO)
+foreach ($f in Get-ChildItem 'C:\Games\PS3-ISOs' -File -Filter *.iso) { Add-Item 'iso3' $f.BaseName $f.FullName @{ sistema = 'ps3'; bytes = $f.Length } }
 # --- acceso (y los .txt de las carpetas de juegos): Escritorio, Escritorio\Juegos y el almacen de lanzadores del
 # indice (C:\Games\_indice\accesos, donde quedan los accesos del indice viejo; 'rel' es la ruta relativa al
 # Escritorio que tenian, asi el indice sabe de donde vino cada uno)
@@ -129,6 +137,8 @@ foreach ($rt in $roots) {
             # note, desinstalado el 2026-11-28) y el indice no lo tiene que mostrar como instalado. Sin destino (accesos
             # de apps de la tienda) no se sabe: no se marca.
             if ($l.TargetPath) { $e.destino_ok = [bool](Test-Path -LiteralPath $l.TargetPath) }
+            # 2026-12-26: el programa puede existir y el archivo que abre no (el ISO, el script). El primero que falta:
+            foreach ($m in [regex]::Matches($l.Arguments, '\b[A-Za-z]:[\\/](?!/)[^"|<>*?]+?\.(iso|ps1|cmd|bat|exe|vbs|swf|md|zip|gen|bin|smd|dll|cfg)(?=["\s]|$)')) { if (Test-Falta $m.Value) { $e.falta = $m.Value; break } }
         }
         elseif ($f.Extension -eq '.url') { $e.destino = ([regex]::Match((Get-Content $f.FullName -Raw), 'URL=(.+)')).Groups[1].Value.Trim() }
         else { $e.destino = $f.FullName }

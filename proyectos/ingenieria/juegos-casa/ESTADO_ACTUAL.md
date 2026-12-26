@@ -1,6 +1,12 @@
 # Estado actual — juegos-casa
 
-**Última actualización:** 2026-12-24 (los clásicos de Friv, en la note. Antes, el 21/12: GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+**Última actualización:** 2026-12-26 (la PC ordenada: Escritorio, Juegos y Minecraft. Antes, el 24/12: los clásicos de Friv, en la note. Antes, el 21/12: GTA VI pasado a VODKA 0.8.1. Antes, el 17/12: GTA VI 0.7.7 equilibrado. Antes, el 2026-12-16, Fireboy 4 arreglado en la PC: HANDOFF. Antes, 2026-12-15: Friv en un pendrive para Agustín, listo y verificado: HANDOFF. Antes, el procesador medido, sin tocarlo. Antes, 2026-12-13: la PC blindada y Descargas ordenada de un clic. Antes, 2026-12-12: Los Sims 3 Ultimate Collection para Male, a un paso: ISO verificado y extraído, mods elegibles bajados; `docs/sims3-male.md`. Antes, 2026-12-06: 25 juegos Flash en «Friv 2010»)
+
+**La PC ordenada (2026-12-26, 00:30-01:10):** Escritorio de 46 a 16 cosas (también el público, donde caen los instaladores),
+`Juegos` con la forma numerada de la note más `10 - Tiendas y emuladores`, y un solo Minecraft. `indice.py verificar --maquina pc`
+VERDE: 51 juegos, 444 de 444 accesos, 0 rotos (medido); el control nuevo ve los accesos que existen y no abren nada (salieron 8
+juegos borrados). Deshacer probado; Minecraft abre desde su acceso (medido). **La note da 6 rojos ciertos** con ese control: LEGO
+Star Wars de PS3 ya no está en su disco; falta regenerarla. `docs/orden-pc-2026-12-26.md`.
 
 **Friv (2026-12-24), en la notebook:** 630 juegos (630 de 630 en disco) y 20 enlaces a friv.com, en carpetas
 numeradas 00 a 14: a los 447 que dejo la limpieza se sumaron 183 clasicos de 2007-2014, con *The Right Mix* primero; sin abrir. Los 1.289 que salieron, borrados con su si (medido: C: con
@@ -72,7 +78,7 @@ revisado limpio (launcher igual al oficial de GitHub, Defender 0) y la ISO borra
 
 **Orden de Juegos (2026-12-12), en la notebook:** `Escritorio\Juegos` con puertas numeradas (01 Juegos de PC,
 02 Sega, 03 PS2, 04 PS3, 05 Android sólo PC, 06 Friv 2010, 07 Minecraft, 08 De a dos, 09 Por tipo y modo) y las
-tripas sin número abajo; 462/462 accesos, 0 rotos (medido). **La PC sigue con la forma vieja** hasta regenerarla.
+tripas sin número abajo; 462/462 accesos, 0 rotos (medido). La PC tomó esta forma el 2026-12-26.
 `docs/orden-2026-12-12.md`. **Cuarentena vaciada** con el sí de Fran: 60,9 GB, C: con 114 GB libres; antes se midió
 que cada juego seguía instalado (ISO de TLOU del mismo tamaño que el del zip). El pack de 1179 ROMs de Mega Drive
 (sólo 18 en RetroArch) se guardó en `C:\Games\_instaladores\ROMs Sega - pack completo (1179, sin extraer)`.

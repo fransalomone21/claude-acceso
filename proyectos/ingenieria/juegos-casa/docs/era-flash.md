@@ -316,7 +316,8 @@ Fran: «borra todos los juegos feos y antiguos, solo deja los populares de juego
   `git show d5af21f8:proyectos/ingenieria/juegos-casa/scripts/era-flash.json`. **Borrada el 2026-12-24** con su sí
   («Borralos»), por él: medido que la carpeta no existe, C: de 101,0 a 107,4 GB libres, 447 de 447 en disco. Para recuperar un
   juego: su línea de la lista vieja a `era-flash.json` y `era-flash.py bajar`.
-- **Ojo, la PC:** comparte esta lista. Si alguien corre `indice.py generar --maquina pc` o `friv-pc.ps1`, la PC pasa a esta forma.
+- **La PC tiene su propia lista desde el 2026-12-26** (`scripts/era-flash-pc.json`, la del 6/12): regenerar su índice no la cambia.
+  Para pasarla a esta forma: `flashpoint_lista`, los `sub` y el `leeme` de `friv-2010` en `catalogo.json`, y `friv-pc.ps1`.
 
 ## 13. Los clásicos de Friv: lo que faltaba de verdad (2026-12-24)
 

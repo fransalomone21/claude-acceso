@@ -1,5 +1,7 @@
 # Lleva «Friv 2010» a la PC (se corre DESDE LA NOTEBOOK): CLIFp y los iconos de la note, los 56 juegos bajados
 # en el Flashpoint de la PC con su sha256 (era-flash.py, en la PC), la lista del launcher y el indice de la PC.
+# OJO (2026-12-26): la PC tiene su propia lista (era-flash-pc.json, la elige catalogo.json); este script baja los juegos de la
+# de la note, pero el indice de la PC sigue mostrando la suya hasta que se cambie el catalogo (docs/era-flash.md, 12).
 # Frena si en la PC hay un juego abierto (regla 3 de juegos-casa: nada mientras juegan).
 # Uso:  & C:\Users\frans\Desktop\claude-acceso\proyectos\ingenieria\juegos-casa\scripts\friv-pc.ps1
 param([string]$Destino = "Fran@10.147.20.3", [switch]$AunqueJueguen)

@@ -1,22 +1,23 @@
-# La carpeta Juegos: cómo está ordenada y qué hay (12 de diciembre de 2026)
+# La carpeta Juegos: cómo está ordenada y qué hay (26 de diciembre de 2026)
 
 Fran: esto es lo que ves en `Escritorio\Juegos`, igual en la note y en la PC. Lo técnico vive en el repo
 (`proyectos/ingenieria/juegos-casa/`); acá va lo que cambia para vos.
 
 ## Cómo está ordenada
 
-Arriba, numeradas, las **puertas**: de dónde se juega (01 a 07) y las dos formas de buscar (08 y 09). Abajo, sin
+Arriba, numeradas, las **puertas**: de dónde se juega (01 a 07), las dos formas de buscar (08 y 09) y las tiendas (10). Abajo, sin
 número, las **tripas**: lo que necesitan los emuladores y BLACK para andar, que no se abre para jugar.
 
 | Dónde | Qué hay |
 |---|---|
-| **01 - Juegos de PC** | los juegos de PC, uno por acceso, con el ícono del juego (The Last of Us, Sparking ZERO, Isaac, Gang Beasts…). Hasta hoy estaban sueltos en Juegos, mezclados con las carpetas |
+| **01 - Juegos de PC** | los juegos de PC, uno por acceso, con el ícono del juego (The Last of Us, Sparking ZERO, Isaac, Gang Beasts…). En la PC, «GTA VI» abre el VODKA; los otros están en «GTA VI - otras versiones» |
 | **02 - Sega** | los clásicos de Mega Drive, con su carátula. Cada uno abre «los dos en esta máquina»; las formas en red (ser anfitrión / unirse) están en «Jugar en red (cada uno en su pantalla)» |
 | **03 - PS2** · **04 - PS3** · **05 - Android** | los juegos de cada consola, con su carátula (PS2) o el ícono del juego (PS3). Android sólo en la PC (en la note el 05 falta a propósito: así cada carpeta se llama igual en las dos) |
 | **06 - Friv 2010** | los Flash y los de Facebook de la época, por tema, y «De a dos en el mismo teclado» |
-| **07 - Minecraft** | Jugar (Prism Launcher), la Tienda de mods, **Servidores**, Otros launchers y «Como jugar.txt» |
+| **07 - Minecraft** | un solo acceso: «Minecraft» (mundos, mods, servers: todo adentro), el mismo del Escritorio |
 | **08 - De a dos** | una carpeta por juego de a dos, con sus accesos y «Como jugar de a dos.txt»: la de las juntadas |
 | **09 - Por tipo y modo** | todos los juegos otra vez, por modo (un jugador, cooperativo, cada uno en su pantalla…), por tipo (acción, construcción…) y por versión (original, con mods, de fans) |
+| **10 - Tiendas y emuladores** | Steam, Epic, EA, Google Play, BlueStacks, PCSX2, RPCS3 y RetroArch (cada máquina, los que tiene) |
 | BLACK | el proyecto de BLACK, con sus lanzadores |
 | Emuladores · Juegos de emulador · Mods · Utilidades | las tripas: BIOS, ISOs, mods y herramientas (DS4Windows, Cheat Engine). Quedan donde estaban porque BLACK y los scripts las usan por su ruta |
 
@@ -31,7 +32,7 @@ Los accesos viejos (los sueltos de Juegos, «Juegos de a dos», «Sega - los dos
 y el Minecraft viejo) no se borraron: están en `C:\Games\_indice\accesos\` de cada máquina, con la misma ruta
 que tenían, y de ahí los copia el índice.
 
-**Hoy:** la note tiene 45 juegos y la PC 54, con 39 carátulas e íconos de juego. Lo que está en un disco USB (Battlefront II original, tres BT3)
+**Hoy (26/12):** la note tiene 55 juegos y la PC 51. Un juego que se desinstala sale solo del índice, aunque su acceso exista. Lo que está en un disco USB (Battlefront II original, tres BT3)
 aparece con «(disco USB)» en el nombre: hay que enchufarlo antes.
 
 ## De a dos

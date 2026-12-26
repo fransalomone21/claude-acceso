@@ -3,6 +3,16 @@
 **Escrito el:** 2026-11-29 (arriba) y 2026-11-25 (16:30) · **Fase al cerrar:** 0 (Concepto) abierta, falta el sí de Fran; la 1 (el
 índice) con su criterio cumplido, se cierra junto con la MCR de la 0.
 
+## 2026-12-26 - La PC ordenada: Escritorio, Juegos y Minecraft (hecho y medido)
+
+- Qué quedó, por qué y cómo deshacerlo: `docs/orden-pc-2026-12-26.md`. Indice de la PC VERDE (51 juegos, 444/444).
+- **Lo primero para la próxima:** `python scripts/indice.py generar --maquina note` (6 rojos ciertos: LEGO Star Wars de PS3 no está en
+  el disco de la note; suma la puerta 10 y los íconos si antes se copian los `carpeta-*.ico` a `C:\Games\_indice\iconos`).
+- **Espera a Fran:** vaciar la cuarentena de la PC (3,7 GB; la de 44 GB ya no está) y si se va el Isaac viejo (`TBOI`, 1,8 GB).
+- Friv de la PC tiene su lista propia (`era-flash-pc.json`): regenerar la PC ya no la pisa. Si Fran la quiere igual a la note, se
+  cambia `flashpoint_lista` en el catálogo y se corre `friv-pc.ps1`.
+- Un juego nuevo en la PC: al catálogo y `generar --maquina pc`; después `en-pantalla-pc.ps1 -Script refrescar-iconos.ps1`.
+
 ## 2026-12-24 - Friv: Angry Birds, tirar la base del otro y Bad Piggies (sólo en la note, decisión de Fran)
 
 - 56 juegos nuevos en `era-flash.json` (grupos `dos-base`, `angry`, `construir`), bajados, con icono y acceso; indice de
